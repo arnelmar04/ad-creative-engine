@@ -41,15 +41,15 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 ### Shot 1.3: Problem (6.5–10s)
 
-- **Visual:** She pans the camera along a crowded counter of half-used skincare bottles, then back to her face.
+- **Visual:** She dabs at a dark spot in the mirror, sighs, and pushes a crowded counter of half-used bottles aside.
 - **Camera:** Handheld pan, then push-in
-- **Voiceover:** "I spent $80 on a serum and saw nothing."
-- **On-screen text:** I spent $80 on a serum and saw nothing
+- **Voiceover:** "I'm so sick of covering my dark spots every day."
+- **On-screen text:** I'm so sick of covering my dark spots every day
 
 **Kling/Veo prompt:**
 
 ```text
-A relatable woman in her late 20s or early 30s, bare-faced or very light makeup, hair pulled back, in a bright bathroom or bedroom vanity with soft window light, shot like a selfie video on a phone. She pans the camera along a crowded counter of half-used skincare bottles, then back to her face. Camera: Handheld pan, then push-in. Authentic UGC smartphone video, vertical 9:16, handheld with subtle natural shake, soft natural window light, realistic skin texture with visible pores, unretouched, casual and unpolished, no color grading, shot on a phone front camera. Product, when shown: 30 ml frosted-glass dropper bottle, white cap, label left blank. Clip length 3.5 seconds. No on-screen text, no logos.
+A relatable woman in her late 20s or early 30s, bare-faced or very light makeup, hair pulled back, in a bright bathroom or bedroom vanity with soft window light, shot like a selfie video on a phone. She dabs at a dark spot in the mirror, sighs, and pushes a crowded counter of half-used bottles aside. Camera: Handheld pan, then push-in. Authentic UGC smartphone video, vertical 9:16, handheld with subtle natural shake, soft natural window light, realistic skin texture with visible pores, unretouched, casual and unpolished, no color grading, shot on a phone front camera. Product, when shown: 30 ml frosted-glass dropper bottle, white cap, label left blank. Clip length 3.5 seconds. No on-screen text, no logos.
 ```
 
 ### Shot 1.4: Solution (10–14s)
@@ -80,15 +80,15 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 ### Shot 1.6: Proof (18–25s)
 
-- **Visual:** She leans back from the mirror, smiling at her bright-looking skin, then angles her phone to show the review page.
+- **Visual:** She leans back from the mirror, smiling at her bright-looking skin, and holds the Glow Serum bottle up to camera.
 - **Camera:** Handheld smartphone selfie, vertical, slight natural shake
-- **Voiceover:** "[PLACEHOLDER: 12,000+] reviews at [PLACEHOLDER: 4.8] stars. That's not an accident."
-- **On-screen text:** [PLACEHOLDER: 4.8★] average rating from [PLACEHOLDER: 12,000+] customer reviews
+- **Voiceover:** "It's [PLACEHOLDER: dermatologist-tested], so I felt good using it every day."
+- **On-screen text:** [PLACEHOLDER: Dermatologist-tested / third-party tested, brand to confirm]
 
 **Kling/Veo prompt:**
 
 ```text
-A relatable woman in her late 20s or early 30s, bare-faced or very light makeup, hair pulled back, in a bright bathroom or bedroom vanity with soft window light, shot like a selfie video on a phone. She leans back from the mirror, smiling at her bright-looking skin, then angles her phone to show the review page. Camera: Handheld smartphone selfie, vertical, slight natural shake. Authentic UGC smartphone video, vertical 9:16, handheld with subtle natural shake, soft natural window light, realistic skin texture with visible pores, unretouched, casual and unpolished, no color grading, shot on a phone front camera. Product, when shown: 30 ml frosted-glass dropper bottle, white cap, label left blank. Clip length 7 seconds. No on-screen text, no logos.
+A relatable woman in her late 20s or early 30s, bare-faced or very light makeup, hair pulled back, in a bright bathroom or bedroom vanity with soft window light, shot like a selfie video on a phone. She leans back from the mirror, smiling at her bright-looking skin, and holds the Glow Serum bottle up to camera. Camera: Handheld smartphone selfie, vertical, slight natural shake. Authentic UGC smartphone video, vertical 9:16, handheld with subtle natural shake, soft natural window light, realistic skin texture with visible pores, unretouched, casual and unpolished, no color grading, shot on a phone front camera. Product, when shown: 30 ml frosted-glass dropper bottle, white cap, label left blank. Clip length 7 seconds. No on-screen text, no logos.
 ```
 
 ### Shot 1.7: CTA (25–30s)
@@ -136,7 +136,7 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 - **Visual:** She rolls her eyes and pushes a pile of old skincare bottles away.
 - **Camera:** Handheld smartphone selfie, vertical, slight natural shake
-- **Voiceover:** "I spent $80 on a serum and saw nothing."
+- **Voiceover:** "Overpriced serums that don't deliver? Been burned, needed proof."
 - **On-screen text:** Skeptical? Same.
 
 **Kling/Veo prompt:**
@@ -149,7 +149,7 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 - **Visual:** She unboxes Glow Serum on the counter and shows the bottle to camera.
 - **Camera:** Handheld, product close-up
-- **Voiceover:** "So I tried Glow Serum. It's literally three drops every morning, that's it."
+- **Voiceover:** "The reviews sold me on Glow Serum, so I tried it."
 - **On-screen text:** Tried Glow Serum
 
 **Kling/Veo prompt:**
@@ -175,7 +175,7 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 - **Visual:** She flips between the review page and her face, tapping the stat cards on screen.
 - **Camera:** Handheld, phone screen cut to selfie
-- **Voiceover:** "[PLACEHOLDER: 91%] of customers said their skin looked brighter. It's [PLACEHOLDER: dermatologist-tested], so I felt good using it every day."
+- **Voiceover:** "And [PLACEHOLDER: 91%] of customers in a [PLACEHOLDER: 4-week] self-reported survey said their skin looked brighter."
 - **On-screen text:** [PLACEHOLDER: 91%] of customers in a [PLACEHOLDER: 4-week] self-reported survey said their skin looked brighter
 
 **Kling/Veo prompt:**
@@ -229,8 +229,8 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 - **Visual:** She holds up a single old bottle, grimaces, and sets it down.
 - **Camera:** Handheld smartphone selfie, vertical, slight natural shake
-- **Voiceover:** "I spent $80 on a serum and saw nothing."
-- **On-screen text:** I spent $80 on a serum and saw nothing
+- **Voiceover:** "Normally that's $117, so the free bottle saves me $39."
+- **On-screen text:** $117 / $78
 
 **Kling/Veo prompt:**
 
@@ -242,8 +242,8 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 - **Visual:** She opens Glow Serum, squeezes the dropper, and shows a drop of serum on her fingertip.
 - **Camera:** Handheld close-up on fingertip
-- **Voiceover:** "It's literally three drops every morning, that's it."
-- **On-screen text:** Vitamin C / 3 drops a day
+- **Voiceover:** "Just 3–4 drops on clean skin every morning, then moisturizer and SPF."
+- **On-screen text:** Vitamin C / Every morning
 
 **Kling/Veo prompt:**
 
@@ -255,7 +255,7 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 - **Visual:** She smooths the serum over her cheek, glowing in soft window light.
 - **Camera:** Handheld close-up, shallow depth of field
-- **Voiceover:** "It gives my skin that bright, just-woke-up-rested look."
+- **Voiceover:** "Brighter-looking skin, for $26 a bottle."
 - **On-screen text:** Brighter-looking skin
 
 **Kling/Veo prompt:**
@@ -268,7 +268,7 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 - **Visual:** She taps a review card on her phone and shows it to camera, nodding.
 - **Camera:** Handheld smartphone selfie, vertical, slight natural shake
-- **Voiceover:** "[PLACEHOLDER: 12,000+] reviews at [PLACEHOLDER: 4.8] stars. That's not an accident."
+- **Voiceover:** "That's a [PLACEHOLDER: 4.8★] average rating from [PLACEHOLDER: 12,000+] customer reviews."
 - **On-screen text:** [PLACEHOLDER: 4.8★] average rating from [PLACEHOLDER: 12,000+] customer reviews
 
 **Kling/Veo prompt:**
@@ -309,7 +309,7 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 - **Visual:** Day 1: she looks into the mirror with a tired expression, bare-faced.
 - **Camera:** Handheld smartphone selfie, vertical, slight natural shake
-- **Voiceover:** "Day one. My skin looks tired even when I sleep fine."
+- **Voiceover:** "Day one, bare face. Dull, tired-looking skin."
 - **On-screen text:** Day 1
 
 **Kling/Veo prompt:**
@@ -322,8 +322,8 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 - **Visual:** She dabs at her cheek in the mirror, unimpressed, then shrugs at the camera.
 - **Camera:** Handheld close-up, shallow depth of field
-- **Voiceover:** "I'm so sick of covering my dark spots every day."
-- **On-screen text:** I'm so sick of covering my dark spots every day
+- **Voiceover:** "Also day one: uneven tone and dark spots."
+- **On-screen text:** Uneven tone and dark spots
 
 **Kling/Veo prompt:**
 
@@ -348,7 +348,7 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 - **Visual:** Same mirror, same light, she tilts her face to the window and smiles.
 - **Camera:** Locked-off selfie framing, matched to day 1
-- **Voiceover:** "It gives my skin that bright, just-woke-up-rested look."
+- **Voiceover:** "Same mirror, same light. Brighter-looking skin."
 - **On-screen text:** Brighter-looking skin
 
 **Kling/Veo prompt:**
@@ -441,7 +441,7 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 - **Visual:** She pats a few drops onto her cheek, easy and quick.
 - **Camera:** Handheld close-up, shallow depth of field
-- **Voiceover:** "It sinks in fast, so there's no sticky feeling under makeup."
+- **Voiceover:** "Lightweight, no sticky feel, and it's still vitamin C."
 - **On-screen text:** Lightweight, no sticky feel
 
 **Kling/Veo prompt:**
@@ -452,15 +452,15 @@ A relatable woman in her late 20s or early 30s, bare-faced or very light makeup,
 
 ### Shot 5.6: Proof (18–25s)
 
-- **Visual:** She taps a review card on her phone and holds it next to the bottle.
+- **Visual:** She holds the bottle next to the luxury one and points at the price on her phone.
 - **Camera:** Handheld smartphone selfie, vertical, slight natural shake
-- **Voiceover:** "[PLACEHOLDER: 12,000+] reviews at [PLACEHOLDER: 4.8] stars. That's not an accident."
-- **On-screen text:** [PLACEHOLDER: 4.8★] average rating from [PLACEHOLDER: 12,000+] customer reviews
+- **Voiceover:** "[PLACEHOLDER: dermatologist-tested] vitamin C for $39, not $80 to $150."
+- **On-screen text:** [PLACEHOLDER: dermatologist-tested] / $39 vs. $80 to $150
 
 **Kling/Veo prompt:**
 
 ```text
-A relatable woman in her late 20s or early 30s, bare-faced or very light makeup, hair pulled back, in a bright bathroom or bedroom vanity with soft window light, shot like a selfie video on a phone. She taps a review card on her phone and holds it next to the bottle. Camera: Handheld smartphone selfie, vertical, slight natural shake. Authentic UGC smartphone video, vertical 9:16, handheld with subtle natural shake, soft natural window light, realistic skin texture with visible pores, unretouched, casual and unpolished, no color grading, shot on a phone front camera. Product, when shown: 30 ml frosted-glass dropper bottle, white cap, label left blank. Clip length 7 seconds. No on-screen text, no logos.
+A relatable woman in her late 20s or early 30s, bare-faced or very light makeup, hair pulled back, in a bright bathroom or bedroom vanity with soft window light, shot like a selfie video on a phone. She holds the bottle next to the luxury one and points at the price on her phone. Camera: Handheld smartphone selfie, vertical, slight natural shake. Authentic UGC smartphone video, vertical 9:16, handheld with subtle natural shake, soft natural window light, realistic skin texture with visible pores, unretouched, casual and unpolished, no color grading, shot on a phone front camera. Product, when shown: 30 ml frosted-glass dropper bottle, white cap, label left blank. Clip length 7 seconds. No on-screen text, no logos.
 ```
 
 ### Shot 5.7: CTA (25–30s)

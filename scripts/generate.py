@@ -143,6 +143,15 @@ def n_units(b: Brief) -> str:
     return str(int(m.group(1)) + int(m.group(2))) if m else "a few"
 
 
+def list_total(b: Brief) -> str:
+    """Full price of every unit in a 'Buy N, get M free' offer, else ''."""
+    price = re.search(r"[\d.]+", b.get("product.price"))
+    n = n_units(b)
+    if not (price and n.isdigit()):
+        return ""
+    return f"${float(price.group()) * int(n):.0f}"
+
+
 class Ctx:
     """Brief values used across templates."""
 
@@ -157,6 +166,8 @@ class Ctx:
         self.per = per_bottle(b)
         self.total = total_price(b)
         self.n = n_units(b)
+        self.list_total = list_total(b)
+        self.howto = b.get("product.how to use")
         self.tf = b.get("before/after.timeframe") or b.get("before.timeframe", "[PLACEHOLDER: timeframe]")
         self.short = b.get("competitor.short name", "the big-name brands")
         self.their_price = b.get("competitor.their price", "")
@@ -261,6 +272,8 @@ def build_scripts(c: Ctx, hooks: dict) -> list:
     selfie = "Handheld smartphone selfie, vertical, slight natural shake"
     close = "Handheld close-up, shallow depth of field"
     scripts = []
+    derm_m = PLACEHOLDER_RE.search(pick(pr, 2).line)
+    derm = derm_m.group() if derm_m else ""
 
     def alt(angle, n=3):
         return [h[0] for h in hooks[angle][1:1 + n]]
@@ -272,14 +285,14 @@ def build_scripts(c: Ctx, hooks: dict) -> list:
         mk(1, "She pulls her hair back and taps her cheek and under-eye area, shaking her head.",
            selfie, f"Every morning, {strip_dot(p[0].label)}. Then {strip_dot(pick(p, 1).label)}.",
            "Every. Single. Morning."),
-        mk(2, "She pans the camera along a crowded counter of half-used skincare bottles, then back to her face.",
-           "Handheld pan, then push-in", pick(p, 2).line, strip_dot(pick(p, 2).line)),
+        mk(2, "She dabs at a dark spot in the mirror, sighs, and pushes a crowded counter of half-used bottles aside.",
+           "Handheld pan, then push-in", pick(p, 1).line, strip_dot(pick(p, 1).line)),
         mk(3, f"She holds up the {P} bottle to the lens, unscrews the dropper, and squeezes a few drops onto her fingertip.",
            "Handheld close-up on the bottle and fingertip", f"So I tried {P}. {pick(bn, 2).line}", f"Meet {P}"),
         mk(4, "She pats the serum onto her cheeks and forehead, skin catching the window light.",
            "Handheld close-up on cheek", pick(bn, 1).line, pick(bn, 1).label.capitalize()),
-        mk(5, "She leans back from the mirror, smiling at her bright-looking skin, then angles her phone to show the review page.",
-           selfie, f"{pr[0].line}", pr[0].label),
+        mk(5, f"She leans back from the mirror, smiling at her bright-looking skin, and holds the {P} bottle up to camera.",
+           selfie, pick(pr, 2).line, pick(pr, 2).label),
         mk(6, cta_visual, f"{selfie}, medium shot", f"{c.offer} right now. Tap Shop Now.", f"{c.offer} | Tap Shop Now"),
     ]
     scripts.append(dict(name="The Tired-Skin Wake-Up", angle="Pain point", beats=beats,
@@ -293,13 +306,13 @@ def build_scripts(c: Ctx, hooks: dict) -> list:
            "Over-the-shoulder phone screen, then selfie cut", "I read every single review before buying. All of them.",
            "I read ALL the reviews"),
         mk(2, "She rolls her eyes and pushes a pile of old skincare bottles away.",
-           selfie, pick(p, 2).line, "Skeptical? Same."),
+           selfie, f"{cap(pick(p, 2).label)}? Been burned, needed proof.", "Skeptical? Same."),
         mk(3, f"She unboxes {P} on the counter and shows the bottle to camera.",
-           "Handheld, product close-up", f"So I tried {P}. {pick(bn, 2).line}", f"Tried {P}"),
+           "Handheld, product close-up", f"The reviews sold me on {P}, so I tried it.", f"Tried {P}"),
         mk(4, "She applies a few drops, pats it in, and nods slowly at the mirror.",
            close, pick(bn, 0).line, pick(bn, 0).label.capitalize()),
         mk(5, "She flips between the review page and her face, tapping the stat cards on screen.",
-           "Handheld, phone screen cut to selfie", f"{pr[1 % len(pr)].line} {pr[2 % len(pr)].line}",
+           "Handheld, phone screen cut to selfie", f"And {pr[1 % len(pr)].label}.",
            f"{pr[1 % len(pr)].label}"),
         mk(6, cta_visual, f"{selfie}, medium shot", f"Reviews don't lie. {c.offer}. Tap Shop Now.",
            f"{c.offer} | Tap Shop Now"),
@@ -315,13 +328,17 @@ def build_scripts(c: Ctx, hooks: dict) -> list:
            f"Okay, {c.n} bottles for {c.total}. That's {c.per} a bottle." if c.per else f"Okay, {c.offer}. Do the math.",
            f"{c.n} bottles | {c.total} | {c.per} each" if c.per else c.offer),
         mk(2, "She holds up a single old bottle, grimaces, and sets it down.", selfie,
-           pick(p, 2).line, strip_dot(pick(p, 2).line)),
+           f"Normally that's {c.list_total}, so the free bottle saves me {c.price}." if c.list_total
+           else f"{cap(pick(p, 2).label)}? Not this time.",
+           f"{c.list_total} | {c.total}" if c.list_total else "Not this time"),
         mk(3, f"She opens {P}, squeezes the dropper, and shows a drop of serum on her fingertip.",
-           "Handheld close-up on fingertip", pick(bn, 2).line, f"{cap(c.ingredient)} | 3 drops a day"),
+           "Handheld close-up on fingertip", f"Just {c.howto[:1].lower() + c.howto[1:]}." if c.howto else pick(bn, 2).line,
+           f"{cap(c.ingredient)} | Every morning"),
         mk(4, "She smooths the serum over her cheek, glowing in soft window light.",
-           close, pick(bn, 0).line, pick(bn, 0).label.capitalize()),
+           close, f"{cap(pick(bn, 0).label)}, for {c.per} a bottle." if c.per else f"{cap(pick(bn, 0).label)}, for {c.price}.",
+           pick(bn, 0).label.capitalize()),
         mk(5, "She taps a review card on her phone and shows it to camera, nodding.",
-           selfie, pr[0].line, pr[0].label),
+           selfie, f"That's a {pr[0].label}.", pr[0].label),
         mk(6, f"She hugs the {c.n} bottles to her chest and points down toward the shop button.",
            f"{selfie}, medium shot", f"{c.offer}. Tap Shop Now.",
            f"{c.offer} | {c.urgency}" if c.urgency else c.offer),
@@ -334,13 +351,14 @@ def build_scripts(c: Ctx, hooks: dict) -> list:
         mk(0, "Hard cut between her bare face on day 1 and her bare face now, same spot, same window light.",
            "Locked-off selfie framing, matched composition", f"Same face. Same light. {c.tf} apart.", f"Day 1 vs. {c.tf}"),
         mk(1, "Day 1: she looks into the mirror with a tired expression, bare-faced.",
-           selfie, f"Day one. {p[0].line}", "Day 1"),
+           selfie, f"Day one, bare face. {cap(p[0].label)}.", "Day 1"),
         mk(2, "She dabs at her cheek in the mirror, unimpressed, then shrugs at the camera.", close,
-           pick(p, 1).line, strip_dot(pick(p, 1).line)),
+           f"Also day one: {pick(p, 1).label}.", cap(pick(p, 1).label)),
         mk(3, f"Quick montage of mornings: calendar page flipping, her applying {P} in the same spot each time.",
            "Quick handheld cuts, matched framing", f"I used {P} every morning for {c.tf}.", f"{c.tf.capitalize() if not c.tf.startswith('[') else c.tf} of {P}"),
         mk(4, "Same mirror, same light, she tilts her face to the window and smiles.",
-           "Locked-off selfie framing, matched to day 1", pick(bn, 0).line, pick(bn, 0).label.capitalize()),
+           "Locked-off selfie framing, matched to day 1", f"Same mirror, same light. {cap(pick(bn, 0).label)}.",
+           pick(bn, 0).label.capitalize()),
         mk(5, "Side-by-side split screen of day 1 and now, a stat card sliding in.",
            "Split screen, static", pr[1 % len(pr)].line, pr[1 % len(pr)].label + " | Results vary"),
         mk(6, cta_visual, f"{selfie}, medium shot", f"Try it yourself. {c.offer}. Tap Shop Now.",
@@ -362,9 +380,11 @@ def build_scripts(c: Ctx, hooks: dict) -> list:
         mk(3, f"She lifts {P} next to her face and gives a small smile.", "Handheld medium close-up",
            f"Then I found {P}. Same {c.ingredient}, {c.price}.", f"Same {c.ingredient} | {c.price}"),
         mk(4, "She pats a few drops onto her cheek, easy and quick.", close,
-           pick(bn, 1).line, pick(bn, 1).label.capitalize()),
-        mk(5, "She taps a review card on her phone and holds it next to the bottle.", selfie,
-           pr[0].line, pr[0].label),
+           f"{cap(pick(bn, 1).label)}, and it's still {c.ingredient}.", pick(bn, 1).label.capitalize()),
+        mk(5, "She holds the bottle next to the luxury one and points at the price on her phone.", selfie,
+           f"{derm} {c.ingredient} for {c.price}, not {c.their_price}." if c.their_price and derm
+           else pick(pr, 2).line,
+           f"{derm} | {c.price} vs. {c.their_price}" if c.their_price and derm else pick(pr, 2).label),
         mk(6, f"She holds the {c.n} bottles together and points down toward the shop button.",
            f"{selfie}, medium shot",
            f"{c.offer}: that's {c.per} a bottle. Tap Shop Now." if c.per else f"{c.offer}. Tap Shop Now.",
@@ -403,6 +423,32 @@ def hook_quality(text: str, angle: str) -> list:
     return out
 
 
+def check_unique_lines(scripts: list) -> list:
+    """No voiceover line may appear in more than one script.
+
+    Compared per beat (whole line) for every beat, and per sentence for every
+    beat except the CTA, whose closing 'Tap Shop Now.' is shared by design.
+    """
+    seen = {}
+    problems = []
+    for s in scripts:
+        mine = set()
+        for b in s["beats"]:
+            lines = [b.vo]
+            if b.section != "CTA":
+                lines += re.split(r"(?<=[.!?])\s+", b.vo)
+            for line in lines:
+                key = " ".join(line.lower().split()).rstrip(".!? ")
+                if key:
+                    mine.add((key, line))
+        for key, line in mine:
+            if key in seen and seen[key] != s["name"]:
+                problems.append(f"voiceover line repeated across scripts ({seen[key]} / {s['name']}): {line}")
+        for key, _ in mine:
+            seen.setdefault(key, s["name"])
+    return problems
+
+
 def validate(scripts: list, hooks: dict) -> list:
     """Enforce CLAUDE.md rules; returns a list of problems."""
     problems = []
@@ -418,6 +464,7 @@ def validate(scripts: list, hooks: dict) -> list:
                 problems.append(f"{a}: hooks share first two words '{key}': {seen[key]} / {text}")
             seen[key] = text
             problems += hook_quality(text, a)
+    problems += check_unique_lines(scripts)
     if sorted(s["angle"] for s in scripts) != sorted(SCRIPT_ANGLES):
         problems.append("each script needs exactly one distinct angle")
     for s in scripts:
