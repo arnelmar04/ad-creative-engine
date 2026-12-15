@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground-a: #8e1a57;
+        --ground-b: #4a0d33;
+        --ink: #ffffff;
+        --font-display: sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground-b); }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(160deg, var(--ground-a), var(--ground-b));
+        font-family: var(--font-display);
+        overflow: hidden;
+      }
+      #glow {
+        position: absolute;
+        left: 140px; top: 560px;
+        width: 800px; height: 800px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,170,190,0.45), rgba(255,170,190,0) 70%);
+      }
+      .word {
+        position: absolute;
+        width: 340px;
+        text-align: center;
+        color: var(--ink);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        text-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+      }
+      .big { font-size: 110px; top: 780px; }
+      .mid { font-size: 96px; top: 960px; }
+      #w-glow, #w-buy2 { left: 140px; }
+      #w-serum, #w-get1 { left: 490px; }
+      #offer-pill {
+        position: absolute;
+        left: 140px; top: 1100px;
+        width: 690px; height: 12px;
+        border-radius: 6px;
+        background: var(--ink);
+        transform-origin: left center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+      <div id="glow" class="clip" data-start="0" data-duration="5" data-track-index="0"></div>
+      <div id="w-glow" class="clip word big" data-start="0" data-duration="5" data-track-index="1">Glow</div>
+      <div id="w-serum" class="clip word big" data-start="0" data-duration="5" data-track-index="1">Serum</div>
+      <div id="w-buy2" class="clip word mid" data-start="0" data-duration="5" data-track-index="2">Buy 2</div>
+      <div id="w-get1" class="clip word mid" data-start="0" data-duration="5" data-track-index="2">Get 1</div>
+      <div id="offer-pill" class="clip" data-start="0" data-duration="5" data-track-index="3"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Product name is on screen at frame 0 (hook) and gets a pop emphasis
+      tl.fromTo("#w-glow",  { scale: 0.9 }, { scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 0);
+      tl.fromTo("#w-serum", { scale: 0.9 }, { scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 0.12);
+      // Offer words pop in one at a time
+      tl.fromTo("#w-buy2", { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.0);
+      tl.fromTo("#w-get1", { opacity: 0, y: 70, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 1.4);
+      tl.fromTo("#offer-pill", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 1.9);
+      // Keep moving through the full 5 seconds
+      tl.fromTo("#glow", { scale: 0.9, opacity: 0.6 }, { scale: 1.15, opacity: 1, duration: 4.9, ease: "sine.inOut" }, 0);
+      tl.to("#w-get1", { scale: 1.12, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.4);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

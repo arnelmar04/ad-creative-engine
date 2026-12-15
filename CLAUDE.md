@@ -40,6 +40,19 @@ Write for **sound-off viewing**: key messages must also appear as on-screen capt
 - Stay within Meta advertising policies (no before/after claims implying health outcomes that violate policy, no personal-attribute targeting language like "Are you overweight?").
 - Prefer producing multiple variations per concept (hooks, angles, CTAs) so the media buyer can test at scale.
 
+## Tools available for video editing
+
+Cloud sessions are set up for automated video work. A `SessionStart` hook (`.claude/settings.json`) runs `scripts/install_pkgs.sh`, which installs **ffmpeg** (and ffprobe) via apt if missing. It only runs when `CLAUDE_CODE_REMOTE=true`.
+
+- **ffmpeg / ffprobe** – trim, concat, resize/crop to 9:16, burn captions, mix audio, transcode. Verify with `ffmpeg -version`.
+- **HyperFrames skills** (from `heygen-com/hyperframes`, vendored in `.claude/skills/`, Apache-2.0, license in `.claude/skills/HYPERFRAMES-LICENSE`) – render HTML + GSAP animation to deterministic MP4. Use `/hyperframes` first; others: `/hyperframes-cli`, `/hyperframes-registry` (captions, transitions, overlays), `/media-use`, `/style-sampling`, `/slideshow`, `/figma`, `/reverse-any-video`, `/remotion-to-hyperframes`.
+  - Run the CLI through the skill launcher, not bare `npx`: `node .claude/skills/hyperframes/scripts/plugin-cli.mjs <command>` (e.g. `check --json`, `render . -o out.mp4`). It fetches the published CLI via npm on first use.
+  - Rendering needs Chrome (present in cloud sessions) and ffmpeg.
+  - The HyperFrames skills send a usage note to HyperFrames (`events`) once per skill start; tell the user first and skip it if they say no.
+- **Example**: `output/test/glow-serum-test.mp4` (5s, 1080x1920, animated caption) with its source in `output/test/project/`. Copy that project as a template for new vertical ads.
+
+Video conventions: default 1080x1920 (9:16), 30 fps, captions on screen at frame 0 so the hook lands in the first 3 seconds, keep captions inside the platform safe zones, and put key text at AA contrast or better. Run `check --json` before every render.
+
 ## Directory structure
 
 - `briefs/` – brand/product briefs (inputs)
