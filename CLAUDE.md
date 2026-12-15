@@ -53,6 +53,15 @@ Cloud sessions are set up for automated video work. A `SessionStart` hook (`.cla
 
 Video conventions: default 1080x1920 (9:16), 30 fps, captions on screen at frame 0 so the hook lands in the first 3 seconds, keep captions inside the platform safe zones, and put key text at AA contrast or better. Run `check --json` before every render.
 
+## Workflow
+
+- **When a task is done, always open a pull request and merge it into `main`.** Work on the session's development branch, push it, open the PR, then merge it (use `gh api`; `gh pr` is unavailable in cloud sessions). Don't leave finished work sitting on a branch.
+
+## Generating creative packs
+
+- `python3 scripts/generate.py` reads every brief in `briefs/` (or the briefs you pass) and writes `output/<brief-name>/` with `hooks.md` (20 hooks, 4 per angle), `scripts.md` (5 timestamped 30s UGC scripts), and `shotlist.md` (shot-by-shot, with a Kling/Veo prompt per shot). It enforces the creative rules above and fails if a script breaks them.
+- Briefs follow the structure of `briefs/glow-serum.md`. Unconfirmed numbers stay as `[PLACEHOLDER: ...]` and carry through into the output.
+
 ## Directory structure
 
 - `briefs/` – brand/product briefs (inputs)
