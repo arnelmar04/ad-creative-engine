@@ -1,3 +1,7 @@
 # HyperFrames local artifacts
 output/**/.hyperframes/
 output/ai-ad-portfolio/v2/assets/base-v2.mp4
+
+__pycache__/
+*.pyc
+output/ai-ad-portfolio/v3/assets/base-v3.mp4

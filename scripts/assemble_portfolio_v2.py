@@ -31,7 +31,7 @@ WORK = Path("/tmp/claude-0/s/945749014771/scratchpad/v2")
 FPS = 30
 GLIDE_S = 0.6
 GLIDE_N = 18
-L1_CLIP = "108286137_1797338483551231.mp4"   # new centered line 1
+L1_CLIP = "line-1-centered.mp4"   # new centered line 1
 # glide target, measured on the 720x1280 sources (skin-mask head detection):
 #   centered clip: head top y=326, cranium width ~205, centre x ~314
 #   low clips 2-7: head top y=766, cranium width ~154, centre x ~306   -> scale 0.75
@@ -72,7 +72,7 @@ def align_words(approved, gwords, off, tin):
 def analyze():
     lines = v1.approved_lines()
     p = PROJ / "clips" / L1_CLIP
-    g = json.loads((TIMING_DIR / "groq" / "108286137.json").read_text())
+    g = json.loads((TIMING_DIR / "groq" / "line-1-centered.json").read_text())
     approved = lines[0]
     a_tok = [v1.norm(w) for w in approved.split()]
     g_tok = [v1.norm(w["word"]) for w in g["words"]]
