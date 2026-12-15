@@ -1,12 +1,12 @@
 {
-  "_note": "Estimated timings (voiceover not locked). Edit start/end/beats, then run: python3 scripts/build_cards.py. All beats are seconds RELATIVE to the card's start. Cards slide down in over motion.enter_s and slide up out over motion.exit_s ending exactly at end.",
+  "_note": "Timings re-derived from the real voice (Groq whisper-large-v3 word starts) by scripts/assemble_portfolio.py analyze. Beats are seconds RELATIVE to the card start. Edit then run: python3 scripts/build_cards.py",
   "project": "output/cards",
   "canvas": {
     "width": 1080,
     "height": 1920,
     "fps": 30
   },
-  "total_duration_s": 55,
+  "total_duration_s": 51.97,
   "chroma_key": "#00FF00",
   "safe_box_px": {
     "x_min": 65,
@@ -23,80 +23,80 @@
     {
       "id": "c1",
       "name": "Step 1: Tell me about your product",
-      "start": 7,
-      "end": 14,
+      "start": 6.39,
+      "end": 13.42,
       "beats": {
-        "chip_product": 2.6,
-        "chip_website": 3.6,
-        "chip_image": 4.6,
-        "chip_audience": 5.7
+        "chip_product": 1.22,
+        "chip_website": 2.42,
+        "chip_image": 3.42,
+        "chip_audience": 4.62
       }
     },
     {
       "id": "c2",
       "name": "Step 2: Claude Code",
-      "start": 14,
-      "end": 22,
+      "start": 13.42,
+      "end": 20.47,
       "beats": {
-        "tile": 1.4,
-        "chat_in": 2.0,
-        "type_start": 2.4,
-        "type_end": 4.4,
-        "hooks": 4.8,
-        "scripts": 5.6,
-        "shots": 6.5,
+        "tile": 0.84,
+        "chat_in": 1.29,
+        "type_start": 1.59,
+        "type_end": 2.97,
+        "hooks": 3.02,
+        "scripts": 4.56,
+        "shots": 5.44,
         "count_s": 0.9
       }
     },
     {
       "id": "c3",
       "name": "Step 3: Generate your assets",
-      "start": 22,
-      "end": 29,
+      "start": 20.47,
+      "end": 27.94,
       "beats": {
-        "s1": 0.6,
-        "s2": 0.75,
-        "s3": 0.9,
-        "pick": 2.2,
-        "check": 2.9,
-        "label": 3.1,
-        "clips": 4.0,
-        "voiceover": 4.9,
-        "images": 5.7
+        "s1": 0.55,
+        "s2": 0.7,
+        "s3": 0.85,
+        "pick": 1.75,
+        "check": 2.5,
+        "label": 2.8,
+        "clips": 5.06,
+        "voiceover": 5.76,
+        "images": 6.74
       }
     },
     {
       "id": "c4",
       "name": "Step 4: Paste and type one command",
-      "start": 29,
-      "end": 36,
+      "start": 27.94,
+      "end": 34.95,
       "beats": {
-        "folder": 0.6,
-        "f1": 1.0,
-        "f2": 1.5,
-        "f3": 2.0,
-        "chat_in": 2.5,
-        "type_start": 2.9,
-        "type_end": 3.9,
-        "swap": 4.3,
-        "finished": 4.6,
-        "captions": 5.2,
-        "cuts": 5.6,
-        "sound": 6.0,
-        "real_product": 6.4
+        "folder": 0.22,
+        "f1": 1.08,
+        "f2": 1.84,
+        "f3": 2.12,
+        "chat_in": 2.52,
+        "type_start": 3.18,
+        "type_end": 4.93,
+        "swap": 5.23,
+        "finished": 5.48,
+        "captions": 5.78,
+        "cuts": 6.0,
+        "sound": 6.22,
+        "real_product": 6.44
       }
     },
     {
       "id": "c5",
       "name": "Claude Code + MCP + AI automation",
-      "start": 36,
-      "end": 44,
+      "start": 34.95,
+      "end": 42.67,
       "beats": {
-        "claude": 0.9,
-        "mcp": 1.9,
-        "ffmpeg": 3.6,
-        "hyperframes": 4.5,
-        "groq": 5.4
+        "claude": 1.02,
+        "mcp": 1.98,
+        "ffmpeg": 4.5,
+        "hyperframes": 5.12,
+        "groq": 5.8
       },
       "copy": {
         "rows": [
@@ -126,8 +126,8 @@
     {
       "id": "c6",
       "name": "End card",
-      "start": 49,
-      "end": 55,
+      "start": 45.33,
+      "end": 51.97,
       "beats": {
         "headline": 0.4,
         "portfolio": 0.9,
@@ -142,6 +142,870 @@
           "No brief yet? Tell me what you sell, I'll bring the ideas."
         ]
       }
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.064,
+      "end": 0.944,
+      "words": [
+        {
+          "w": "Want",
+          "t": 0.064
+        },
+        {
+          "w": "AI",
+          "t": 0.244
+        },
+        {
+          "w": "video",
+          "t": 0.604
+        }
+      ]
+    },
+    {
+      "start": 0.944,
+      "end": 1.764,
+      "words": [
+        {
+          "w": "ads",
+          "t": 0.944
+        },
+        {
+          "w": "that",
+          "t": 1.204
+        },
+        {
+          "w": "actually",
+          "t": 1.364
+        }
+      ]
+    },
+    {
+      "start": 1.764,
+      "end": 2.424,
+      "words": [
+        {
+          "w": "look",
+          "t": 1.764
+        },
+        {
+          "w": "premium,",
+          "t": 2.004
+        }
+      ]
+    },
+    {
+      "start": 2.424,
+      "end": 3.444,
+      "words": [
+        {
+          "w": "without",
+          "t": 2.424
+        },
+        {
+          "w": "a",
+          "t": 3.004
+        },
+        {
+          "w": "huge",
+          "t": 3.204
+        }
+      ]
+    },
+    {
+      "start": 3.444,
+      "end": 4.324,
+      "words": [
+        {
+          "w": "production",
+          "t": 3.444
+        },
+        {
+          "w": "team?",
+          "t": 3.824
+        }
+      ]
+    },
+    {
+      "start": 4.324,
+      "end": 5.744,
+      "words": [
+        {
+          "w": "Here's",
+          "t": 4.324
+        },
+        {
+          "w": "exactly",
+          "t": 5.144
+        },
+        {
+          "w": "how",
+          "t": 5.524
+        }
+      ]
+    },
+    {
+      "start": 5.744,
+      "end": 6.283,
+      "words": [
+        {
+          "w": "I",
+          "t": 5.744
+        },
+        {
+          "w": "make",
+          "t": 5.864
+        },
+        {
+          "w": "them.",
+          "t": 6.044
+        }
+      ]
+    },
+    {
+      "start": 6.392,
+      "end": 6.872,
+      "words": [
+        {
+          "w": "First,",
+          "t": 6.392
+        }
+      ]
+    },
+    {
+      "start": 6.872,
+      "end": 7.272,
+      "words": [
+        {
+          "w": "you",
+          "t": 6.872
+        },
+        {
+          "w": "tell",
+          "t": 6.992
+        },
+        {
+          "w": "me",
+          "t": 7.132
+        }
+      ]
+    },
+    {
+      "start": 7.272,
+      "end": 8.172,
+      "words": [
+        {
+          "w": "about",
+          "t": 7.272
+        },
+        {
+          "w": "your",
+          "t": 7.472
+        },
+        {
+          "w": "product.",
+          "t": 7.612
+        }
+      ]
+    },
+    {
+      "start": 8.172,
+      "end": 9.672,
+      "words": [
+        {
+          "w": "A",
+          "t": 8.172
+        },
+        {
+          "w": "website,",
+          "t": 8.812
+        }
+      ]
+    },
+    {
+      "start": 9.672,
+      "end": 11.012,
+      "words": [
+        {
+          "w": "a",
+          "t": 9.672
+        },
+        {
+          "w": "product",
+          "t": 9.812
+        },
+        {
+          "w": "photo,",
+          "t": 10.172
+        }
+      ]
+    },
+    {
+      "start": 11.012,
+      "end": 11.912,
+      "words": [
+        {
+          "w": "who",
+          "t": 11.012
+        },
+        {
+          "w": "it's",
+          "t": 11.352
+        },
+        {
+          "w": "for.",
+          "t": 11.572
+        }
+      ]
+    },
+    {
+      "start": 11.912,
+      "end": 13.316,
+      "words": [
+        {
+          "w": "Whatever",
+          "t": 11.912
+        },
+        {
+          "w": "you",
+          "t": 12.692
+        },
+        {
+          "w": "have.",
+          "t": 12.892
+        }
+      ]
+    },
+    {
+      "start": 13.42,
+      "end": 13.84,
+      "words": [
+        {
+          "w": "Then",
+          "t": 13.42
+        },
+        {
+          "w": "I",
+          "t": 13.52
+        },
+        {
+          "w": "take",
+          "t": 13.62
+        }
+      ]
+    },
+    {
+      "start": 13.84,
+      "end": 14.52,
+      "words": [
+        {
+          "w": "that",
+          "t": 13.84
+        },
+        {
+          "w": "to",
+          "t": 14.02
+        },
+        {
+          "w": "Claude",
+          "t": 14.26
+        }
+      ]
+    },
+    {
+      "start": 14.52,
+      "end": 15.26,
+      "words": [
+        {
+          "w": "Code.",
+          "t": 14.52
+        }
+      ]
+    },
+    {
+      "start": 15.26,
+      "end": 16.16,
+      "words": [
+        {
+          "w": "In",
+          "t": 15.26
+        },
+        {
+          "w": "minutes,",
+          "t": 15.4
+        }
+      ]
+    },
+    {
+      "start": 16.16,
+      "end": 16.92,
+      "words": [
+        {
+          "w": "I",
+          "t": 16.16
+        },
+        {
+          "w": "get",
+          "t": 16.24
+        },
+        {
+          "w": "multiple",
+          "t": 16.44
+        }
+      ]
+    },
+    {
+      "start": 16.92,
+      "end": 17.98,
+      "words": [
+        {
+          "w": "hooks,",
+          "t": 16.92
+        }
+      ]
+    },
+    {
+      "start": 17.98,
+      "end": 18.72,
+      "words": [
+        {
+          "w": "scripts,",
+          "t": 17.98
+        }
+      ]
+    },
+    {
+      "start": 18.72,
+      "end": 19.22,
+      "words": [
+        {
+          "w": "and",
+          "t": 18.72
+        },
+        {
+          "w": "a",
+          "t": 18.74
+        },
+        {
+          "w": "prompt",
+          "t": 18.86
+        }
+      ]
+    },
+    {
+      "start": 19.22,
+      "end": 20.417,
+      "words": [
+        {
+          "w": "for",
+          "t": 19.22
+        },
+        {
+          "w": "every",
+          "t": 19.68
+        },
+        {
+          "w": "shot.",
+          "t": 20.04
+        }
+      ]
+    },
+    {
+      "start": 20.474,
+      "end": 21.314,
+      "words": [
+        {
+          "w": "I",
+          "t": 20.474
+        },
+        {
+          "w": "review",
+          "t": 20.614
+        },
+        {
+          "w": "every",
+          "t": 20.934
+        }
+      ]
+    },
+    {
+      "start": 21.314,
+      "end": 22.494,
+      "words": [
+        {
+          "w": "option",
+          "t": 21.314
+        },
+        {
+          "w": "and",
+          "t": 21.714
+        },
+        {
+          "w": "pick",
+          "t": 22.274
+        }
+      ]
+    },
+    {
+      "start": 22.494,
+      "end": 23.494,
+      "words": [
+        {
+          "w": "the",
+          "t": 22.494
+        },
+        {
+          "w": "strongest",
+          "t": 22.654
+        },
+        {
+          "w": "hook",
+          "t": 23.194
+        }
+      ]
+    },
+    {
+      "start": 23.494,
+      "end": 24.854,
+      "words": [
+        {
+          "w": "and",
+          "t": 23.494
+        },
+        {
+          "w": "script,",
+          "t": 23.654
+        }
+      ]
+    },
+    {
+      "start": 24.854,
+      "end": 25.534,
+      "words": [
+        {
+          "w": "then",
+          "t": 24.854
+        },
+        {
+          "w": "generate",
+          "t": 24.914
+        },
+        {
+          "w": "the",
+          "t": 25.374
+        }
+      ]
+    },
+    {
+      "start": 25.534,
+      "end": 26.234,
+      "words": [
+        {
+          "w": "clips,",
+          "t": 25.534
+        }
+      ]
+    },
+    {
+      "start": 26.234,
+      "end": 27.054,
+      "words": [
+        {
+          "w": "voiceover,",
+          "t": 26.234
+        }
+      ]
+    },
+    {
+      "start": 27.054,
+      "end": 27.85,
+      "words": [
+        {
+          "w": "and",
+          "t": 27.054
+        },
+        {
+          "w": "visuals.",
+          "t": 27.214
+        }
+      ]
+    },
+    {
+      "start": 27.941,
+      "end": 28.621,
+      "words": [
+        {
+          "w": "Then",
+          "t": 27.941
+        },
+        {
+          "w": "I",
+          "t": 28.121
+        },
+        {
+          "w": "paste",
+          "t": 28.261
+        }
+      ]
+    },
+    {
+      "start": 28.621,
+      "end": 29.781,
+      "words": [
+        {
+          "w": "every",
+          "t": 28.621
+        },
+        {
+          "w": "asset",
+          "t": 29.021
+        },
+        {
+          "w": "into",
+          "t": 29.421
+        }
+      ]
+    },
+    {
+      "start": 29.781,
+      "end": 31.121,
+      "words": [
+        {
+          "w": "one",
+          "t": 29.781
+        },
+        {
+          "w": "folder",
+          "t": 30.061
+        },
+        {
+          "w": "and",
+          "t": 30.461
+        }
+      ]
+    },
+    {
+      "start": 31.121,
+      "end": 32.421,
+      "words": [
+        {
+          "w": "type",
+          "t": 31.121
+        },
+        {
+          "w": "one",
+          "t": 31.441
+        },
+        {
+          "w": "simple",
+          "t": 31.861
+        }
+      ]
+    },
+    {
+      "start": 32.421,
+      "end": 33.601,
+      "words": [
+        {
+          "w": "command.",
+          "t": 32.421
+        }
+      ]
+    },
+    {
+      "start": 33.601,
+      "end": 34.281,
+      "words": [
+        {
+          "w": "Claude",
+          "t": 33.601
+        },
+        {
+          "w": "Code",
+          "t": 33.841
+        },
+        {
+          "w": "does",
+          "t": 34.041
+        }
+      ]
+    },
+    {
+      "start": 34.281,
+      "end": 34.883,
+      "words": [
+        {
+          "w": "the",
+          "t": 34.281
+        },
+        {
+          "w": "rest.",
+          "t": 34.481
+        }
+      ]
+    },
+    {
+      "start": 34.95,
+      "end": 35.53,
+      "words": [
+        {
+          "w": "I",
+          "t": 34.95
+        },
+        {
+          "w": "build",
+          "t": 35.05
+        },
+        {
+          "w": "all",
+          "t": 35.29
+        }
+      ]
+    },
+    {
+      "start": 35.53,
+      "end": 35.97,
+      "words": [
+        {
+          "w": "of",
+          "t": 35.53
+        },
+        {
+          "w": "this",
+          "t": 35.65
+        },
+        {
+          "w": "on",
+          "t": 35.79
+        }
+      ]
+    },
+    {
+      "start": 35.97,
+      "end": 36.93,
+      "words": [
+        {
+          "w": "Claude",
+          "t": 35.97
+        },
+        {
+          "w": "Code,",
+          "t": 36.31
+        }
+      ]
+    },
+    {
+      "start": 36.93,
+      "end": 37.69,
+      "words": [
+        {
+          "w": "MCP,",
+          "t": 36.93
+        }
+      ]
+    },
+    {
+      "start": 37.69,
+      "end": 39.45,
+      "words": [
+        {
+          "w": "and",
+          "t": 37.69
+        },
+        {
+          "w": "AI",
+          "t": 37.81
+        },
+        {
+          "w": "automation.",
+          "t": 38.13
+        }
+      ]
+    },
+    {
+      "start": 39.45,
+      "end": 40.17,
+      "words": [
+        {
+          "w": "FFmpeg,",
+          "t": 39.45
+        }
+      ]
+    },
+    {
+      "start": 40.17,
+      "end": 40.81,
+      "words": [
+        {
+          "w": "HyperFrames,",
+          "t": 40.17
+        }
+      ]
+    },
+    {
+      "start": 40.81,
+      "end": 41.69,
+      "words": [
+        {
+          "w": "and",
+          "t": 40.81
+        },
+        {
+          "w": "Groq",
+          "t": 40.95
+        },
+        {
+          "w": "do",
+          "t": 41.23
+        }
+      ]
+    },
+    {
+      "start": 41.69,
+      "end": 42.583,
+      "words": [
+        {
+          "w": "the",
+          "t": 41.69
+        },
+        {
+          "w": "heavy",
+          "t": 41.85
+        },
+        {
+          "w": "lifting.",
+          "t": 42.11
+        }
+      ]
+    },
+    {
+      "start": 42.67,
+      "end": 43.65,
+      "words": [
+        {
+          "w": "Product",
+          "t": 42.67
+        },
+        {
+          "w": "in,",
+          "t": 42.99
+        }
+      ]
+    },
+    {
+      "start": 43.65,
+      "end": 45.33,
+      "words": [
+        {
+          "w": "finished",
+          "t": 43.65
+        },
+        {
+          "w": "ad",
+          "t": 43.87
+        },
+        {
+          "w": "out.",
+          "t": 44.09
+        }
+      ]
+    },
+    {
+      "start": 45.33,
+      "end": 46.41,
+      "words": [
+        {
+          "w": "Got",
+          "t": 45.33
+        },
+        {
+          "w": "a",
+          "t": 45.43
+        },
+        {
+          "w": "product,",
+          "t": 45.55
+        }
+      ]
+    },
+    {
+      "start": 46.41,
+      "end": 47.11,
+      "words": [
+        {
+          "w": "a",
+          "t": 46.41
+        },
+        {
+          "w": "website,",
+          "t": 46.47
+        }
+      ]
+    },
+    {
+      "start": 47.11,
+      "end": 48.43,
+      "words": [
+        {
+          "w": "or",
+          "t": 47.11
+        },
+        {
+          "w": "an",
+          "t": 47.21
+        },
+        {
+          "w": "idea?",
+          "t": 47.35
+        }
+      ]
+    },
+    {
+      "start": 48.43,
+      "end": 48.91,
+      "words": [
+        {
+          "w": "Send",
+          "t": 48.43
+        },
+        {
+          "w": "it",
+          "t": 48.49
+        },
+        {
+          "w": "over,",
+          "t": 48.65
+        }
+      ]
+    },
+    {
+      "start": 48.91,
+      "end": 49.65,
+      "words": [
+        {
+          "w": "and",
+          "t": 48.91
+        },
+        {
+          "w": "I'll",
+          "t": 49.35
+        },
+        {
+          "w": "show",
+          "t": 49.45
+        }
+      ]
+    },
+    {
+      "start": 49.65,
+      "end": 49.916,
+      "words": [
+        {
+          "w": "you.",
+          "t": 49.65
+        }
+      ]
     }
   ]
 }
