@@ -255,6 +255,16 @@
           }
         }
       }
+    },
+    "look": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "default": "D",
+      "description": "A liquid glass, B smoked glass and champagne, C editorial type, D Dynamic Island capsules."
     }
   }
 }

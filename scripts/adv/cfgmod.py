@@ -28,6 +28,9 @@ def check_ids(c):
         v = c.get(key)
         if v and v not in ok:
             raise SystemExit(f"project.json {key} {v!r} is not one of: {', '.join(sorted(ok))}")
+    from .looks import LOOKS
+    if c.get("look", "D") not in LOOKS:
+        raise SystemExit(f"project.json look {c.get('look')!r} must be one of {', '.join(LOOKS)}")
     if c["mode"] not in ("lead", "partial", "full"):
         raise SystemExit(f"project.json mode {c['mode']!r} must be lead, partial or full")
 

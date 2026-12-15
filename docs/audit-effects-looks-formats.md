@@ -30,11 +30,11 @@ Result: 9 of 14 run (2 of those only as part of another scene), 4 are described 
 | look | status | evidence |
 | --- | --- | --- |
 | D, Dynamic Island capsules | Implemented, the only one | `graphics.py:31` asserts `C["look"] == "D"`; colours in `projects/*/project.json` `colors`; spec in `docs/ad-video-system.md`. |
-| A, liquid glass | **Not implemented, no spec in the repo** | No code. The only repo hit for "liquid glass" is the vendored HyperFrames catalog (`.claude/skills/hyperframes-registry/references/discovery.md:102`), which is a block list, not a Look spec. |
-| B, smoked glass and champagne | **Not implemented, no spec in the repo** | No hit for "smoked glass" or "champagne" anywhere. |
-| C, editorial type | **Not implemented, no spec in the repo** | No hit for "editorial type". |
+| A, liquid glass | **Not implemented at audit time, no spec in the repo** (built later in this PR from the owner's spec) | No code. The only repo hit for "liquid glass" is the vendored HyperFrames catalog (`.claude/skills/hyperframes-registry/references/discovery.md:102`), which is a block list, not a Look spec. |
+| B, smoked glass and champagne | **Not implemented at audit time, no spec in the repo** (built later in this PR) | No hit for "smoked glass" or "champagne" anywhere. |
+| C, editorial type | **Not implemented at audit time, no spec in the repo** (built later in this PR) | No hit for "editorial type". |
 
-The "Studio Look prompts" are not in the repo, so A, B and C were not built (see the PR description).
+The "Studio Look prompts" were not in the repo; the owner pasted the specs for A, B and C and they were built in this PR (see `docs/effects-library.md`).
 
 ## 3. Formats in `style/formats.json` and which `build.py` stages work
 

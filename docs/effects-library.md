@@ -10,7 +10,19 @@ Arsenal, not a checklist: all effects stay in the library, but a video uses only
 - Never cover the speaker's face or the captions.
 - Every effect needs a reason in the script. If no spoken moment calls for it, leave it out.
 
-## Look D: Dynamic Island capsules (current)
+## Looks
+
+A video has one look, set with `look` in `project.json`: `A`, `B`, `C` or `D`. D is the default and the only one used in a finished video so far. All four share the same rules: safe box x 64 to 888, y 300 to 960; nothing over his face; the caption pill fixed at y 1000 to 1060; the owner's real logos from `assets/portfolio/logos/`, unmodified; the same alive motion (entrance from a small black pill with a short springy overshoot, exit back into it, floats of 3 px, a soft glow pulse, one bold motion at a time, every pop and tick on a Groq word time with one soft sound effect each); icon chips at least 104 px (A, B), body text at least 26 px (A, B) or 36 px (C). Code: `scripts/adv/looks.py` (A, B skins and C styles) and `scripts/adv/graphics.py` (C layouts). Looks A and B keep D's layouts and restyle them; C has its own layouts for all six scene types. The scene inserts adopt each look's colours and type weight (my adaptation: the look specs cover scenes, not full-screen cutaways).
+
+| look | surface | type | accent | details |
+| --- | --- | --- | --- | --- |
+| A, liquid glass | frosted translucent panels: white fill about 14 to 18% with a lighter top-left gradient, backdrop blur 60 px, 2 px specular edge with a bright inner top highlight, radius 68, soft shadow | white; a faint text shadow keeps it readable | caption yellow `#FFD27A` | no solid cards, no phone frame, no status bar. The blur sees the real wall because the panels are built in the same composition as the video. |
+| B, smoked glass, champagne | dark glass `rgba(6,8,13,.66)`, backdrop blur 40 px, 1 px champagne hairline `#E6C98F` at 45%, radius 56 | light (300) for titles and labels, small caps step labels with wide letter spacing in champagne | champagne `#E6C98F`; the caption yellow stays | one accent only. Toggles and ticks use champagne. |
+| C, editorial type | no panels: the boxes are invisible and carry only the motion; a soft dark scrim gradient sits behind the text only | headlines 96 px light (300) with the key word bold, body 36 px or more, small caps labels in yellow, 1 px white hairlines between rows, logos 104 px | caption yellow `#FFD27A` | headlines are 84 px where a title is too long for 96 (toolkit); the key word is the last word, or the highlight word on the end card. |
+
+Notes and limits: B keeps D's separate row pills, so its rows are hairline-edged glass bars, not one ruled table. In A and B the iOS-green toggles become the look's accent. The `Step n` pill in A is a solid yellow label. Verified in HyperFrames over a dummy test-pattern avatar with the numeric safe-zone check (all three PASS); not yet rendered over the real avatar, and the legibility of white text on glass over the real wall is not tested.
+
+## Look D: Dynamic Island capsules (default)
 
 Full spec and numbers: `docs/ad-video-system.md`. The earlier "iPhone app-screen glass" look is retired.
 

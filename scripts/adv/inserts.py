@@ -120,7 +120,8 @@ def kinetic_text(x, P, D):
     html, js, sf = [], [], []
     for k, w in enumerate(ws):
         col = P["accent"] if k == n - 1 else P["ink"]
-        html.append(f'      <div class="ic t" id="@@-w{k}" style="left:64px;width:fit-content;max-width:824px;top:{top + k * lh}px;height:{lh}px;line-height:{lh}px;font-size:{size}px;font-weight:900;'
+        wt = 901 if k == n - 1 else 900          # 901 = the emphasised word: stays bold in the light looks (see skin())
+        html.append(f'      <div class="ic t" id="@@-w{k}" style="left:64px;width:fit-content;max-width:824px;top:{top + k * lh}px;height:{lh}px;line-height:{lh}px;font-size:{size}px;font-weight:{wt};'
                     f'text-align:left;white-space:nowrap;color:{col}">{ESC(w)}</div>')
         t = round(0.18 + k * step, 2)
         js.append(f'      gsap.set("#@@-w{k}", {{ opacity: 0, y: 40, scale: 0.8, transformOrigin: "0% 50%" }});')
@@ -277,5 +278,43 @@ BUILD = {"kinetic-text": kinetic_text, "iso-explainer": iso_explainer, "data-sto
 
 
 def palette(C):
-    c = C["colors"]
-    return dict(bg=c["capsule"], bg2="#141824", ink=c["text"], accent=c["accent"], hi=c["caption_highlight"], mute="rgba(255,255,255,0.66)")
+    """Colours per look. Look D is the original palette. A, B and C are my adaptation of each look's colours to full-screen cutaways
+    (the look specs cover panels and scenes, not inserts)."""
+    c = C["colors"]; look = C.get("look", "D")
+    d = dict(bg=c["capsule"], bg2="#141824", ink=c["text"], accent=c["accent"], hi=c["caption_highlight"], mute="rgba(255,255,255,0.66)")
+    if look == "A":
+        d.update(bg="#0A1424", bg2="#24426E", accent="#FFD27A", hi="#FFE3A8")
+    elif look == "B":
+        d.update(bg="#06080D", bg2="#17130C", accent="#E6C98F", hi="#F3E2BC")
+    elif look == "C":
+        d.update(bg="#050505", bg2="#121212", accent="#FFD27A", hi="#FFE3A8")
+    return d
+
+
+# Fixed greys used by the builders, remapped for the other looks (A glass, B smoked champagne, C no panels).
+SKIN = {
+    "A": {"#1E222D": "rgba(255,255,255,0.22)", "#141720": "rgba(255,255,255,0.12)", "#0C0E14": "rgba(255,255,255,0.08)", "#0B0D13": "rgba(255,255,255,0.14)",
+          "#161922": "rgba(255,255,255,0.16)", "#232735": "rgba(255,255,255,0.28)", "#11131A": "rgba(255,255,255,0.14)", "rgba(255,255,255,0.09)": "rgba(255,255,255,0.4)"},
+    "B": {"#1E222D": "#2A2418", "#141720": "#1B170F", "#0C0E14": "#120F09", "#0B0D13": "rgba(6,8,13,0.66)", "#161922": "rgba(230,201,143,0.08)",
+          "#232735": "rgba(230,201,143,0.2)", "#11131A": "#0E0C08", "rgba(255,255,255,0.09)": "rgba(230,201,143,0.45)"},
+    "C": {"#1E222D": "#1B1B1B", "#141720": "#101010", "#0C0E14": "#0A0A0A", "#232735": "rgba(255,255,255,0.14)", "#11131A": "#0E0E0E"},
+}
+
+
+def skin(body, js, look):
+    """Remap fixed greys and, for B and C, use light type (300) with bold only on the emphasised word (weight 901 marks it)."""
+    import re as _re
+    if look == "D":
+        return body.replace("font-weight:901", "font-weight:900"), js
+    if look == "C":   # no boxes: the walkthrough card disappears and its rows become hairline rows
+        body = body.replace("background:#0B0D13;border:1px solid rgba(255,255,255,0.09)", "background:transparent;border:0")
+        body = body.replace("background:#161922", "background:transparent;border-radius:0;border-bottom:1px solid rgba(255,255,255,0.85)")
+    for k, v in SKIN[look].items():
+        body, js = body.replace(k, v), js.replace(k, v)
+    if look in ("B", "C"):
+        body = _re.sub(r"font-weight:(900|800)\b", "font-weight:300", body)
+        body = _re.sub(r"font-weight:(700|600)\b", "font-weight:400", body)
+        body = body.replace("font-weight:901", "font-weight:800")
+    else:
+        body = body.replace("font-weight:901", "font-weight:900")
+    return body, js
