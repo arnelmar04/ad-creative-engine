@@ -1,0 +1,112 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #FFFFFF; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+.glass { position: absolute; left: 65px; top: 300px; width: 823px; border-radius: 44px; padding: 34px 36px;
+  background: rgba(255,255,255,0.16); backdrop-filter: blur(24px) saturate(130%); -webkit-backdrop-filter: blur(24px) saturate(130%);
+  border: 1px solid rgba(255,255,255,0.40); box-shadow: 0 18px 50px rgba(0,0,0,0.30); }
+.inner { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.34); border-radius: 28px; }
+.hd { font-weight: 900; font-size: 52px; line-height: 1.15; letter-spacing: -0.02em; }
+.pill { display: inline-block; background: #FFD27A; color: #14161B; font-weight: 900; font-size: 36px; line-height: 1;
+  padding: 7px 20px 9px; border-radius: 999px; letter-spacing: 0.01em; vertical-align: 5px; }
+.row { display: flex; align-items: center; gap: 16px; height: 66px; padding: 0 18px; font-weight: 700; font-size: 46px; line-height: 1; }
+.dot { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 3px solid rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; }
+.dot svg { opacity: 0; }
+.chip { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.20); border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 999px; padding: 8px 26px 10px; font-weight: 800; font-size: 44px; line-height: 1; white-space: nowrap; }
+.tile { --ts: 92px; width: var(--ts); height: var(--ts); flex: none; border-radius: 22%; background: #FFFFFF; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.6); }
+.tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.tile.pad img { width: 80%; height: 80%; }
+.caret { display: inline-block; width: 5px; height: 44px; background: #FFD27A; vertical-align: -7px; margin-left: 3px; }
+.send { width: 58px; height: 58px; flex: none; border-radius: 50%; background: #FFD27A; display: flex; align-items: center; justify-content: center; }
+
+
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div class="glass" id="s4-p" style="height:640px">
+      <h2 class="hd"><span class="pill">STEP 4</span> Paste and type one command</h2>
+      <div class="inner" style="margin-top:14px;height:88px;padding:0 16px 0 24px;display:flex;align-items:center;gap:14px">
+        <div style="flex:1;font-weight:700;font-size:46px"><span id="s4-typed"></span><span class="caret" id="s4-caret"></span></div>
+        <div class="send" id="s4-send"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M15 24V7M7 14l8-8 8 8" stroke="#14161B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div style="position:relative;margin-top:14px;height:290px">
+        <div id="s4-tl" style="position:absolute;inset:0;opacity:0">
+          <div class="inner" style="position:absolute;left:0;top:0;width:100%;height:196px;padding:16px 18px;overflow:hidden">
+            <div style="position:relative;height:100%">
+              <div id="s4-b1" style="position:absolute;left:0;top:0;height:46px;width:44%;border-radius:12px;background:rgba(255,255,255,.42)"></div>
+              <div id="s4-b2" style="position:absolute;left:44%;top:0;height:46px;width:30%;border-radius:12px;background:rgba(255,255,255,.30)"></div>
+              <div id="s4-b3" style="position:absolute;left:0;top:62px;height:46px;width:78%;border-radius:12px;background:rgba(255,210,122,.55)"></div>
+              <div id="s4-b4" style="position:absolute;left:6%;top:124px;height:46px;width:56%;border-radius:12px;background:rgba(255,255,255,.25)"></div>
+              <div id="s4-head" style="position:absolute;left:0;top:-6px;width:5px;height:176px;border-radius:3px;background:#FFFFFF"></div>
+            </div>
+          </div>
+          <div class="inner" style="position:absolute;left:0;top:212px;width:100%;height:68px;padding:12px 18px;display:flex;align-items:center;gap:16px">
+            <div style="flex:1;height:22px;border-radius:11px;background:rgba(255,255,255,.25);overflow:hidden"><div id="s4-fill" style="height:100%;width:0%;background:#FFD27A;border-radius:11px"></div></div>
+            <div id="s4-pct" style="width:96px;text-align:right;font-weight:900;font-size:40px">0%</div>
+          </div>
+        </div>
+        <div id="s4-done" style="position:absolute;inset:0;opacity:0">
+          <div class="inner" id="s4-banner" style="height:96px;padding:0 24px;display:flex;align-items:center;gap:20px;background:rgba(255,210,122,.30)">
+            <div style="width:50px;height:70px;border-radius:12px;background:#14161B;display:flex;align-items:center;justify-content:center"><svg width="22" height="26" viewBox="0 0 22 26"><path d="M3 2l17 11L3 24z" fill="#FFD27A"/></svg></div>
+            <div style="font-weight:900;font-size:56px">Finished ad</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+            <span class="chip" id="s4-c1">Captions</span><span class="chip" id="s4-c2">Cuts</span><span class="chip" id="s4-c3">Sound</span><span class="chip" id="s4-c4">Real product</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const D = 7.729;
+      const ENTER = 0.5;
+      const EXIT = 0.3;
+      const B = {"type0": 3.18, "type1": 3.93, "send": 4.48, "run0": 4.63, "run1": 5.73, "banner": 5.83, "chip1": 6.18, "chip2": 6.38, "chip3": 6.58, "chip4": 6.78};
+
+const SEL = (s) => document.querySelector(s);
+function popIn(tl, sel, t, d) { tl.fromTo(sel, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: d || 0.35, ease: "back.out(1.5)" }, t); }
+function fadeUp(tl, sel, t, d) { tl.fromTo(sel, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: d || 0.4, ease: "power3.out" }, t); }
+function tickOn(tl, dotSel, t) {
+  tl.fromTo(dotSel, { backgroundColor: "rgba(255,210,122,0)" }, { backgroundColor: "rgba(255,210,122,1)", borderColor: "rgba(255,210,122,1)", duration: 0.15 }, t);
+  tl.fromTo(dotSel + " svg", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, t);
+}
+function typeText(tl, el, text, t0, t1) {
+  const o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: text.length, duration: Math.max(0.1, t1 - t0), ease: "none",
+    onUpdate() { el.textContent = text.slice(0, Math.round(o.n)); } }, t0);
+}
+function countTo(tl, el, to, t0, dur) {
+  const o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: to, duration: dur, ease: "power1.out", onUpdate() { el.textContent = String(Math.round(o.n)); } }, t0);
+}
+function enter(tl, sel) { tl.fromTo(sel, { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: ENTER, ease: "expo.out" }, 0); }
+function leave(tl, sel) { tl.to(sel, { y: -36, opacity: 0, duration: EXIT, ease: "power2.in" }, D - EXIT - 0.03); }
+
+      const tl = gsap.timeline({ paused: true });
+      enter(tl, "#s4-p");
+      gsap.set("#s4-caret", { opacity: 0 });
+      gsap.set(["#s4-c1","#s4-c2","#s4-c3","#s4-c4"], { opacity: 0 });
+      tl.set("#s4-caret", { opacity: 1 }, B.type0);
+      typeText(tl, SEL("#s4-typed"), "assemble", B.type0, B.type1);
+      tl.to("#s4-send", { scale: 0.82, duration: 0.1, ease: "power2.in" }, B.send);
+      tl.to("#s4-send", { scale: 1, duration: 0.25, ease: "back.out(2)" }, B.send + 0.1);
+      tl.set("#s4-caret", { opacity: 0 }, B.send + 0.1);
+      // timeline: playhead runs across the tracks while the render bar fills to 100%
+      tl.to("#s4-tl", { opacity: 1, duration: 0.2 }, B.run0 - 0.05);
+      const run = B.run1 - B.run0;
+      tl.fromTo("#s4-head", { x: 0 }, { x: 640, duration: run, ease: "none" }, B.run0);
+      tl.fromTo("#s4-fill", { width: "0%" }, { width: "100%", duration: run, ease: "none" }, B.run0);
+      const pc = { n: 0 };
+      tl.fromTo(pc, { n: 0 }, { n: 100, duration: run, ease: "none", onUpdate() { SEL("#s4-pct").textContent = Math.round(pc.n) + "%"; } }, B.run0);
+      // finished ad banner slides in, chips tick in
+      tl.to("#s4-tl", { opacity: 0, duration: 0.2 }, B.banner - 0.05);
+      tl.fromTo("#s4-done", { y: -70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, B.banner);
+      popIn(tl, "#s4-c1", B.chip1); popIn(tl, "#s4-c2", B.chip2); popIn(tl, "#s4-c3", B.chip3); popIn(tl, "#s4-c4", B.chip4);
+      leave(tl, "#s4-p");
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

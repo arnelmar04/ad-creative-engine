@@ -1,0 +1,101 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #FFFFFF; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+.glass { position: absolute; left: 65px; top: 300px; width: 823px; border-radius: 44px; padding: 34px 36px;
+  background: rgba(255,255,255,0.16); backdrop-filter: blur(24px) saturate(130%); -webkit-backdrop-filter: blur(24px) saturate(130%);
+  border: 1px solid rgba(255,255,255,0.40); box-shadow: 0 18px 50px rgba(0,0,0,0.30); }
+.inner { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.34); border-radius: 28px; }
+.hd { font-weight: 900; font-size: 52px; line-height: 1.15; letter-spacing: -0.02em; }
+.pill { display: inline-block; background: #FFD27A; color: #14161B; font-weight: 900; font-size: 36px; line-height: 1;
+  padding: 7px 20px 9px; border-radius: 999px; letter-spacing: 0.01em; vertical-align: 5px; }
+.row { display: flex; align-items: center; gap: 16px; height: 66px; padding: 0 18px; font-weight: 700; font-size: 46px; line-height: 1; }
+.dot { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 3px solid rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; }
+.dot svg { opacity: 0; }
+.chip { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.20); border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 999px; padding: 8px 26px 10px; font-weight: 800; font-size: 44px; line-height: 1; white-space: nowrap; }
+.tile { --ts: 92px; width: var(--ts); height: var(--ts); flex: none; border-radius: 22%; background: #FFFFFF; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.6); }
+.tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.tile.pad img { width: 80%; height: 80%; }
+.caret { display: inline-block; width: 5px; height: 44px; background: #FFD27A; vertical-align: -7px; margin-left: 3px; }
+.send { width: 58px; height: 58px; flex: none; border-radius: 50%; background: #FFD27A; display: flex; align-items: center; justify-content: center; }
+
+
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div class="glass" id="s2-p" style="height:620px">
+      <div style="display:flex;align-items:center;gap:20px">
+        <div class="tile" id="s2-icon" style="--ts:96px"><img src="assets/logos/claude.png" alt="claude logo"/></div>
+        <h2 class="hd"><span class="pill">STEP 2</span> Claude Code</h2>
+      </div>
+      <div class="inner" id="s2-in" style="margin-top:16px;height:128px;padding:14px 18px;display:flex;align-items:center;gap:14px">
+        <div style="flex:1;font-weight:700;font-size:42px;line-height:1.15"><span id="s2-typed"></span><span class="caret" id="s2-caret"></span></div>
+        <div class="send" id="s2-send"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M15 24V7M7 14l8-8 8 8" stroke="#14161B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div style="position:relative;margin-top:14px;height:300px">
+        <div class="inner" id="s2-menu" style="position:absolute;left:0;top:0;width:520px;padding:10px 8px;opacity:0">
+          <div class="row" id="s2-m1" style="height:56px;font-size:40px">/brief</div>
+          <div class="row" id="s2-m2" style="height:56px;font-size:40px;opacity:.7">/hooks</div>
+          <div class="row" id="s2-m3" style="height:56px;font-size:40px;opacity:.7">/shots</div>
+        </div>
+        <div id="s2-todo" style="position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;gap:8px">
+          <div class="row" id="s2-t1"><div class="dot" id="s2-d1"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M5 14l5 5 11-12" stroke="#14161B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Multiple hooks</div>
+          <div class="row" id="s2-t2"><div class="dot" id="s2-d2"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M5 14l5 5 11-12" stroke="#14161B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span id="s2-n2">0</span>&nbsp;scripts</div>
+          <div class="row" id="s2-t3"><div class="dot" id="s2-d3"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M5 14l5 5 11-12" stroke="#14161B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span id="s2-n3">0</span>&nbsp;shot prompts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const D = 7.054;
+      const ENTER = 0.5;
+      const EXIT = 0.3;
+      const B = {"slash": 1.15, "menu_open": 1.3, "menu_pick": 2.15, "type0": 2.35, "type1": 3.45, "send": 3.65, "todo_hooks": 4.0, "todo_scripts": 4.7, "todo_shots": 5.44};
+
+const SEL = (s) => document.querySelector(s);
+function popIn(tl, sel, t, d) { tl.fromTo(sel, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: d || 0.35, ease: "back.out(1.5)" }, t); }
+function fadeUp(tl, sel, t, d) { tl.fromTo(sel, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: d || 0.4, ease: "power3.out" }, t); }
+function tickOn(tl, dotSel, t) {
+  tl.fromTo(dotSel, { backgroundColor: "rgba(255,210,122,0)" }, { backgroundColor: "rgba(255,210,122,1)", borderColor: "rgba(255,210,122,1)", duration: 0.15 }, t);
+  tl.fromTo(dotSel + " svg", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, t);
+}
+function typeText(tl, el, text, t0, t1) {
+  const o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: text.length, duration: Math.max(0.1, t1 - t0), ease: "none",
+    onUpdate() { el.textContent = text.slice(0, Math.round(o.n)); } }, t0);
+}
+function countTo(tl, el, to, t0, dur) {
+  const o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: to, duration: dur, ease: "power1.out", onUpdate() { el.textContent = String(Math.round(o.n)); } }, t0);
+}
+function enter(tl, sel) { tl.fromTo(sel, { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: ENTER, ease: "expo.out" }, 0); }
+function leave(tl, sel) { tl.to(sel, { y: -36, opacity: 0, duration: EXIT, ease: "power2.in" }, D - EXIT - 0.03); }
+
+      const tl = gsap.timeline({ paused: true });
+      enter(tl, "#s2-p");
+      gsap.set(["#s2-d1","#s2-d2","#s2-d3"], { backgroundColor: "rgba(255,210,122,0)" });
+      gsap.set(["#s2-t1","#s2-t2","#s2-t3"], { opacity: 0 });
+      gsap.set("#s2-caret", { opacity: 0 });
+      // slash-menu: "/" typed, command list opens, one is picked
+      tl.set("#s2-caret", { opacity: 1 }, B.slash);
+      typeText(tl, SEL("#s2-typed"), "/", B.slash, B.slash + 0.1);
+      tl.fromTo("#s2-menu", { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, B.menu_open);
+      tl.to("#s2-m1", { backgroundColor: "rgba(255,210,122,0.35)", duration: 0.15 }, B.menu_pick - 0.2);
+      tl.to("#s2-menu", { opacity: 0, y: -10, duration: 0.2 }, B.menu_pick);
+      // typed-command
+      typeText(tl, SEL("#s2-typed"), "/brief Turn this into hooks, scripts and shot prompts.", B.type0, B.type1);
+      tl.to("#s2-send", { scale: 0.82, duration: 0.1, ease: "power2.in" }, B.send);
+      tl.to("#s2-send", { scale: 1, duration: 0.25, ease: "back.out(2)" }, B.send + 0.1);
+      tl.set("#s2-caret", { opacity: 0 }, B.send + 0.1);
+      // todo: ticks as he says each result
+      popIn(tl, "#s2-t1", B.todo_hooks - 0.05); tickOn(tl, "#s2-d1", B.todo_hooks);
+      popIn(tl, "#s2-t2", B.todo_scripts - 0.05); countTo(tl, SEL("#s2-n2"), 5, B.todo_scripts, 0.6); tickOn(tl, "#s2-d2", B.todo_scripts + 0.5);
+      popIn(tl, "#s2-t3", B.todo_shots - 0.05); countTo(tl, SEL("#s2-n3"), 35, B.todo_shots, 0.8); tickOn(tl, "#s2-d3", B.todo_shots + 0.7);
+      leave(tl, "#s2-p");
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>
