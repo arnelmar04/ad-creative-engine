@@ -37,7 +37,7 @@ One command builds the video once the clips exist. Everything the system does is
 The AI Advertising Studio page (or the user) can send: **Format** (id), **Strategy** (id), **Script mode** (lead | partial | full), **Look**, **Reference** (links, files, notes), **Notes**. Plus the usual: product, audience, offer, CTA, must-avoid, and for `partial` or `full` the script they supplied.
 
 - Validate Format and Strategy against `style/formats.json` and `style/strategies.json`. Unknown id: list the valid ones and stop.
-- Look: only look D exists. If another look is asked for, say it does not exist and stop.
+- Look: **A** (liquid glass), **B** (smoked glass and champagne), **C** (editorial type) or **D** (Dynamic Island capsules, the default). Save it as `look` in `projects/<name>/project.json`. Any other value: list the four and stop. Specs: `docs/effects-library.md`.
 - If **Format or Strategy is missing**, run the **recommend** step, show it, and wait. Do not pick for the user.
 - Save the approved choices to `projects/<name>/project.json` (`format`, `strategy`, `mode`, `reference`, `speaking_pace_wps`, `clip_seconds`).
 

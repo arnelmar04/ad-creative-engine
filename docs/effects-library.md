@@ -10,7 +10,19 @@ Arsenal, not a checklist: all effects stay in the library, but a video uses only
 - Never cover the speaker's face or the captions.
 - Every effect needs a reason in the script. If no spoken moment calls for it, leave it out.
 
-## Look D: Dynamic Island capsules (current)
+## Looks
+
+A video has one look, set with `look` in `project.json`: `A`, `B`, `C` or `D`. D is the default and the only one used in a finished video so far. All four share the same rules: safe box x 64 to 888, y 300 to 960; nothing over his face; the caption pill fixed at y 1000 to 1060; the owner's real logos from `assets/portfolio/logos/`, unmodified; the same alive motion (entrance from a small black pill with a short springy overshoot, exit back into it, floats of 3 px, a soft glow pulse, one bold motion at a time, every pop and tick on a Groq word time with one soft sound effect each); icon chips at least 104 px (A, B), body text at least 26 px (A, B) or 36 px (C). Code: `scripts/adv/looks.py` (A, B skins and C styles) and `scripts/adv/graphics.py` (C layouts). Looks A and B keep D's layouts and restyle them; C has its own layouts for all six scene types. The scene inserts adopt each look's colours and type weight (my adaptation: the look specs cover scenes, not full-screen cutaways).
+
+| look | surface | type | accent | details |
+| --- | --- | --- | --- | --- |
+| A, liquid glass | frosted translucent panels: white fill about 14 to 18% with a lighter top-left gradient, backdrop blur 60 px, 2 px specular edge with a bright inner top highlight, radius 68, soft shadow | white; a faint text shadow keeps it readable | caption yellow `#FFD27A` | no solid cards, no phone frame, no status bar. The blur sees the real wall because the panels are built in the same composition as the video. |
+| B, smoked glass, champagne | dark glass `rgba(6,8,13,.66)`, backdrop blur 40 px, 1 px champagne hairline `#E6C98F` at 45%, radius 56 | light (300) for titles and labels, small caps step labels with wide letter spacing in champagne | champagne `#E6C98F`; the caption yellow stays | one accent only. Toggles and ticks use champagne. |
+| C, editorial type | no panels: the boxes are invisible and carry only the motion; a soft dark scrim gradient sits behind the text only | headlines 96 px light (300) with the key word bold, body 36 px or more, small caps labels in yellow, 1 px white hairlines between rows, logos 104 px | caption yellow `#FFD27A` | headlines are 84 px where a title is too long for 96 (toolkit); the key word is the last word, or the highlight word on the end card. |
+
+Notes and limits: B keeps D's separate row pills, so its rows are hairline-edged glass bars, not one ruled table. In A and B the iOS-green toggles become the look's accent. The `Step n` pill in A is a solid yellow label. Verified in HyperFrames over a dummy test-pattern avatar with the numeric safe-zone check (all three PASS); not yet rendered over the real avatar, and the legibility of white text on glass over the real wall is not tested.
+
+## Look D: Dynamic Island capsules (default)
 
 Full spec and numbers: `docs/ad-video-system.md`. The earlier "iPhone app-screen glass" look is retired.
 
@@ -34,6 +46,28 @@ Full spec and numbers: `docs/ad-video-system.md`. The earlier "iPhone app-screen
 | `thumbnails` | A row or grid of small preview tiles that slide in | several options or clips |
 | `text-behind` | Big title sits between the wall and the speaker (needs a matte) | a hero word |
 | `news-headline` | A bold banner that slides in with a short headline | a result or announcement |
+
+## Scene inserts
+
+Seven full-screen cutaways, 2 to 4 s each, built by `scripts/adv/inserts.py` and listed under `inserts` in `project.json` (separate from `scenes`, so a video without `inserts` is built exactly as before). An insert covers the avatar with an opaque background for its window only (fades in and out over about 0.1 s); the voice and the captions carry on, and the captions stay on top. One insert at a time, never overlapping another, starting on a spoken word (`start` is the same trigger as a scene). Anything with meaning is kept inside the safe box (x 64 to 888, y 300 to 960); only the background fills the frame. `safezone.js` checks every insert like a scene. Colours come from `colors` in the project config. Each insert adds a few synthesized effects at the usual 21 dB under the voice.
+
+```json
+"inserts": [{"id": "i1", "type": "kinetic-text", "start": {"line": 3, "word": "hooks", "nth": 0, "offset": 0.0}, "seconds": 3.0, "words": ["Hooks", "Scripts", "Every shot"]}]
+```
+
+| type | looks like | fields (limits) | use it when he says |
+| --- | --- | --- | --- |
+| `kinetic-text` | 2 to 8 short words slam in one by one, the last in the accent colour | `words` (2 to 8, 14 characters each) | a rhythm of key words |
+| `iso-explainer` | three isometric slabs drop in and stack, each with a number and a label | `steps` (exactly 3, 16 characters each) | a three-part idea |
+| `data-story` | a big number counts up, optional bars grow, a source line | `number`, `label` (40), `source` (60, required, shown), `prefix`, `suffix`, `decimals`, `bars` (up to 4, value 0 to 100) | a number the owner supplied |
+| `photo-promo` | the owner's photo in a rounded frame with a slow push-in and a title | `image` (file in `assets/<name>/images/`, must exist), `title` (32) | the real product or place |
+| `walkthrough` | a card of 3 to 4 steps, a cursor ticks each one | `steps` (3 to 4, 30 characters each), `title` (30, optional) | how something is done |
+| `ai-glow` | a glowing orb with rippling rings and a short phrase | `text` (24), `sub` (40, optional) | something AI does |
+| `minimal-scene` | one calm sentence on a plain page, an accent bar wipes in | `text` (60, up to 3 lines), `kicker` (24, optional) | one thought that needs room |
+
+Rules: numbers, photos and wording come only from the owner (a `data-story` number is UNVERIFIED until the owner confirms it; the build never invents one). A project that asks for an insert that does not fit (too long, wrong count, missing photo, overlap, outside the video) stops at load with a plain message. Insert 3 s windows that start before 3.0 s are allowed but print a note, because the hook should show the avatar.
+
+Verified: rendered in HyperFrames over a dummy avatar and checked frame by frame (avatar hidden only inside the windows) and with the numeric safe-zone check. Not tested over a real avatar clip with a real photo.
 
 ## UI moves
 

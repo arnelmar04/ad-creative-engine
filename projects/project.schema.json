@@ -3,32 +3,268 @@
   "title": "Ad video project (projects/<name>/project.json)",
   "description": "Keys starting with _ are notes and are ignored. Only the keys below are new in the AI Advertising Studio workflow; the rest are described in docs/ad-video-system.md.",
   "type": "object",
-  "required": ["name", "lines", "video"],
+  "required": [
+    "name",
+    "lines",
+    "video"
+  ],
   "properties": {
-    "name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
-    "brief": {"type": "string"},
-    "format": {"type": "string", "description": "Ad format id from style/formats.json (talking, ugc, dr, vsl, product, brand, explainer, hospitality, testimonial, cutdowns, motion). Empty until the strategy step is approved."},
-    "strategy": {"type": "string", "description": "Strategy id from style/strategies.json (pas, bab, aida, hook-story-offer, demo-first, myth, social-proof, curiosity, founder, old-new, objection, offer)."},
-    "mode": {"enum": ["lead", "partial", "full"], "default": "lead", "description": "lead = write hooks and scripts. partial = keep what was supplied, fill gaps, list additions. full = supplied script word for word, never rewritten."},
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "brief": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string",
+      "description": "Ad format id from style/formats.json (talking, ugc, dr, vsl, product, brand, explainer, hospitality, testimonial, cutdowns, motion). Empty until the strategy step is approved."
+    },
+    "strategy": {
+      "type": "string",
+      "description": "Strategy id from style/strategies.json (pas, bab, aida, hook-story-offer, demo-first, myth, social-proof, curiosity, founder, old-new, objection, offer)."
+    },
+    "mode": {
+      "enum": [
+        "lead",
+        "partial",
+        "full"
+      ],
+      "default": "lead",
+      "description": "lead = write hooks and scripts. partial = keep what was supplied, fill gaps, list additions. full = supplied script word for word, never rewritten."
+    },
     "reference": {
       "type": "object",
       "properties": {
-        "links": {"type": "array", "items": {"type": "string"}},
-        "notes": {"type": "string"}
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
-    "speaking_pace_wps": {"type": "number", "exclusiveMinimum": 0, "default": 2.5, "description": "Words per second the clips are written for. A line is on target at 80% to 100% of clip_seconds."},
-    "clip_seconds": {"type": "number", "exclusiveMinimum": 0, "default": 8, "description": "Length of one generated clip in seconds."},
+    "speaking_pace_wps": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 2.5,
+      "description": "Words per second the clips are written for. A line is on target at 80% to 100% of clip_seconds."
+    },
+    "clip_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 8,
+      "description": "Length of one generated clip in seconds."
+    },
     "video": {
       "type": "object",
-      "required": ["width", "height", "fps"],
-      "properties": {"width": {"type": "integer"}, "height": {"type": "integer"}, "fps": {"type": "integer"}},
+      "required": [
+        "width",
+        "height",
+        "fps"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "fps": {
+          "type": "integer"
+        }
+      },
       "description": "Output size. Called `format` in configs written before the Studio workflow; build.py still reads that older shape."
     },
-    "lines": {"type": "array", "items": {"type": "object", "required": ["id", "text", "clip"], "properties": {"id": {"type": "integer"}, "text": {"type": "string"}, "clip": {"type": "string"}}}},
-    "scenes": {"type": "array"},
-    "logos": {"type": "object"},
-    "audio": {"type": "object"},
-    "duration_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "clip"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          },
+          "clip": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array"
+    },
+    "logos": {
+      "type": "object"
+    },
+    "audio": {
+      "type": "object"
+    },
+    "duration_range": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "inserts": {
+      "type": "array",
+      "description": "Optional 2 to 4 s full-screen cutaways (the voice and captions continue, the avatar is hidden only during one). Types: kinetic-text, iso-explainer, data-story, photo-promo, walkthrough, ai-glow, minimal-scene. See docs/effects-library.md.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "start",
+          "seconds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^i\\d+$"
+          },
+          "type": {
+            "enum": [
+              "kinetic-text",
+              "iso-explainer",
+              "data-story",
+              "photo-promo",
+              "walkthrough",
+              "ai-glow",
+              "minimal-scene"
+            ]
+          },
+          "start": {
+            "type": "object",
+            "required": [
+              "line"
+            ],
+            "properties": {
+              "line": {
+                "type": "integer"
+              },
+              "word": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nth": {
+                "type": "integer"
+              },
+              "offset": {
+                "type": "number"
+              }
+            }
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 4
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 14
+            },
+            "minItems": 2,
+            "maxItems": 8,
+            "description": "kinetic-text"
+          },
+          "steps": {
+            "type": "array",
+            "description": "iso-explainer: exactly 3 labels (16 characters at most). walkthrough: 3 to 4 labels (30 at most)."
+          },
+          "title": {
+            "type": "string",
+            "description": "photo-promo (required, 32 at most) or walkthrough (optional, 30 at most)"
+          },
+          "image": {
+            "type": "string",
+            "description": "photo-promo: file name in assets/<name>/images/ (owner-supplied, never generated)"
+          },
+          "number": {
+            "type": "number",
+            "description": "data-story: owner-supplied; never invented"
+          },
+          "decimals": {
+            "type": "integer"
+          },
+          "prefix": {
+            "type": "string",
+            "maxLength": 6
+          },
+          "suffix": {
+            "type": "string",
+            "maxLength": 6
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "data-story: where the number comes from (required, shown on screen)"
+          },
+          "bars": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "value"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                "value": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            }
+          },
+          "text": {
+            "type": "string",
+            "description": "ai-glow (24 at most) or minimal-scene (60 at most, 3 lines)"
+          },
+          "sub": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "kicker": {
+            "type": "string",
+            "maxLength": 24
+          }
+        }
+      }
+    },
+    "look": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "default": "D",
+      "description": "A liquid glass, B smoked glass and champagne, C editorial type, D Dynamic Island capsules."
+    }
   }
 }

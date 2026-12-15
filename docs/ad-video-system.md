@@ -110,7 +110,7 @@ A trigger is `{line, word (null = first word), nth, offset}`: the start time of 
 
 ## Config (`projects/<name>/project.json`)
 
-`name`, `brief`, `format` (ad format id), `strategy` (id), `mode` (`lead` | `partial` | `full`), `reference {links, notes}`, `speaking_pace_wps` (default 2.5), `clip_seconds` (default 8), `video {width, height, fps}` (older configs called this `format`; `build.py` still reads that shape), `lines [{id, text, clip}]`, `trim {lead_keep, tail_keep}`, `intro {type: glide, line, seconds, frames, scale_end, head{...}}` or `null`, `end_hold_seconds`, `look: "D"`, `colors`, `caption {y, height, size, max_words, font_weight}`, `safe_zone`, `audio {music: "none", sfx_under_voice_db: 21, sfx_band_hz, peak_cap, target_lufs, max_true_peak_db}`, `logos {dir, names}`, `scenes [...]`, optional `timing_lock`, `final`, `duration_range`. Keys starting with `_` are notes.
+`name`, `brief`, `format` (ad format id), `strategy` (id), `mode` (`lead` | `partial` | `full`), `reference {links, notes}`, `speaking_pace_wps` (default 2.5), `clip_seconds` (default 8), `video {width, height, fps}` (older configs called this `format`; `build.py` still reads that shape), `lines [{id, text, clip}]`, `trim {lead_keep, tail_keep}`, `intro {type: glide, line, seconds, frames, scale_end, head{...}}` or `null`, `end_hold_seconds`, `look` (`"A"`, `"B"`, `"C"` or `"D"`), `colors`, `inserts` (optional cutaways, see `docs/effects-library.md`), `caption {y, height, size, max_words, font_weight}`, `safe_zone`, `audio {music: "none", sfx_under_voice_db: 21, sfx_band_hz, peak_cap, target_lufs, max_true_peak_db}`, `logos {dir, names}`, `scenes [...]`, optional `timing_lock`, `final`, `duration_range`. Keys starting with `_` are notes.
 
 ## Length
 
@@ -133,9 +133,11 @@ The final video is not bit-identical. Frame by frame it is the same picture: PSN
 
 ## What is not verified
 
+- Render determinism depends on machine load. On an idle machine the portfolio rebuild matched v3-2 byte for byte (video md5 `42b7b6e8...`, audio md5 `dc07e15f...`, checked again after the inserts and looks A, B, C were added). Two renders of the same unchanged graphics project made while other work was running gave different video md5s (frame PSNR about 56.8 dB average, 49 dB minimum), so run the proof with nothing else active.
+
 - Bit-identical final video (see above).
 - The inbox was tested on simulated files made from the portfolio clips (matching, duplicate, missing line, unmatched, unknown type, over 100 MB, confirm), not on a real Flow upload.
 - Studio workflow: the skill rules (modes, gates, truth, reference reading) are instructions followed by Claude, not enforced by code. Reference reading was not run on a real upload, and `check-clips` pace logic was run only on the portfolio clips.
-- Only the six scene types exist; a new one needs code. Glide head positions are measured by hand. Only look D exists.
+- Only the six scene types exist; a new one needs code. Glide head positions are measured by hand. Looks A, B, C and D exist (see `docs/effects-library.md`); D is the default and the only one used in a finished video so far.
 - Each Flow prompt ends with `He says: "<the exact approved line>"`; the locks come verbatim from `style/avatar-locks.md`.
 - Groq availability depends on the network proxy; the fresh timing was checked against the lock (0.6 ms).

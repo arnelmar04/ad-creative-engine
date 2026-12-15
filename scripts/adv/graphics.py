@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Config-driven HyperFrames project builder ("look D": Dynamic Island capsules). Run by `scripts/build.py <project> graphics`.
+"""Config-driven HyperFrames project builder (looks A, B, C, D; D = Dynamic Island capsules, scripts/adv/looks.py). Run by `scripts/build.py <project> graphics`.
 
     python3 scripts/adv/graphics.py <project>
 
 Reads projects/<project>/project.json and the timing JSON (timing_lock if set, else output/<project>/timing/timing.json).
 Writes .build/<project>/graphics/{index.html,compositions/*,assets/*} and output/<project>/timing/sfx.json (sound-effect events).
 Scene types: drag-drop-file, command-stats, toggles, command-timeline, toolkit, end-card (see docs/ad-video-system.md).
+Inserts (optional `inserts` in project.json): kinetic-text, iso-explainer, data-story, photo-promo, walkthrough, ai-glow, minimal-scene (scripts/adv/inserts.py).
 """
 import json
 import re
@@ -15,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from adv import cfgmod  # noqa: E402
+from adv import cfgmod, inserts as INS, looks  # noqa: E402
 
 C = cfgmod.load(sys.argv[1])
 V3 = C["paths"]["graphics"]
@@ -26,8 +27,9 @@ LINES = {it["line"]: it for it in TM["lines"]}
 BOX = dict(x0=C["safe_zone"]["x0"], x1=C["safe_zone"]["x1"], y0=C["safe_zone"]["y0"], y1=C["safe_zone"]["y1"])
 CAP_TOP, CAP_H = C["caption"]["y"], C["caption"]["height"]
 CAP_SIZE, CAP_MAXW = C["caption"]["size"], C["caption"]["max_words"]
-AMBER = C["colors"]["accent"]
-assert C["look"] == "D", "only look D (Dynamic Island capsules) is implemented"
+LOOK = C["look"]
+assert LOOK in looks.LOOKS, f"look must be one of {looks.LOOKS}, got {LOOK!r}"
+AMBER = looks.accent(C, LOOK)
 
 (V3 / "compositions").mkdir(parents=True, exist_ok=True)
 (V3 / "assets" / "logos").mkdir(parents=True, exist_ok=True)
@@ -66,6 +68,20 @@ for k, sc in enumerate(SC):
     S[sc["id"]] = (st, en if en is not None else TOTAL)
 last = SC[-1]["id"]
 S[last] = (round(S[last][0], 3), TOTAL)
+IN = C.get("inserts") or []
+_prev = None
+for _x in sorted(IN, key=lambda x: trig(x["start"]) + x["start"].get("offset", 0.0) * 0):
+    _st = round(trig(_x["start"]), 3); _en = round(_st + _x["seconds"], 3)
+    if _en > TOTAL + 1e-6:
+        raise SystemExit(f"insert {_x['id']}: ends at {_en} s, after the video ends ({TOTAL} s)")
+    if _prev and _st < _prev[1]:
+        raise SystemExit(f"insert {_x['id']} starts at {_st} s, before {_prev[0]} ends ({_prev[1]} s): one cutaway at a time")
+    if _st < 3.0:
+        print(f"note: insert {_x['id']} starts at {_st} s and hides the avatar inside the 3-second hook window; check that is intended")
+    for _sid, (_a, _b) in list(S.items()):
+        if _st < _b and _en > _a and not _sid.startswith("i"):
+            print(f"note: insert {_x['id']} ({_st}-{_en} s) is drawn over part of scene {_sid}; that scene's graphics are hidden under it")
+    S[_x["id"]] = (_st, _en); _prev = (_x["id"], _en)
 
 
 def rel(sid, t):
@@ -97,6 +113,8 @@ def capsule(sid, cid, left, top, w, h, inner, r=None, float_=True, style=""):
     cid = cid.replace("@@", sid)
     inner = inner.replace("@@", sid)
     r = r if r is not None else min(h // 2, 84)
+    if LOOK in looks.RADIUS:
+        r = min(r, looks.RADIUS[LOOK], h // 2)
     CAPS.setdefault(sid, []).append(dict(id=cid, left=left, top=top, w=w, h=h, float=float_))
     return (f'    <div class="fl" id="{cid}-fl" style="left:{left}px;top:{top}px;width:{w}px;height:{h}px">'
             f'<div class="cap" id="{cid}" style="border-radius:{r}px;{style}"><div class="ct" id="{cid}-ct">{inner}</div></div></div>')
@@ -226,10 +244,13 @@ def ico(inner, cid=""):
 def scene(sid, dur, body, js, extra=""):
     body = body.replace("@@", sid)
     js = js.replace("@@", sid)
+    css = COMMON_CSS + "\n" + extra
+    if LOOK != "D" and sid != "cap":
+        css = looks.recolor(css, LOOK, AMBER) + "\n" + looks.CSS[LOOK]
+        body, js = looks.recolor(body, LOOK, AMBER), looks.recolor(js, LOOK, AMBER)
     return f"""<template>
   <style>
-{COMMON_CSS}
-{extra}
+{css}
   </style>
   <div id="root" data-composition-id="{sid}" data-width="{W}" data-height="{H}">
 {body}
@@ -353,6 +374,8 @@ SFX.sort()
 
 # ------------------------------------------------------------------ scenes
 def scene_drag_drop_file(sid, sc):
+    if LOOK == "C":
+        return scene_drag_drop_file_c(sid, sc)
     def row(i, label, left, top):
         return capsule(sid, f"@@-r{i}", left, top, 402, 112,
                        f'<div style="display:flex;align-items:center;gap:16px;padding-left:28px"><div class="dot" id="@@-d{i}">{CHECK}</div>'
@@ -407,6 +430,8 @@ def scene_drag_drop_file(sid, sc):
 
 
 def scene_command_stats(sid, sc):
+    if LOOK == "C":
+        return scene_command_stats_c(sid, sc)
     ring = ('<div style="position:relative;width:128px;height:128px;flex:none">'
             '<div id="@@-glow" style="position:absolute;inset:6px;border-radius:50%;box-shadow:0 0 30px 6px rgba(255,184,77,0.55)"></div>'
             '<svg id="@@-ring" width="128" height="128" viewBox="0 0 128 128" style="position:absolute;left:0;top:0">'
@@ -483,6 +508,8 @@ def scene_command_stats(sid, sc):
 
 
 def scene_toggles(sid, sc):
+    if LOOK == "C":
+        return scene_toggles_c(sid, sc)
     labels = [x["label"] for x in sc["toggles"]]
     hdr = capsule(sid, "@@-h", 64, 300, 824, 140,
                   f'<div style="display:flex;align-items:center;gap:26px;padding-left:34px">{ico(ICON_SLIDERS, "@@-glow")}'
@@ -513,6 +540,8 @@ def scene_toggles(sid, sc):
 
 
 def scene_command_timeline(sid, sc):
+    if LOOK == "C":
+        return scene_command_timeline_c(sid, sc)
     hdr = capsule(sid, "@@-h", 64, 320, 824, 150,
                   f'<div style="display:flex;align-items:center;gap:26px;padding-left:34px">{ico(ICON_BOLT, "@@-glow")}'
                   f'<div><span class="sp">Step {sc["step"]}</span><div class="lbl" style="font-size:38px;margin-top:10px;white-space:nowrap">{sc["title"]}</div></div></div>', r=75)
@@ -566,6 +595,8 @@ def scene_command_timeline(sid, sc):
 
 
 def scene_toolkit(sid, sc):
+    if LOOK == "C":
+        return scene_toolkit_c(sid, sc)
     hdr = capsule(sid, "@@-h", 64, 300, 824, 168,
                   '<div style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 44px">'
                   f'<div class="lbl" style="font-size:38px;line-height:1.2">{"<br>".join(sc["title"])}</div>'
@@ -598,6 +629,8 @@ def scene_toolkit(sid, sc):
 
 
 def scene_end_card(sid, sc):
+    if LOOK == "C":
+        return scene_end_card_c(sid, sc)
     hdr = capsule(sid, "@@-h", 64, 310, 824, 130,
                   f'<div class="lbl" style="font-size:58px;width:100%;text-align:center;letter-spacing:-0.02em">{sc["headline"].replace(sc["highlight"], '<span style="color:' + AMBER + '">' + sc["highlight"] + "</span>")}</div>')
 
@@ -640,9 +673,299 @@ def scene_end_card(sid, sc):
 
 
 
+# ------------------------------------------------------------------ Look C: editorial type, no panels
+# The .cap boxes are invisible here (CSS_C gives them only a soft dark scrim): they carry the grow / shrink / float motion.
+Y = looks.YELLOW
+
+
+def _lines(text, size, maxw=800):
+    """Greedy wrap for light type (about 0.5 em per character)."""
+    if isinstance(text, list):
+        return text
+    out, cur = [], ""
+    for w in text.split():
+        if cur and (len(cur) + 1 + len(w)) * size * 0.5 > maxw:
+            out.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    return out + [cur]
+
+
+def _head(text, size=96, key=None, keycolor=None):
+    """Large light headline, one div per line; `key` (default: the last word) is bold."""
+    ls = _lines(text, size)
+    key = key or ls[-1].split()[-1]
+    rows = []
+    for i, l in enumerate(ls):
+        w = l.split(" ")
+        if i == len(ls) - 1 or key in w:
+            j = max(k for k, x in enumerate(w) if x.strip(".,?!") == key.strip(".,?!")) if any(x.strip(".,?!") == key.strip(".,?!") for x in w) else len(w) - 1
+            col = f' style="color:{keycolor}"' if keycolor else ""
+            tail = w[j].rstrip(".,?!"); punct = w[j][len(tail):]
+            w[j] = f"<b{col}>{tail}</b>{punct}"
+        rows.append(f'<div class="h" style="font-size:{size}px;white-space:nowrap">{" ".join(w)}</div>')
+    return "".join(rows)
+
+
+def _kick(text, big=False, rid="glow", extra=""):
+    """Small-caps label with a soft yellow glow that pulses behind it."""
+    return (f'<div style="position:relative;height:{34 if big else 28}px"><div id="@@-{rid}" style="position:absolute;left:-14px;top:-4px;width:300px;height:50px;'
+            f'border-radius:25px;background:radial-gradient(closest-side, rgba(255,210,122,0.5), rgba(255,210,122,0))"></div>'
+            f'<div class="k" {extra} style="position:relative;{"font-size:34px;" if big else ""}">{text}</div></div>')
+
+
+HL = "border-bottom:1px solid rgba(255,255,255,0.85)"
+
+
+def scene_drag_drop_file_c(sid, sc):
+    hdr = capsule(sid, "@@-h", 64, 316, 824, 262, f'<div style="width:100%;padding-left:16px">{_kick("Step " + str(sc["step"]))}<div style="margin-top:20px">{_head(sc["title"])}</div></div>')
+    dz = capsule(sid, "@@-dz", 64, 590, 824, 92,
+                 '<div id="@@-ring" style="position:absolute;left:16px;right:16px;bottom:8px;height:0;border-bottom:2px dashed rgba(255,255,255,0.7)"></div>'
+                 f'<div id="@@-hint" class="body" style="position:absolute;left:0;right:0;text-align:center;opacity:.8">{sc["drop_hint"]}</div>'
+                 f'<div id="@@-filedone" style="position:absolute;left:60px;top:14px;height:64px;padding:0 22px;border-radius:32px;background:rgba(0,0,0,0.55);display:flex;align-items:center;gap:12px;opacity:0">{FILE}<span class="body" style="font-size:36px">{sc["file_name"]}</span></div>'
+                 f'<div id="@@-photodone" style="position:absolute;left:340px;top:4px;width:84px;height:84px;opacity:0">{PHOTO}</div>')
+    rows = "".join(capsule(sid, f"@@-r{i + 1}", 64, 690 + 66 * i, 824, 62,
+                           f'<div style="display:flex;align-items:center;justify-content:space-between;width:100%;height:62px;padding:0 14px;{HL}">'
+                           f'<span class="body">{lab}</span><div class="dot" id="@@-d{i + 1}" style="width:44px;height:44px">{CHECK}</div></div>')
+                   for i, lab in enumerate(sc["rows"]))
+    drag = (f'<div id="@@-file" style="position:absolute;left:600px;top:800px;height:64px;padding:0 22px;border-radius:32px;background:rgba(0,0,0,0.55);'
+            f'display:flex;align-items:center;gap:12px;opacity:0">{FILE}<span class="body" style="font-size:36px">{sc["file_name"]}</span></div>'
+            f'<div id="@@-photo" style="position:absolute;left:700px;top:840px;width:84px;height:84px;opacity:0">{PHOTO}</div>'
+            f'<div id="@@-cur1" style="position:absolute;left:700px;top:830px;opacity:0">{CURSOR}</div>'
+            f'<div id="@@-cur2" style="position:absolute;left:760px;top:880px;opacity:0">{CURSOR}</div>')
+    body = "\n".join([hdr, dz, rows, drag])
+    js = """      const caps = ["@@-h", "@@-dz", "@@-r1", "@@-r2", "@@-r3", "@@-r4"];
+      caps.forEach(hide);
+      gsap.set(["#@@-file", "#@@-photo", "#@@-cur1", "#@@-cur2"], { x: 0, y: 0 });
+      grow(tl, "@@-h", 0); grow(tl, "@@-dz", 0.14);
+      pulse(tl, "#@@-glow", 0.35, 0.45, 1.3);
+      tl.to(["#@@-file", "#@@-cur1"], { opacity: 1, duration: 0.2 }, B.file0);
+      tl.to("#@@-file", { x: -476, y: -196, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
+      tl.to("#@@-cur1", { x: -452, y: -200, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
+      tl.to("#@@-ring", { borderColor: "#FFD27A", duration: 0.2 }, B.file_drop - 0.3);
+      tl.to("#@@-file", { opacity: 0, scale: 0.85, duration: 0.14 }, B.file_drop);
+      tl.to("#@@-hint", { opacity: 0, duration: 0.1 }, B.file_drop);
+      tl.to("#@@-cur1", { opacity: 0, duration: 0.2 }, B.file_drop + 0.1);
+      gsap.set("#@@-filedone", { scale: 0.7 });
+      tl.to("#@@-filedone", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, B.file_drop);
+      grow(tl, "@@-r1", B.row_product); tickOn(tl, "#@@-d1", B.row_product + 0.2);
+      grow(tl, "@@-r2", B.row_website); tickOn(tl, "#@@-d2", B.row_website + 0.2);
+      tl.to(["#@@-photo", "#@@-cur2"], { opacity: 1, duration: 0.2 }, B.photo0);
+      tl.to("#@@-photo", { x: -316, y: -246, duration: B.photo_drop - B.photo0 - 0.25, ease: "power2.inOut" }, B.photo0 + 0.2);
+      tl.to("#@@-cur2", { x: -296, y: -239, duration: B.photo_drop - B.photo0 - 0.25, ease: "power2.inOut" }, B.photo0 + 0.2);
+      tl.to("#@@-photo", { opacity: 0, scale: 0.85, duration: 0.14 }, B.photo_drop);
+      tl.to("#@@-cur2", { opacity: 0, duration: 0.2 }, B.photo_drop + 0.1);
+      gsap.set("#@@-photodone", { scale: 0.7 });
+      tl.to("#@@-photodone", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, B.photo_drop);
+      grow(tl, "@@-r3", B.row_image); tickOn(tl, "#@@-d3", B.row_image + 0.2);
+      grow(tl, "@@-r4", B.row_audience); tickOn(tl, "#@@-d4", B.row_audience + 0.2);
+      drift(tl, caps);
+      exitAll(tl, caps);"""
+    return scene(sid, dur_of(sid), body, js)
+
+
+def scene_command_stats_c(sid, sc):
+    st = sc["status"]
+    hdr = capsule(sid, "@@-h", 64, 310, 824, 380,
+                  f'<div style="width:100%;padding-left:16px">{_kick("Step " + str(sc["step"]))}<div style="margin-top:16px">{_head(sc["title"])}</div>'
+                  f'<div style="position:relative;height:50px;margin-top:10px;font-size:38px;font-weight:300">'
+                  f'<span id="@@-st1" style="position:absolute;left:0;top:0;white-space:nowrap;color:{Y}">{st[0]}</span>'
+                  f'<span id="@@-st2" style="position:absolute;left:0;top:0;white-space:nowrap;opacity:0">{st[1]}</span>'
+                  f'<span id="@@-st3" style="position:absolute;left:0;top:0;white-space:nowrap;opacity:0">{st[2]}</span></div>'
+                  f'<div style="display:flex;align-items:center;height:116px;margin-top:14px;margin-right:16px;{HL};border-top:1px solid rgba(255,255,255,0.85)">'
+                  '<div class="body" style="flex:1;font-size:36px;line-height:1.2;padding-right:12px"><span id="@@-typed"></span><span class="caret" id="@@-caret"></span></div>'
+                  f'<div class="send" id="@@-send" style="width:52px;height:52px">{SEND}</div></div>'
+                  f'<div style="height:3px;margin-top:10px;margin-right:16px;background:rgba(255,255,255,0.25)"><div id="@@-arc" style="height:3px;background:{Y};transform-origin:0 50%;transform:scaleX(0)"></div></div></div>')
+    menu = capsule(sid, "@@-menu", 64, 704, 380, 230,
+                   '<div style="padding-left:20px;width:100%;display:flex;flex-direction:column;gap:6px">'
+                   f'<div id="@@-m1" class="body" style="line-height:1.4">{sc["menu"][0]}</div>'
+                   f'<div class="body" style="line-height:1.4;opacity:.6">{sc["menu"][1]}</div>'
+                   f'<div class="body" style="line-height:1.4;opacity:.6">{sc["menu"][2]}</div></div>')
+
+    def stat(i, left, w, num, label):
+        bl = "border-left:1px solid rgba(255,255,255,0.85);" if i > 1 else ""
+        return capsule(sid, f"@@-st{i}c", left, 704, w, 250,
+                       f'<div style="width:100%;height:170px;{bl}text-align:center;display:flex;flex-direction:column;justify-content:center"><div id="@@-n{i}" class="h" style="font-size:96px;line-height:1">{num}</div>'
+                       f'<div class="body" style="font-size:36px;margin-top:14px;white-space:nowrap">{label}</div></div>')
+    _st = sc["stats"]
+    stats = stat(1, 64, 261, "1", _st[0]["label"]) + stat(2, 345, 262, "1", _st[1]["label"]) + stat(3, 627, 261, "0", _st[2]["label"])
+    body = "\n".join([hdr, menu, stats])
+    js = """      const caps = ["@@-h", "@@-menu", "@@-st1c", "@@-st2c", "@@-st3c"];
+      caps.forEach(hide);
+      grow(tl, "@@-h", 0);
+      pulse(tl, "#@@-glow", 0.35, 0.45, 0.9);
+      const pr = { p: 0 };
+      tl.to(pr, { p: 0.72, duration: B.fill_end - 0.4, ease: "power1.inOut", onUpdate() { SEL("#@@-arc").style.transform = "scaleX(" + pr.p + ")"; } }, 0.4);
+      tl.to("#@@-st1", { opacity: 0, y: -10, duration: 0.18 }, B.hooks - 0.05);
+      gsap.set(["#@@-st2", "#@@-st3"], { y: 10 });
+      tl.to("#@@-st2", { opacity: 1, y: 0, duration: 0.22 }, B.hooks);
+      tl.to("#@@-st2", { opacity: 0, y: -10, duration: 0.18 }, B.scripts - 0.05);
+      tl.to("#@@-st3", { opacity: 1, y: 0, duration: 0.22 }, B.scripts);
+      blink(tl, "#@@-caret", B.slash, B.send + 0.1);
+      typeText(tl, SEL("#@@-typed"), "/", B.slash, B.slash + 0.08);
+      grow(tl, "@@-menu", B.menu);
+      tl.to("#@@-m1", { color: "#FFD27A", fontWeight: 700, duration: 0.15 }, B.pick - 0.2);
+      shrink(tl, "@@-menu", B.pick, 0.3);
+      typeText(tl, SEL("#@@-typed"), __CMD__, B.type0, B.type1);
+      sendTap(tl, "#@@-send", B.send);
+      grow(tl, "@@-st1c", B.hooks);
+      const fl = { n: 0 };
+      tl.to(fl, { n: 8, duration: 0.64, ease: "none", onUpdate() { const k = Math.floor(fl.n); SEL("#@@-n1").textContent = k >= 7 ? __FLIP__ : String(k + 1); } }, B.hooks + 0.1);
+      bounce(tl, "#@@-n1", B.hooks + 0.74);
+      grow(tl, "@@-st2c", B.scripts);
+      const sc = { n: 0 };
+      tl.to(sc, { n: __TICKS__, duration: 0.7, ease: "none", onUpdate() { SEL("#@@-n2").textContent = String(Math.max(1, Math.ceil(sc.n - 0.001))); } }, B.scripts + 0.12);
+      for (let i = 0; i < __TICKS__; i++) bounce(tl, "#@@-n2", B.scripts + 0.14 + 0.14 * i);
+      grow(tl, "@@-st3c", B.shots);
+      const sh = { n: 0 };
+      tl.to(sh, { n: __COUNT__, duration: 0.45, ease: "power2.out", onUpdate() { SEL("#@@-n3").textContent = String(Math.round(sh.n)); } }, B.shots + 0.1);
+      bounce(tl, "#@@-n3", B.shots + 0.55);
+      drift(tl, caps);
+      exitAll(tl, ["@@-h", "@@-st1c", "@@-st2c", "@@-st3c"], 0.3, 0.26);"""
+    js = (js.replace("__CMD__", json.dumps(sc["command"])).replace("__FLIP__", json.dumps(sc["stats"][0]["final"]))
+          .replace("__TICKS__", str(sc["stats"][1]["final"])).replace("__COUNT__", str(sc["stats"][2]["final"])))
+    return scene(sid, dur_of(sid), body, js)
+
+
+def scene_toggles_c(sid, sc):
+    hdr = capsule(sid, "@@-h", 64, 306, 824, 262, f'<div style="width:100%;padding-left:16px">{_kick("Step " + str(sc["step"]))}<div style="margin-top:20px">{_head(sc["title"])}</div></div>')
+    rows = ""
+    for i, x in enumerate(sc["toggles"]):
+        rows += capsule(sid, f"@@-r{i + 1}", 64, 574 + 77 * i, 824, 72,
+                        f'<div style="display:flex;align-items:center;justify-content:space-between;width:100%;height:72px;padding:0 14px;{HL}">'
+                        f'<span class="body">{x["label"]}</span>'
+                        f'<div id="@@-tr{i + 1}" style="width:96px;height:52px;border-radius:26px;background:rgba(255,255,255,0.3);position:relative;flex:none">'
+                        f'<div id="@@-kn{i + 1}" style="position:absolute;left:4px;top:4px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.45)"></div></div></div>')
+    body = hdr + "\n" + rows
+    js = """      const caps = ["@@-h", "@@-r1", "@@-r2", "@@-r3", "@@-r4", "@@-r5"];
+      caps.forEach(hide);
+      grow(tl, "@@-h", 0);
+      B.rows.forEach((t, i) => grow(tl, "@@-r" + (i + 1), t));
+      pulse(tl, "#@@-glow", 0.35, 0.45, 1.3);
+      B.toggles.forEach((t, i) => {
+        const n = i + 1;
+        tl.to("#@@-kn" + n, { x: 44, duration: 0.32, ease: "back.out(1.4)" }, t);
+        tl.to("#@@-tr" + n, { backgroundColor: "#FFD27A", duration: 0.3 }, t);
+      });
+      drift(tl, caps);
+      exitAll(tl, caps);"""
+    return scene(sid, dur_of(sid), body, js)
+
+
+def scene_command_timeline_c(sid, sc):
+    hdr = capsule(sid, "@@-h", 64, 306, 824, 262, f'<div style="width:100%;padding-left:16px">{_kick("Step " + str(sc["step"]))}<div style="margin-top:20px">{_head(sc["title"])}</div></div>')
+    cmd = capsule(sid, "@@-c", 64, 576, 824, 84,
+                  f'<div style="display:flex;align-items:center;width:100%;height:84px;padding:0 14px;{HL}">'
+                  '<div class="body" style="flex:1;font-size:42px;font-weight:400"><span id="@@-typed"></span><span class="caret" id="@@-caret"></span></div>'
+                  f'<div class="send" id="@@-send" style="width:56px;height:56px">{SEND}</div></div>')
+    bars = ('<div style="position:relative;width:100%;height:100%">'
+            '<div id="@@-b1" style="position:absolute;left:40px;top:34px;height:8px;width:300px;border-radius:4px;background:rgba(255,255,255,.6)"></div>'
+            '<div id="@@-b2" style="position:absolute;left:352px;top:34px;height:8px;width:190px;border-radius:4px;background:rgba(255,255,255,.4)"></div>'
+            f'<div id="@@-b3" style="position:absolute;left:40px;top:68px;height:8px;width:560px;border-radius:4px;background:{Y}"></div>'
+            '<div id="@@-b4" style="position:absolute;left:106px;top:102px;height:8px;width:420px;border-radius:4px;background:rgba(255,255,255,.3)"></div>'
+            '<div id="@@-head" style="position:absolute;left:40px;top:16px;width:3px;height:112px;background:#FFFFFF"></div></div>')
+    tlc = capsule(sid, "@@-tl", 64, 672, 824, 150, bars)
+    prog = capsule(sid, "@@-p", 64, 836, 824, 100,
+                   '<div style="display:flex;align-items:center;gap:22px;width:100%;padding:0 14px">'
+                   '<div style="flex:1;height:6px;background:rgba(255,255,255,.25)">'
+                   f'<div id="@@-fill" style="width:100%;height:6px;background:{Y};transform-origin:0 50%"></div></div>'
+                   '<div id="@@-pct" class="h" style="width:150px;text-align:right;font-size:48px">0%</div></div>')
+    banner = capsule(sid, "@@-bn", 64, 672, 824, 150,
+                     f'<div style="display:flex;align-items:center;gap:24px;padding-left:16px;width:100%"><div>{ICON_PLAY}</div>{_head(sc["finished"], 96, keycolor=Y)}</div>')
+    chips = ""
+    for i, (lab, l, t) in enumerate(zip(sc["chips"], (64, 486, 64, 486), (836, 836, 900, 900))):
+        chips += capsule(sid, f"@@-k{i + 1}", l, t, 402, 60, f'<div class="body" style="width:100%;height:60px;line-height:58px;padding-left:14px;font-size:38px;{HL}">{lab}</div>')
+    body = "\n".join([hdr, cmd, tlc, prog, banner, chips])
+    js = """      const caps = ["@@-h", "@@-c", "@@-tl", "@@-p", "@@-bn", "@@-k1", "@@-k2", "@@-k3", "@@-k4"];
+      caps.forEach(hide);
+      gsap.set("#@@-fill", { scaleX: 0 });
+      grow(tl, "@@-h", 0); grow(tl, "@@-c", 0.12);
+      pulse(tl, "#@@-glow", 0.35, 0.45, 1.3);
+      blink(tl, "#@@-caret", B.type0, B.send + 0.1);
+      typeText(tl, SEL("#@@-typed"), __CMD__, B.type0, B.type1);
+      sendTap(tl, "#@@-send", B.send);
+      grow(tl, "@@-tl", B.run0 - 0.05); grow(tl, "@@-p", B.run0 + 0.08);
+      const run = B.run1 - B.run0;
+      tl.fromTo("#@@-head", { x: 0 }, { x: 700, duration: run, ease: "none" }, B.run0 + 0.2);
+      tl.to("#@@-fill", { scaleX: 1, duration: run, ease: "none" }, B.run0 + 0.2);
+      const pc = { n: 0 };
+      tl.to(pc, { n: 100, duration: run, ease: "none", onUpdate() { SEL("#@@-pct").textContent = Math.round(pc.n) + "%"; } }, B.run0 + 0.2);
+      shrink(tl, "@@-tl", B.banner - 0.12, 0.26); shrink(tl, "@@-p", B.banner - 0.12, 0.26);
+      grow(tl, "@@-bn", B.banner);
+      B.chips.forEach((t, i) => grow(tl, "@@-k" + (i + 1), t));
+      drift(tl, caps);
+      exitAll(tl, ["@@-h", "@@-c", "@@-bn", "@@-k1", "@@-k2", "@@-k3", "@@-k4"]);"""
+    js = js.replace("__CMD__", json.dumps(sc["command"]))
+    return scene(sid, dur_of(sid), body, js)
+
+
+def scene_toolkit_c(sid, sc):
+    t = sc["title"]
+    hdr = capsule(sid, "@@-h", 64, 300, 824, 222,
+                  f'<div style="width:100%;padding-left:16px"><div id="@@-mcp" class="k" style="font-size:34px;display:inline-block;transform-origin:0 50%">{sc["pill"]}</div>'
+                  f'<div style="margin-top:12px">{_head(t, 84)}</div></div>')
+
+    def tool(i, logo, name, job, top):
+        return capsule(sid, f"@@-t{i}", 64, top, 824, 104,
+                       f'<div style="display:flex;align-items:center;gap:22px;width:100%;height:104px;padding-left:4px;{HL}">'
+                       f'<div class="lg" id="@@-lg{i}"><img src="assets/logos/{logo}.png" alt="{name} logo"/></div>'
+                       f'<div><div class="body" style="font-weight:700;line-height:1.15;white-space:nowrap">{name}</div>'
+                       f'<div class="body" style="font-size:36px;line-height:1.15;white-space:nowrap;opacity:.9">{job}</div></div></div>')
+    tools = "".join(tool(i + 1, x["logo"], x["name"], x["job"], 524 + 108 * i) for i, x in enumerate(sc["tools"]))
+    body = hdr + "\n" + tools
+    js = """      const caps = ["@@-h", "@@-t1", "@@-t2", "@@-t3", "@@-t4"];
+      caps.forEach(hide);
+      gsap.set(["#@@-lg1", "#@@-lg2", "#@@-lg3", "#@@-lg4"], { scale: 0 });
+      grow(tl, "@@-h", 0);
+      B.tools.map((t, i) => ["@@-t" + (i + 1), "#@@-lg" + (i + 1), t]).forEach(([id, lg, t]) => {
+        grow(tl, id, t);
+        tl.to(lg, { scale: 1, duration: 0.4, ease: "back.out(2.2)" }, t + 0.14);
+      });
+      tl.to("#@@-mcp", { scale: 1.22, duration: 0.16, ease: "power2.out" }, B.mcp);
+      tl.to("#@@-mcp", { scale: 1, duration: 0.32, ease: "back.out(2)" }, B.mcp + 0.16);
+      drift(tl, caps);
+      exitAll(tl, caps);"""
+    return scene(sid, dur_of(sid), body, js)
+
+
+def scene_end_card_c(sid, sc):
+    hdr = capsule(sid, "@@-h", 64, 308, 824, 214, f'<div style="width:100%;padding-left:16px">{_head(sc["headline"], 96, key=sc["highlight"], keycolor=Y)}</div>')
+    chev = '<svg width="24" height="38" viewBox="0 0 22 34" fill="none"><path d="M4 4l14 13L4 30" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    rows = "".join(capsule(sid, f"@@-r{i + 1}", 64, 530 + 92 * i, 824, 84,
+                           f'<div style="display:flex;align-items:center;justify-content:space-between;width:100%;height:84px;padding:0 14px;{HL}">'
+                           f'<span class="body" style="font-size:44px">{x["label"]}</span>{chev}</div>') for i, x in enumerate(sc["rows"]))
+    nb = capsule(sid, "@@-nb", 64, 826, 824, 120,
+                 f'<div class="body" style="width:100%;padding:0 30px;line-height:1.25;text-align:center;text-wrap:balance">{sc["closing"]}</div>')
+    extra = (f'<div id="@@-flash" style="position:absolute;left:64px;top:530px;width:824px;height:84px;background:{Y};opacity:0"></div>'
+             f'<div id="@@-cur" style="position:absolute;left:0;top:0;opacity:0">{CURSOR}</div>'
+             f'<div id="@@-rip" style="position:absolute;left:668px;top:542px;width:60px;height:60px;border-radius:50%;border:4px solid {Y};opacity:0"></div>')
+    body = "\n".join([hdr, rows, nb, extra])
+    js = """      const caps = ["@@-h", "@@-r1", "@@-r2", "@@-r3", "@@-nb"];
+      hide("@@-h"); hide("@@-nb");
+      grow(tl, "@@-h", 0);
+      rise(tl, "@@-r1", B.row1); rise(tl, "@@-r2", B.row2); rise(tl, "@@-r3", B.row3);
+      grow(tl, "@@-nb", B.brief);
+      gsap.set("#@@-cur", { x: 800, y: 694 });
+      tl.to("#@@-cur", { opacity: 1, x: 690, y: 574, duration: 0.55, ease: "power2.inOut" }, B.cursor);
+      tl.to("#@@-cur", { scale: 0.88, duration: 0.09 }, B.tap - 0.05);
+      tl.to("#@@-cur", { scale: 1, duration: 0.2, ease: "back.out(2)" }, B.tap + 0.04);
+      gsap.set("#@@-rip", { scale: 0.4 });
+      tl.to("#@@-rip", { opacity: 0.9, duration: 0.03 }, B.tap);
+      tl.to("#@@-rip", { scale: 1.8, duration: 0.5, ease: "power2.out" }, B.tap);
+      tl.to("#@@-rip", { opacity: 0, duration: 0.35 }, B.tap + 0.15);
+      tl.to("#@@-flash", { opacity: 0.4, duration: 0.08 }, B.tap);
+      tl.to("#@@-flash", { opacity: 0, duration: 0.45 }, B.tap + 0.1);
+      tl.to("#@@-r1", { scale: 0.97, duration: 0.09 }, B.tap);
+      tl.to("#@@-r1", { scale: 1, duration: 0.3, ease: "power2.out" }, B.tap + 0.09);
+      tl.to("#@@-cur", { opacity: 0, duration: 0.4 }, B.tap + 0.7);
+      drift(tl, caps);"""
+    return scene(sid, dur_of(sid), body, js)
+
+
+
 def captions(total):
     groups = []
-    for ln in range(1, 8):
+    for ln in sorted(LINES):
         ws = LINES[ln]["words"]
         cur, gs = [], []
         for w in ws:
@@ -686,10 +1009,24 @@ for sc in SC:
     (V3 / "compositions" / f"{sid}.html").write_text(TYPES[sc["type"]](sid, sc))
     hosts.append(f'    <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{S[sid][0]}" '
                  f'data-duration="{dur_of(sid)}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>')
+PAL = INS.palette(C)
+for x in IN:
+    sid = x["id"]; CAPS.setdefault(sid, [])
+    body, js, css, sf = INS.BUILD[x["type"]](x, PAL, dur_of(sid))
+    body, js = INS.skin(body, js, LOOK)
+    for r_, kind, label in sf:
+        sfx(sid, round(min(max(r_, 0.0), dur_of(sid) - 0.3), 2), kind, label)
+    (V3 / "compositions" / f"{sid}.html").write_text(scene(sid, dur_of(sid), body, js, INS.BASE_CSS + css))
+    if x["type"] == "photo-promo":
+        (V3 / "assets" / "images").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(C["paths"]["assets"] / "images" / x["image"], V3 / "assets" / "images" / x["image"])
+    hosts.append(f'    <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{S[sid][0]}" '
+                 f'data-duration="{dur_of(sid)}" data-track-index="3" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>')
 (V3 / "compositions" / "cap.html").write_text(captions(TOTAL))
 hosts.append(f'    <div id="cap" data-composition-id="cap" data-composition-src="compositions/cap.html" data-start="0" data-duration="{TOTAL}" '
              f'data-track-index="2" data-track-kind="captions" data-width="{W}" data-height="{H}"></div>')
 
+INS_CSS = "".join(f"      #{x['id']} {{{{ z-index: 5; }}}}\n" for x in IN)
 index = f"""<!doctype html>
 <html lang="en">
   <head>
@@ -701,7 +1038,7 @@ index = f"""<!doctype html>
       html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: #0B1020; }}
       #avatar {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; z-index: 0; }}
       #cap {{ z-index: 10; }}
-    </style>
+{INS_CSS}    </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
