@@ -19,6 +19,19 @@ Typical flow: a brand brief goes in `briefs/` → concepts and scripts are writt
    - **Offer** – discount, bundle, free shipping, guarantee, urgency/scarcity.
    - **Before/after** – visible transformation or result.
    - **Us vs. them** – direct comparison to the old way or a competitor category.
+   - **Curiosity / pattern interrupt** – an odd, specific, or unexpected statement that makes people stop and wonder. *(Hooks only for now; `generate.py` writes 5 scripts, one per original angle.)*
+   - **Mistake / myth** – "I was doing X wrong" or busting a belief (e.g. "I was applying vitamin C wrong"). Don't present a myth as fact unless the brief supports it.
+
+### Hook rules
+
+Apply to every hook (spoken line and on-screen caption). `scripts/generate.py` enforces these and fails the build on a violation:
+
+1. **4 hooks per angle, 7 angles.**
+2. **No two hooks in the same angle may start with the same first two words.**
+3. **10 spoken words or fewer** (must land inside 3 seconds; a `[PLACEHOLDER: ...]` counts as one word).
+4. **Sound like a real customer talking to a friend**, first person, casual. No brand voice (introducing, discover, unlock, "our", "we", "shop now").
+5. **No generic hooks.** Every hook must name a problem, a number, or a surprise. Banned: "Okay, I finally tried X", "honest take", "game changer", "obsessed", and similar.
+6. **Compliance flags.** Hooks with stats, before/after, competitor comparisons, or product-performance claims get listed in an HTML comment at the top of `hooks.md` for review before they run.
 
 ## Script format
 
@@ -59,7 +72,7 @@ Video conventions: default 1080x1920 (9:16), 30 fps, captions on screen at frame
 
 ## Generating creative packs
 
-- `python3 scripts/generate.py` reads every brief in `briefs/` (or the briefs you pass) and writes `output/<brief-name>/` with `hooks.md` (20 hooks, 4 per angle), `scripts.md` (5 timestamped 30s UGC scripts), and `shotlist.md` (shot-by-shot, with a Kling/Veo prompt per shot). It enforces the creative rules above and fails if a script breaks them.
+- `python3 scripts/generate.py` reads every brief in `briefs/` (or the briefs you pass) and writes `output/<brief-name>/` with `hooks.md` (28 hooks, 4 per angle across 7 angles, with a compliance-review comment), `scripts.md` (5 timestamped 30s UGC scripts), and `shotlist.md` (shot-by-shot, with a Kling/Veo prompt per shot). It enforces the creative rules above and fails if a script breaks them.
 - Briefs follow the structure of `briefs/glow-serum.md`. Unconfirmed numbers stay as `[PLACEHOLDER: ...]` and carry through into the output.
 
 ## Directory structure
