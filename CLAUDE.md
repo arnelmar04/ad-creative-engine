@@ -70,6 +70,34 @@ Video conventions: default 1080x1920 (9:16), 30 fps, captions on screen at frame
 
 - **When a task is done, always open a pull request and merge it into `main`.** Work on the session's development branch, push it, open the PR, then merge it (use `gh api`; `gh pr` is unavailable in cloud sessions). Don't leave finished work sitting on a branch.
 
+## Groq (transcription / LLM)
+
+- Groq access is already connected: the network proxy attaches the API key to every request to `api.groq.com`. Use raw HTTPS (curl or Python `requests`) with **no** `Authorization` header and no `GROQ_API_KEY`. **Never ask the user for a key**, and don't go looking for one.
+- Base URL: `https://api.groq.com/openai/v1/` (OpenAI-compatible). List models with `GET /models`.
+- Speech-to-text models: `whisper-large-v3` (most accurate) and `whisper-large-v3-turbo` (faster). Word timings: `POST /audio/transcriptions` as multipart with `model=whisper-large-v3`, `response_format=verbose_json`, `timestamp_granularities[]=word`. Send untrusted values with `--form-string`.
+
+## Asset folders
+
+Per-project raw assets live in `assets/<project>/`, with a `.gitkeep` in each folder:
+
+- `clips/` – generated/filmed shots, named by shot number as `<script>.<shot>.mp4` (e.g. `3.1.mp4` = script 3, shot 1; matches `shotlist.md`)
+- `voiceover/` – voiceover audio, one file per script (e.g. `3.mp3`)
+- `brand/` – logo, the real product label/packaging image, fonts, colors
+- `music/` – background tracks
+
+Final videos go to `output/<project>/final/` (e.g. `script-3.mp4`). To start a new project, create the same four folders under `assets/<new-project>/` (see `assets/glow-serum/`).
+
+## Assemble command
+
+When the user says **"assemble script N for <project>"**:
+
+1. Read `assets/<project>/` (clips, voiceover, brand, music) and `output/<project>/scripts.md` for script N. Report anything missing before building.
+2. Transcribe script N's voiceover with Groq whisper (word-level timestamps, see above).
+3. Build word-by-word captions with HyperFrames (captions on screen from frame 0, inside safe zones, AA contrast).
+4. Cut and join the clips `N.*.mp4` in shot order with ffmpeg to the voiceover timing (1080x1920, 30 fps), mixing in music quietly under the voice.
+5. Add the real label from `brand/` (never a generated or invented label) and an end card with the CTA.
+6. Run `check --json`, render, and save `output/<project>/final/script-N.mp4`. Verify duration is 15-30s.
+
 ## Generating creative packs
 
 - `python3 scripts/generate.py` reads every brief in `briefs/` (or the briefs you pass) and writes `output/<brief-name>/` with `hooks.md` (28 hooks, 4 per angle across 7 angles, with a compliance-review comment), `scripts.md` (5 timestamped 30s UGC scripts), and `shotlist.md` (shot-by-shot, with a Kling/Veo prompt per shot). It enforces the creative rules above and fails if a script breaks them.
