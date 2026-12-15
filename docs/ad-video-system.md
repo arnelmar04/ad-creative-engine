@@ -1,0 +1,111 @@
+# Ad video system
+
+How the AI ad portfolio video (v1 to v3-2, PRs #8 to #17) became one config-driven build. A new video is: write the brief and script, generate the clips yourself, drop everything in `inbox/<name>/`, run one command.
+
+```
+python3 scripts/build.py <name> new        # scaffold projects/<name>/, assets/<name>/, inbox/<name>/
+python3 scripts/build.py <name> inbox      # sort the uploads (stops and asks if anything is unclear)
+python3 scripts/build.py <name>            # check-clips, timing, graphics, audio, mux, report
+python3 scripts/build.py <name> mux --final /some/scratch.mp4   # build somewhere else (the proof run used this)
+```
+
+Rules that never change: no MCP calls, nothing generated (no AI image, video or audio), no key is read or printed (Groq is reached through the network proxy, no Authorization header), the approved script and clips are never edited, no b-roll unless the owner adds it, no baked music, logos used as supplied, no portfolio link on screen.
+
+## Where things live
+
+| Path | What |
+| --- | --- |
+| `briefs/<name>.md` | brief and the approved script (`## Script`, one line per spoken line, 16 to 20 words each) |
+| `projects/<name>/project.json` | everything the build needs (see Config) |
+| `projects/_template/` | blank config and folder skeleton copied by `build.py <name> new` |
+| `inbox/<name>/` | where the owner uploads every file, any names |
+| `assets/<name>/{clips,voiceover,brand,music,broll,images}/` | sorted files. `clips/line-<N>.mp4` after the inbox |
+| `output/<name>/timing/` | `groq/*.json` transcripts, `timing*.json`, `sfx.json`, `levels.json`, `safezone.json` |
+| `.build/<name>/` | scratch (gitignored): `base.mp4`, `voice.wav`, `graphics/` (HyperFrames project), `audio/mix-final.wav`, `silent.mp4` |
+| `output/<name>/final/` | finished mp4s |
+| `scripts/build.py`, `scripts/adv/*` | the system (`cfgmod`, `groq`, `clips`, `video`, `graphics`, `audio`, `mux`, `report`, `inbox`, `safezone.js`) |
+
+## Pipeline, in order, and why
+
+1. **inbox.** Everything the owner uploaded is classified: video by its Groq transcript against the script lines, images by name (logo or not), audio by extension. Confident means ratio 0.85 or better and 0.10 clear of the runner-up. Anything else stops the run and lists options. Files are copied, never moved, and the originals stay until `inbox --confirm`. Files over 100 MB are skipped and reported.
+2. **check-clips.** One clip per line, present, 9:16, with audio, and its transcript matches the line (ratio 0.85 or better). The Flow clips are 720x1280 and are scaled to 1080x1920 with lanczos.
+3. **timing.** Groq whisper-large-v3 word timestamps (multipart, `timestamp_granularities[]=word`). Whisper word starts are reliable, word ends overshoot, so the speech edges come from ffmpeg `silencedetect=noise=-42dB:d=0.12`. Keep 0.05 s before the first word and 0.10 s after the last, snapped to whole 30 fps frames so the cut never drifts. Approved words are aligned to whisper starts with difflib (a mis-heard word like "cloud" for "Claude" still gets a time). When `timing_lock` is set the fresh result goes to `timing-fresh.json` and the diff is printed; the rest of the build uses the lock, so a released video stays reproducible. Fresh vs lock for the portfolio: 0.6 ms at most, same 1583 frames.
+4. **graphics (base video, voice, HyperFrames project).**
+   - The base video joins the trimmed clips at exact frame counts (`tpad` before `trim=end_frame`), x264 `-crf 16 -preset medium -g 30`.
+   - Glide intro (optional): line 1 is filmed centered, lines 2 to 7 low. For 0.6 s (18 frames, ease-in-out cubic) the centered clip scales to 0.75 and slides until his head sits where it does in the low clips (scale 0.75, tx 105.19, ty 782.25 from hand-measured head positions at 720x1280), then crossfades into the first low frame. The wall is extended from the clip's top row with a 48 px feather. `intro: null` skips it.
+   - Voice: every clip two-pass `loudnorm` to -14 LUFS, silence over the glide, exact length of the video, 48 kHz stereo.
+   - Graphics: one HyperFrames composition per scene plus `cap.html`, built from `scenes` (see Scene types).
+5. **audio.** Synthesized sound effects only, mixed on the untouched voice. See Audio.
+6. **mux.** `hyperframes check --json`, `hyperframes render`, then `libx264 -preset slow -crf 17 -pix_fmt yuv420p -r 30`, AAC 192k 48 kHz, `+faststart`.
+7. **report.** Durations, loudness, SFX-to-voice table, numeric safe-zone check, per-scene stills. Exit code 1 if a hard check fails.
+
+## Look D: Dynamic Island capsules (final)
+
+- Capsules are solid `#05060A`, 1 px border `rgba(255,255,255,.09)`, shadow `0 28px 80px rgba(0,0,0,.55)`, white Inter text. No glass, no blur (the first look, glass, is retired: it needed a backdrop and read as busy).
+- Accent amber `#FFB84D`; caption highlight `#FFD27A`; caption pill `#101114`.
+- Radius `min(h/2, 84)`. Icon and logo chips are 104 px. Body text is 26 px or more.
+- Typical sizes: full-width capsules 824 wide (x 64 to 888), heights 84 to 278; half-width tiles 402 wide. Rows and headers per scene are in `scripts/adv/graphics.py`.
+- **Safe box x 64 to 888, y 300 to 960.** Nothing right of x 888. Every graphic, including float, entrances, exits, dragged chips and cursors, is measured every 40 ms by `safezone.js` and must stay inside, and children must stay inside their capsule.
+- **Captions:** fixed pill at y 1000 to 1060 (60 px tall), x 64 to 888, 42 px Inter weight 900, at most 3 words per group, current word in `#FFD27A`. They are on screen from frame 0. His head top is at y about 1146, so the pill never touches his face.
+- Logos: the supplied PNGs, byte for byte. Only the chip around a logo moves; the logo image is never animated, drawn or recoloured.
+
+### Motion rules ("alive")
+
+- A pill (132x46 at x 476, y 330) is the origin of every capsule: capsules `grow()` out of it and `shrink()` back in. Overshoot is vertical only (`back.out`); where the headroom to the safe-box edge is under 35 px there is no overshoot.
+- Content pops in with scale 0.96 to 1, `back.out(1.6)`. Exit all at D - 0.42 s, 0.36 s long (0.3 / 0.26 for the shortest scene).
+- A 3 px float, clamped inward at the box edges. An amber glow pulse on the active item.
+- One idea at a time, triggered on the spoken word, never longer than the line. Use x, y and scale transforms (never left/top). Initial hidden states in `gsap.set` outside the timeline; one paused timeline per scene at `window.__timelines[id]`.
+
+### Scene types and effect mapping
+
+Only these six exist. A new type needs new code in `graphics.py` (a `scene_<type>`, a `beats_<type>`, an entry in `TYPES`).
+
+| type | looks like | used for |
+| --- | --- | --- |
+| `drag-drop-file` | a file chip is dragged into a drop capsule, rows tick (Product, Website, Product image, Audience) | "you tell me about your product" (`drag-drop-file`, `todo`) |
+| `command-stats` | status header, typed command, `/` menu, three stats (word flip, tick count, number count-up) | "multiple hooks, scripts and a prompt for every shot" (`typewriter`, `slash-menu`) |
+| `toggles` | five switches turn on one by one on their spoken words | "pick the strongest ... then generate" (`apple-toggles`) |
+| `command-timeline` | typed command, timeline with moving playhead, finished banner, four chips | "paste everything into one folder and type one command" (`typed-command`, `timeline`) |
+| `toolkit` | title, MCP pill, four logo tiles on their spoken names | "built on Claude Code, MCP ..." (`glass-widgets`) |
+| `end-card` | headline, three tap rows (no URL on screen), cursor tap, closing line | CTA (`tap-cta`) |
+
+A trigger is `{line, word (null = first word), nth, offset}`: the start time of that spoken word plus an offset in seconds. A scene starts at its trigger and ends where the next one starts.
+
+## Audio (final numbers)
+
+- **No music is baked in.** `audio.music` must be `"none"`. If the owner supplies a track, it stays in `assets/<name>/music/` for their editor.
+- Effects are numpy-only (nothing downloaded or generated by a model), band-passed to 1 to 4 kHz (99.5% of the energy), because phone speakers drop everything below that. Pitches are A major pentatonic (E6, F#6, A6, B6, C#7); kinds: pop (capsule opens), tick (row, chip), click (typed command), ding (check), chime (big moments). 67 events in the portfolio video, none during the glide.
+- **Each effect peaks 21 dB under the voice peak** around it (window -0.35 s to +0.45 s). Voice gain is exactly 0 dB, no limiter, no ducking. Where voice plus effect would pass the 0.86 sample cap (-1.3 dBFS), only the effect dips for a few ms. How it got here: v3 first, then 16 dB (v3-1), then 21 dB (v3-2), each time the video stream copied untouched.
+- Mix is dual-mono 16-bit WAV at 48 kHz (a mono file reads 3 LU lower in LUFS meters).
+- **Loudness: -14 LUFS integrated (measured -14.2), true peak under -1 dBTP (measured -1.3).**
+
+## Config (`projects/<name>/project.json`)
+
+`name`, `brief`, `format {width, height, fps}`, `lines [{id, text, clip}]`, `trim {lead_keep, tail_keep}`, `intro {type: glide, line, seconds, frames, scale_end, head{...}}` or `null`, `end_hold_seconds`, `look: "D"`, `colors`, `caption {y, height, size, max_words, font_weight}`, `safe_zone`, `audio {music: "none", sfx_under_voice_db: 21, sfx_band_hz, peak_cap, target_lufs, max_true_peak_db}`, `logos {dir, names}`, `scenes [...]`, optional `timing_lock`, `final`, `duration_range`. Keys starting with `_` are notes.
+
+## Length
+
+Meta ads run 15 to 30 s (CLAUDE.md). The portfolio video is about 52.8 s on purpose and sets `duration_range` to 45 to 60; the report enforces whichever range the project declares.
+
+## Proof run: rebuilding ai-ad-portfolio vs v3-2
+
+`build.py ai-ad-portfolio` (written to a scratch path, v3-2 untouched):
+
+| check | v3-2 | rebuild |
+| --- | --- | --- |
+| base video stream md5 | `b4c8f937...` | identical |
+| voice track md5 | `01c816ac...` | identical |
+| audio: LUFS / true peak | -14.2 / -1.3 | -14.2 / -1.3 |
+| 67 SFX deltas, dips | -21.0 dB | identical |
+| frames / size / fps | 1583, 1080x1920, 30 | identical |
+| **final video stream md5** | `42b7b6e8...` | **`85764d8d...` (different)** |
+
+The final video is not bit-identical. Frame by frame it is the same picture: PSNR 53.7 dB average, minimum 47.1 dB, 634 of 1583 frames bit-identical, nothing below 45 dB. Likely causes (not isolated): the s3 and s5 composition scripts read their beats in a generalized shape, and Chromium rendering plus x264 are not guaranteed bit-exact between runs. Treat the system as reproducing v3-2 visually and in audio, not byte for byte.
+
+## What is not verified
+
+- Bit-identical final video (see above).
+- The inbox was tested on simulated files made from the portfolio clips (matching, duplicate, missing line, unmatched, unknown type, over 100 MB, confirm), not on a real Flow upload.
+- Only the six scene types exist; a new one needs code. Glide head positions are measured by hand. Only look D exists.
+- `style/avatar-locks.md` is starter wording (the original was not in the repo), and "ends with the exact line" is implemented as: each Flow prompt ends with the verbatim approved spoken line.
+- Groq availability depends on the network proxy; the fresh timing was checked against the lock (0.6 ms).

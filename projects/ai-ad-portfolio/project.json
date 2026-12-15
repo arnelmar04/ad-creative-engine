@@ -1,0 +1,437 @@
+{
+  "name": "ai-ad-portfolio",
+  "brief": "briefs/ai-ad-portfolio.md",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "lines": [
+    {
+      "id": 1,
+      "text": "Want AI video ads that actually look premium, without a huge production team? Here's exactly how I make them.",
+      "clip": "line-1-centered.mp4"
+    },
+    {
+      "id": 2,
+      "text": "First, you tell me about your product. A website, a product photo, who it's for. Whatever you have.",
+      "clip": "258546939_1797332624035315.mp4"
+    },
+    {
+      "id": 3,
+      "text": "Then I take that to Claude Code. In minutes, I get multiple hooks, scripts, and a prompt for every shot.",
+      "clip": "811141937_1797332726908529.mp4"
+    },
+    {
+      "id": 4,
+      "text": "I review every option and pick the strongest hook and script, then generate the clips, voiceover, and visuals.",
+      "clip": "578844719_1797332860468921.mp4"
+    },
+    {
+      "id": 5,
+      "text": "Then I paste every asset into one folder and type one simple command. Claude Code does the rest.",
+      "clip": "985634962_1797332954787745.mp4"
+    },
+    {
+      "id": 6,
+      "text": "I build all of this on Claude Code, MCP, and AI automation. FFmpeg, HyperFrames, and Groq do the heavy lifting.",
+      "clip": "571262892_1797333074284203.mp4"
+    },
+    {
+      "id": 7,
+      "text": "Product in, finished ad out. Got a product, a website, or an idea? Send it over, and I'll show you.",
+      "clip": "181396665_1797333167433793.mp4"
+    }
+  ],
+  "trim": {
+    "lead_keep": 0.05,
+    "tail_keep": 0.1
+  },
+  "intro": {
+    "type": "glide",
+    "line": 1,
+    "seconds": 0.6,
+    "frames": 18,
+    "scale_end": 0.75,
+    "head": {
+      "source_height": 1280,
+      "centered_top": 326,
+      "centered_xc": 314.5,
+      "low_top": 766,
+      "low_xc": 306.0
+    }
+  },
+  "end_hold_seconds": 2.0,
+  "look": "D",
+  "colors": {
+    "capsule": "#05060A",
+    "border": "rgba(255,255,255,.09)",
+    "accent": "#FFB84D",
+    "caption_bg": "#101114",
+    "caption_highlight": "#FFD27A",
+    "text": "#FFFFFF"
+  },
+  "caption": {
+    "y": 1000,
+    "height": 60,
+    "size": 42,
+    "max_words": 3,
+    "font_weight": 900
+  },
+  "safe_zone": {
+    "x0": 64,
+    "x1": 888,
+    "y0": 300,
+    "y1": 960
+  },
+  "audio": {
+    "music": "none",
+    "sfx_under_voice_db": 21,
+    "sfx_band_hz": [
+      1000,
+      4000
+    ],
+    "peak_cap": 0.86,
+    "target_lufs": -14,
+    "max_true_peak_db": -1
+  },
+  "logos": {
+    "dir": "assets/portfolio/logos",
+    "names": [
+      "claude",
+      "ffmpeg",
+      "hyperframes",
+      "groq"
+    ]
+  },
+  "timing_lock": "output/ai-ad-portfolio/timing/timing-v2.json",
+  "final": "output/ai-ad-portfolio/final/ai-ad-portfolio.mp4",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "drag-drop-file",
+      "start": {
+        "line": 2,
+        "word": null,
+        "nth": 0,
+        "offset": 0.0
+      },
+      "step": 1,
+      "title": "Tell me about your product",
+      "file_name": "brief.pdf",
+      "drop_hint": "Drop here",
+      "rows": [
+        "Product",
+        "Website",
+        "Product image",
+        "Audience"
+      ],
+      "triggers": {
+        "file": {
+          "line": 2,
+          "word": "product",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "website": {
+          "line": 2,
+          "word": "website",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "photo_start": {
+          "line": 2,
+          "word": "product",
+          "nth": 1,
+          "offset": 0.0
+        },
+        "photo": {
+          "line": 2,
+          "word": "photo",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "audience": {
+          "line": 2,
+          "word": "who",
+          "nth": 0,
+          "offset": 0.0
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "type": "command-stats",
+      "start": {
+        "line": 3,
+        "word": null,
+        "nth": 0,
+        "offset": 0.0
+      },
+      "step": 2,
+      "title": "Claude Code",
+      "status": [
+        "Reading brief",
+        "Writing hooks",
+        "Writing scripts"
+      ],
+      "command": "Turn this into hooks, scripts and shot prompts.",
+      "menu": [
+        "/brief",
+        "/hooks",
+        "/shots"
+      ],
+      "stats": [
+        {
+          "label": "hooks",
+          "mode": "flip-word",
+          "final": "Many",
+          "trigger": {
+            "line": 3,
+            "word": "hooks",
+            "nth": 0,
+            "offset": 0.0
+          }
+        },
+        {
+          "label": "scripts",
+          "mode": "tick",
+          "final": 5,
+          "trigger": {
+            "line": 3,
+            "word": "scripts",
+            "nth": 0,
+            "offset": 0.0
+          }
+        },
+        {
+          "label": "shot prompts",
+          "mode": "count",
+          "final": 35,
+          "trigger": {
+            "line": 3,
+            "word": "every",
+            "nth": 0,
+            "offset": 0.0
+          }
+        }
+      ],
+      "triggers": {
+        "code": {
+          "line": 3,
+          "word": "code",
+          "nth": 0,
+          "offset": 0.0
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "type": "toggles",
+      "start": {
+        "line": 4,
+        "word": null,
+        "nth": 0,
+        "offset": 0.0
+      },
+      "step": 3,
+      "title": "Generate your assets",
+      "toggles": [
+        {
+          "label": "Strongest hook",
+          "trigger": {
+            "line": 4,
+            "word": "hook",
+            "nth": 0,
+            "offset": 0.0
+          }
+        },
+        {
+          "label": "Strongest script",
+          "trigger": {
+            "line": 4,
+            "word": "script",
+            "nth": 0,
+            "offset": 0.0
+          }
+        },
+        {
+          "label": "Video clips",
+          "trigger": {
+            "line": 4,
+            "word": "clips",
+            "nth": 0,
+            "offset": 0.0
+          }
+        },
+        {
+          "label": "Voiceover",
+          "trigger": {
+            "line": 4,
+            "word": "voiceover",
+            "nth": 0,
+            "offset": 0.0
+          }
+        },
+        {
+          "label": "Images",
+          "trigger": {
+            "line": 4,
+            "word": "visuals",
+            "nth": 0,
+            "offset": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "command-timeline",
+      "start": {
+        "line": 5,
+        "word": null,
+        "nth": 0,
+        "offset": 0.0
+      },
+      "step": 4,
+      "title": "Paste and type one command",
+      "command": "assemble",
+      "finished": "Finished ad",
+      "chips": [
+        "Captions",
+        "Cuts",
+        "Sound",
+        "Real product"
+      ],
+      "triggers": {
+        "type": {
+          "line": 5,
+          "word": "type",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "command": {
+          "line": 5,
+          "word": "command",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "claude": {
+          "line": 5,
+          "word": "claude",
+          "nth": 0,
+          "offset": 0.0
+        }
+      }
+    },
+    {
+      "id": "s5",
+      "type": "toolkit",
+      "start": {
+        "line": 6,
+        "word": "claude",
+        "nth": 0,
+        "offset": -0.3
+      },
+      "title": [
+        "Claude Code + MCP",
+        "+ AI automation"
+      ],
+      "pill": "MCP",
+      "tools": [
+        {
+          "name": "Claude Code",
+          "job": "writes the scripts",
+          "logo": "claude",
+          "trigger": {
+            "line": 6,
+            "word": "claude",
+            "nth": 0,
+            "offset": 0.0
+          }
+        },
+        {
+          "name": "FFmpeg",
+          "job": "cuts and joins clips",
+          "logo": "ffmpeg",
+          "trigger": {
+            "line": 6,
+            "word": "ffmpeg",
+            "nth": 0,
+            "offset": 0.0
+          }
+        },
+        {
+          "name": "HyperFrames",
+          "job": "captions and motion graphics",
+          "logo": "hyperframes",
+          "trigger": {
+            "line": 6,
+            "word": "hyperframes",
+            "nth": 0,
+            "offset": -0.1
+          }
+        },
+        {
+          "name": "Groq",
+          "job": "times captions to the voice",
+          "logo": "groq",
+          "trigger": {
+            "line": 6,
+            "word": "groq",
+            "nth": 0,
+            "offset": -0.2
+          }
+        }
+      ],
+      "triggers": {
+        "mcp": {
+          "line": 6,
+          "word": "mcp",
+          "nth": 0,
+          "offset": 0.0
+        }
+      }
+    },
+    {
+      "id": "s6",
+      "type": "end-card",
+      "start": {
+        "line": 7,
+        "word": "got",
+        "nth": 0,
+        "offset": 0.0
+      },
+      "headline": "Want ads like this?",
+      "highlight": "this",
+      "rows": [
+        {
+          "label": "Check my portfolio",
+          "icon": "grid"
+        },
+        {
+          "label": "Email",
+          "icon": "mail"
+        },
+        {
+          "label": "WhatsApp",
+          "icon": "chat"
+        }
+      ],
+      "closing": "No brief yet? Tell me what you sell, I'll bring the ideas.",
+      "beats": {
+        "row1": 0.55,
+        "row2": 0.8,
+        "row3": 1.05,
+        "cursor": 1.6,
+        "tap": 2.2,
+        "brief": 3.2
+      }
+    }
+  ],
+  "duration_range": [
+    45,
+    60
+  ],
+  "duration_note": "Portfolio walkthrough, about 52 s on purpose; not a Meta ad, so the 15-30 s ad rule does not apply (CLAUDE.md)."
+}
