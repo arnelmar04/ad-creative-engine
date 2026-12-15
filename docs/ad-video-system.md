@@ -133,6 +133,8 @@ The final video is not bit-identical. Frame by frame it is the same picture: PSN
 
 ## What is not verified
 
+- Render determinism depends on machine load. On an idle machine the portfolio rebuild matched v3-2 byte for byte (video md5 `42b7b6e8...`, audio md5 `dc07e15f...`, checked again after the inserts and looks A, B, C were added). Two renders of the same unchanged graphics project made while other work was running gave different video md5s (frame PSNR about 56.8 dB average, 49 dB minimum), so run the proof with nothing else active.
+
 - Bit-identical final video (see above).
 - The inbox was tested on simulated files made from the portfolio clips (matching, duplicate, missing line, unmatched, unknown type, over 100 MB, confirm), not on a real Flow upload.
 - Studio workflow: the skill rules (modes, gates, truth, reference reading) are instructions followed by Claude, not enforced by code. Reference reading was not run on a real upload, and `check-clips` pace logic was run only on the portfolio clips.
