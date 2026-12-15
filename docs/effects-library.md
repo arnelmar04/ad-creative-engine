@@ -10,21 +10,22 @@ Arsenal, not a checklist: all effects stay in the library, but a video uses only
 - Never cover the speaker's face or the captions.
 - Every effect needs a reason in the script. If no spoken moment calls for it, leave it out.
 
-## Look: iPhone app-screen glass
+## Look D: Dynamic Island capsules (current)
 
-- Frosted translucent panels: white fill about 14 to 18%, backdrop blur about 24 px, 1 px light border, radius about 44, soft shadow.
-- White text, Inter Display, one accent (yellow `#FFD27A`). Check boxes and toggles may use iOS green.
-- No phone frame, no status bar, no solid cards, no chroma key. Build panels in the same composition as the video (or with real alpha) so the blur sees the real background.
-- Keep graphics inside the safe box: x 65 to 888, y 300 to 995. Nothing right of x 888 below y 840.
-- Text on glass must keep at least 4.5:1 contrast. Sample the rendered pixels to prove it.
-- Logos: supplied files only, unmodified, shown as rounded app icons. Never draw or recolour one.
+Full spec and numbers: `docs/ad-video-system.md`. The earlier "iPhone app-screen glass" look is retired.
+
+- Solid capsules `#05060A`, 1 px border `rgba(255,255,255,.09)`, shadow `0 28px 80px rgba(0,0,0,.55)`, white Inter text, radius `min(h/2, 84)`. No blur, no translucency, no phone frame.
+- Accent amber `#FFB84D`; caption highlight `#FFD27A`; caption pill `#101114`. Icon and logo chips 104 px. Body text 26 px or more. Check boxes and toggles may use iOS green.
+- Safe box x 64 to 888, y 300 to 960. Captions are a fixed pill at y 1000 to 1060 (42 px, weight 900, 3 words max), on from frame 0.
+- Capsules grow out of a small pill (132x46 at x 476, y 330) and shrink back into it; vertical-only overshoot; content pops 0.96 to 1; a 3 px float clamped inside the box.
+- Logos: supplied files only, unmodified; only the chip around a logo moves.
 
 ## Effects
 
 | Name | What it is | Use it when he says |
 | --- | --- | --- |
-| `glass-widgets` | Rounded glass tiles that pop in one by one, each with an app icon and a one-line job | a set of tools |
-| `spotlight` | Everything dims except one glass element that lifts and glows softly | the one thing that matters |
+| `glass-widgets` | Rounded capsule tiles that pop in one by one, each with an app icon and a one-line job | a set of tools |
+| `spotlight` | Everything dims except one capsule that lifts and glows softly | the one thing that matters |
 | `todo` | Checklist whose boxes tick as each item is spoken, with a ding per check | a list of results |
 | `apple-toggles` | iPhone-style switches that turn green one by one | options being chosen or enabled |
 | `match-cut` | A shape or position carries across a cut so two scenes read as one move | a change of place or step |
@@ -38,23 +39,18 @@ Arsenal, not a checklist: all effects stay in the library, but a video uses only
 
 | Name | What it is |
 | --- | --- |
-| `drag-drop-file` | A cursor drags a file chip or photo into a glass box; rows tick in |
+| `drag-drop-file` | A cursor drags a file chip or photo into a drop capsule; rows tick in |
 | `slash-menu` | Typing `/` opens a command list |
 | `typed-command` | A command is typed, then sent with a press on the send button |
 | `tap-cta` | A cursor taps each call-to-action row in turn (no URL on screen) |
-| `edited-by-pill` | A small glass pill credits the maker at the edge of the frame |
+| `edited-by-pill` | A small capsule pill credits the maker at the edge of the frame |
 
 ## Sound design
 
-- Synthesize in code or FFmpeg only. Pitch to A major pentatonic: A, B, C#, E, F#.
-- Minimal: about 12 to 16 sounds in a whole video. Tick for a row or chip, pop for a panel entering, small ding for a check, click for a typed command, soft chime for the big moments.
-- Mix about 24 dB under the voice, high-passed at 200 Hz. Nothing during an avatar move or glide.
+- Synthesized in numpy only (nothing downloaded or generated). Band-passed to 1 to 4 kHz so phone speakers play it. Pitched to A major pentatonic: E6, F#6, A6, B6, C#7.
+- Pop for a capsule opening, tick for a row or chip, click for a typed command, ding for a check, chime for the big moments. About 67 events in the 52 s portfolio video; nothing during the glide.
+- **Each effect peaks 21 dB under the voice peak around it.** Voice gain 0 dB, no limiter. Final loudness -14 LUFS, true peak under -1 dBTP.
 
-## Music direction
+## Music
 
-- Uplifting, joyful and encouraging. Never sleepy or lonely. A major only, no minor chords, no dissonance.
-- Progression A, D, E, D, repeating, two bars per chord at about 96 BPM. A final A (add9) rings out on the end card.
-- Voices: warm pad (soft saw and sine, low-passed near 3 kHz), bright soft plucks in a gentle major arpeggio in eighth notes, soft bass on the chord roots, very quiet shaker on the off-beats.
-- Stages: first seconds pad and sparse plucks only; then the full arrangement; the end card gets the final chord with a slight lift and a 2 s fade out. Fade in over 1.5 s.
-- No vocals, nothing that thumps, keep 1 to 4 kHz light so the voice stays clear.
-- Mix about 22 to 24 dB under the voice, ducked about 6 dB more while he speaks. If a track exists in `assets/<project>/music/`, use that instead at the same level and ducking.
+**No music is baked into the video.** The owner adds music in their own editor. If a track is uploaded it is stored in `assets/<project>/music/` and left alone. (The old music direction, an A-D-E-D progression at 96 BPM, was dropped in v3.)

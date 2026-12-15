@@ -113,6 +113,10 @@ When the user says **"assemble script N for <project>"**:
 
 For motion graphics and cards, follow docs/effects-library.md
 
+## Making a video ad (reusable system)
+
+Use the `/make-ad-video` skill (`.claude/skills/make-ad-video/SKILL.md`). It runs intake, hooks and scripts, Flow clip prompts, then the one-command build `python3 scripts/build.py <project> [new|inbox|check-clips|timing|graphics|audio|mux|report]`. Upload clips, images, logos and music to `inbox/<project>/` and say "inbox done". Config lives in `projects/<project>/project.json`. Full spec, decisions and final numbers: `docs/ad-video-system.md`. Avatar prompt wording: `style/avatar-locks.md`.
+
 ## Portfolio video length
 
 The AI ad portfolio video (`output/ai-ad-portfolio/`) runs about 52 seconds. That is longer than the 15 to 30 second ad window above, on purpose: it is a portfolio walkthrough, not a Meta ad, so the 15-30 s rule does not apply to it.
