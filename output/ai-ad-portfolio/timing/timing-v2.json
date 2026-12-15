@@ -1,0 +1,675 @@
+{
+ "glide": {
+  "start": 6.5333,
+  "end": 7.1333,
+  "frames": 18,
+  "scale_end": 0.75,
+  "tx": 105.19,
+  "ty": 782.25
+ },
+ "end_hold": 2.0,
+ "speech_end": 50.7663,
+ "total": 52.7663,
+ "lines": [
+  {
+   "line": 1,
+   "file": "108286137_1797338483551231.mp4",
+   "approved": "Want AI video ads that actually look premium, without a huge production team? Here's exactly how I make them.",
+   "whisper": "Want AI video ads that actually look premium without a huge production team? Here's exactly how I make them.",
+   "clip_duration": 8.043,
+   "speech_start": 1.245,
+   "speech_end": 7.628,
+   "trim_in": 1.195,
+   "trim_out": 7.728,
+   "offset": 0.0,
+   "length": 6.5333,
+   "words": [
+    {
+     "w": "Want",
+     "t": 0.065
+    },
+    {
+     "w": "AI",
+     "t": 0.245
+    },
+    {
+     "w": "video",
+     "t": 0.605
+    },
+    {
+     "w": "ads",
+     "t": 0.985
+    },
+    {
+     "w": "that",
+     "t": 1.165
+    },
+    {
+     "w": "actually",
+     "t": 1.325
+    },
+    {
+     "w": "look",
+     "t": 1.725
+    },
+    {
+     "w": "premium,",
+     "t": 1.965
+    },
+    {
+     "w": "without",
+     "t": 2.445
+    },
+    {
+     "w": "a",
+     "t": 3.085
+    },
+    {
+     "w": "huge",
+     "t": 3.305
+    },
+    {
+     "w": "production",
+     "t": 3.545
+    },
+    {
+     "w": "team?",
+     "t": 3.925
+    },
+    {
+     "w": "Here's",
+     "t": 4.305
+    },
+    {
+     "w": "exactly",
+     "t": 5.345
+    },
+    {
+     "w": "how",
+     "t": 5.725
+    },
+    {
+     "w": "I",
+     "t": 5.945
+    },
+    {
+     "w": "make",
+     "t": 6.085
+    },
+    {
+     "w": "them.",
+     "t": 6.245
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "file": "258546939_1797332624035315.mp4",
+   "approved": "First, you tell me about your product. A website, a product photo, who it's for. Whatever you have.",
+   "whisper": "First, you tell me about your product. A website, a product photo, who it's for, whatever you have.",
+   "clip_duration": 8.043,
+   "speech_start": 0.471,
+   "speech_end": 7.369,
+   "trim_in": 0.421,
+   "trim_out": 7.454,
+   "offset": 7.1333,
+   "length": 7.033,
+   "diffs": [],
+   "words": [
+    {
+     "w": "First,",
+     "t": 7.192
+    },
+    {
+     "w": "you",
+     "t": 7.672
+    },
+    {
+     "w": "tell",
+     "t": 7.792
+    },
+    {
+     "w": "me",
+     "t": 7.932
+    },
+    {
+     "w": "about",
+     "t": 8.072
+    },
+    {
+     "w": "your",
+     "t": 8.272
+    },
+    {
+     "w": "product.",
+     "t": 8.412
+    },
+    {
+     "w": "A",
+     "t": 8.972
+    },
+    {
+     "w": "website,",
+     "t": 9.612
+    },
+    {
+     "w": "a",
+     "t": 10.472
+    },
+    {
+     "w": "product",
+     "t": 10.612
+    },
+    {
+     "w": "photo,",
+     "t": 10.972
+    },
+    {
+     "w": "who",
+     "t": 11.812
+    },
+    {
+     "w": "it's",
+     "t": 12.152
+    },
+    {
+     "w": "for.",
+     "t": 12.372
+    },
+    {
+     "w": "Whatever",
+     "t": 12.712
+    },
+    {
+     "w": "you",
+     "t": 13.492
+    },
+    {
+     "w": "have.",
+     "t": 13.692
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "file": "811141937_1797332726908529.mp4",
+   "approved": "Then I take that to Claude Code. In minutes, I get multiple hooks, scripts, and a prompt for every shot.",
+   "whisper": "Then I take that to Claude Code. In minutes, I get multiple hooks, scripts, and a prompt for every shot.",
+   "clip_duration": 8.043,
+   "speech_start": 0.517,
+   "speech_end": 7.481,
+   "trim_in": 0.467,
+   "trim_out": 7.567,
+   "offset": 14.1673,
+   "length": 7.1,
+   "diffs": [],
+   "words": [
+    {
+     "w": "Then",
+     "t": 14.22
+    },
+    {
+     "w": "I",
+     "t": 14.32
+    },
+    {
+     "w": "take",
+     "t": 14.42
+    },
+    {
+     "w": "that",
+     "t": 14.64
+    },
+    {
+     "w": "to",
+     "t": 14.82
+    },
+    {
+     "w": "Claude",
+     "t": 15.06
+    },
+    {
+     "w": "Code.",
+     "t": 15.32
+    },
+    {
+     "w": "In",
+     "t": 16.06
+    },
+    {
+     "w": "minutes,",
+     "t": 16.2
+    },
+    {
+     "w": "I",
+     "t": 16.96
+    },
+    {
+     "w": "get",
+     "t": 17.04
+    },
+    {
+     "w": "multiple",
+     "t": 17.24
+    },
+    {
+     "w": "hooks,",
+     "t": 17.72
+    },
+    {
+     "w": "scripts,",
+     "t": 18.78
+    },
+    {
+     "w": "and",
+     "t": 19.52
+    },
+    {
+     "w": "a",
+     "t": 19.54
+    },
+    {
+     "w": "prompt",
+     "t": 19.66
+    },
+    {
+     "w": "for",
+     "t": 20.02
+    },
+    {
+     "w": "every",
+     "t": 20.48
+    },
+    {
+     "w": "shot.",
+     "t": 20.84
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "file": "578844719_1797332860468921.mp4",
+   "approved": "I review every option and pick the strongest hook and script, then generate the clips, voiceover, and visuals.",
+   "whisper": "I review every option and pick the strongest hook and script, then generate the clips, voiceover, and visuals.",
+   "clip_duration": 8.043,
+   "speech_start": 0.503,
+   "speech_end": 7.773,
+   "trim_in": 0.453,
+   "trim_out": 7.886,
+   "offset": 21.2673,
+   "length": 7.433,
+   "diffs": [],
+   "words": [
+    {
+     "w": "I",
+     "t": 21.274
+    },
+    {
+     "w": "review",
+     "t": 21.414
+    },
+    {
+     "w": "every",
+     "t": 21.734
+    },
+    {
+     "w": "option",
+     "t": 22.114
+    },
+    {
+     "w": "and",
+     "t": 22.514
+    },
+    {
+     "w": "pick",
+     "t": 23.074
+    },
+    {
+     "w": "the",
+     "t": 23.294
+    },
+    {
+     "w": "strongest",
+     "t": 23.454
+    },
+    {
+     "w": "hook",
+     "t": 23.994
+    },
+    {
+     "w": "and",
+     "t": 24.294
+    },
+    {
+     "w": "script,",
+     "t": 24.454
+    },
+    {
+     "w": "then",
+     "t": 25.654
+    },
+    {
+     "w": "generate",
+     "t": 25.714
+    },
+    {
+     "w": "the",
+     "t": 26.174
+    },
+    {
+     "w": "clips,",
+     "t": 26.334
+    },
+    {
+     "w": "voiceover,",
+     "t": 27.034
+    },
+    {
+     "w": "and",
+     "t": 27.854
+    },
+    {
+     "w": "visuals.",
+     "t": 28.014
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "file": "985634962_1797332954787745.mp4",
+   "approved": "Then I paste every asset into one folder and type one simple command. Claude Code does the rest.",
+   "whisper": "Then I paste every asset into one folder and type one simple command. Cloud Code does the rest.",
+   "clip_duration": 8.043,
+   "speech_start": 0.409,
+   "speech_end": 7.279,
+   "trim_in": 0.359,
+   "trim_out": 7.392,
+   "offset": 28.7003,
+   "length": 7.033,
+   "diffs": [
+    [
+     "replace",
+     "claude",
+     "cloud"
+    ]
+   ],
+   "words": [
+    {
+     "w": "Then",
+     "t": 28.741
+    },
+    {
+     "w": "I",
+     "t": 28.921
+    },
+    {
+     "w": "paste",
+     "t": 29.061
+    },
+    {
+     "w": "every",
+     "t": 29.421
+    },
+    {
+     "w": "asset",
+     "t": 29.821
+    },
+    {
+     "w": "into",
+     "t": 30.221
+    },
+    {
+     "w": "one",
+     "t": 30.581
+    },
+    {
+     "w": "folder",
+     "t": 30.861
+    },
+    {
+     "w": "and",
+     "t": 31.261
+    },
+    {
+     "w": "type",
+     "t": 31.921
+    },
+    {
+     "w": "one",
+     "t": 32.241
+    },
+    {
+     "w": "simple",
+     "t": 32.661
+    },
+    {
+     "w": "command.",
+     "t": 33.221
+    },
+    {
+     "w": "Claude",
+     "t": 34.401
+    },
+    {
+     "w": "Code",
+     "t": 34.641
+    },
+    {
+     "w": "does",
+     "t": 34.841
+    },
+    {
+     "w": "the",
+     "t": 35.081
+    },
+    {
+     "w": "rest.",
+     "t": 35.281
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "file": "571262892_1797333074284203.mp4",
+   "approved": "I build all of this on Claude Code, MCP, and AI automation. FFmpeg, HyperFrames, and Groq do the heavy lifting.",
+   "whisper": "I build all of this on Claude Code, MCP, and AI automation. FFPEG, Hyperframes, and Grok do the heavy lifting.",
+   "clip_duration": 8.043,
+   "speech_start": 0.353,
+   "speech_end": 7.892,
+   "trim_in": 0.303,
+   "trim_out": 8.003,
+   "offset": 35.7333,
+   "length": 7.7,
+   "diffs": [
+    [
+     "replace",
+     "ffmpeg",
+     "ffpeg"
+    ],
+    [
+     "replace",
+     "groq",
+     "grok"
+    ]
+   ],
+   "words": [
+    {
+     "w": "I",
+     "t": 35.75
+    },
+    {
+     "w": "build",
+     "t": 35.85
+    },
+    {
+     "w": "all",
+     "t": 36.09
+    },
+    {
+     "w": "of",
+     "t": 36.33
+    },
+    {
+     "w": "this",
+     "t": 36.45
+    },
+    {
+     "w": "on",
+     "t": 36.59
+    },
+    {
+     "w": "Claude",
+     "t": 36.77
+    },
+    {
+     "w": "Code,",
+     "t": 37.11
+    },
+    {
+     "w": "MCP,",
+     "t": 37.73
+    },
+    {
+     "w": "and",
+     "t": 38.49
+    },
+    {
+     "w": "AI",
+     "t": 38.61
+    },
+    {
+     "w": "automation.",
+     "t": 38.93
+    },
+    {
+     "w": "FFmpeg,",
+     "t": 40.25
+    },
+    {
+     "w": "HyperFrames,",
+     "t": 40.97
+    },
+    {
+     "w": "and",
+     "t": 41.61
+    },
+    {
+     "w": "Groq",
+     "t": 41.75
+    },
+    {
+     "w": "do",
+     "t": 42.03
+    },
+    {
+     "w": "the",
+     "t": 42.49
+    },
+    {
+     "w": "heavy",
+     "t": 42.65
+    },
+    {
+     "w": "lifting.",
+     "t": 42.91
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "file": "181396665_1797333167433793.mp4",
+   "approved": "Product in, finished ad out. Got a product, a website, or an idea? Send it over, and I'll show you.",
+   "whisper": "Product in, finished ad out. Got a product, a website, or an idea? Send it over and I'll show you.",
+   "clip_duration": 8.043,
+   "speech_start": 0.354,
+   "speech_end": 7.54,
+   "trim_in": 0.304,
+   "trim_out": 7.637,
+   "offset": 43.4333,
+   "length": 7.333,
+   "diffs": [],
+   "words": [
+    {
+     "w": "Product",
+     "t": 43.47
+    },
+    {
+     "w": "in,",
+     "t": 43.79
+    },
+    {
+     "w": "finished",
+     "t": 44.45
+    },
+    {
+     "w": "ad",
+     "t": 44.67
+    },
+    {
+     "w": "out.",
+     "t": 44.89
+    },
+    {
+     "w": "Got",
+     "t": 46.13
+    },
+    {
+     "w": "a",
+     "t": 46.23
+    },
+    {
+     "w": "product,",
+     "t": 46.35
+    },
+    {
+     "w": "a",
+     "t": 47.21
+    },
+    {
+     "w": "website,",
+     "t": 47.27
+    },
+    {
+     "w": "or",
+     "t": 47.91
+    },
+    {
+     "w": "an",
+     "t": 48.01
+    },
+    {
+     "w": "idea?",
+     "t": 48.15
+    },
+    {
+     "w": "Send",
+     "t": 49.23
+    },
+    {
+     "w": "it",
+     "t": 49.29
+    },
+    {
+     "w": "over,",
+     "t": 49.45
+    },
+    {
+     "w": "and",
+     "t": 49.71
+    },
+    {
+     "w": "I'll",
+     "t": 50.15
+    },
+    {
+     "w": "show",
+     "t": 50.25
+    },
+    {
+     "w": "you.",
+     "t": 50.45
+    }
+   ]
+  }
+ ]
+}

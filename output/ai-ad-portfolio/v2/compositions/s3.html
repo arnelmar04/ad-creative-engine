@@ -1,0 +1,73 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #FFFFFF; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+.glass { position: absolute; left: 65px; top: 300px; width: 823px; border-radius: 44px; padding: 34px 36px;
+  background: rgba(255,255,255,0.16); backdrop-filter: blur(24px) saturate(130%); -webkit-backdrop-filter: blur(24px) saturate(130%);
+  border: 1px solid rgba(255,255,255,0.40); box-shadow: 0 18px 50px rgba(0,0,0,0.30); }
+.inner { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.34); border-radius: 28px; }
+.hd { font-weight: 900; font-size: 52px; line-height: 1.15; letter-spacing: -0.02em; }
+.pill { display: inline-block; background: #FFD27A; color: #14161B; font-weight: 900; font-size: 36px; line-height: 1;
+  padding: 7px 20px 9px; border-radius: 999px; letter-spacing: 0.01em; vertical-align: 5px; }
+.row { display: flex; align-items: center; gap: 16px; height: 66px; padding: 0 18px; font-weight: 700; font-size: 46px; line-height: 1; }
+.dot { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 3px solid rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; }
+.dot svg { opacity: 0; }
+.chip { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.20); border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 999px; padding: 8px 26px 10px; font-weight: 800; font-size: 44px; line-height: 1; white-space: nowrap; }
+.tile { --ts: 92px; width: var(--ts); height: var(--ts); flex: none; border-radius: 22%; background: #FFFFFF; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.6); }
+.tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.tile.pad img { width: 80%; height: 80%; }
+.caret { display: inline-block; width: 5px; height: 44px; background: #FFD27A; vertical-align: -7px; margin-left: 3px; }
+.send { width: 58px; height: 58px; flex: none; border-radius: 50%; background: #FFD27A; display: flex; align-items: center; justify-content: center; }
+
+
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div class="glass" id="s3-p" style="height:640px">
+      <h2 class="hd"><span class="pill">STEP 3</span> Generate your assets</h2>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px">
+        <div class="row" id="s3-r1" style="height:72px;justify-content:space-between"><span>Strongest hook</span><div id="s3-tr1" style="width:124px;height:72px;border-radius:36px;background:rgba(255,255,255,0.30);position:relative;flex:none"><div id="s3-kn1" style="position:absolute;left:4px;top:4px;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35)"></div></div></div><div class="row" id="s3-r2" style="height:72px;justify-content:space-between"><span>Strongest script</span><div id="s3-tr2" style="width:124px;height:72px;border-radius:36px;background:rgba(255,255,255,0.30);position:relative;flex:none"><div id="s3-kn2" style="position:absolute;left:4px;top:4px;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35)"></div></div></div><div class="row" id="s3-r3" style="height:72px;justify-content:space-between"><span>Video clips</span><div id="s3-tr3" style="width:124px;height:72px;border-radius:36px;background:rgba(255,255,255,0.30);position:relative;flex:none"><div id="s3-kn3" style="position:absolute;left:4px;top:4px;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35)"></div></div></div><div class="row" id="s3-r4" style="height:72px;justify-content:space-between"><span>Voiceover</span><div id="s3-tr4" style="width:124px;height:72px;border-radius:36px;background:rgba(255,255,255,0.30);position:relative;flex:none"><div id="s3-kn4" style="position:absolute;left:4px;top:4px;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35)"></div></div></div><div class="row" id="s3-r5" style="height:72px;justify-content:space-between"><span>Images</span><div id="s3-tr5" style="width:124px;height:72px;border-radius:36px;background:rgba(255,255,255,0.30);position:relative;flex:none"><div id="s3-kn5" style="position:absolute;left:4px;top:4px;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35)"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const D = 7.467;
+      const ENTER = 0.5;
+      const EXIT = 0.3;
+      const B = {"t_hook": 2.72, "t_script": 3.18, "t_clips": 5.06, "t_voice": 5.76, "t_images": 6.74};
+
+const SEL = (s) => document.querySelector(s);
+function popIn(tl, sel, t, d) { tl.fromTo(sel, { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: d || 0.35, ease: "back.out(1.5)" }, t); }
+function fadeUp(tl, sel, t, d) { tl.fromTo(sel, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: d || 0.4, ease: "power3.out" }, t); }
+function tickOn(tl, dotSel, t) {
+  tl.fromTo(dotSel, { backgroundColor: "rgba(255,210,122,0)" }, { backgroundColor: "rgba(255,210,122,1)", borderColor: "rgba(255,210,122,1)", duration: 0.15 }, t);
+  tl.fromTo(dotSel + " svg", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, t);
+}
+function typeText(tl, el, text, t0, t1) {
+  const o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: text.length, duration: Math.max(0.1, t1 - t0), ease: "none",
+    onUpdate() { el.textContent = text.slice(0, Math.round(o.n)); } }, t0);
+}
+function countTo(tl, el, to, t0, dur) {
+  const o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: to, duration: dur, ease: "power1.out", onUpdate() { el.textContent = String(Math.round(o.n)); } }, t0);
+}
+function enter(tl, sel) { tl.fromTo(sel, { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: ENTER, ease: "expo.out" }, 0); }
+function leave(tl, sel) { tl.to(sel, { y: -36, opacity: 0, duration: EXIT, ease: "power2.in" }, D - EXIT - 0.03); }
+
+      const tl = gsap.timeline({ paused: true });
+      enter(tl, "#s3-p");
+      const T = [B.t_hook, B.t_script, B.t_clips, B.t_voice, B.t_images];
+      T.forEach((t, i) => {
+        const n = i + 1;
+        tl.to("#s3-kn" + n, { x: 52, duration: 0.3, ease: "power3.out" }, t);
+        tl.to("#s3-tr" + n, { backgroundColor: "#34C759", duration: 0.3 }, t);
+      });
+      leave(tl, "#s3-p");
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

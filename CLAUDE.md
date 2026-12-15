@@ -111,6 +111,8 @@ When the user says **"assemble script N for <project>"**:
 - `python3 scripts/generate.py` reads every brief in `briefs/` (or the briefs you pass) and writes `output/<brief-name>/` with `hooks.md` (28 hooks, 4 per angle across 7 angles, with a compliance-review comment), `scripts.md` (5 timestamped 30s UGC scripts), and `shotlist.md` (shot-by-shot, with a Kling/Veo prompt per shot). It enforces the creative rules above and fails if a script breaks them.
 - Briefs follow the structure of `briefs/glow-serum.md`. Unconfirmed numbers stay as `[PLACEHOLDER: ...]` and carry through into the output.
 
+For motion graphics and cards, follow docs/effects-library.md
+
 ## Directory structure
 
 - `briefs/` – brand/product briefs (inputs)

@@ -1,0 +1,170 @@
+{
+ "total": 52.766,
+ "events": [
+  {
+   "t": 7.192,
+   "kind": "pop",
+   "note": "E6"
+  },
+  {
+   "t": 8.462,
+   "kind": "tick",
+   "note": "B5"
+  },
+  {
+   "t": 11.812,
+   "kind": "ding",
+   "note": "A5"
+  },
+  {
+   "t": 14.22,
+   "kind": "pop",
+   "note": "F#6"
+  },
+  {
+   "t": 17.87,
+   "kind": "click",
+   "note": "C#6"
+  },
+  {
+   "t": 19.86,
+   "kind": "ding",
+   "note": "E6"
+  },
+  {
+   "t": 21.274,
+   "kind": "pop",
+   "note": "A5"
+  },
+  {
+   "t": 23.994,
+   "kind": "tick",
+   "note": "C#6"
+  },
+  {
+   "t": 28.014,
+   "kind": "ding",
+   "note": "F#6"
+  },
+  {
+   "t": 28.741,
+   "kind": "pop",
+   "note": "B5"
+  },
+  {
+   "t": 33.221,
+   "kind": "click",
+   "note": "E6"
+  },
+  {
+   "t": 34.571,
+   "kind": "chime",
+   "note": "A5"
+  },
+  {
+   "t": 36.47,
+   "kind": "pop",
+   "note": "C#6"
+  },
+  {
+   "t": 37.73,
+   "kind": "tick",
+   "note": "E6"
+  },
+  {
+   "t": 46.13,
+   "kind": "pop",
+   "note": "F#6"
+  },
+  {
+   "t": 49.63,
+   "kind": "chime",
+   "note": "E6"
+  }
+ ],
+ "windows": {
+  "s1": [
+   7.192,
+   14.22
+  ],
+  "s2": [
+   14.22,
+   21.274
+  ],
+  "s3": [
+   21.274,
+   28.741
+  ],
+  "s4": [
+   28.741,
+   36.47
+  ],
+  "s5": [
+   36.47,
+   46.13
+  ],
+  "s6": [
+   46.13,
+   52.766
+  ]
+ },
+ "beats": {
+  "s1": {
+   "file0": 0.32,
+   "file_drop": 1.27,
+   "row_product": 1.37,
+   "row_website": 2.42,
+   "photo0": 2.62,
+   "photo_drop": 3.83,
+   "row_image": 3.93,
+   "row_audience": 4.62
+  },
+  "s2": {
+   "slash": 1.15,
+   "menu_open": 1.3,
+   "menu_pick": 2.15,
+   "type0": 2.35,
+   "type1": 3.45,
+   "send": 3.65,
+   "todo_hooks": 4.0,
+   "todo_scripts": 4.7,
+   "todo_shots": 5.44
+  },
+  "s3": {
+   "t_hook": 2.72,
+   "t_script": 3.18,
+   "t_clips": 5.06,
+   "t_voice": 5.76,
+   "t_images": 6.74
+  },
+  "s4": {
+   "type0": 3.18,
+   "type1": 3.93,
+   "send": 4.48,
+   "run0": 4.63,
+   "run1": 5.73,
+   "banner": 5.83,
+   "chip1": 6.18,
+   "chip2": 6.38,
+   "chip3": 6.58,
+   "chip4": 6.78
+  },
+  "s5": {
+   "claude": 0.3,
+   "mcp": 1.26,
+   "ffmpeg": 3.78,
+   "hyperframes": 4.4,
+   "groq": 5.08
+  },
+  "s6": {
+   "headline": 0.35,
+   "row1": 0.7,
+   "row2": 0.95,
+   "row3": 1.2,
+   "tap1": 1.8,
+   "tap2": 2.4,
+   "tap3": 3.0,
+   "brief": 3.5
+  }
+ }
+}
