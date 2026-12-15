@@ -299,6 +299,32 @@ def c6(cid, dur, b):
     return s.replace(f'      slideOut(tl, "#{cid}-card", D - EXIT - 0.03);\n', "")
 
 
+def captions_scene(groups, total):
+    """Word-by-word captions: one pill per phrase (max 3 words), active word highlighted.
+    Sits at y 1030, inside x 65-888, below the cards and above the speaker's face."""
+    cid = "cap"
+    extra = """
+.cg { position: absolute; left: 65px; width: 823px; top: 1030px; text-align: center; }
+.pill { display: inline-block; background: #101114; color: #FFFFFF; border-radius: 44px; padding: 14px 32px 18px;
+  font-weight: 900; font-size: 60px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; }
+.pill .w { color: #FFFFFF; }
+"""
+    html, js = [], []
+    for gi, g in enumerate(groups):
+        ws = "".join(f'<span class="w" id="cap-{gi}-{wi}">{w["w"]}</span> ' for wi, w in enumerate(g["words"])).rstrip()
+        html.append(f'    <div class="cg" id="cap-g{gi}"><span class="pill">{ws}</span></div>')
+        js.append(f'      gsap.set("#cap-g{gi}", {{ autoAlpha: 0 }});')
+        js.append(f'      tl.set("#cap-g{gi}", {{ autoAlpha: 1 }}, {g["start"]});')
+        js.append(f'      tl.set("#cap-g{gi}", {{ autoAlpha: 0 }}, {max(g["start"] + 0.1, g["end"])});')
+        for wi, w in enumerate(g["words"]):
+            t_on = w["t"]
+            t_off = g["words"][wi + 1]["t"] if wi + 1 < len(g["words"]) else g["end"]
+            js.append(f'      tl.fromTo("#cap-{gi}-{wi}", {{ color: "#FFFFFF" }}, {{ color: "#FFD27A", duration: 0.05 }}, {t_on});')
+            js.append(f'      tl.to("#cap-{gi}-{wi}", {{ color: "#FFFFFF", duration: 0.05 }}, {max(t_on + 0.1, t_off - 0.02)});')
+    s = scene(cid, total, {}, "\n".join(html), "\n".join(js), extra)
+    return s.replace(f'      slideOut(tl, "#{cid}-card", D - EXIT - 0.03);\n', "")
+
+
 BUILDERS = {"c1": c1, "c2": c2, "c3": c3, "c4": c4, "c5": c5, "c6": c6}
 
 hosts = []
@@ -311,6 +337,17 @@ for c in T["cards"]:
         f'data-width="{W}" data-height="{H}"></div>'
     )
 
+CAPS = T.get("captions")
+if CAPS:
+    (OUT / "compositions" / "cap.html").write_text(captions_scene(CAPS, TOTAL))
+    hosts.append(
+        f'    <div id="cap" data-composition-id="cap" data-composition-src="compositions/cap.html" '
+        f'data-start="0" data-duration="{TOTAL}" data-track-index="2" data-track-kind="captions" '
+        f'data-width="{W}" data-height="{H}"></div>'
+    )
+elif (OUT / "compositions" / "cap.html").exists():
+    (OUT / "compositions" / "cap.html").unlink()
+
 index = f"""<!doctype html>
 <html lang="en">
   <head>
@@ -321,6 +358,7 @@ index = f"""<!doctype html>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: #00FF00; }}
       #bg {{ position: absolute; inset: 0; background: #00FF00; }}
+      #cap {{ z-index: 10; }}
     </style>
   </head>
   <body>

@@ -65,10 +65,10 @@
   </div>
   <script>
     (function () {
-      const D = 7;
+      const D = 7.01;
       const ENTER = 0.55;
       const EXIT = 0.3;
-      const B = {"folder": 0.6, "f1": 1.0, "f2": 1.5, "f3": 2.0, "chat_in": 2.5, "type_start": 2.9, "type_end": 3.9, "swap": 4.3, "finished": 4.6, "captions": 5.2, "cuts": 5.6, "sound": 6.0, "real_product": 6.4};
+      const B = {"folder": 0.22, "f1": 1.08, "f2": 1.84, "f3": 2.12, "chat_in": 2.52, "type_start": 3.18, "type_end": 4.93, "swap": 5.23, "finished": 5.48, "captions": 5.78, "cuts": 6.0, "sound": 6.22, "real_product": 6.44};
 
 const SEL = (s) => document.querySelector(s);
 function slideIn(tl, sel, t) { tl.fromTo(sel, { yPercent: -105 }, { yPercent: 0, duration: ENTER, ease: "expo.out" }, t); }
