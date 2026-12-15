@@ -1,41 +1,147 @@
 {
   "_note": "Estimated timings (voiceover not locked). Edit start/end/beats, then run: python3 scripts/build_cards.py. All beats are seconds RELATIVE to the card's start. Cards slide down in over motion.enter_s and slide up out over motion.exit_s ending exactly at end.",
   "project": "output/cards",
-  "canvas": { "width": 1080, "height": 1920, "fps": 30 },
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
   "total_duration_s": 55,
   "chroma_key": "#00FF00",
-  "safe_box_px": { "x_min": 65, "x_max": 888, "y_min": 290, "y_max": 1250, "cards_y_max": 1000 },
-  "motion": { "enter_s": 0.55, "exit_s": 0.3 },
+  "safe_box_px": {
+    "x_min": 65,
+    "x_max": 888,
+    "y_min": 290,
+    "y_max": 1250,
+    "cards_y_max": 1000
+  },
+  "motion": {
+    "enter_s": 0.55,
+    "exit_s": 0.3
+  },
   "cards": [
     {
-      "id": "c1", "name": "Step 1: Tell me about your product",
-      "start": 7, "end": 14,
-      "beats": { "chip_product": 2.6, "chip_website": 3.6, "chip_image": 4.6, "chip_audience": 5.7 }
+      "id": "c1",
+      "name": "Step 1: Tell me about your product",
+      "start": 7,
+      "end": 14,
+      "beats": {
+        "chip_product": 2.6,
+        "chip_website": 3.6,
+        "chip_image": 4.6,
+        "chip_audience": 5.7
+      }
     },
     {
-      "id": "c2", "name": "Step 2: Claude Code",
-      "start": 14, "end": 22,
-      "beats": { "tile": 1.4, "chat_in": 2.0, "type_start": 2.4, "type_end": 4.4, "hooks": 4.8, "scripts": 5.6, "shots": 6.5, "count_s": 0.9 }
+      "id": "c2",
+      "name": "Step 2: Claude Code",
+      "start": 14,
+      "end": 22,
+      "beats": {
+        "tile": 1.4,
+        "chat_in": 2.0,
+        "type_start": 2.4,
+        "type_end": 4.4,
+        "hooks": 4.8,
+        "scripts": 5.6,
+        "shots": 6.5,
+        "count_s": 0.9
+      }
     },
     {
-      "id": "c3", "name": "Step 3: Generate your assets",
-      "start": 22, "end": 29,
-      "beats": { "s1": 0.6, "s2": 0.75, "s3": 0.9, "pick": 2.2, "check": 2.9, "label": 3.1, "clips": 4.0, "voiceover": 4.9, "images": 5.7 }
+      "id": "c3",
+      "name": "Step 3: Generate your assets",
+      "start": 22,
+      "end": 29,
+      "beats": {
+        "s1": 0.6,
+        "s2": 0.75,
+        "s3": 0.9,
+        "pick": 2.2,
+        "check": 2.9,
+        "label": 3.1,
+        "clips": 4.0,
+        "voiceover": 4.9,
+        "images": 5.7
+      }
     },
     {
-      "id": "c4", "name": "Step 4: Paste and type one command",
-      "start": 29, "end": 36,
-      "beats": { "folder": 0.6, "f1": 1.0, "f2": 1.5, "f3": 2.0, "chat_in": 2.5, "type_start": 2.9, "type_end": 3.9, "swap": 4.3, "finished": 4.6, "captions": 5.2, "cuts": 5.6, "sound": 6.0, "real_product": 6.4 }
+      "id": "c4",
+      "name": "Step 4: Paste and type one command",
+      "start": 29,
+      "end": 36,
+      "beats": {
+        "folder": 0.6,
+        "f1": 1.0,
+        "f2": 1.5,
+        "f3": 2.0,
+        "chat_in": 2.5,
+        "type_start": 2.9,
+        "type_end": 3.9,
+        "swap": 4.3,
+        "finished": 4.6,
+        "captions": 5.2,
+        "cuts": 5.6,
+        "sound": 6.0,
+        "real_product": 6.4
+      }
     },
     {
-      "id": "c5", "name": "Claude Code + MCP + AI automation",
-      "start": 36, "end": 44,
-      "beats": { "claude": 0.9, "mcp": 1.9, "ffmpeg": 3.6, "hyperframes": 4.5, "groq": 5.4 }
+      "id": "c5",
+      "name": "Claude Code + MCP + AI automation",
+      "start": 36,
+      "end": 44,
+      "beats": {
+        "claude": 0.9,
+        "mcp": 1.9,
+        "ffmpeg": 3.6,
+        "hyperframes": 4.5,
+        "groq": 5.4
+      },
+      "copy": {
+        "rows": [
+          [
+            "claude",
+            "Claude Code",
+            "writes the scripts"
+          ],
+          [
+            "ffmpeg",
+            "FFmpeg",
+            "cuts and joins clips"
+          ],
+          [
+            "hyperframes",
+            "HyperFrames",
+            "captions and motion graphics"
+          ],
+          [
+            "groq",
+            "Groq",
+            "times captions to the voice"
+          ]
+        ]
+      }
     },
     {
-      "id": "c6", "name": "End card",
-      "start": 49, "end": 55,
-      "beats": { "headline": 0.4, "portfolio": 0.9, "email": 1.7, "nobrief": 2.5 }
+      "id": "c6",
+      "name": "End card",
+      "start": 49,
+      "end": 55,
+      "beats": {
+        "headline": 0.4,
+        "portfolio": 0.9,
+        "email": 1.7,
+        "nobrief": 2.5
+      },
+      "copy": {
+        "lines": [
+          "Want ads like this?",
+          "Check my portfolio",
+          "Email and WhatsApp inside",
+          "No brief yet? Tell me what you sell, I'll bring the ideas."
+        ]
+      }
     }
   ]
 }
