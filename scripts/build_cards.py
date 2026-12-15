@@ -17,6 +17,7 @@ W, H, FPS = T["canvas"]["width"], T["canvas"]["height"], T["canvas"]["fps"]
 TOTAL = T["total_duration_s"]
 ENTER, EXIT = T["motion"]["enter_s"], T["motion"]["exit_s"]
 
+COPY = {c["id"]: c.get("copy", {}) for c in T["cards"]}
 LOGOS = ["claude", "ffmpeg", "hyperframes", "groq"]
 (OUT / "assets" / "logos").mkdir(parents=True, exist_ok=True)
 (OUT / "compositions").mkdir(parents=True, exist_ok=True)
@@ -245,22 +246,24 @@ def c4(cid, dur, b):
 
 def c5(cid, dur, b):
     extra = """
-.row { display: flex; align-items: center; gap: 14px; background: #FFFFFF; border: 4px solid #15151A; border-radius: 26px; padding: 6px 14px 6px 6px; width: 100%; white-space: nowrap; }
-.row .tile { --ts: 76px; }
-.row .t { font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; }
+.row { display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 3px solid #15151A; border-radius: 24px; padding: 3px 14px 3px 4px; width: 100%; }
+.row .tile { --ts: 64px; }
+.row .t { font-weight: 700; font-size: 56px; line-height: 1.0; letter-spacing: -0.02em; }
 .row .t b { font-weight: 900; }
 """
+    rows = COPY[cid]["rows"]
+
     def row(i, logo, name, job):
         return (f'<div class="row" id="{cid}-r{i}">{tile(logo)}<div class="t"><b>{name}:</b> {job}</div></div>')
+    rows_html = "\n          ".join(row(i + 1, *r) for i, r in enumerate(rows))
     body = f"""    <div class="mask" data-layout-allow-overflow>
-      <div class="card" id="{cid}-card" style="padding:24px 24px">
-        <h2 class="hd" style="font-size:60px">Claude Code + MCP + AI automation</h2>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;align-items:flex-start">
-          {row(1, "claude", "Claude Code", "scripts")}
+      <div class="card" id="{cid}-card" style="padding:22px 24px">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px">
+          <h2 class="hd" style="font-size:56px;line-height:1.1">Claude Code + MCP + AI automation</h2>
           <span class="chip" id="{cid}-mcp">MCP</span>
-          {row(2, "ffmpeg", "FFmpeg", "cuts clips")}
-          {row(3, "hyperframes", "HyperFrames", "captions")}
-          {row(4, "groq", "Groq", "hears voice")}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+          {rows_html}
         </div>
       </div>
     </div>"""
@@ -271,6 +274,7 @@ def c5(cid, dur, b):
 
 
 def c6(cid, dur, b):
+    L = [x.replace("&", "&amp;").replace("<", "&lt;") for x in COPY[cid]["lines"]]
     extra = f"""
 #{cid}-panel {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; background: #101114; }}
 #{cid}-stack {{ position: absolute; left: 65px; top: 340px; width: 823px; display: flex; flex-direction: column; gap: 34px; }}
@@ -281,10 +285,10 @@ def c6(cid, dur, b):
 """
     body = f"""    <div id="{cid}-panel" data-layout-allow-overflow></div>
     <div id="{cid}-stack">
-      <div class="eh" id="{cid}-l1">Want ads like this?</div>
-      <div id="{cid}-l2"><div class="es">See my portfolio:</div><div class="eu">arnel-mar-ad-reel.lovable.app</div></div>
-      <div class="et" id="{cid}-l3">Email and WhatsApp inside</div>
-      <div class="et" id="{cid}-l4" style="color:#C9C9D1">No brief yet? Tell me what you sell, I'll bring the ideas.</div>
+      <div class="eh" id="{cid}-l1">{L[0]}</div>
+      <div class="eu" id="{cid}-l2">{L[1]}</div>
+      <div class="et" id="{cid}-l3">{L[2]}</div>
+      <div class="et" id="{cid}-l4" style="color:#C9C9D1">{L[3]}</div>
     </div>"""
     js = f"""      tl.fromTo("#{cid}-panel", {{ yPercent: -100 }}, {{ yPercent: 0, duration: ENTER, ease: "expo.out" }}, 0);
       [["l1", B.headline], ["l2", B.portfolio], ["l3", B.email], ["l4", B.nobrief]].forEach(([id, t]) => {{
