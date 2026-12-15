@@ -1,7 +1,16 @@
 {
   "name": "ai-ad-portfolio",
   "brief": "briefs/ai-ad-portfolio.md",
-  "format": {
+  "format": "talking",
+  "strategy": "demo-first",
+  "mode": "full",
+  "reference": {
+    "links": [],
+    "notes": ""
+  },
+  "speaking_pace_wps": 2.5,
+  "clip_seconds": 8,
+  "video": {
     "width": 1080,
     "height": 1920,
     "fps": 30

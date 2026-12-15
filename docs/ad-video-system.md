@@ -23,12 +23,41 @@ Rules that never change: no MCP calls, nothing generated (no AI image, video or 
 | `output/<name>/timing/` | `groq/*.json` transcripts, `timing*.json`, `sfx.json`, `levels.json`, `safezone.json` |
 | `.build/<name>/` | scratch (gitignored): `base.mp4`, `voice.wav`, `graphics/` (HyperFrames project), `audio/mix-final.wav`, `silent.mp4` |
 | `output/<name>/final/` | finished mp4s |
-| `scripts/build.py`, `scripts/adv/*` | the system (`cfgmod`, `groq`, `clips`, `video`, `graphics`, `audio`, `mux`, `report`, `inbox`, `safezone.js`) |
+| `style/formats.json`, `style/strategies.json` | the 11 formats and 12 strategies the skill reads (see Studio workflow) |
+| `projects/project.schema.json` | schema of `project.json` |
+| `projects/<name>/reference/` | `ref-*` files from the inbox and `notes.md` |
+| `scripts/build.py`, `scripts/adv/*` | the system (`cfgmod`, `groq`, `clips`, `pace`, `video`, `graphics`, `audio`, `mux`, `report`, `inbox`, `safezone.js`) |
+
+## AI Advertising Studio workflow
+
+The `make-ad-video` skill (`.claude/skills/make-ad-video/SKILL.md`, command `/make-ad-video`) takes the fields the AI Advertising Studio page sends: Format, Strategy, Script mode, Look, Reference, Notes. Formats and strategies are data in `style/formats.json` and `style/strategies.json`; the skill reads them and nothing is hard-coded.
+
+**Formats** (id: build status): talking: ready. explainer, cutdowns: partly ready. ugc, dr, vsl, product, brand, hospitality, testimonial, motion: needs build support. Each format lists its story steps and its best strategies in the JSON.
+
+**Strategies:** pas, bab, aida, hook-story-offer, demo-first, myth, social-proof, curiosity, founder, old-new, objection, offer (beats and best formats in the JSON).
+
+**Recommend.** With Format or Strategy missing, or when the page's Recommend card asks, the skill reads the brief and returns one format, one strategy, reasons, what it would not use, assumptions and runners-up, then waits for approval.
+
+**Script modes.** `lead`: write hooks and scripts. `partial`: keep everything supplied, fill only the gaps, list what was added. `full`: the supplied script is preserved word for word and never rewritten; conflicts and lines that do not fit the clip length are flagged and the owner decides.
+
+**Truth and rights.** Never invent product facts, ingredients, results, statistics, reviews, testimonials, awards, guarantees, prices, discounts or certifications. Only what the owner supplies is used; the rest is `[PLACEHOLDER: ...]` or marked UNVERIFIED. An AI character is never presented as a real customer. Likeness, voice, music, footage and font rights are checked with the owner, and the report says what could not be checked.
+
+**Approval gates.** Stop after the strategy. Stop after the script, before any Flow prompt. Then stop for the clips ("inbox done").
+
+**Assembly is `scripts/build.py` only.** No other editor takes over the edit. If a format needs a scene type that does not exist, the skill lists the missing scene types and what each would need. Only the six types in Scene types exist. For orientation, what the not-ready formats would need (an assessment, not built): UGC and testimonial need a clips-only scene path (full-frame clip, lower-third name card, product-in-hand callout); dr, vsl and product need an offer/price card, a proof or review card (verified text only), a feature callout and a hero-shot reveal; brand needs a title/signature card with sound hold; hospitality needs a property facts card, map/location tag and a booking CTA; motion needs the Question, Move, Number, Deliver scene set and per-word kinetic captions; explainer (partly) and cutdowns need a master-reuse stage with per-platform ratio crops and a naming/versioning step, which `build.py` does not have.
+
+## Word count and clip length
+
+`speaking_pace_wps` (2.5) and `clip_seconds` (8) are in `project.json`. Per line: seconds = words / speaking_pace_wps (`[PLACEHOLDER: ...]` counts as one word); a line is on target at 80% to 100% of `clip_seconds` (16 to 20 words at the defaults). Off-target lines get "add N words", "cut N words" or "split into 2 clips". `check-clips` prints this table, and after the clips are in it compares each clip's measured speech length (from audio energy, as the timing stage does) with `clip_seconds`, flags clips that run long or leave a long silence, and prints the measured words per second when it differs from `speaking_pace_wps` by more than 0.1, so the Flow tab setting can be updated. These are warnings; the approved script is never edited by the build.
+
+## Reference files
+
+In the inbox stage any file named `ref-*` is reference material: copied to `projects/<name>/reference/` (originals stay until the owner confirms), listed in the table, never matched to a script line. The skill reads them (images directly; about 8 evenly spaced ffmpeg frames per video; text files) and writes `reference/notes.md`: what the reference shows, its hook, pacing, style, and the format and strategy it suggests. It states that sound was not heard and that links were not opened unless they were. `reference.links` are tried; if one cannot be opened it is listed for the owner and never guessed. `notes.md` feeds the strategy step; if its suggestion differs from the chosen format or strategy, both are shown and the owner decides.
 
 ## Pipeline, in order, and why
 
-1. **inbox.** Everything the owner uploaded is classified: video by its Groq transcript against the script lines, images by name (logo or not), audio by extension. Confident means ratio 0.85 or better and 0.10 clear of the runner-up. Anything else stops the run and lists options. Files are copied, never moved, and the originals stay until `inbox --confirm`. Files over 100 MB are skipped and reported.
-2. **check-clips.** One clip per line, present, 9:16, with audio, and its transcript matches the line (ratio 0.85 or better). The Flow clips are 720x1280 and are scaled to 1080x1920 with lanczos.
+1. **inbox.** Everything the owner uploaded is classified: files named `ref-*` are reference material (copied to `projects/<name>/reference/`, never matched to a line); video by its Groq transcript against the script lines, images by name (logo or not), audio by extension. Confident means ratio 0.85 or better and 0.10 clear of the runner-up. Anything else stops the run and lists options. Files are copied, never moved, and the originals stay until `inbox --confirm`. Files over 100 MB are skipped and reported.
+2. **check-clips.** First the word-count table (see Word count), then one clip per line, present, 9:16, with audio, and its transcript matches the line (ratio 0.85 or better), then each clip's measured speech length and pace. The Flow clips are 720x1280 and are scaled to 1080x1920 with lanczos.
 3. **timing.** Groq whisper-large-v3 word timestamps (multipart, `timestamp_granularities[]=word`). Whisper word starts are reliable, word ends overshoot, so the speech edges come from ffmpeg `silencedetect=noise=-42dB:d=0.12`. Keep 0.05 s before the first word and 0.10 s after the last, snapped to whole 30 fps frames so the cut never drifts. Approved words are aligned to whisper starts with difflib (a mis-heard word like "cloud" for "Claude" still gets a time). When `timing_lock` is set the fresh result goes to `timing-fresh.json` and the diff is printed; the rest of the build uses the lock, so a released video stays reproducible. Fresh vs lock for the portfolio: 0.6 ms at most, same 1583 frames.
 4. **graphics (base video, voice, HyperFrames project).**
    - The base video joins the trimmed clips at exact frame counts (`tpad` before `trim=end_frame`), x264 `-crf 16 -preset medium -g 30`.
@@ -73,7 +102,7 @@ A trigger is `{line, word (null = first word), nth, offset}`: the start time of 
 
 ## Audio (final numbers)
 
-- **No music is baked in.** `audio.music` must be `"none"`. If the owner supplies a track, it stays in `assets/<name>/music/` for their editor.
+- **No music is baked in.** `audio.music` must be `"none"`. If the owner supplies a track, it stays in `assets/<name>/music/` and is not mixed.
 - Effects are numpy-only (nothing downloaded or generated by a model), band-passed to 1 to 4 kHz (99.5% of the energy), because phone speakers drop everything below that. Pitches are A major pentatonic (E6, F#6, A6, B6, C#7); kinds: pop (capsule opens), tick (row, chip), click (typed command), ding (check), chime (big moments). 67 events in the portfolio video, none during the glide.
 - **Each effect peaks 21 dB under the voice peak** around it (window -0.35 s to +0.45 s). Voice gain is exactly 0 dB, no limiter, no ducking. Where voice plus effect would pass the 0.86 sample cap (-1.3 dBFS), only the effect dips for a few ms. How it got here: v3 first, then 16 dB (v3-1), then 21 dB (v3-2), each time the video stream copied untouched.
 - Mix is dual-mono 16-bit WAV at 48 kHz (a mono file reads 3 LU lower in LUFS meters).
@@ -81,7 +110,7 @@ A trigger is `{line, word (null = first word), nth, offset}`: the start time of 
 
 ## Config (`projects/<name>/project.json`)
 
-`name`, `brief`, `format {width, height, fps}`, `lines [{id, text, clip}]`, `trim {lead_keep, tail_keep}`, `intro {type: glide, line, seconds, frames, scale_end, head{...}}` or `null`, `end_hold_seconds`, `look: "D"`, `colors`, `caption {y, height, size, max_words, font_weight}`, `safe_zone`, `audio {music: "none", sfx_under_voice_db: 21, sfx_band_hz, peak_cap, target_lufs, max_true_peak_db}`, `logos {dir, names}`, `scenes [...]`, optional `timing_lock`, `final`, `duration_range`. Keys starting with `_` are notes.
+`name`, `brief`, `format` (ad format id), `strategy` (id), `mode` (`lead` | `partial` | `full`), `reference {links, notes}`, `speaking_pace_wps` (default 2.5), `clip_seconds` (default 8), `video {width, height, fps}` (older configs called this `format`; `build.py` still reads that shape), `lines [{id, text, clip}]`, `trim {lead_keep, tail_keep}`, `intro {type: glide, line, seconds, frames, scale_end, head{...}}` or `null`, `end_hold_seconds`, `look: "D"`, `colors`, `caption {y, height, size, max_words, font_weight}`, `safe_zone`, `audio {music: "none", sfx_under_voice_db: 21, sfx_band_hz, peak_cap, target_lufs, max_true_peak_db}`, `logos {dir, names}`, `scenes [...]`, optional `timing_lock`, `final`, `duration_range`. Keys starting with `_` are notes.
 
 ## Length
 
@@ -106,6 +135,7 @@ The final video is not bit-identical. Frame by frame it is the same picture: PSN
 
 - Bit-identical final video (see above).
 - The inbox was tested on simulated files made from the portfolio clips (matching, duplicate, missing line, unmatched, unknown type, over 100 MB, confirm), not on a real Flow upload.
+- Studio workflow: the skill rules (modes, gates, truth, reference reading) are instructions followed by Claude, not enforced by code. Reference reading was not run on a real upload, and `check-clips` pace logic was run only on the portfolio clips.
 - Only the six scene types exist; a new one needs code. Glide head positions are measured by hand. Only look D exists.
 - Each Flow prompt ends with `He says: "<the exact approved line>"`; the locks come verbatim from `style/avatar-locks.md`.
 - Groq availability depends on the network proxy; the fresh timing was checked against the lock (0.6 ms).

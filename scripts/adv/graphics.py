@@ -20,7 +20,7 @@ from adv import cfgmod  # noqa: E402
 C = cfgmod.load(sys.argv[1])
 V3 = C["paths"]["graphics"]
 TM = json.loads(C["paths"]["timing_file"].read_text())
-W, H = C["format"]["width"], C["format"]["height"]
+W, H = C["video"]["width"], C["video"]["height"]
 TOTAL = round(TM["total"], 3)
 LINES = {it["line"]: it for it in TM["lines"]}
 BOX = dict(x0=C["safe_zone"]["x0"], x1=C["safe_zone"]["x1"], y0=C["safe_zone"]["y0"], y1=C["safe_zone"]["y1"])

@@ -1,0 +1,212 @@
+{
+  "_readme": "Read by the make-ad-video skill. Edit here, not in the skill. `steps` are the story steps in order (a step may carry more detail than one beat). build_status: ready | partly-ready | needs-build-support.",
+  "status_notes": {
+    "ready": "scripts/build.py builds this today (the six scene types).",
+    "partly-ready": "scripts/build.py covers part of it; list the missing scene types or stages before promising it.",
+    "needs-build-support": "scripts/build.py cannot assemble this yet; list exactly which scene types are missing (see docs/ad-video-system.md)."
+  },
+  "formats": [
+    {
+      "id": "talking",
+      "name": "Talking video",
+      "steps": [
+        "Hook question",
+        "What the viewer gets",
+        "The steps one per line",
+        "Proof or toolkit",
+        "CTA"
+      ],
+      "best_strategies": [
+        "demo-first",
+        "aida",
+        "hook-story-offer",
+        "curiosity"
+      ],
+      "build_status": "ready"
+    },
+    {
+      "id": "ugc",
+      "name": "UGC",
+      "steps": [
+        "Creator profile and performance direction",
+        "Natural dialogue",
+        "Product interaction",
+        "Continuity and reference locks",
+        "Direct-to-camera and/or voiceover scenes"
+      ],
+      "best_strategies": [
+        "pas",
+        "bab",
+        "social-proof",
+        "myth",
+        "demo-first"
+      ],
+      "build_status": "needs-build-support"
+    },
+    {
+      "id": "dr",
+      "name": "Direct response",
+      "steps": [
+        "Audience pain or desire",
+        "Hook",
+        "Solution",
+        "Demonstration or proof",
+        "Objection handling if relevant",
+        "Offer",
+        "Clear CTA"
+      ],
+      "best_strategies": [
+        "pas",
+        "offer",
+        "objection",
+        "bab",
+        "aida"
+      ],
+      "build_status": "needs-build-support"
+    },
+    {
+      "id": "vsl",
+      "name": "Video sales letter",
+      "steps": [
+        "Hook",
+        "Problem and stakes",
+        "New perspective",
+        "Solution or mechanism",
+        "Evidence",
+        "Objections",
+        "Offer",
+        "CTA"
+      ],
+      "best_strategies": [
+        "pas",
+        "hook-story-offer",
+        "objection",
+        "old-new"
+      ],
+      "build_status": "needs-build-support"
+    },
+    {
+      "id": "product",
+      "name": "Product video",
+      "steps": [
+        "Mood or reveal",
+        "Product hero shots",
+        "Details and use",
+        "Benefits supported by facts",
+        "Hero moment",
+        "Brand and CTA"
+      ],
+      "best_strategies": [
+        "demo-first",
+        "aida",
+        "offer"
+      ],
+      "build_status": "needs-build-support"
+    },
+    {
+      "id": "brand",
+      "name": "Brand film",
+      "steps": [
+        "World and visual identity",
+        "Story or emotional tension",
+        "The brand's role",
+        "Resolution",
+        "Signature image and sound"
+      ],
+      "best_strategies": [
+        "founder",
+        "hook-story-offer",
+        "curiosity"
+      ],
+      "build_status": "needs-build-support"
+    },
+    {
+      "id": "explainer",
+      "name": "Explainer",
+      "steps": [
+        "Question or user problem",
+        "Interface or process demonstration",
+        "Simplified explanation",
+        "Use case and outcome",
+        "Next step"
+      ],
+      "best_strategies": [
+        "demo-first",
+        "myth",
+        "old-new",
+        "aida"
+      ],
+      "build_status": "partly-ready"
+    },
+    {
+      "id": "hospitality",
+      "name": "Hospitality",
+      "steps": [
+        "Location and spatial story",
+        "Arrival and setting",
+        "Amenities and details",
+        "Experience and lifestyle",
+        "Accurate property facts",
+        "Enquiry or booking CTA"
+      ],
+      "best_strategies": [
+        "aida",
+        "hook-story-offer",
+        "offer"
+      ],
+      "build_status": "needs-build-support"
+    },
+    {
+      "id": "testimonial",
+      "name": "Testimonial",
+      "steps": [
+        "Verified customer source and permissions",
+        "Approved experience",
+        "Authentic story beats",
+        "Product or service context",
+        "CTA where it fits"
+      ],
+      "best_strategies": [
+        "social-proof",
+        "bab",
+        "objection"
+      ],
+      "build_status": "needs-build-support"
+    },
+    {
+      "id": "cutdowns",
+      "name": "Cutdowns",
+      "steps": [
+        "Take the approved master",
+        "New hook per platform",
+        "Trim to each length",
+        "Check each ratio and safe zone",
+        "Name and version every file"
+      ],
+      "best_strategies": [
+        "curiosity",
+        "offer",
+        "social-proof"
+      ],
+      "build_status": "partly-ready"
+    },
+    {
+      "id": "motion",
+      "name": "Motion graphics",
+      "steps": [
+        "Question",
+        "Move",
+        "Number",
+        "Deliver",
+        "One idea per scene",
+        "Captions word by word"
+      ],
+      "best_strategies": [
+        "demo-first",
+        "curiosity",
+        "myth"
+      ],
+      "build_status": "needs-build-support"
+    }
+  ]
+}
