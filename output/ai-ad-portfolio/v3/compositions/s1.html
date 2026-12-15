@@ -1,0 +1,135 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #FFFFFF; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+.fl { position: absolute; }
+.cap { position: relative; width: 100%; height: 100%; background: #05060A; border: 1px solid rgba(255,255,255,0.09);
+  box-shadow: 0 28px 80px rgba(0,0,0,0.55); }
+.ct { position: absolute; inset: 0; display: flex; align-items: center; }
+.sp { display: inline-block; background: #FFB84D; color: #05060A; font-weight: 700; font-size: 28px; line-height: 1; padding: 7px 20px 8px; border-radius: 999px; }
+.ico { position: relative; width: 104px; height: 104px; border-radius: 50%; background: #11131A; display: flex; align-items: center; justify-content: center; flex: none;
+  border: 1px solid rgba(255,255,255,0.09); }
+.glow { position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255,184,77,0.6), 0 0 28px rgba(255,184,77,0.55); }
+.lg { position: relative; width: 104px; height: 104px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none; }
+.lg img { width: 72px; height: 72px; object-fit: contain; display: block; }
+.dot { width: 56px; height: 56px; flex: none; border-radius: 50%; border: 3px solid rgba(255,255,255,0.38); display: flex; align-items: center; justify-content: center; }
+.dot svg { opacity: 0; }
+.lbl { font-weight: 600; letter-spacing: -0.01em; }
+.caret { display: inline-block; width: 4px; height: 1em; background: #FFB84D; vertical-align: -0.12em; margin-left: 3px; }
+.send { width: 56px; height: 56px; flex: none; border-radius: 50%; background: #FFB84D; display: flex; align-items: center; justify-content: center; }
+
+
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div class="fl" id="s1-h-fl" style="left:64px;top:320px;width:824px;height:190px"><div class="cap" id="s1-h" style="border-radius:84px;"><div class="ct" id="s1-h-ct"><div style="display:flex;align-items:center;gap:26px;padding-left:44px"><div class="ico"><div class="glow" id="s1-glow"></div><svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#FFB84D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 34V12M16 21l10-10 10 10M10 40h32"/></svg></div><div><span class="sp">Step 1</span><div class="lbl" style="font-size:40px;margin-top:12px;white-space:nowrap">Tell me about your product</div></div></div></div></div></div>
+    <div class="fl" id="s1-dz-fl" style="left:64px;top:530px;width:824px;height:160px"><div class="cap" id="s1-dz" style="border-radius:80px;"><div class="ct" id="s1-dz-ct"><div id="s1-ring" style="position:absolute;left:16px;top:16px;right:16px;bottom:16px;border-radius:64px;border:3px dashed rgba(255,184,77,0.55)"></div><div id="s1-hint" class="lbl" style="position:absolute;left:0;right:0;text-align:center;font-size:34px;opacity:.75">Drop here</div><div id="s1-filedone" style="position:absolute;left:60px;top:48px;height:64px;padding:0 24px;border-radius:32px;background:#1A1D26;display:flex;align-items:center;gap:12px;opacity:0"><svg width="30" height="36" viewBox="0 0 30 36" fill="none"><path d="M4 2h14l8 8v24H4z" fill="#FFFFFF"/><path d="M18 2v8h8" stroke="#05060A" stroke-width="2.5"/></svg><span class="lbl" style="font-size:30px">brief.pdf</span></div><div id="s1-photodone" style="position:absolute;left:340px;top:38px;width:84px;height:84px;opacity:0"><svg width="84" height="84" viewBox="0 0 84 84"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB84D"/><stop offset="1" stop-color="#E8643A"/></linearGradient></defs><rect width="84" height="84" rx="20" fill="url(#pg)"/><circle cx="58" cy="26" r="9" fill="#FFFFFF" opacity=".92"/><path d="M0 84V60l22-22 20 20 14-12 28 24v14z" fill="#05060A" opacity=".55"/></svg></div></div></div></div>
+    <div class="fl" id="s1-r1-fl" style="left:64px;top:710px;width:402px;height:112px"><div class="cap" id="s1-r1" style="border-radius:56px;"><div class="ct" id="s1-r1-ct"><div style="display:flex;align-items:center;gap:16px;padding-left:28px"><div class="dot" id="s1-d1"><svg width="28" height="28" viewBox="0 0 26 26" fill="none"><path d="M5 14l5 5 11-12" stroke="#05060A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="lbl" style="font-size:32px">Product</span></div></div></div></div>    <div class="fl" id="s1-r2-fl" style="left:486px;top:710px;width:402px;height:112px"><div class="cap" id="s1-r2" style="border-radius:56px;"><div class="ct" id="s1-r2-ct"><div style="display:flex;align-items:center;gap:16px;padding-left:28px"><div class="dot" id="s1-d2"><svg width="28" height="28" viewBox="0 0 26 26" fill="none"><path d="M5 14l5 5 11-12" stroke="#05060A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="lbl" style="font-size:32px">Website</span></div></div></div></div>    <div class="fl" id="s1-r3-fl" style="left:64px;top:842px;width:402px;height:112px"><div class="cap" id="s1-r3" style="border-radius:56px;"><div class="ct" id="s1-r3-ct"><div style="display:flex;align-items:center;gap:16px;padding-left:28px"><div class="dot" id="s1-d3"><svg width="28" height="28" viewBox="0 0 26 26" fill="none"><path d="M5 14l5 5 11-12" stroke="#05060A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="lbl" style="font-size:32px">Product image</span></div></div></div></div>    <div class="fl" id="s1-r4-fl" style="left:486px;top:842px;width:402px;height:112px"><div class="cap" id="s1-r4" style="border-radius:56px;"><div class="ct" id="s1-r4-ct"><div style="display:flex;align-items:center;gap:16px;padding-left:28px"><div class="dot" id="s1-d4"><svg width="28" height="28" viewBox="0 0 26 26" fill="none"><path d="M5 14l5 5 11-12" stroke="#05060A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="lbl" style="font-size:32px">Audience</span></div></div></div></div>
+<div id="s1-file" style="position:absolute;left:600px;top:800px;height:64px;padding:0 24px;border-radius:32px;background:#1A1D26;border:1px solid rgba(255,255,255,0.18);display:flex;align-items:center;gap:12px;opacity:0"><svg width="30" height="36" viewBox="0 0 30 36" fill="none"><path d="M4 2h14l8 8v24H4z" fill="#FFFFFF"/><path d="M18 2v8h8" stroke="#05060A" stroke-width="2.5"/></svg><span class="lbl" style="font-size:30px">brief.pdf</span></div><div id="s1-photo" style="position:absolute;left:700px;top:840px;width:84px;height:84px;opacity:0"><svg width="84" height="84" viewBox="0 0 84 84"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB84D"/><stop offset="1" stop-color="#E8643A"/></linearGradient></defs><rect width="84" height="84" rx="20" fill="url(#pg)"/><circle cx="58" cy="26" r="9" fill="#FFFFFF" opacity=".92"/><path d="M0 84V60l22-22 20 20 14-12 28 24v14z" fill="#05060A" opacity=".55"/></svg></div><div id="s1-cur1" style="position:absolute;left:700px;top:830px;opacity:0"><svg width="46" height="52" viewBox="0 0 46 52"><path d="M6 4l32 22-14 3 8 17-7 3-8-17-11 10z" fill="#FFFFFF" stroke="#05060A" stroke-width="3" stroke-linejoin="round"/></svg></div><div id="s1-cur2" style="position:absolute;left:760px;top:880px;opacity:0"><svg width="46" height="52" viewBox="0 0 46 52"><path d="M6 4l32 22-14 3 8 17-7 3-8-17-11 10z" fill="#FFFFFF" stroke="#05060A" stroke-width="3" stroke-linejoin="round"/></svg></div>
+  </div>
+  <script>
+    (function () {
+      const D = 7.028;
+      const B = {"file0": 0.27, "file_drop": 1.27, "row_product": 1.37, "row_website": 2.42, "photo0": 2.57, "photo_drop": 3.83, "row_image": 3.93, "row_audience": 4.62};
+      const G = {"s1-h": {"cx": 476.0, "cy": 415.0, "w": 824, "h": 190, "s": 1.02, "fy0": -3, "fy1": 3, "fl": true}, "s1-dz": {"cx": 476.0, "cy": 610.0, "w": 824, "h": 160, "s": 1.02, "fy0": -3, "fy1": 3, "fl": true}, "s1-r1": {"cx": 265.0, "cy": 766.0, "w": 402, "h": 112, "s": 1.02, "fy0": -3, "fy1": 3, "fl": true}, "s1-r2": {"cx": 687.0, "cy": 766.0, "w": 402, "h": 112, "s": 1.02, "fy0": -3, "fy1": 3, "fl": true}, "s1-r3": {"cx": 265.0, "cy": 898.0, "w": 402, "h": 112, "s": 1.02, "fy0": -3, "fy1": 3, "fl": true}, "s1-r4": {"cx": 687.0, "cy": 898.0, "w": 402, "h": 112, "s": 1.02, "fy0": -3, "fy1": 3, "fl": true}};
+
+const SEL = (s) => document.querySelector(s);
+const PX = 476, PY = 330, PW = 132, PH = 46;       // the island pill: capsules grow out of it and shrink back into it
+const NF = (n, per) => Math.ceil(D / per) + 1;
+function hide(id) {
+  const g = G[id];
+  gsap.set("#" + id, { x: PX - g.cx, y: PY - g.cy, scaleX: PW / g.w, scaleY: PH / g.h, opacity: 0 });
+  gsap.set("#" + id + "-ct", { opacity: 0, scale: 0.96 });
+}
+function grow(tl, id, t) {
+  const g = G[id];
+  tl.to("#" + id, { opacity: 1, duration: 0.04 }, t);
+  tl.to("#" + id, { x: 0, duration: 0.34, ease: "expo.out" }, t);
+  tl.to("#" + id, { y: 0, duration: 0.38, ease: "power3.out" }, t);
+  tl.to("#" + id, { scaleX: 1, duration: 0.36, ease: "expo.out" }, t + 0.03);
+  tl.to("#" + id, { scaleY: 1, duration: 0.44, ease: g.s > 0 ? "back.out(" + g.s + ")" : "expo.out" }, t + 0.02);
+  tl.to("#" + id + "-ct", { opacity: 1, duration: 0.18, ease: "power2.out" }, t + 0.16);
+  tl.to("#" + id + "-ct", { scale: 1, duration: 0.34, ease: "back.out(1.6)" }, t + 0.16);
+}
+function rise(tl, id, t) {                       // gentle float-in for list rows (end card)
+  gsap.set("#" + id, { y: 34, opacity: 0, scale: 0.94 });
+  tl.to("#" + id, { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, t);
+}
+function shrink(tl, id, t, d) {
+  const g = G[id];
+  tl.to("#" + id + "-ct", { opacity: 0, duration: 0.14, ease: "power2.in" }, t);
+  tl.to("#" + id, { x: PX - g.cx, y: PY - g.cy, scaleX: PW / g.w, scaleY: PH / g.h, duration: d, ease: "power3.inOut" }, t + 0.02);
+  tl.to("#" + id, { opacity: 0, duration: 0.05 }, t + d - 0.01);
+}
+function exitAll(tl, ids, lead, d) { lead = lead || 0.42; d = d || 0.36; ids.forEach((id) => shrink(tl, id, D - lead, d)); }
+function drift(tl, ids) {                          // every capsule floats +-3 px (clamped at the safe-box edges)
+  ids.forEach((id, i) => {
+    const g = G[id]; if (!g.fl || (g.fy0 === 0 && g.fy1 === 0)) return;
+    const per = 2.2 + (i % 4) * 0.35;
+    gsap.set("#" + id + "-fl", { y: g.fy0 + (g.fy1 - g.fy0) * ((i * 0.37) % 1) });
+    tl.to("#" + id + "-fl", { y: g.fy1, duration: per, ease: "sine.inOut", repeat: NF(0, per), yoyo: true }, 0);
+  });
+}
+function pulse(tl, sel, base, amp, per) {         // soft glow pulse
+  gsap.set(sel, { opacity: base });
+  tl.to(sel, { opacity: base + amp, duration: per, ease: "sine.inOut", repeat: NF(0, per), yoyo: true }, 0);
+}
+function tickOn(tl, dot, t) {
+  gsap.set(dot + " svg", { opacity: 0, scale: 0.4 });
+  tl.to(dot, { backgroundColor: "#FFB84D", borderColor: "#FFB84D", duration: 0.15 }, t);
+  tl.to(dot + " svg", { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, t);
+}
+function typeText(tl, el, text, t0, t1) {
+  const o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: text.length, duration: Math.max(0.1, t1 - t0), ease: "none",
+    onUpdate() { el.textContent = text.slice(0, Math.round(o.n)); } }, t0);
+}
+function blink(tl, sel, t0, t1) {
+  gsap.set(sel, { opacity: 0 });
+  tl.to(sel, { opacity: 1, duration: 0.02 }, t0);
+  tl.fromTo(sel, { opacity: 1 }, { opacity: 0.05, duration: 0.5, ease: "steps(1)", repeat: Math.max(1, Math.round((t1 - t0) / 0.5)), yoyo: true }, t0 + 0.02);
+  tl.to(sel, { opacity: 0, duration: 0.02 }, t1);
+}
+function sendTap(tl, sel, t) {
+  tl.to(sel, { scale: 0.82, duration: 0.1, ease: "power2.in" }, t);
+  tl.to(sel, { scale: 1, duration: 0.28, ease: "back.out(2.4)" }, t + 0.1);
+}
+function bounce(tl, sel, t) {
+  tl.to(sel, { scale: 1.14, duration: 0.07, ease: "power2.out" }, t);
+  tl.to(sel, { scale: 1, duration: 0.14, ease: "power2.inOut" }, t + 0.07);
+}
+
+      const tl = gsap.timeline({ paused: true });
+      const caps = ["s1-h", "s1-dz", "s1-r1", "s1-r2", "s1-r3", "s1-r4"];
+      caps.forEach(hide);
+      gsap.set(["#s1-file", "#s1-photo", "#s1-cur1", "#s1-cur2"], { x: 0, y: 0 });
+      grow(tl, "s1-h", 0); grow(tl, "s1-dz", 0.14);
+      pulse(tl, "#s1-glow", 0.55, 0.45, 1.3);
+      // file drag: a chip + cursor travel into the drop zone, the zone brightens, the chip lands
+      tl.to(["#s1-file", "#s1-cur1"], { opacity: 1, duration: 0.2 }, B.file0);
+      tl.to("#s1-file", { x: -476, y: -222, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
+      tl.to("#s1-cur1", { x: -452, y: -226, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
+      tl.to("#s1-ring", { borderColor: "#FFB84D", duration: 0.2 }, B.file_drop - 0.3);
+      tl.to("#s1-file", { opacity: 0, scale: 0.85, duration: 0.14 }, B.file_drop);
+      tl.to("#s1-hint", { opacity: 0, duration: 0.1 }, B.file_drop);
+      tl.to("#s1-cur1", { opacity: 0, duration: 0.2 }, B.file_drop + 0.1);
+      gsap.set("#s1-filedone", { scale: 0.7 });
+      tl.to("#s1-filedone", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, B.file_drop);
+      grow(tl, "s1-r1", B.row_product); tickOn(tl, "#s1-d1", B.row_product + 0.2);
+      grow(tl, "s1-r2", B.row_website); tickOn(tl, "#s1-d2", B.row_website + 0.2);
+      // photo drag
+      tl.to(["#s1-photo", "#s1-cur2"], { opacity: 1, duration: 0.2 }, B.photo0);
+      tl.to("#s1-photo", { x: -316, y: -272, duration: B.photo_drop - B.photo0 - 0.25, ease: "power2.inOut" }, B.photo0 + 0.2);
+      tl.to("#s1-cur2", { x: -296, y: -264, duration: B.photo_drop - B.photo0 - 0.25, ease: "power2.inOut" }, B.photo0 + 0.2);
+      tl.to("#s1-photo", { opacity: 0, scale: 0.85, duration: 0.14 }, B.photo_drop);
+      tl.to("#s1-cur2", { opacity: 0, duration: 0.2 }, B.photo_drop + 0.1);
+      gsap.set("#s1-photodone", { scale: 0.7 });
+      tl.to("#s1-photodone", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, B.photo_drop);
+      grow(tl, "s1-r3", B.row_image); tickOn(tl, "#s1-d3", B.row_image + 0.2);
+      grow(tl, "s1-r4", B.row_audience); tickOn(tl, "#s1-d4", B.row_audience + 0.2);
+      drift(tl, caps);
+      exitAll(tl, caps);
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

@@ -113,6 +113,10 @@ When the user says **"assemble script N for <project>"**:
 
 For motion graphics and cards, follow docs/effects-library.md
 
+## Portfolio video length
+
+The AI ad portfolio video (`output/ai-ad-portfolio/`) runs about 52 seconds. That is longer than the 15 to 30 second ad window above, on purpose: it is a portfolio walkthrough, not a Meta ad, so the 15-30 s rule does not apply to it.
+
 ## Directory structure
 
 - `briefs/` – brand/product briefs (inputs)

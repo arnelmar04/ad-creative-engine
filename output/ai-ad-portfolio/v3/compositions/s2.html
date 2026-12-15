@@ -1,0 +1,142 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #FFFFFF; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+.fl { position: absolute; }
+.cap { position: relative; width: 100%; height: 100%; background: #05060A; border: 1px solid rgba(255,255,255,0.09);
+  box-shadow: 0 28px 80px rgba(0,0,0,0.55); }
+.ct { position: absolute; inset: 0; display: flex; align-items: center; }
+.sp { display: inline-block; background: #FFB84D; color: #05060A; font-weight: 700; font-size: 28px; line-height: 1; padding: 7px 20px 8px; border-radius: 999px; }
+.ico { position: relative; width: 104px; height: 104px; border-radius: 50%; background: #11131A; display: flex; align-items: center; justify-content: center; flex: none;
+  border: 1px solid rgba(255,255,255,0.09); }
+.glow { position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255,184,77,0.6), 0 0 28px rgba(255,184,77,0.55); }
+.lg { position: relative; width: 104px; height: 104px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none; }
+.lg img { width: 72px; height: 72px; object-fit: contain; display: block; }
+.dot { width: 56px; height: 56px; flex: none; border-radius: 50%; border: 3px solid rgba(255,255,255,0.38); display: flex; align-items: center; justify-content: center; }
+.dot svg { opacity: 0; }
+.lbl { font-weight: 600; letter-spacing: -0.01em; }
+.caret { display: inline-block; width: 4px; height: 1em; background: #FFB84D; vertical-align: -0.12em; margin-left: 3px; }
+.send { width: 56px; height: 56px; flex: none; border-radius: 50%; background: #FFB84D; display: flex; align-items: center; justify-content: center; }
+
+
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div class="fl" id="s2-h-fl" style="left:64px;top:400px;width:824px;height:278px"><div class="cap" id="s2-h" style="border-radius:84px;"><div class="ct" id="s2-h-ct"><div style="position:absolute;left:36px;top:24px"><div style="position:relative;width:128px;height:128px;flex:none"><div id="s2-glow" style="position:absolute;inset:6px;border-radius:50%;box-shadow:0 0 30px 6px rgba(255,184,77,0.55)"></div><svg id="s2-ring" width="128" height="128" viewBox="0 0 128 128" style="position:absolute;left:0;top:0"><circle cx="64" cy="64" r="58" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="12"/><circle id="s2-arc" cx="64" cy="64" r="58" fill="none" stroke="#FFB84D" stroke-width="12" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4" transform="rotate(-90 64 64)"/></svg><div style="position:absolute;left:12px;top:12px;width:104px;height:104px;border-radius:50%;background:#11131A;display:flex;align-items:center;justify-content:center"><svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#FFB84D" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14l12 12-12 12M26 40h16"/></svg></div></div></div><div style="position:absolute;left:188px;top:30px;right:30px"><span class="sp">Step 2</span><div class="lbl" style="font-size:42px;margin-top:10px;line-height:1.1">Claude Code</div><div style="position:relative;height:38px;margin-top:6px;font-size:30px;color:rgba(255,255,255,0.72)"><span id="s2-st1" style="position:absolute;left:0;top:0;white-space:nowrap;color:#FFB84D">Reading brief</span><span id="s2-st2" style="position:absolute;left:0;top:0;white-space:nowrap;opacity:0">Writing hooks</span><span id="s2-st3" style="position:absolute;left:0;top:0;white-space:nowrap;opacity:0">Writing scripts</span></div></div><div style="position:absolute;left:28px;top:172px;width:768px;height:76px;border-radius:38px;background:#12141C;border:1px solid rgba(255,255,255,0.09);display:flex;align-items:center;padding:0 12px 0 28px"><div style="flex:1;font-size:26px;font-weight:500;white-space:nowrap;overflow:hidden"><span id="s2-typed"></span><span class="caret" id="s2-caret"></span></div><div class="send" id="s2-send" style="width:52px;height:52px"><svg width="28" height="28" viewBox="0 0 30 30" fill="none"><path d="M15 24V7M7 14l8-8 8 8" stroke="#05060A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div></div></div>
+    <div class="fl" id="s2-menu-fl" style="left:64px;top:704px;width:380px;height:240px"><div class="cap" id="s2-menu" style="border-radius:84px;"><div class="ct" id="s2-menu-ct"><div style="padding-left:34px;width:100%;display:flex;flex-direction:column;gap:6px"><div id="s2-m1" class="lbl" style="font-size:34px;padding:8px 22px;border-radius:30px;width:300px">/brief</div><div class="lbl" style="font-size:34px;padding:8px 22px;opacity:.6">/hooks</div><div class="lbl" style="font-size:34px;padding:8px 22px;opacity:.6">/shots</div></div></div></div></div>
+    <div class="fl" id="s2-st1c-fl" style="left:64px;top:700px;width:261px;height:248px"><div class="cap" id="s2-st1c" style="border-radius:88px;"><div class="ct" id="s2-st1c-ct"><div style="width:100%;text-align:center"><div id="s2-n1" style="font-size:76px;font-weight:300;line-height:1;letter-spacing:-0.02em">1</div><div style="font-size:28px;font-weight:500;margin-top:14px;color:rgba(255,255,255,0.8)">hooks</div></div></div></div></div>    <div class="fl" id="s2-st2c-fl" style="left:345px;top:700px;width:262px;height:248px"><div class="cap" id="s2-st2c" style="border-radius:88px;"><div class="ct" id="s2-st2c-ct"><div style="width:100%;text-align:center"><div id="s2-n2" style="font-size:76px;font-weight:300;line-height:1;letter-spacing:-0.02em">1</div><div style="font-size:28px;font-weight:500;margin-top:14px;color:rgba(255,255,255,0.8)">scripts</div></div></div></div></div>    <div class="fl" id="s2-st3c-fl" style="left:627px;top:700px;width:261px;height:248px"><div class="cap" id="s2-st3c" style="border-radius:88px;"><div class="ct" id="s2-st3c-ct"><div style="width:100%;text-align:center"><div id="s2-n3" style="font-size:76px;font-weight:300;line-height:1;letter-spacing:-0.02em">0</div><div style="font-size:28px;font-weight:500;margin-top:14px;color:rgba(255,255,255,0.8)">shot prompts</div></div></div></div></div>
+  </div>
+  <script>
+    (function () {
+      const D = 7.054;
+      const B = {"slash": 0.9, "menu": 1.02, "pick": 1.77, "type0": 1.99, "send": 3.4, "type1": 3.3, "hooks": 3.5, "scripts": 4.56, "shots": 6.26, "fill_end": 6.45};
+      const G = {"s2-h": {"cx": 476.0, "cy": 539.0, "w": 824, "h": 278, "s": 1.02, "fy0": -3, "fy1": 3, "fl": true}, "s2-menu": {"cx": 254.0, "cy": 824.0, "w": 380, "h": 240, "s": 1.02, "fy0": -3, "fy1": 3, "fl": true}, "s2-st1c": {"cx": 194.5, "cy": 824.0, "w": 261, "h": 248, "s": 1.02, "fy0": -3, "fy1": 3, "fl": true}, "s2-st2c": {"cx": 476.0, "cy": 824.0, "w": 262, "h": 248, "s": 1.02, "fy0": -3, "fy1": 3, "fl": true}, "s2-st3c": {"cx": 757.5, "cy": 824.0, "w": 261, "h": 248, "s": 1.02, "fy0": -3, "fy1": 3, "fl": true}};
+
+const SEL = (s) => document.querySelector(s);
+const PX = 476, PY = 330, PW = 132, PH = 46;       // the island pill: capsules grow out of it and shrink back into it
+const NF = (n, per) => Math.ceil(D / per) + 1;
+function hide(id) {
+  const g = G[id];
+  gsap.set("#" + id, { x: PX - g.cx, y: PY - g.cy, scaleX: PW / g.w, scaleY: PH / g.h, opacity: 0 });
+  gsap.set("#" + id + "-ct", { opacity: 0, scale: 0.96 });
+}
+function grow(tl, id, t) {
+  const g = G[id];
+  tl.to("#" + id, { opacity: 1, duration: 0.04 }, t);
+  tl.to("#" + id, { x: 0, duration: 0.34, ease: "expo.out" }, t);
+  tl.to("#" + id, { y: 0, duration: 0.38, ease: "power3.out" }, t);
+  tl.to("#" + id, { scaleX: 1, duration: 0.36, ease: "expo.out" }, t + 0.03);
+  tl.to("#" + id, { scaleY: 1, duration: 0.44, ease: g.s > 0 ? "back.out(" + g.s + ")" : "expo.out" }, t + 0.02);
+  tl.to("#" + id + "-ct", { opacity: 1, duration: 0.18, ease: "power2.out" }, t + 0.16);
+  tl.to("#" + id + "-ct", { scale: 1, duration: 0.34, ease: "back.out(1.6)" }, t + 0.16);
+}
+function rise(tl, id, t) {                       // gentle float-in for list rows (end card)
+  gsap.set("#" + id, { y: 34, opacity: 0, scale: 0.94 });
+  tl.to("#" + id, { y: 0, opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, t);
+}
+function shrink(tl, id, t, d) {
+  const g = G[id];
+  tl.to("#" + id + "-ct", { opacity: 0, duration: 0.14, ease: "power2.in" }, t);
+  tl.to("#" + id, { x: PX - g.cx, y: PY - g.cy, scaleX: PW / g.w, scaleY: PH / g.h, duration: d, ease: "power3.inOut" }, t + 0.02);
+  tl.to("#" + id, { opacity: 0, duration: 0.05 }, t + d - 0.01);
+}
+function exitAll(tl, ids, lead, d) { lead = lead || 0.42; d = d || 0.36; ids.forEach((id) => shrink(tl, id, D - lead, d)); }
+function drift(tl, ids) {                          // every capsule floats +-3 px (clamped at the safe-box edges)
+  ids.forEach((id, i) => {
+    const g = G[id]; if (!g.fl || (g.fy0 === 0 && g.fy1 === 0)) return;
+    const per = 2.2 + (i % 4) * 0.35;
+    gsap.set("#" + id + "-fl", { y: g.fy0 + (g.fy1 - g.fy0) * ((i * 0.37) % 1) });
+    tl.to("#" + id + "-fl", { y: g.fy1, duration: per, ease: "sine.inOut", repeat: NF(0, per), yoyo: true }, 0);
+  });
+}
+function pulse(tl, sel, base, amp, per) {         // soft glow pulse
+  gsap.set(sel, { opacity: base });
+  tl.to(sel, { opacity: base + amp, duration: per, ease: "sine.inOut", repeat: NF(0, per), yoyo: true }, 0);
+}
+function tickOn(tl, dot, t) {
+  gsap.set(dot + " svg", { opacity: 0, scale: 0.4 });
+  tl.to(dot, { backgroundColor: "#FFB84D", borderColor: "#FFB84D", duration: 0.15 }, t);
+  tl.to(dot + " svg", { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, t);
+}
+function typeText(tl, el, text, t0, t1) {
+  const o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: text.length, duration: Math.max(0.1, t1 - t0), ease: "none",
+    onUpdate() { el.textContent = text.slice(0, Math.round(o.n)); } }, t0);
+}
+function blink(tl, sel, t0, t1) {
+  gsap.set(sel, { opacity: 0 });
+  tl.to(sel, { opacity: 1, duration: 0.02 }, t0);
+  tl.fromTo(sel, { opacity: 1 }, { opacity: 0.05, duration: 0.5, ease: "steps(1)", repeat: Math.max(1, Math.round((t1 - t0) / 0.5)), yoyo: true }, t0 + 0.02);
+  tl.to(sel, { opacity: 0, duration: 0.02 }, t1);
+}
+function sendTap(tl, sel, t) {
+  tl.to(sel, { scale: 0.82, duration: 0.1, ease: "power2.in" }, t);
+  tl.to(sel, { scale: 1, duration: 0.28, ease: "back.out(2.4)" }, t + 0.1);
+}
+function bounce(tl, sel, t) {
+  tl.to(sel, { scale: 1.14, duration: 0.07, ease: "power2.out" }, t);
+  tl.to(sel, { scale: 1, duration: 0.14, ease: "power2.inOut" }, t + 0.07);
+}
+
+      const tl = gsap.timeline({ paused: true });
+      const caps = ["s2-h", "s2-menu", "s2-st1c", "s2-st2c", "s2-st3c"];
+      caps.forEach(hide);
+      grow(tl, "s2-h", 0);
+      pulse(tl, "#s2-glow", 0.45, 0.55, 0.9);
+      // ring: spins the whole time and fills 0 -> 72 %
+      tl.to("#s2-ring", { rotation: 1440, duration: D, ease: "none", transformOrigin: "50% 50%" }, 0);
+      const pr = { p: 0 };
+      tl.to(pr, { p: 0.72, duration: B.fill_end - 0.4, ease: "power1.inOut", onUpdate() { SEL("#s2-arc").style.strokeDashoffset = String(364.4 * (1 - pr.p)); } }, 0.4);
+      // status line
+      tl.to("#s2-st1", { opacity: 0, y: -10, duration: 0.18 }, B.hooks - 0.05);
+      gsap.set(["#s2-st2", "#s2-st3"], { y: 10 });
+      tl.to("#s2-st2", { opacity: 1, y: 0, duration: 0.22 }, B.hooks);
+      tl.to("#s2-st2", { opacity: 0, y: -10, duration: 0.18 }, B.scripts - 0.05);
+      tl.to("#s2-st3", { opacity: 1, y: 0, duration: 0.22 }, B.scripts);
+      // slash menu, then the typed command with a blinking cursor
+      blink(tl, "#s2-caret", B.slash, B.send + 0.1);
+      typeText(tl, SEL("#s2-typed"), "/", B.slash, B.slash + 0.08);
+      grow(tl, "s2-menu", B.menu);
+      tl.to("#s2-m1", { backgroundColor: "rgba(255,184,77,0.9)", color: "#05060A", duration: 0.15 }, B.pick - 0.2);
+      shrink(tl, "s2-menu", B.pick, 0.3);
+      typeText(tl, SEL("#s2-typed"), "Turn this into hooks, scripts and shot prompts.", B.type0, B.type1);
+      sendTap(tl, "#s2-send", B.send);
+      // stat capsules pop on the spoken words
+      grow(tl, "s2-st1c", B.hooks);
+      const fl = { n: 0 };
+      tl.to(fl, { n: 8, duration: 0.64, ease: "none", onUpdate() { const k = Math.floor(fl.n); SEL("#s2-n1").textContent = k >= 7 ? "Many" : String(k + 1); } }, B.hooks + 0.1);
+      bounce(tl, "#s2-n1", B.hooks + 0.74);
+      grow(tl, "s2-st2c", B.scripts);
+      const sc = { n: 0 };
+      tl.to(sc, { n: 5, duration: 0.7, ease: "none", onUpdate() { SEL("#s2-n2").textContent = String(Math.max(1, Math.ceil(sc.n - 0.001))); } }, B.scripts + 0.12);
+      for (let i = 0; i < 5; i++) bounce(tl, "#s2-n2", B.scripts + 0.14 + 0.14 * i);
+      grow(tl, "s2-st3c", B.shots);
+      const sh = { n: 0 };
+      tl.to(sh, { n: 35, duration: 0.45, ease: "power2.out", onUpdate() { SEL("#s2-n3").textContent = String(Math.round(sh.n)); } }, B.shots + 0.1);
+      bounce(tl, "#s2-n3", B.shots + 0.55);
+      drift(tl, caps);
+      exitAll(tl, ["s2-h", "s2-st1c", "s2-st2c", "s2-st3c"], 0.3, 0.26);
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>
