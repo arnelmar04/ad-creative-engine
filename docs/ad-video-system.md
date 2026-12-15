@@ -87,6 +87,25 @@ A trigger is `{line, word (null = first word), nth, offset}`: the start time of 
 
 Meta ads run 15 to 30 s (CLAUDE.md). The portfolio video is about 52.8 s on purpose and sets `duration_range` to 45 to 60; the report enforces whichever range the project declares.
 
-## What is proven and what is not
+## Proof run: rebuilding ai-ad-portfolio vs v3-2
 
-See the final section of the pull request. Short version: base video and voice rebuild bit-identical; audio levels reproduce; the inbox was tested on simulated files only; only the six scene types exist; glide head positions are measured by hand.
+`build.py ai-ad-portfolio` (written to a scratch path, v3-2 untouched):
+
+| check | v3-2 | rebuild |
+| --- | --- | --- |
+| base video stream md5 | `b4c8f937...` | identical |
+| voice track md5 | `01c816ac...` | identical |
+| audio: LUFS / true peak | -14.2 / -1.3 | -14.2 / -1.3 |
+| 67 SFX deltas, dips | -21.0 dB | identical |
+| frames / size / fps | 1583, 1080x1920, 30 | identical |
+| **final video stream md5** | `42b7b6e8...` | **`85764d8d...` (different)** |
+
+The final video is not bit-identical. Frame by frame it is the same picture: PSNR 53.7 dB average, minimum 47.1 dB, 634 of 1583 frames bit-identical, nothing below 45 dB. Likely causes (not isolated): the s3 and s5 composition scripts read their beats in a generalized shape, and Chromium rendering plus x264 are not guaranteed bit-exact between runs. Treat the system as reproducing v3-2 visually and in audio, not byte for byte.
+
+## What is not verified
+
+- Bit-identical final video (see above).
+- The inbox was tested on simulated files made from the portfolio clips (matching, duplicate, missing line, unmatched, unknown type, over 100 MB, confirm), not on a real Flow upload.
+- Only the six scene types exist; a new one needs code. Glide head positions are measured by hand. Only look D exists.
+- `style/avatar-locks.md` is starter wording (the original was not in the repo), and "ends with the exact line" is implemented as: each Flow prompt ends with the verbatim approved spoken line.
+- Groq availability depends on the network proxy; the fresh timing was checked against the lock (0.6 ms).
