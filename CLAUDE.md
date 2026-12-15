@@ -76,6 +76,14 @@ Video conventions: default 1080x1920 (9:16), 30 fps, captions on screen at frame
 - Base URL: `https://api.groq.com/openai/v1/` (OpenAI-compatible). List models with `GET /models`.
 - Speech-to-text models: `whisper-large-v3` (most accurate) and `whisper-large-v3-turbo` (faster). Word timings: `POST /audio/transcriptions` as multipart with `model=whisper-large-v3`, `response_format=verbose_json`, `timestamp_granularities[]=word`. Send untrusted values with `--form-string`.
 
+## ElevenLabs MCP: hard rules
+
+- **NEVER generate images or videos with the ElevenLabs MCP.** Those are made by the user manually in the ElevenLabs app.
+- **Audio only:** you may generate speech/voiceover and transcribe audio through the MCP.
+- **Before every audio generation, show the user the exact text and voice, and wait for their yes.** Never retry a generation call, since each call spends credits.
+- **Save audio to `assets/<project>/voiceover/`.**
+- **Never ask for, read, or store an API key.**
+
 ## Asset folders
 
 Per-project raw assets live in `assets/<project>/`, with a `.gitkeep` in each folder:

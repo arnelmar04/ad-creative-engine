@@ -1,4 +1,12 @@
 {
+  "permissions": {
+    "deny": [
+      "mcp__ElevenLabs__creative_generate_image",
+      "mcp__ElevenLabs__creative_generate_video",
+      "mcp__ElevenLabs__creative_edit_image",
+      "mcp__ElevenLabs__creative_generate_in_flow"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
