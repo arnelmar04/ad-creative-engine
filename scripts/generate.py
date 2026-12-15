@@ -6,7 +6,8 @@ Usage:
     python3 scripts/generate.py briefs/glow-serum.md # one or more specific briefs
 
 For each briefs/<name>.md this writes output/<name>/ with:
-    hooks.md     20 hooks (4 per angle: pain, social proof, offer, before/after, us vs them)
+    hooks.md     28 hooks (4 per angle: pain, social proof, offer, before/after, us vs them,
+                 curiosity/pattern interrupt, mistake/myth) + a compliance-review comment
     scripts.md   5 UGC scripts, 30s each (hook, problem, solution, proof, CTA), timestamped
     shotlist.md  shot-by-shot list per script with a Kling/Veo prompt for every shot
 
@@ -27,7 +28,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BRIEFS_DIR = ROOT / "briefs"
 OUTPUT_DIR = ROOT / "output"
 
-ANGLES = ["Pain point", "Social proof", "Offer", "Before/after", "Us vs. them"]
+SCRIPT_ANGLES = ["Pain point", "Social proof", "Offer", "Before/after", "Us vs. them"]
+ANGLES = SCRIPT_ANGLES + ["Curiosity/pattern interrupt", "Mistake/myth"]  # hooks cover all 7
+HOOKS_PER_ANGLE = 4
 MAX_RUNTIME, MIN_RUNTIME, HOOK_END = 30, 15, 3
 MAX_WORDS_PER_SEC = 3.3  # comfortable UGC speaking pace ceiling
 MAX_HOOK_WORDS = 10      # ~3 seconds spoken
@@ -165,42 +168,64 @@ class Ctx:
         self.pains, self.bens, self.proofs = b.pains, b.benefits, b.proofs
 
 
+# Hooks (4 per angle, 7 angles = 28)
+#
+# Each hook is (spoken + on-screen text, first frame, compliance risk or None).
+# A non-None risk lands in the "needs review" comment in hooks.md.
 # --------------------------------------------------------------------------- #
-# Hooks (4 per angle = 20)
-# --------------------------------------------------------------------------- #
+STAT = "unverified stat/proof: brand must confirm the number is real"
+BA = "before/after: overall brightness only, no health or skin-condition outcome; keep timeframe and results honest"
+COMP = "comparative claim: needs substantiation before naming or implying a competitor category"
+
+
 def build_hooks(c: Ctx) -> dict:
     p, bn, pr = c.pains, c.bens, c.proofs
     H = {a: [] for a in ANGLES}
     H["Pain point"] = [
-        (p[0].line, f"Close-up on her face in the mirror, she leans in and frowns."),
-        (pick(p, 1).line, "She points at her cheek, then covers it with her hand and sighs."),
-        (pick(p, 2).line, "Counter crowded with half-used bottles, she sweeps them into frame."),
-        (f"Okay, I'm done with {strip_dot(p[0].label)}.", "She drops her hands from her face and stares dead at the lens."),
+        (p[0].line, "Close-up on her face in the mirror, she leans in and frowns.", None),
+        (pick(p, 1).line, "She points at her cheek, then covers it with her hand and sighs.", None),
+        (pick(p, 2).line, "Counter crowded with half-used bottles, she sweeps them into frame.", None),
+        ("Slept fine, still look tired. What gives?", "She drops her hands from her face and stares dead at the lens.", None),
     ]
     H["Social proof"] = [
-        (pr[0].line, "She holds her phone up to the lens, a review page scrolling behind her thumb."),
-        (pick(pr, 1).line, "She taps a stat card on screen, then points at it."),
-        ("I was skeptical. Then I read the reviews.", "She squints at her phone, eyebrows up, then looks at the camera."),
-        (f"Okay, I finally tried {c.P}. Honest take.", f"She holds the bottle up next to her face."),
+        (pr[0].line, "She holds her phone up to the lens, a review page scrolling behind her thumb.", STAT),
+        (pick(pr, 1).line, "She taps a stat card on screen, then points at it.", STAT),
+        (f"I read every review before spending {c.price}.", "She squints at her phone, eyebrows up, then looks at the camera.", None),
+        (f"Is a {c.price} serum legit? I checked the reviews.", "She holds the bottle up next to her face.", None),
     ]
     H["Offer"] = [
-        (f"{c.offer} on a {c.price} serum.", f"{c.n} bottles lined up on the counter, her hand sweeping across them."),
-        (f"{c.n} bottles of {c.P}. Pay for {int(c.n) - 1 if c.n.isdigit() else 'less'}.", "She stacks the bottles one by one into a pile."),
-        (f"Do the math: {c.per} a bottle." if c.per else f"Do the math on {c.offer}.", "Phone calculator on screen, her finger tapping the numbers."),
-        (f"Stock up: {c.offer}.", "She hugs the bottles to her chest and grins."),
+        (f"{c.offer} on a {c.price} serum.", f"{c.n} bottles lined up on the counter, her hand sweeping across them.", None),
+        (f"{c.n} bottles of {c.P}. Pay for {int(c.n) - 1 if c.n.isdigit() else 'less'}.", "She stacks the bottles one by one into a pile.", None),
+        (f"Do the math: {c.per} a bottle." if c.per else f"Do the math on {c.offer}.", "Phone calculator on screen, her finger tapping the numbers.", None),
+        (f"Why pay {c.price} when it's {c.per} a bottle?" if c.per else f"Why pay full price? {c.offer}.",
+         "She hugs the bottles to her chest and grins.", None),
     ]
     H["Before/after"] = [
-        (f"Same face. Same light. {c.tf} apart.", "Hard cut between her day-1 face and her latest face in the same spot."),
-        (f"Day one versus {c.tf} on {c.P}.", "Split screen: day 1 on the left, now on the right."),
-        ("I took a photo every week so you could see.", "She fans out printed or on-screen weekly photos toward camera."),
-        (f"My {bn[0].label}, {c.tf} later.", "Tight cheek-and-forehead shot in the same window light."),
+        (f"Same face. Same light. {c.tf} apart.", "Hard cut between her day-1 face and her latest face in the same spot.", BA),
+        (f"Day one versus {c.tf} on {c.P}.", "Split screen: day 1 on the left, now on the right.", BA),
+        (f"My {bn[0].label}, {c.tf} later.", "Tight cheek-and-forehead shot in the same window light.", BA),
+        (f"Bare face, no filter, {c.tf} of one serum.", "She fans out day-1 and latest photos toward camera.", BA),
     ]
     H["Us vs. them"] = [
-        (f"I stopped overpaying for {c.short}.", "She pushes a generic luxury bottle (no brand visible) out of frame."),
+        (f"I stopped overpaying for {c.short}.", "She pushes a generic luxury bottle (no brand visible) out of frame.", COMP),
         (f"{cap(c.short)}: {c.their_price}. Mine: {c.price}." if c.their_price
-         else f"{cap(c.short)} versus mine: {c.price}.", "Split screen with price tags on two bottles."),
-        (f"Same {c.ingredient}. Way smaller price tag.", f"She holds the two bottles side by side next to her face."),
-        (f"Why am I paying luxury prices for {c.ingredient}?", "She squints at a price tag, then looks to camera in disbelief."),
+         else f"{cap(c.short)} versus mine: {c.price}.", "Split screen with price tags on two bottles.", COMP),
+        (f"Same {c.ingredient}. Way smaller price tag.", "She holds the two bottles side by side next to her face.", COMP),
+        (f"Why am I paying luxury prices for {c.ingredient}?", "She squints at a price tag, then looks to camera in disbelief.", None),
+    ]
+    H["Curiosity/pattern interrupt"] = [
+        (f"Stop scrolling if your {c.ingredient} turned orange.", "She holds a dropper bottle to the lens mid-sentence, no intro.",
+         "implies other vitamin C products oxidize: needs substantiation, avoid implying a safety problem"),
+        (f"$80 serum versus {c.price} serum. Guess which won.", "Two bottles slammed on the counter, she points at one.", COMP),
+        ("Three drops. That's the whole routine.", "She counts three drops out loud onto her fingertip.", None),
+        ("Nothing sticky under my makeup, somehow.", "She pats her cheek, then rubs a finger across it to prove it.",
+         "product performance claim (texture): confirm it matches real use and testing"),
+    ]
+    H["Mistake/myth"] = [
+        (f"I was applying {c.ingredient} completely wrong.", "She winces at the lens, bottle in hand.", None),
+        ("Mistake: skipping SPF after your serum.", "She taps her cheek, then holds up a sunscreen tube.", None),
+        ("Clean skin first. That's what I got wrong.", "She wipes her face with a cloth, then picks up the dropper.", None),
+        ("My $80 serum failed. Maybe I used it wrong.", "She drops an old bottle into the trash and shrugs.", None),
     ]
     return H
 
@@ -351,16 +376,49 @@ def build_scripts(c: Ctx, hooks: dict) -> list:
     return scripts
 
 
+GENERIC_RE = re.compile(
+    r"\b(i finally (tried|tested|bought|got)|finally tried|honest (take|review|thoughts)|game.?chang|life.?chang|"
+    r"obsessed|must.?have|holy grail|you (need|have) to (see|try)|best .* ever|you won't believe)\b", re.I)
+BRAND_VOICE_RE = re.compile(
+    r"\b(introducing|discover|unlock|revolutionary|elevate|transform|premium|formulated|our|we|shop now|"
+    r"experience the|clinically proven)\b", re.I)
+# A hook must name a problem, a number, or a surprise.
+SPECIFIC_RE = re.compile(
+    r"(\d|\$|\[PLACEHOLDER|\b(three|tired|dark spots?|wrong|mistake|myth|stop(ped)?|nothing|sticky|overpaying|paying|"
+    r"failed|wasted|skeptical|legit|why|same|somehow|orange|guess|didn't|never|clean skin|spf)\b)", re.I)
+
+
+def first_two(text: str) -> str:
+    return " ".join(re.sub(r"[^\w$\[\]']+", " ", PLACEHOLDER_RE.sub("X", text).lower()).split()[:2])
+
+
+def hook_quality(text: str, angle: str) -> list:
+    out = []
+    if GENERIC_RE.search(text):
+        out.append(f"generic hook ({angle}): {text}")
+    if BRAND_VOICE_RE.search(text):
+        out.append(f"brand-voice hook, not a customer ({angle}): {text}")
+    if not SPECIFIC_RE.search(text):
+        out.append(f"hook names no problem, number or surprise ({angle}): {text}")
+    return out
+
+
 def validate(scripts: list, hooks: dict) -> list:
     """Enforce CLAUDE.md rules; returns a list of problems."""
     problems = []
-    if sum(len(v) for v in hooks.values()) != 20:
-        problems.append("expected 20 hooks")
+    if set(hooks) != set(ANGLES) or any(len(v) != HOOKS_PER_ANGLE for v in hooks.values()):
+        problems.append(f"expected {HOOKS_PER_ANGLE} hooks for each of {len(ANGLES)} angles")
     for a, items in hooks.items():
-        for text, _ in items:
+        seen = {}
+        for text, *_ in items:
             if spoken_words(text) > MAX_HOOK_WORDS:
                 problems.append(f"hook too long for 3s ({spoken_words(text)} words, {a}): {text}")
-    if sorted(s["angle"] for s in scripts) != sorted(ANGLES):
+            key = first_two(text)
+            if key in seen:
+                problems.append(f"{a}: hooks share first two words '{key}': {seen[key]} / {text}")
+            seen[key] = text
+            problems += hook_quality(text, a)
+    if sorted(s["angle"] for s in scripts) != sorted(SCRIPT_ANGLES):
         problems.append("each script needs exactly one distinct angle")
     for s in scripts:
         beats = s["beats"]
@@ -390,14 +448,20 @@ def fmt_t(t: float) -> str:
 
 def render_hooks(b: Brief, c: Ctx, hooks: dict) -> str:
     out = [f"# Hooks: {c.P}", "",
-           f"Source brief: `briefs/{b.slug}.md`  |  Target: {c.persona}  |  20 hooks, 4 per angle", "",
+           f"Source brief: `briefs/{b.slug}.md`  |  Target: {c.persona}  |  "
+           f"{sum(len(v) for v in hooks.values())} hooks, {HOOKS_PER_ANGLE} per angle, {len(ANGLES)} angles", "",
            "Every hook is written to land inside 3 seconds (about 10 spoken words max), first person, "
            "with the same words burned in as a caption for sound-off viewing. Test one angle per ad set, "
            "then iterate hooks inside the winning angle.", ""]
+    flagged = [(f"H{i:02d}", t, r) for i, (t, _, r) in enumerate(
+        (h for a in ANGLES for h in hooks[a]), 1) if r]
+    out += ["<!-- COMPLIANCE REVIEW NEEDED before these hooks run (Meta policy / brand sign-off):"]
+    out += [f"  {hid} \"{t}\" -> {r}" for hid, t, r in flagged]
+    out += ["  All other hooks are first-person experience statements with no claim or outcome. -->", ""]
     n = 1
     for angle in ANGLES:
         out += [f"## {angle}", "", "| # | Hook (spoken + on-screen text) | First frame |", "|---|---|---|"]
-        for text, visual in hooks[angle]:
+        for text, visual, risk in hooks[angle]:
             out.append(f"| H{n:02d} | {text} | {visual} |")
             n += 1
         out.append("")

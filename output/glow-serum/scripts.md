@@ -25,7 +25,7 @@ Source brief: `briefs/glow-serum.md`  |  5 concepts, one angle each  |  9:16 ver
 - **Alternate hooks to test:**
   - "I'm so sick of covering my dark spots every day."
   - "I spent $80 on a serum and saw nothing."
-  - "Okay, I'm done with dull, tired-looking skin."
+  - "Slept fine, still look tired. What gives?"
 
 | Time | Section | On-screen visual | Voiceover | On-screen text |
 |---|---|---|---|---|
@@ -49,8 +49,8 @@ Source brief: `briefs/glow-serum.md`  |  5 concepts, one angle each  |  9:16 ver
 - **Hook (0–3s):** "[PLACEHOLDER: 12,000+] reviews at [PLACEHOLDER: 4.8] stars. That's not an accident."
 - **Alternate hooks to test:**
   - "[PLACEHOLDER: 91%] of customers said their skin looked brighter."
-  - "I was skeptical. Then I read the reviews."
-  - "Okay, I finally tried Glow Serum. Honest take."
+  - "I read every review before spending $39."
+  - "Is a $39 serum legit? I checked the reviews."
 
 | Time | Section | On-screen visual | Voiceover | On-screen text |
 |---|---|---|---|---|
@@ -75,7 +75,7 @@ Source brief: `briefs/glow-serum.md`  |  5 concepts, one angle each  |  9:16 ver
 - **Alternate hooks to test:**
   - "3 bottles of Glow Serum. Pay for 2."
   - "Do the math: $26 a bottle."
-  - "Stock up: Buy 2, get 1 free."
+  - "Why pay $39 when it's $26 a bottle?"
 
 | Time | Section | On-screen visual | Voiceover | On-screen text |
 |---|---|---|---|---|
@@ -99,8 +99,8 @@ Source brief: `briefs/glow-serum.md`  |  5 concepts, one angle each  |  9:16 ver
 - **Hook (0–3s):** "Same face. Same light. [PLACEHOLDER: 4 weeks] apart."
 - **Alternate hooks to test:**
   - "Day one versus [PLACEHOLDER: 4 weeks] on Glow Serum."
-  - "I took a photo every week so you could see."
   - "My brighter-looking skin, [PLACEHOLDER: 4 weeks] later."
+  - "Bare face, no filter, [PLACEHOLDER: 4 weeks] of one serum."
 
 | Time | Section | On-screen visual | Voiceover | On-screen text |
 |---|---|---|---|---|
