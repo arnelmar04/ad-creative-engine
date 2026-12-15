@@ -1,0 +1,74 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #15151A; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+.mask { position: absolute; left: 0; top: 290px; width: 1080px; height: 720px; overflow: hidden; }
+.card { position: absolute; left: 65px; top: 0; width: 823px; background: #F5F2EB; border-radius: 44px; padding: 28px; }
+.hd { font-weight: 900; font-size: 64px; line-height: 1.25; letter-spacing: -0.02em; }
+.badge { display: inline-block; background: #15151A; color: #FFFFFF; font-weight: 900; font-size: 56px; line-height: 1.1;
+  padding: 2px 24px 4px; border-radius: 999px; letter-spacing: 0; vertical-align: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { display: inline-flex; align-items: center; background: #FFFFFF; border: 4px solid #15151A; border-radius: 999px;
+  padding: 6px 24px; font-weight: 900; font-size: 56px; line-height: 1.05; white-space: nowrap; }
+.tile { --ts: 100px; width: var(--ts); height: var(--ts); flex: none; border-radius: 22%; background: #FFFFFF;
+  border: 3px solid #15151A; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.tile.pad img { width: 80%; height: 80%; }
+.chat { display: flex; align-items: flex-end; gap: 16px; background: #FFFFFF; border: 4px solid #15151A; border-radius: 32px; padding: 16px 16px 16px 24px; }
+.chat .txt { flex: 1; font-weight: 700; font-size: 56px; line-height: 1.15; }
+.caret { display: inline-block; width: 6px; height: 52px; background: #E8643A; vertical-align: -8px; margin-left: 3px; }
+.send { width: 64px; height: 64px; flex: none; border-radius: 50%; background: #15151A; display: flex; align-items: center; justify-content: center; }
+
+
+.row { display: flex; align-items: center; gap: 14px; background: #FFFFFF; border: 4px solid #15151A; border-radius: 26px; padding: 6px 14px 6px 6px; width: 100%; white-space: nowrap; }
+.row .tile { --ts: 76px; }
+.row .t { font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; }
+.row .t b { font-weight: 900; }
+
+  </style>
+  <div id="root" data-composition-id="c5" data-width="1080" data-height="1920">
+    <div class="mask" data-layout-allow-overflow>
+      <div class="card" id="c5-card" style="padding:24px 24px">
+        <h2 class="hd" style="font-size:60px">Claude Code + MCP + AI automation</h2>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;align-items:flex-start">
+          <div class="row" id="c5-r1"><div class="tile" ><img src="assets/logos/claude.png" alt="claude logo"/></div><div class="t"><b>Claude Code:</b> scripts</div></div>
+          <span class="chip" id="c5-mcp">MCP</span>
+          <div class="row" id="c5-r2"><div class="tile pad" ><img src="assets/logos/ffmpeg.png" alt="ffmpeg logo"/></div><div class="t"><b>FFmpeg:</b> cuts clips</div></div>
+          <div class="row" id="c5-r3"><div class="tile" ><img src="assets/logos/hyperframes.png" alt="hyperframes logo"/></div><div class="t"><b>HyperFrames:</b> captions</div></div>
+          <div class="row" id="c5-r4"><div class="tile" ><img src="assets/logos/groq.png" alt="groq logo"/></div><div class="t"><b>Groq:</b> hears voice</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const D = 8;
+      const ENTER = 0.55;
+      const EXIT = 0.3;
+      const B = {"claude": 0.9, "mcp": 1.9, "ffmpeg": 3.6, "hyperframes": 4.5, "groq": 5.4};
+
+const SEL = (s) => document.querySelector(s);
+function slideIn(tl, sel, t) { tl.fromTo(sel, { yPercent: -105 }, { yPercent: 0, duration: ENTER, ease: "expo.out" }, t); }
+function slideOut(tl, sel, t) { tl.to(sel, { yPercent: -105, duration: EXIT, ease: "power3.in" }, t); }
+function pop(tl, sel, t, d) { tl.fromTo(sel, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: d || 0.4, ease: "back.out(1.5)" }, t); }
+function typeText(tl, el, text, t0, t1) {
+  const o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: text.length, duration: Math.max(0.1, t1 - t0), ease: "none",
+    onUpdate() { el.textContent = text.slice(0, Math.round(o.n)); } }, t0);
+}
+function countTo(tl, el, to, t0, dur) {
+  const o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: to, duration: dur, ease: "power1.out",
+    onUpdate() { el.textContent = String(Math.round(o.n)); } }, t0);
+}
+
+      const tl = gsap.timeline({ paused: true });
+      slideIn(tl, "#c5-card", 0);
+      pop(tl, "#c5-r1", B.claude); pop(tl, "#c5-mcp", B.mcp);
+      pop(tl, "#c5-r2", B.ffmpeg); pop(tl, "#c5-r3", B.hyperframes); pop(tl, "#c5-r4", B.groq);
+      slideOut(tl, "#c5-card", D - EXIT - 0.03);
+      window.__timelines["c5"] = tl;
+    })();
+  </script>
+</template>

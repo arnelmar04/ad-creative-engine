@@ -1,0 +1,86 @@
+<template>
+  <style>
+
+#root { position: absolute; inset: 0; font-family: 'Inter', sans-serif; color: #15151A; }
+#root * { box-sizing: border-box; margin: 0; padding: 0; }
+.mask { position: absolute; left: 0; top: 290px; width: 1080px; height: 720px; overflow: hidden; }
+.card { position: absolute; left: 65px; top: 0; width: 823px; background: #F5F2EB; border-radius: 44px; padding: 28px; }
+.hd { font-weight: 900; font-size: 64px; line-height: 1.25; letter-spacing: -0.02em; }
+.badge { display: inline-block; background: #15151A; color: #FFFFFF; font-weight: 900; font-size: 56px; line-height: 1.1;
+  padding: 2px 24px 4px; border-radius: 999px; letter-spacing: 0; vertical-align: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { display: inline-flex; align-items: center; background: #FFFFFF; border: 4px solid #15151A; border-radius: 999px;
+  padding: 6px 24px; font-weight: 900; font-size: 56px; line-height: 1.05; white-space: nowrap; }
+.tile { --ts: 100px; width: var(--ts); height: var(--ts); flex: none; border-radius: 22%; background: #FFFFFF;
+  border: 3px solid #15151A; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.tile.pad img { width: 80%; height: 80%; }
+.chat { display: flex; align-items: flex-end; gap: 16px; background: #FFFFFF; border: 4px solid #15151A; border-radius: 32px; padding: 16px 16px 16px 24px; }
+.chat .txt { flex: 1; font-weight: 700; font-size: 56px; line-height: 1.15; }
+.caret { display: inline-block; width: 6px; height: 52px; background: #E8643A; vertical-align: -8px; margin-left: 3px; }
+.send { width: 64px; height: 64px; flex: none; border-radius: 50%; background: #15151A; display: flex; align-items: center; justify-content: center; }
+
+
+#c3-slot { position: relative; height: 370px; margin-top: 14px; }
+#c3-slot .abs { position: absolute; left: 0; }
+.script { width: 100%; height: 88px; background: #FFFFFF; border: 4px solid #15151A; border-radius: 28px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 20px 0 28px; font-weight: 900; font-size: 56px; }
+.tick { width: 60px; height: 60px; border-radius: 50%; background: #15151A; display: flex; align-items: center; justify-content: center; }
+.label { background: #15151A; color: #FFFFFF; border-radius: 999px; padding: 6px 26px 8px; font-weight: 900; font-size: 56px; line-height: 1.05; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="c3" data-width="1080" data-height="1920">
+    <div class="mask" data-layout-allow-overflow>
+      <div class="card" id="c3-card">
+        <h2 class="hd"><span class="badge">STEP 3:</span> Generate your assets</h2>
+        <div id="c3-slot">
+          <div class="abs script" id="c3-s1" style="top:0"><span>Script 1</span></div>
+          <div class="abs script" id="c3-s2" style="top:100px"><span>Script 2</span><div class="tick" id="c3-tick"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M9 21l8 8 14-17" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+          <div class="abs script" id="c3-s3" style="top:200px"><span>Script 3</span></div>
+          <div class="abs label" id="c3-label" style="top:100px">Strongest hook + script</div>
+          <div class="abs chips" id="c3-chips" style="top:196px;width:100%">
+            <span class="chip" id="c3-ch1">Video clips</span><span class="chip" id="c3-ch2">Voiceover</span>
+            <span class="chip" id="c3-ch3">Images</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const D = 7;
+      const ENTER = 0.55;
+      const EXIT = 0.3;
+      const B = {"s1": 0.6, "s2": 0.75, "s3": 0.9, "pick": 2.2, "check": 2.9, "label": 3.1, "clips": 4.0, "voiceover": 4.9, "images": 5.7};
+
+const SEL = (s) => document.querySelector(s);
+function slideIn(tl, sel, t) { tl.fromTo(sel, { yPercent: -105 }, { yPercent: 0, duration: ENTER, ease: "expo.out" }, t); }
+function slideOut(tl, sel, t) { tl.to(sel, { yPercent: -105, duration: EXIT, ease: "power3.in" }, t); }
+function pop(tl, sel, t, d) { tl.fromTo(sel, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: d || 0.4, ease: "back.out(1.5)" }, t); }
+function typeText(tl, el, text, t0, t1) {
+  const o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: text.length, duration: Math.max(0.1, t1 - t0), ease: "none",
+    onUpdate() { el.textContent = text.slice(0, Math.round(o.n)); } }, t0);
+}
+function countTo(tl, el, to, t0, dur) {
+  const o = { n: 0 };
+  tl.fromTo(o, { n: 0 }, { n: to, duration: dur, ease: "power1.out",
+    onUpdate() { el.textContent = String(Math.round(o.n)); } }, t0);
+}
+
+      const tl = gsap.timeline({ paused: true });
+      slideIn(tl, "#c3-card", 0);
+      pop(tl, "#c3-s1", B.s1); pop(tl, "#c3-s2", B.s2); pop(tl, "#c3-s3", B.s3);
+      gsap.set("#c3-tick", { scale: 0, opacity: 0 });
+      gsap.set("#c3-label", { opacity: 0 });
+      tl.to("#c3-s1", { opacity: 0, scale: 0.94, duration: 0.35, ease: "power2.in" }, B.pick);
+      tl.to("#c3-s3", { opacity: 0, scale: 0.94, duration: 0.35, ease: "power2.in" }, B.pick);
+      tl.to("#c3-s2", { y: -100, duration: 0.45, ease: "power2.inOut" }, B.pick + 0.2);
+      tl.fromTo("#c3-tick", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, B.check);
+      tl.fromTo("#c3-label", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }, B.label);
+      pop(tl, "#c3-ch1", B.clips); pop(tl, "#c3-ch2", B.voiceover); pop(tl, "#c3-ch3", B.images);
+      slideOut(tl, "#c3-card", D - EXIT - 0.03);
+      window.__timelines["c3"] = tl;
+    })();
+  </script>
+</template>
