@@ -107,5 +107,5 @@ The final video is not bit-identical. Frame by frame it is the same picture: PSN
 - Bit-identical final video (see above).
 - The inbox was tested on simulated files made from the portfolio clips (matching, duplicate, missing line, unmatched, unknown type, over 100 MB, confirm), not on a real Flow upload.
 - Only the six scene types exist; a new one needs code. Glide head positions are measured by hand. Only look D exists.
-- `style/avatar-locks.md` is starter wording (the original was not in the repo), and "ends with the exact line" is implemented as: each Flow prompt ends with the verbatim approved spoken line.
+- Each Flow prompt ends with `He says: "<the exact approved line>"`; the locks come verbatim from `style/avatar-locks.md`.
 - Groq availability depends on the network proxy; the fresh timing was checked against the lock (0.6 ms).
