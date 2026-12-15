@@ -35,6 +35,28 @@ Full spec and numbers: `docs/ad-video-system.md`. The earlier "iPhone app-screen
 | `text-behind` | Big title sits between the wall and the speaker (needs a matte) | a hero word |
 | `news-headline` | A bold banner that slides in with a short headline | a result or announcement |
 
+## Scene inserts
+
+Seven full-screen cutaways, 2 to 4 s each, built by `scripts/adv/inserts.py` and listed under `inserts` in `project.json` (separate from `scenes`, so a video without `inserts` is built exactly as before). An insert covers the avatar with an opaque background for its window only (fades in and out over about 0.1 s); the voice and the captions carry on, and the captions stay on top. One insert at a time, never overlapping another, starting on a spoken word (`start` is the same trigger as a scene). Anything with meaning is kept inside the safe box (x 64 to 888, y 300 to 960); only the background fills the frame. `safezone.js` checks every insert like a scene. Colours come from `colors` in the project config. Each insert adds a few synthesized effects at the usual 21 dB under the voice.
+
+```json
+"inserts": [{"id": "i1", "type": "kinetic-text", "start": {"line": 3, "word": "hooks", "nth": 0, "offset": 0.0}, "seconds": 3.0, "words": ["Hooks", "Scripts", "Every shot"]}]
+```
+
+| type | looks like | fields (limits) | use it when he says |
+| --- | --- | --- | --- |
+| `kinetic-text` | 2 to 8 short words slam in one by one, the last in the accent colour | `words` (2 to 8, 14 characters each) | a rhythm of key words |
+| `iso-explainer` | three isometric slabs drop in and stack, each with a number and a label | `steps` (exactly 3, 16 characters each) | a three-part idea |
+| `data-story` | a big number counts up, optional bars grow, a source line | `number`, `label` (40), `source` (60, required, shown), `prefix`, `suffix`, `decimals`, `bars` (up to 4, value 0 to 100) | a number the owner supplied |
+| `photo-promo` | the owner's photo in a rounded frame with a slow push-in and a title | `image` (file in `assets/<name>/images/`, must exist), `title` (32) | the real product or place |
+| `walkthrough` | a card of 3 to 4 steps, a cursor ticks each one | `steps` (3 to 4, 30 characters each), `title` (30, optional) | how something is done |
+| `ai-glow` | a glowing orb with rippling rings and a short phrase | `text` (24), `sub` (40, optional) | something AI does |
+| `minimal-scene` | one calm sentence on a plain page, an accent bar wipes in | `text` (60, up to 3 lines), `kicker` (24, optional) | one thought that needs room |
+
+Rules: numbers, photos and wording come only from the owner (a `data-story` number is UNVERIFIED until the owner confirms it; the build never invents one). A project that asks for an insert that does not fit (too long, wrong count, missing photo, overlap, outside the video) stops at load with a plain message. Insert 3 s windows that start before 3.0 s are allowed but print a note, because the hook should show the avatar.
+
+Verified: rendered in HyperFrames over a dummy avatar and checked frame by frame (avatar hidden only inside the windows) and with the numeric safe-zone check. Not tested over a real avatar clip with a real photo.
+
 ## UI moves
 
 | Name | What it is |

@@ -16,7 +16,7 @@ const BOX = { x0: CFG.safe_zone.x0, x1: CFG.safe_zone.x1, y0: CFG.safe_zone.y0, 
 const CAPY = [CFG.caption.y, CFG.caption.y + CFG.caption.height];
 // moving extras checked besides the capsules: dragged chips, photos, cursors, ripples, flashes
 const EXTRA_RE = /-(file|photo|cur\d*|rip|flash)$/;
-const SCENES = fs.readdirSync(path.join(V3, "compositions")).filter((f) => /^s\d+\.html$/.test(f)).map((f) => f.replace(".html", "")).sort();
+const SCENES = fs.readdirSync(path.join(V3, "compositions")).filter((f) => /^[si]\d+\.html$/.test(f)).map((f) => f.replace(".html", "")).sort();
 
 (async () => {
   const browser = await chromium.launch();
@@ -36,7 +36,7 @@ const SCENES = fs.readdirSync(path.join(V3, "compositions")).filter((f) => /^s\d
     const res = await page.evaluate(({ sid, EXTRA_RE: rs }) => {
       const tl = window.__timelines[sid];
       const D = tl.duration() || 0;
-      const els = [...document.querySelectorAll(".cap")].concat([...document.querySelectorAll("[id]")].filter((e) => new RegExp(rs).test(e.id)));
+      const els = /^i\d+$/.test(sid) ? [...document.querySelectorAll(".ic")] : [...document.querySelectorAll(".cap")].concat([...document.querySelectorAll("[id]")].filter((e) => new RegExp(rs).test(e.id)));
       const op = (el) => { let o = 1; for (let e = el; e && e !== document.body; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return o; };
       const u = {}; const overflow = {};
       for (let t = 0; t <= D + 1e-6; t += 0.04) {

@@ -6,6 +6,7 @@
 Reads projects/<project>/project.json and the timing JSON (timing_lock if set, else output/<project>/timing/timing.json).
 Writes .build/<project>/graphics/{index.html,compositions/*,assets/*} and output/<project>/timing/sfx.json (sound-effect events).
 Scene types: drag-drop-file, command-stats, toggles, command-timeline, toolkit, end-card (see docs/ad-video-system.md).
+Inserts (optional `inserts` in project.json): kinetic-text, iso-explainer, data-story, photo-promo, walkthrough, ai-glow, minimal-scene (scripts/adv/inserts.py).
 """
 import json
 import re
@@ -15,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from adv import cfgmod  # noqa: E402
+from adv import cfgmod, inserts as INS  # noqa: E402
 
 C = cfgmod.load(sys.argv[1])
 V3 = C["paths"]["graphics"]
@@ -66,6 +67,20 @@ for k, sc in enumerate(SC):
     S[sc["id"]] = (st, en if en is not None else TOTAL)
 last = SC[-1]["id"]
 S[last] = (round(S[last][0], 3), TOTAL)
+IN = C.get("inserts") or []
+_prev = None
+for _x in sorted(IN, key=lambda x: trig(x["start"]) + x["start"].get("offset", 0.0) * 0):
+    _st = round(trig(_x["start"]), 3); _en = round(_st + _x["seconds"], 3)
+    if _en > TOTAL + 1e-6:
+        raise SystemExit(f"insert {_x['id']}: ends at {_en} s, after the video ends ({TOTAL} s)")
+    if _prev and _st < _prev[1]:
+        raise SystemExit(f"insert {_x['id']} starts at {_st} s, before {_prev[0]} ends ({_prev[1]} s): one cutaway at a time")
+    if _st < 3.0:
+        print(f"note: insert {_x['id']} starts at {_st} s and hides the avatar inside the 3-second hook window; check that is intended")
+    for _sid, (_a, _b) in list(S.items()):
+        if _st < _b and _en > _a and not _sid.startswith("i"):
+            print(f"note: insert {_x['id']} ({_st}-{_en} s) is drawn over part of scene {_sid}; that scene's graphics are hidden under it")
+    S[_x["id"]] = (_st, _en); _prev = (_x["id"], _en)
 
 
 def rel(sid, t):
@@ -642,7 +657,7 @@ def scene_end_card(sid, sc):
 
 def captions(total):
     groups = []
-    for ln in range(1, 8):
+    for ln in sorted(LINES):
         ws = LINES[ln]["words"]
         cur, gs = [], []
         for w in ws:
@@ -686,10 +701,23 @@ for sc in SC:
     (V3 / "compositions" / f"{sid}.html").write_text(TYPES[sc["type"]](sid, sc))
     hosts.append(f'    <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{S[sid][0]}" '
                  f'data-duration="{dur_of(sid)}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>')
+PAL = INS.palette(C)
+for x in IN:
+    sid = x["id"]; CAPS.setdefault(sid, [])
+    body, js, css, sf = INS.BUILD[x["type"]](x, PAL, dur_of(sid))
+    for r_, kind, label in sf:
+        sfx(sid, round(min(max(r_, 0.0), dur_of(sid) - 0.3), 2), kind, label)
+    (V3 / "compositions" / f"{sid}.html").write_text(scene(sid, dur_of(sid), body, js, INS.BASE_CSS + css))
+    if x["type"] == "photo-promo":
+        (V3 / "assets" / "images").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(C["paths"]["assets"] / "images" / x["image"], V3 / "assets" / "images" / x["image"])
+    hosts.append(f'    <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{S[sid][0]}" '
+                 f'data-duration="{dur_of(sid)}" data-track-index="3" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>')
 (V3 / "compositions" / "cap.html").write_text(captions(TOTAL))
 hosts.append(f'    <div id="cap" data-composition-id="cap" data-composition-src="compositions/cap.html" data-start="0" data-duration="{TOTAL}" '
              f'data-track-index="2" data-track-kind="captions" data-width="{W}" data-height="{H}"></div>')
 
+INS_CSS = "".join(f"      #{x['id']} {{{{ z-index: 5; }}}}\n" for x in IN)
 index = f"""<!doctype html>
 <html lang="en">
   <head>
@@ -701,7 +729,7 @@ index = f"""<!doctype html>
       html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: #0B1020; }}
       #avatar {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; z-index: 0; }}
       #cap {{ z-index: 10; }}
-    </style>
+{INS_CSS}    </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">

@@ -55,6 +55,9 @@ def load(name):
         build=build, graphics=build / "graphics", logos=logos, inbox=ROOT / "inbox" / name, reference=ROOT / "projects" / name / "reference",
         final=ROOT / c.get("final", f"output/{name}/final/{name}.mp4"),
         timing_file=ROOT / c["timing_lock"] if c.get("timing_lock") else out / "timing" / "timing.json")
+    if c.get("inserts"):
+        from . import inserts
+        inserts.validate(c)
     return c
 
 
