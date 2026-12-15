@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import cfgmod, groq
+from . import cfgmod, groq, pace
 
 
 def probe(p):
@@ -19,7 +19,8 @@ def score(spoken_words, line):
 
 
 def run(C, transcribe=True):
-    P = C["paths"]; rows, bad = [], 0
+    P = C["paths"]; rows, bad = [], 0; measured = []
+    pace.check_lines(C)
     for L in C["lines"]:
         p = P["clips"] / L["clip"]
         if not p.exists():
@@ -36,9 +37,14 @@ def run(C, transcribe=True):
             s = score(g["words"], L["text"]); sc = f"{s:.2f}"
             if s < 0.85:
                 res.append(f"transcript differs (ratio {s:.2f}): {g['text'].strip()!r}")
+            if g["words"]:
+                from .video import speech_bounds
+                lead, trail = speech_bounds(p, i["dur"])
+                measured.append((L["id"], len(g["words"]), max(trail - lead, 0.0)))
         bad += bool(res)
         rows.append((L["id"], L["clip"], "OK" if not res else "; ".join(res), f"{i['w']}x{i['h']} {i['dur']:.2f}s", sc))
-    print(f"{'line':>4}  {'clip':<44} {'size/dur':<18} {'match':>5}  status")
+    pace.check_measured(C, measured)
+    print(f"\n{'line':>4}  {'clip':<44} {'size/dur':<18} {'match':>5}  status")
     for r in rows:
         print(f"{r[0]:>4}  {r[1][:44]:<44} {r[3]:<18} {r[4]:>5}  {r[2]}")
     names = [L["clip"] for L in C["lines"]]

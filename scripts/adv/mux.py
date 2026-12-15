@@ -32,6 +32,6 @@ def run(C, final=None):
     out = Path(final) if final else P["final"]
     out.parent.mkdir(parents=True, exist_ok=True)
     cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(mix), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow",
-               "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(C["format"]["fps"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
+               "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(C["video"]["fps"]), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
                "-shortest", str(out)])
     print("mux: wrote", out)

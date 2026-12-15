@@ -5,6 +5,7 @@ Rules (never guess):
               names containing broll/b-roll go to assets/<p>/broll/ (never used unless the owner asks)
   * image  -> logo (name says logo / matches a configured logo) -> the logos folder, else assets/<p>/images/
   * audio  -> assets/<p>/music/ (name says voice / vo -> assets/<p>/voiceover/)
+  * names starting with ref- -> reference material: copied to projects/<p>/reference/, NEVER matched to a script line (any file type)
   * > 100 MB -> skipped and reported.   Anything else, an unmatched or ambiguous file, a line without a clip, two clips for one line -> STOP and ask.
 Originals are COPIED and stay in the inbox until `inbox --confirm`.
 """
@@ -51,6 +52,8 @@ def plan(C, assigns=None, ignores=None):
         if size > MAX:
             skipped.append(f"{rel} ({size/1e6:.0f} MB > 100 MB)"); rows.append(dict(src=f, dest=None, note="SKIPPED: over 100 MB, tell me how to shrink or split it")); continue
         low = f.stem.lower()
+        if f.name.lower().startswith("ref-"):
+            rows.append(dict(src=f, dest=P["reference"] / f.name, note="reference (read by the skill, never matched to a line)")); continue
         if ext in VIDEO:
             if re.search(r"b-?roll", low):
                 rows.append(dict(src=f, dest=P["assets"] / "broll" / f.name, note="b-roll (stored, never used unless you ask)")); continue
@@ -143,7 +146,8 @@ def run(C, assigns=None, ignores=None, replace=()):
         if r["dest"].exists() and sha1(r["dest"]) == h:
             pass
         elif r["dest"].exists() and r.get("line") not in replace:
-            raise SystemExit(f"inbox: {r['dest']} already exists with different content. Say 'replace line {r.get('line')}' to overwrite.")
+            raise SystemExit(f"inbox: {r['dest']} already exists with different content. "
+                             + (f"Say 'replace line {r['line']}' to overwrite." if r.get("line") else "Rename the new file (a different ref- name) or tell me to overwrite it."))
         else:
             shutil.copy2(r["src"], r["dest"])
         man.append(dict(src=str(r["src"]), dest=str(r["dest"]), sha1=h))
@@ -160,6 +164,9 @@ def run(C, assigns=None, ignores=None, replace=()):
     cfgp.write_text(json.dumps(raw, indent=2, ensure_ascii=False) + "\n")
     P["build"].mkdir(parents=True, exist_ok=True)
     (P["build"] / "inbox-manifest.json").write_text(json.dumps(man, indent=1))
+    refs = [r for r in rows if r["dest"] is not None and r["dest"].parent == P["reference"]]
+    if refs:
+        print(f"\nreference: {len(refs)} file(s) copied to projects/{C['name']}/reference/ (originals stay). Next: read them and write reference/notes.md (see the make-ad-video skill).")
     print(f"\ninbox: copied {len(man)} file(s). Originals are still in inbox/{C['name']}/ (nothing deleted). "
           f"Next: check-clips. When you are happy, `python3 scripts/build.py {C['name']} inbox --confirm` deletes the originals.")
 

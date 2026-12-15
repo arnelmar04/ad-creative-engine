@@ -30,7 +30,7 @@ def run(C, final=None, stills=None):
     print(f"duration  {d:.3f} s (timing says {tm['total']}; allowed {lo}-{hi} s)")
     if not lo <= d <= hi:
         ok = False; print("  FAIL: outside the allowed duration range")
-    if (v["width"], v["height"]) != (C["format"]["width"], C["format"]["height"]):
+    if (v["width"], v["height"]) != (C["video"]["width"], C["video"]["height"]):
         ok = False; print("  FAIL: wrong frame size")
     lufs, tp = loud(f)
     T = C["audio"]

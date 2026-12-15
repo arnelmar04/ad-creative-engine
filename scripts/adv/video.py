@@ -61,7 +61,7 @@ def glide_params(C):
 
 
 def timing(C):
-    P = C["paths"]; fps = C["format"]["fps"]; lk, tk = C["trim"]["lead_keep"], C["trim"]["tail_keep"]
+    P = C["paths"]; fps = C["video"]["fps"]; lk, tk = C["trim"]["lead_keep"], C["trim"]["tail_keep"]
     G = glide_params(C); out_lines, off = [], 0.0
     for L in C["lines"]:
         p = P["clips"] / L["clip"]
@@ -112,7 +112,7 @@ def ease(u):
 
 
 def glide_frames(C, tm, work):
-    fps = C["format"]["fps"]; g = tm["glide"]; N = g["frames"]; S = g["scale_end"]; TX, TY = g["tx"], g["ty"]
+    fps = C["video"]["fps"]; g = tm["glide"]; N = g["frames"]; S = g["scale_end"]; TX, TY = g["tx"], g["ty"]
     gl = C["intro"]; secs = N / fps
     l1 = next(x for x in tm["lines"] if x["line"] == gl["line"]); l2 = tm["lines"][tm["lines"].index(l1) + 1]
     G = work / "glide"; G.mkdir(parents=True, exist_ok=True)
@@ -154,7 +154,7 @@ def glide_frames(C, tm, work):
 
 def base(C):
     """Trim + join the clips (+ glide) into .build/<p>/base.mp4 (silent), at exact whole-frame lengths."""
-    P = C["paths"]; fps = C["format"]["fps"]; tm = load_timing(C); work = P["build"] / "work"; work.mkdir(parents=True, exist_ok=True)
+    P = C["paths"]; fps = C["video"]["fps"]; tm = load_timing(C); work = P["build"] / "work"; work.mkdir(parents=True, exist_ok=True)
     inputs, vparts, order, k = [], [], [], 0
     gl = tm.get("glide"); G = glide_frames(C, tm, work) if gl else None
     for it in tm["lines"]:
@@ -190,7 +190,7 @@ def loudnorm_filter(path, i_target=-14.0):
 
 def voice(C):
     """Leveled voice (each clip two-pass loudnorm) + silence over the glide, exact length of the video -> .build/<p>/voice.wav."""
-    P = C["paths"]; fps = C["format"]["fps"]; tm = load_timing(C); work = P["build"] / "work"; work.mkdir(parents=True, exist_ok=True)
+    P = C["paths"]; fps = C["video"]["fps"]; tm = load_timing(C); work = P["build"] / "work"; work.mkdir(parents=True, exist_ok=True)
     tgt = C["audio"]["target_lufs"]
     parts = []
     for it in tm["lines"]:

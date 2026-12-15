@@ -1,0 +1,189 @@
+{
+  "_readme": "Read by the make-ad-video skill. `beats` are in order. Proof, numbers, deadlines and reviews inside a beat come only from the brief, never invented.",
+  "strategies": [
+    {
+      "id": "pas",
+      "name": "PAS (Problem, Agitate, Solution)",
+      "beats": [
+        "Name the problem",
+        "Make it hurt a little (what it costs the viewer)",
+        "Present the solution",
+        "One clear next step"
+      ],
+      "best_formats": [
+        "ugc",
+        "dr",
+        "vsl"
+      ]
+    },
+    {
+      "id": "bab",
+      "name": "BAB (Before, After, Bridge)",
+      "beats": [
+        "Life before",
+        "Life after",
+        "The bridge: the product is how they get there"
+      ],
+      "best_formats": [
+        "ugc",
+        "dr",
+        "testimonial"
+      ]
+    },
+    {
+      "id": "aida",
+      "name": "AIDA",
+      "beats": [
+        "Attention (hook)",
+        "Interest (a surprising fact)",
+        "Desire (what they gain)",
+        "Action (CTA)"
+      ],
+      "best_formats": [
+        "talking",
+        "dr",
+        "product",
+        "hospitality",
+        "explainer"
+      ]
+    },
+    {
+      "id": "hook-story-offer",
+      "name": "Hook, story, offer",
+      "beats": [
+        "A hook that stops the scroll",
+        "A short story that earns trust",
+        "A clear offer"
+      ],
+      "best_formats": [
+        "talking",
+        "vsl",
+        "brand",
+        "hospitality"
+      ]
+    },
+    {
+      "id": "demo-first",
+      "name": "Demo first",
+      "beats": [
+        "Show it working in the first seconds",
+        "Explain why it works",
+        "Who it is for",
+        "CTA"
+      ],
+      "best_formats": [
+        "talking",
+        "product",
+        "explainer",
+        "motion",
+        "ugc"
+      ]
+    },
+    {
+      "id": "myth",
+      "name": "Myth",
+      "beats": [
+        "State the common belief",
+        "Show why it is wrong",
+        "Give the better way",
+        "CTA"
+      ],
+      "best_formats": [
+        "ugc",
+        "explainer",
+        "motion"
+      ]
+    },
+    {
+      "id": "social-proof",
+      "name": "Social proof",
+      "beats": [
+        "Lead with the result",
+        "Real reviews",
+        "Numbers or customers (verified only)",
+        "What they got",
+        "CTA"
+      ],
+      "best_formats": [
+        "ugc",
+        "testimonial",
+        "cutdowns"
+      ]
+    },
+    {
+      "id": "curiosity",
+      "name": "Curiosity",
+      "beats": [
+        "Open a question the viewer must close",
+        "Build it",
+        "Pay it off near the end",
+        "CTA"
+      ],
+      "best_formats": [
+        "talking",
+        "brand",
+        "cutdowns",
+        "motion"
+      ]
+    },
+    {
+      "id": "founder",
+      "name": "Founder",
+      "beats": [
+        "Why it started",
+        "The problem the founder lived",
+        "What they built",
+        "The invitation"
+      ],
+      "best_formats": [
+        "brand",
+        "vsl"
+      ]
+    },
+    {
+      "id": "old-new",
+      "name": "Old way, new way",
+      "beats": [
+        "The old way and its cost",
+        "The new way",
+        "The proof it is better",
+        "CTA"
+      ],
+      "best_formats": [
+        "vsl",
+        "explainer"
+      ]
+    },
+    {
+      "id": "objection",
+      "name": "Objection",
+      "beats": [
+        "Name the biggest doubt",
+        "Answer it with proof",
+        "Repeat for the next doubt",
+        "CTA"
+      ],
+      "best_formats": [
+        "dr",
+        "vsl",
+        "testimonial"
+      ]
+    },
+    {
+      "id": "offer",
+      "name": "Offer",
+      "beats": [
+        "The offer up front",
+        "Why it is worth it",
+        "The deadline or limit (real ones only)",
+        "CTA"
+      ],
+      "best_formats": [
+        "dr",
+        "product",
+        "hospitality",
+        "cutdowns"
+      ]
+    }
+  ]
+}

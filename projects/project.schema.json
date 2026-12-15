@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Ad video project (projects/<name>/project.json)",
+  "description": "Keys starting with _ are notes and are ignored. Only the keys below are new in the AI Advertising Studio workflow; the rest are described in docs/ad-video-system.md.",
+  "type": "object",
+  "required": ["name", "lines", "video"],
+  "properties": {
+    "name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "brief": {"type": "string"},
+    "format": {"type": "string", "description": "Ad format id from style/formats.json (talking, ugc, dr, vsl, product, brand, explainer, hospitality, testimonial, cutdowns, motion). Empty until the strategy step is approved."},
+    "strategy": {"type": "string", "description": "Strategy id from style/strategies.json (pas, bab, aida, hook-story-offer, demo-first, myth, social-proof, curiosity, founder, old-new, objection, offer)."},
+    "mode": {"enum": ["lead", "partial", "full"], "default": "lead", "description": "lead = write hooks and scripts. partial = keep what was supplied, fill gaps, list additions. full = supplied script word for word, never rewritten."},
+    "reference": {
+      "type": "object",
+      "properties": {
+        "links": {"type": "array", "items": {"type": "string"}},
+        "notes": {"type": "string"}
+      }
+    },
+    "speaking_pace_wps": {"type": "number", "exclusiveMinimum": 0, "default": 2.5, "description": "Words per second the clips are written for. A line is on target at 80% to 100% of clip_seconds."},
+    "clip_seconds": {"type": "number", "exclusiveMinimum": 0, "default": 8, "description": "Length of one generated clip in seconds."},
+    "video": {
+      "type": "object",
+      "required": ["width", "height", "fps"],
+      "properties": {"width": {"type": "integer"}, "height": {"type": "integer"}, "fps": {"type": "integer"}},
+      "description": "Output size. Called `format` in configs written before the Studio workflow; build.py still reads that older shape."
+    },
+    "lines": {"type": "array", "items": {"type": "object", "required": ["id", "text", "clip"], "properties": {"id": {"type": "integer"}, "text": {"type": "string"}, "clip": {"type": "string"}}}},
+    "scenes": {"type": "array"},
+    "logos": {"type": "object"},
+    "audio": {"type": "object"},
+    "duration_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+  }
+}

@@ -16,18 +16,43 @@ def groq_key(clip_name):
     return Path(clip_name).stem.split("_")[0]
 
 
+def style(name):
+    return json.loads((ROOT / "style" / name).read_text())
+
+
+def check_ids(c):
+    """format, strategy and mode must be known ids (style/formats.json, style/strategies.json). Empty or missing is allowed: the skill recommends one."""
+    fmts = {f["id"] for f in style("formats.json")["formats"]}
+    strs = {s["id"] for s in style("strategies.json")["strategies"]}
+    for key, ok in (("format", fmts), ("strategy", strs)):
+        v = c.get(key)
+        if v and v not in ok:
+            raise SystemExit(f"project.json {key} {v!r} is not one of: {', '.join(sorted(ok))}")
+    if c["mode"] not in ("lead", "partial", "full"):
+        raise SystemExit(f"project.json mode {c['mode']!r} must be lead, partial or full")
+
+
 def load(name):
     p = ROOT / "projects" / name / "project.json"
     if not p.exists():
         raise SystemExit(f"no such project: {p}")
     c = json.loads(p.read_text())
     assert c["name"] == name, f"project.json name {c['name']!r} != folder {name!r}"
+    # `format` is the ad format id (a string). Older configs used `format` for the video size; that now lives in `video`.
+    if isinstance(c.get("format"), dict):
+        c["video"] = c.pop("format")
+    c.setdefault("video", {"width": 1080, "height": 1920, "fps": 30})
+    c.setdefault("speaking_pace_wps", 2.5)
+    c.setdefault("clip_seconds", 8)
+    c.setdefault("mode", "lead")
+    c.setdefault("reference", {"links": [], "notes": ""})
+    check_ids(c)
     out = ROOT / "output" / name
     build = ROOT / ".build" / name
     logos = ROOT / c.get("logos", {}).get("dir", f"assets/{name}/brand")
     c["paths"] = dict(
         root=ROOT, assets=ROOT / "assets" / name, clips=ROOT / "assets" / name / "clips", timing=out / "timing", groq=out / "timing" / "groq",
-        build=build, graphics=build / "graphics", logos=logos, inbox=ROOT / "inbox" / name,
+        build=build, graphics=build / "graphics", logos=logos, inbox=ROOT / "inbox" / name, reference=ROOT / "projects" / name / "reference",
         final=ROOT / c.get("final", f"output/{name}/final/{name}.mp4"),
         timing_file=ROOT / c["timing_lock"] if c.get("timing_lock") else out / "timing" / "timing.json")
     return c

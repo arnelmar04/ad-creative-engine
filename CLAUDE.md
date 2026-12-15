@@ -115,7 +115,17 @@ For motion graphics and cards, follow docs/effects-library.md
 
 ## Making a video ad (reusable system)
 
-Use the `/make-ad-video` skill (`.claude/skills/make-ad-video/SKILL.md`). It runs intake, hooks and scripts, Flow clip prompts, then the one-command build `python3 scripts/build.py <project> [new|inbox|check-clips|timing|graphics|audio|mux|report]`. Upload clips, images, logos and music to `inbox/<project>/` and say "inbox done". Config lives in `projects/<project>/project.json`. Full spec, decisions and final numbers: `docs/ad-video-system.md`. Avatar prompt wording: `style/avatar-locks.md`.
+Use the `/make-ad-video` skill (`.claude/skills/make-ad-video/SKILL.md`). It runs intake, a recommended format and strategy, hooks and scripts, Flow clip prompts, then the one-command build `python3 scripts/build.py <project> [new|inbox|check-clips|timing|graphics|audio|mux|report]`. Upload clips, images, logos and music to `inbox/<project>/` and say "inbox done". Config lives in `projects/<project>/project.json`. Full spec, decisions and final numbers: `docs/ad-video-system.md`. Avatar prompt wording: `style/avatar-locks.md`.
+
+AI Advertising Studio rules (full detail in `docs/ad-video-system.md`):
+
+- **Formats and strategies are data** in `style/formats.json` (talking, ugc, dr, vsl, product, brand, explainer, hospitality, testimonial, cutdowns, motion) and `style/strategies.json` (pas, bab, aida, hook-story-offer, demo-first, myth, social-proof, curiosity, founder, old-new, objection, offer). Scripts follow the format steps and strategy beats. If either is missing, recommend one of each from the brief and wait for approval.
+- **Script modes:** `lead` writes hooks and scripts; `partial` keeps what was supplied and fills gaps (listing additions); `full` keeps the supplied script word for word, never rewrites it, flags conflicts and wrong-length lines, and waits.
+- **Truth rules:** never invent product facts, ingredients, results, stats, reviews, testimonials, awards, guarantees, prices, discounts or certifications. Mark anything unverified as UNVERIFIED. Never present an AI character as a real customer. Say which likeness, voice, music, footage and font rights could not be checked.
+- **Approval gates:** stop after the strategy; stop after the script, before any Flow prompt.
+- **Word count:** per line, seconds = words / `speaking_pace_wps` (2.5); on target at 80% to 100% of `clip_seconds` (8), so 16 to 20 words. `build.py <name> check-clips` checks the written lines and the measured clips.
+- **Reference flow:** inbox files named `ref-*` go to `projects/<name>/reference/`, are never matched to script lines, and are summarised in `reference/notes.md` (sound not heard and links not opened unless they were). Never guess what a link contains.
+- **Assembly is `scripts/build.py` only.** No other editor takes over the edit. If a format needs a scene type that does not exist, list exactly which are missing and what each needs.
 
 ## Portfolio video length
 
