@@ -298,23 +298,5 @@
   "_intro_help": "intro.head holds hand-measured head positions (px on the 720x1280 sources) used for the glide from the centered line-1 clip to the low framing of the other clips. Set \"intro\": null if every clip has the same framing.",
   "_scenes_help": "Each scene starts at a trigger (line, word|null=first word, nth, offset seconds). Inner triggers use the same shape. Example content below comes from the portfolio video: replace the texts and trigger words.",
   "duration_note": "VSL, about 45 s on purpose (supplied range 15 to 60 s); not a 15-30 s Meta cut.",
-  "_notes": "Approved script (hook A). Glide: inside line 1, right after \"idle\" (about 2 s), so the avatar is face-on for the hook; the idle-brief starts when it settles. Line 1 is filmed centered; lines 2 to 6 low (same start images as the portfolio). Scenes: s1 idle-brief and s3 brief-to-ad-reveal are new types; s2 single_file and s4 together are options on existing types. Line 3 has no graphic on purpose (s1 has an `end`). UNVERIFIED: the glide head numbers are copied from the portfolio avatar; measure them on the real clips. Look A (liquid glass). Only effect besides the scene plan: kinetic-text on 'waiting' (line 2). The todo effect on line 3 was skipped by the owner.",
-  "inserts": [
-    {
-      "id": "i1",
-      "type": "kinetic-text",
-      "start": {
-        "line": 2,
-        "word": "waiting",
-        "nth": 0,
-        "offset": 0.0
-      },
-      "seconds": 2.5,
-      "words": [
-        "Waiting",
-        "Every wait",
-        "pushes the ad"
-      ]
-    }
-  ]
+  "_notes": "Approved script (hook A). Look A (liquid glass). Scenes: s1 idle-brief and s3 brief-to-ad-reveal are new types; s2 single_file and s4 together are options on existing types. Line 3 has no graphic on purpose (s1 has an `end`). No inserts: the kinetic-text on 'waiting' and the todo effect were dropped by the owner. PENDING (owner regenerates lines 2 to 6 from a low start image): re-measure the glide head numbers on the new clips, then measure each clip's chin and set the caption height, then stills for approval. UNVERIFIED: the glide head numbers are copied from the portfolio avatar and do not match these clips."
 }
