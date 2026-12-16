@@ -61,7 +61,7 @@ In the inbox stage any file named `ref-*` is reference material: copied to `proj
 3. **timing.** Groq whisper-large-v3 word timestamps (multipart, `timestamp_granularities[]=word`). Whisper word starts are reliable, word ends overshoot, so the speech edges come from ffmpeg `silencedetect=noise=-42dB:d=0.12`. Keep 0.05 s before the first word and 0.10 s after the last, snapped to whole 30 fps frames so the cut never drifts. Approved words are aligned to whisper starts with difflib (a mis-heard word like "cloud" for "Claude" still gets a time). When `timing_lock` is set the fresh result goes to `timing-fresh.json` and the diff is printed; the rest of the build uses the lock, so a released video stays reproducible. Fresh vs lock for the portfolio: 0.6 ms at most, same 1583 frames.
 4. **graphics (base video, voice, HyperFrames project).**
    - The base video joins the trimmed clips at exact frame counts (`tpad` before `trim=end_frame`), x264 `-crf 16 -preset medium -g 30`.
-   - Glide intro (optional): line 1 is filmed centered, lines 2 to 7 low. For 0.6 s (18 frames, ease-in-out cubic) the centered clip scales to 0.75 and slides until his head sits where it does in the low clips (scale 0.75, tx 105.19, ty 782.25 from hand-measured head positions at 720x1280), then crossfades into the first low frame. The wall is extended from the clip's top row with a 48 px feather. `intro: null` skips it.
+   - Glide intro (optional): line 1 is filmed centered, lines 2 to 7 low. For 0.6 s (18 frames, ease-in-out cubic) the centered clip scales to 0.75 and slides until his head sits where it does in the low clips (scale 0.75, tx 105.19, ty 782.25 from hand-measured head positions at 720x1280), then crossfades into the first low frame. The wall is extended from the clip's top row with a 48 px feather. `intro: null` skips it. Option `intro.split_after_word` (used by `brief-to-ad`): the glide happens inside that line, right after the word. The clip is cut at the pause, a frozen frame slides centered to low (no crossfade, silence over the slide), then the rest of the line plays from the same clip held at the low position with the wall extended and blurred along x. Words after the split move later by the glide length; the line stays one clip. Tested on a portfolio clip only (the lengths of the old and new paths match), not on a real brief-to-ad upload.
    - Voice: every clip two-pass `loudnorm` to -14 LUFS, silence over the glide, exact length of the video, 48 kHz stereo.
    - Graphics: one HyperFrames composition per scene plus `cap.html`, built from `scenes` (see Scene types).
 5. **audio.** Synthesized sound effects only, mixed on the untouched voice. See Audio.
@@ -87,7 +87,7 @@ In the inbox stage any file named `ref-*` is reference material: copied to `proj
 
 ### Scene types and effect mapping
 
-Only these six exist. A new type needs new code in `graphics.py` (a `scene_<type>`, a `beats_<type>`, an entry in `TYPES`).
+Only these eight exist (the last two were added for `brief-to-ad`). A new type needs new code in `graphics.py` (a `scene_<type>`, a `beats_<type>`, an entry in `TYPES`).
 
 | type | looks like | used for |
 | --- | --- | --- |
@@ -97,6 +97,10 @@ Only these six exist. A new type needs new code in `graphics.py` (a `scene_<type
 | `command-timeline` | typed command, timeline with moving playhead, finished banner, four chips | "paste everything into one folder and type one command" (`typed-command`, `timeline`) |
 | `toolkit` | title, MCP pill, four logo tiles on their spoken names | "built on Claude Code, MCP ..." (`glass-widgets`) |
 | `end-card` | headline, three tap rows (no URL on screen), cursor tap, closing line | CTA (`tap-cta`) |
+| `idle-brief` | document capsule with an idle dot, chips (Editor, Studio, Shoot) on their spoken words, a "Waiting..." capsule | the brief sitting idle (VSL hook and stakes). Optional `end` trigger leaves a gap where the avatar is shown alone |
+| `brief-to-ad-reveal` | "Finished ad" header with a tick and a 9:16 tag, plus a 9:16 frame taken from the avatar's own base video (nothing generated) | brief in, finished ad out |
+
+Options on existing types: `drag-drop-file` with `single_file: true` (one plain file, no rows or photo); `toolkit` with `together: true` or no `pill` (small caption, four logo tiles at once, evenly spaced, no MCP pill). Any scene may carry an `end` trigger (`{line, word, nth, offset}`) to end before the next scene starts. These variants are look D only.
 
 A trigger is `{line, word (null = first word), nth, offset}`: the start time of that spoken word plus an offset in seconds. A scene starts at its trigger and ends where the next one starts.
 

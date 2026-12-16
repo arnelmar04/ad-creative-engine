@@ -10,7 +10,8 @@
   "engine": {"commit": "<short git hash>", "date": "<commit date, ISO 8601>"},
   "looks": [{"id": "A|B|C|D", "built": true}],
   "effects": [{"name": "<effect>", "status": "built|partial|described"}],
-  "scene_types": [{"id": "<type>", "looks": ["A", "B", "C", "D"], "status": "built|partial"}],
+  "scene_types": [{"id": "<type>", "looks": ["A", "B", "C", "D"], "status": "built|partial",
+                   "options": [{"name": "<option>", "looks": ["D"]}]}],
   "formats": [{"id": "<format>", "status": "built|partial|not_built", "aspects": ["9:16"]}],
   "project": null
 }
@@ -25,11 +26,11 @@ With a project name, `project` is `{"name", "look", "glide", "scenes": [{"line",
 | `engine` | `git` in the repo | `rev-parse --short HEAD` and the date of the last commit |
 | `looks` | `scripts/adv/looks.py` and `graphics.py` | D is the built-in layout; A and B need their CSS in `looks.CSS`; C also needs `scene_*_c` layouts |
 | `effects` | markers in `graphics.py` and `video.py` (`EFFECTS` in `scripts/adv/manifest.py`) | `built`: all its function markers exist; `partial`: only a part exists (a tick inside another scene, the glide intro); `described`: text only. The 14 are the ones in `docs/audit-effects-looks-formats.md` |
-| `scene_types` | the `TYPES` table in `graphics.py` | `looks`: A, B and D for every type (A and B re-skin the D layouts); C only if a `<scene fn>_c` function exists. `status`: `built` if all four looks, else `partial` |
+| `scene_types` | the `TYPES` table in `graphics.py` (and its scene functions for `options`) | `looks`: A, B and D for every type (A and B re-skin the D layouts); C only if a `<scene fn>_c` function exists. `status`: `built` if all four looks, else `partial`. `options`: the keys the scene function branches on (`if sc.get("key")`; `no_<key>` when the branch runs on a missing key), each with the looks it works in: `["D"]` when the branch calls `_d_only(...)`, otherwise every look of the type. `end` (an optional end trigger, read by the scene-window code) is listed for every type |
 | `formats` | `style/formats.json` | `ready` is `built`, `partly-ready` is `partial`, `needs-build-support` is `not_built`. `aspects` is `["9:16"]` unless the format lists its own, because the safe box and all scene geometry are 9:16 only |
 | `project` | `projects/<name>/project.json` | `scenes` come from `scenes[].start`; `trigger` is the spoken word (with `#n` for a repeat and a signed offset) or `line start` |
 
-Limits: a scene type's `looks` says which looks have code, not that each was rendered; Look D is the only one used in a finished video. Options such as `single_file` on `drag-drop-file` or `together` on `toolkit` are look D only and are not shown in `looks`. Effect statuses are marker checks, not renders.
+Limits: a scene type's `looks` says which looks have code, not that each was rendered; Look D is the only one used in a finished video. Options are listed per scene type under `options`: `drag-drop-file` `single_file` is `["D"]`; `toolkit` `together` and `no_pill` (a toolkit without a `pill` is the logo-only tiles) are `["D"]`; `end` works in every look the type has. Effect statuses are marker checks, not renders.
 
 ## Example (shortened)
 
@@ -39,7 +40,8 @@ Limits: a scene type's `looks` says which looks have code, not that each was ren
   "engine": {"commit": "c1cc4b0", "date": "2026-12-17T01:02:46+07:00"},
   "looks": [{"id": "A", "built": true}, {"id": "D", "built": true}],
   "effects": [{"name": "apple-toggles", "status": "built"}, {"name": "spotlight", "status": "described"}],
-  "scene_types": [{"id": "toggles", "looks": ["A", "B", "C", "D"], "status": "built"}],
+  "scene_types": [{"id": "drag-drop-file", "looks": ["A", "B", "C", "D"], "status": "built",
+                   "options": [{"name": "single_file", "looks": ["D"]}, {"name": "end", "looks": ["A", "B", "C", "D"]}]}],
   "formats": [{"id": "talking", "status": "built", "aspects": ["9:16"]}, {"id": "vsl", "status": "not_built", "aspects": ["9:16"]}],
   "project": {"name": "ai-ad-portfolio", "look": "D", "glide": {"line": 1, "split_after_word": null, "seconds": 0.6},
               "scenes": [{"line": 2, "type": "drag-drop-file", "trigger": "line start"}]}

@@ -5,7 +5,7 @@
 
 Reads projects/<project>/project.json and the timing JSON (timing_lock if set, else output/<project>/timing/timing.json).
 Writes .build/<project>/graphics/{index.html,compositions/*,assets/*} and output/<project>/timing/sfx.json (sound-effect events).
-Scene types: drag-drop-file, command-stats, toggles, command-timeline, toolkit, end-card (see docs/ad-video-system.md).
+Scene types: drag-drop-file (single_file option), command-stats, toggles, command-timeline, toolkit (together option), idle-brief, brief-to-ad-reveal, end-card (see docs/ad-video-system.md).
 Inserts (optional `inserts` in project.json): kinetic-text, iso-explainer, data-story, photo-promo, walkthrough, ai-glow, minimal-scene (scripts/adv/inserts.py).
 """
 import json
@@ -62,7 +62,9 @@ S = {}
 for k, sc in enumerate(SC):
     st = round(trig(sc["start"]), 3) if sc["start"].get("offset") else trig(sc["start"])
     en = None
-    if k + 1 < len(SC):
+    if sc.get("end"):  # optional: end here instead of at the next scene's start (the avatar is shown alone in the gap)
+        en = round(trig(sc["end"]), 3) if sc["end"].get("offset") else trig(sc["end"])
+    elif k + 1 < len(SC):
         nx = SC[k + 1]["start"]
         en = round(trig(nx), 3) if nx.get("offset") else trig(nx)
     S[sc["id"]] = (st, en if en is not None else TOTAL)
@@ -273,6 +275,13 @@ def scene(sid, dur, body, js, extra=""):
 # ------------------------------------------------------------------ beats (relative to scene start) + sounds, per scene type
 def beats_drag_drop_file(sid, sc):
     t = {k: trig(v) for k, v in sc["triggers"].items()}
+    if sc.get("single_file"):  # one plain file goes into the drop zone: no rows, no photo
+        b = dict(file0=rel(sid, t["file"] - 0.95), file_drop=rel(sid, t["file"] + 0.05))
+        b["tick"] = round(b["file_drop"] + 0.2, 2)
+        B[sid] = b
+        sfx(sid, 0.0, "pop", "header"); sfx(sid, 0.14, "tick", "dropzone")
+        sfx(sid, b["file_drop"], "tick", "file drop"); sfx(sid, b["tick"], "ding", "file tick")
+        return
     assert len(sc["rows"]) == 4
     b = dict(file0=rel(sid, t["file"] - 0.95), file_drop=rel(sid, t["file"] + 0.05),
              row_product=rel(sid, t["file"] + 0.15), row_website=rel(sid, t["website"]),
@@ -346,6 +355,12 @@ def beats_command_timeline(sid, sc):
 
 def beats_toolkit(sid, sc):
     assert len(sc["tools"]) == 4
+    if sc.get("together"):  # all four logo tiles at once, on one trigger; no MCP pill
+        t0 = rel(sid, trig(sc["triggers"]["tiles"]))
+        B[sid] = dict(caption=round(max(0.0, t0 - 0.12), 2), tiles=t0)
+        sfx(sid, B[sid]["caption"], "pop", "built-with caption"); sfx(sid, t0, "pop", "four logo tiles")
+        sfx(sid, t0 + 0.14, "tick", "logos settle")
+        return
     tl_ = [rel(sid, trig(x["trigger"])) for x in sc["tools"]]
     b = dict(tools=tl_, mcp=rel(sid, trig(sc["triggers"]["mcp"])))
     B[sid] = b
@@ -354,6 +369,23 @@ def beats_toolkit(sid, sc):
     sfx(sid, b["mcp"], "tick", "MCP pulse")
     for t_, x in zip(tl_[1:], sc["tools"][1:]):
         sfx(sid, t_, "pop", f"{x['name']} tile"); sfx(sid, t_ + 0.14, "tick", f"{x['name']} chip")
+
+
+def beats_idle_brief(sid, sc):
+    t = sc["triggers"]
+    chips = [rel(sid, trig(t[k])) for k in ("editor", "studio", "shoot")]
+    B[sid] = dict(chips=chips, waiting=rel(sid, trig(t["waiting"])))
+    sfx(sid, 0.0, "pop", "brief capsule")
+    for lab, c in zip(("Editor", "Studio", "Shoot"), chips):
+        sfx(sid, c, "pop", f"{lab} chip")
+    sfx(sid, B[sid]["waiting"], "tick", "waiting capsule")
+
+
+def beats_brief_to_ad_reveal(sid, sc):
+    t = sc["triggers"]
+    B[sid] = dict(frame=rel(sid, trig(t["frame"])), done=rel(sid, trig(t["done"])))
+    sfx(sid, 0.0, "pop", "finished-ad header"); sfx(sid, B[sid]["frame"], "pop", "ad frame")
+    sfx(sid, B[sid]["done"], "chime", "finished tick")
 
 
 def beats_end_card(sid, sc):
@@ -366,14 +398,23 @@ def beats_end_card(sid, sc):
 
 
 BEATS = {"drag-drop-file": beats_drag_drop_file, "command-stats": beats_command_stats, "toggles": beats_toggles,
-         "command-timeline": beats_command_timeline, "toolkit": beats_toolkit, "end-card": beats_end_card}
+         "command-timeline": beats_command_timeline, "toolkit": beats_toolkit, "end-card": beats_end_card,
+         "idle-brief": beats_idle_brief, "brief-to-ad-reveal": beats_brief_to_ad_reveal}
 for _sc in SC:
     BEATS[_sc["type"]](_sc["id"], _sc)
 SFX.sort()
 
 
 # ------------------------------------------------------------------ scenes
+def _d_only(sc, what):
+    if LOOK != "D":
+        raise SystemExit(f"{what} is built for look D only (project look is {LOOK!r})")
+
+
 def scene_drag_drop_file(sid, sc):
+    if sc.get("single_file"):
+        _d_only(sc, "drag-drop-file single_file")
+        return scene_drag_drop_single(sid, sc)
     if LOOK == "C":
         return scene_drag_drop_file_c(sid, sc)
     def row(i, label, left, top):
@@ -595,6 +636,9 @@ def scene_command_timeline(sid, sc):
 
 
 def scene_toolkit(sid, sc):
+    if sc.get("together") or not sc.get("pill"):
+        _d_only(sc, "toolkit together / no pill")
+        return scene_toolkit_together(sid, sc)
     if LOOK == "C":
         return scene_toolkit_c(sid, sc)
     hdr = capsule(sid, "@@-h", 64, 300, 824, 168,
@@ -1001,9 +1045,134 @@ def captions(total):
     return scene("cap", total, "\n".join(html), "\n".join(js), extra)
 
 
+
+# ------------------------------------------------------------------ brief-to-ad scene variants (look D)
+ICON_DOC = IC('<path d="M14 6h16l10 10v30H14z"/><path d="M30 6v10h10"/>')
+
+
+def scene_drag_drop_single(sid, sc):
+    """drag-drop-file with `single_file: true`: one plain file goes into the drop zone, then a tick. No rows, no photo."""
+    ttl = (f'<span class="sp">Step {sc["step"]}</span>' if sc.get("step") else "")
+    hdr = capsule(sid, "@@-h", 64, 320, 824, 190,
+                  f'<div style="display:flex;align-items:center;gap:26px;padding-left:44px">{ico(ICON_UPLOAD, "@@-glow")}'
+                  f'<div>{ttl}<div class="lbl" style="font-size:44px;margin-top:{12 if ttl else 0}px;white-space:nowrap">{sc["title"]}</div></div></div>')
+    dz = capsule(sid, "@@-dz", 64, 530, 824, 160,
+                 f'<div id="@@-ring" style="position:absolute;left:16px;top:16px;right:16px;bottom:16px;border-radius:64px;border:3px dashed rgba(255,184,77,0.55)"></div>'
+                 f'<div id="@@-hint" class="lbl" style="position:absolute;left:0;right:0;text-align:center;font-size:34px;opacity:.75">{sc["drop_hint"]}</div>'
+                 f'<div id="@@-filedone" style="position:absolute;left:60px;top:48px;height:64px;padding:0 24px;border-radius:32px;background:#1A1D26;display:flex;align-items:center;gap:12px;opacity:0">{FILE}<span class="lbl" style="font-size:30px">{sc["file_name"]}</span></div>'
+                 f'<div class="dot" id="@@-d1" style="position:absolute;right:56px;top:52px">{CHECK}</div>')
+    drag = (f'<div id="@@-file" style="position:absolute;left:600px;top:800px;height:64px;padding:0 24px;border-radius:32px;background:#1A1D26;border:1px solid rgba(255,255,255,0.18);'
+            f'display:flex;align-items:center;gap:12px;opacity:0">{FILE}<span class="lbl" style="font-size:30px">{sc["file_name"]}</span></div>'
+            f'<div id="@@-cur1" style="position:absolute;left:700px;top:830px;opacity:0">{CURSOR}</div>')
+    body = "\n".join([hdr, dz, drag])
+    js = """      const caps = ["@@-h", "@@-dz"];
+      caps.forEach(hide);
+      gsap.set(["#@@-file", "#@@-cur1"], { x: 0, y: 0 });
+      grow(tl, "@@-h", 0); grow(tl, "@@-dz", 0.14);
+      pulse(tl, "#@@-glow", 0.55, 0.45, 1.3);
+      tl.to(["#@@-file", "#@@-cur1"], { opacity: 1, duration: 0.2 }, B.file0);
+      tl.to("#@@-file", { x: -476, y: -222, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
+      tl.to("#@@-cur1", { x: -452, y: -226, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
+      tl.to("#@@-ring", { borderColor: "#FFB84D", duration: 0.2 }, B.file_drop - 0.3);
+      tl.to("#@@-file", { opacity: 0, scale: 0.85, duration: 0.14 }, B.file_drop);
+      tl.to("#@@-hint", { opacity: 0, duration: 0.1 }, B.file_drop);
+      tl.to("#@@-cur1", { opacity: 0, duration: 0.2 }, B.file_drop + 0.1);
+      gsap.set("#@@-filedone", { scale: 0.7 });
+      tl.to("#@@-filedone", { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, B.file_drop);
+      tickOn(tl, "#@@-d1", B.tick);
+      drift(tl, caps);
+      exitAll(tl, caps);"""
+    return scene(sid, dur_of(sid), body, js)
+
+
+def scene_toolkit_together(sid, sc):
+    """toolkit with `together: true` (or no `pill`): a small caption, then the four supplied logos appear together, evenly spaced. No pill."""
+    cap = capsule(sid, "@@-h", 338, 360, 276, 88,
+                  f'<div class="lbl" style="width:100%;text-align:center;font-size:32px">{sc["caption"]}</div>')
+
+    def tile(i, logo, name, left):
+        return capsule(sid, f"@@-t{i}", left, 480, 188, 196,
+                       f'<div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%">'
+                       f'<div class="lg" id="@@-lg{i}"><img src="assets/logos/{logo}.png" alt="{name} logo"/></div>'
+                       f'<div class="lbl" style="font-size:26px;white-space:nowrap">{name}</div></div>', r=70)
+    tiles = "".join(tile(i + 1, x["logo"], x["name"], 64 + 212 * i) for i, x in enumerate(sc["tools"]))
+    body = cap + "\n" + tiles
+    js = """      const caps = ["@@-h", "@@-t1", "@@-t2", "@@-t3", "@@-t4"];
+      caps.forEach(hide);
+      gsap.set(["#@@-lg1", "#@@-lg2", "#@@-lg3", "#@@-lg4"], { scale: 0 });
+      grow(tl, "@@-h", B.caption);
+      ["@@-t1", "@@-t2", "@@-t3", "@@-t4"].forEach((id, i) => {          // all four at once, the same instant
+        grow(tl, id, B.tiles);
+        tl.to("#@@-lg" + (i + 1), { scale: 1, duration: 0.4, ease: "back.out(2.2)" }, B.tiles + 0.14);
+      });
+      drift(tl, caps);
+      exitAll(tl, caps);"""
+    return scene(sid, dur_of(sid), body, js)
+
+
+def scene_idle_brief(sid, sc):
+    """The brief sits idle: a document capsule with an idle status, three chips (Editor, Studio, Shoot) on their spoken words, then a waiting capsule."""
+    doc = capsule(sid, "@@-h", 64, 320, 824, 190,
+                  f'<div style="display:flex;align-items:center;gap:26px;padding-left:44px;width:100%">{ico(ICON_DOC, "@@-glow")}'
+                  f'<div><div class="lbl" style="font-size:44px;white-space:nowrap">{sc["title"]}</div>'
+                  f'<div style="display:flex;align-items:center;gap:14px;margin-top:12px"><span id="@@-sd" style="width:20px;height:20px;border-radius:50%;background:#8A90A0;display:inline-block"></span>'
+                  f'<span style="font-size:32px;color:rgba(255,255,255,0.78)">{sc["status"]}</span></div></div></div>')
+
+    def chip(i, label):
+        return capsule(sid, f"@@-c{i}", 64 + 280 * (i - 1), 540, 264, 120,
+                       f'<div style="display:flex;align-items:center;gap:16px;padding-left:30px"><span id="@@-wd{i}" style="width:22px;height:22px;border-radius:50%;background:{AMBER};display:inline-block"></span>'
+                       f'<span class="lbl" style="font-size:34px">{label}</span></div>')
+    chips = "".join(chip(i + 1, lab) for i, lab in enumerate(sc["chips"]))
+    wait = capsule(sid, "@@-w", 64, 680, 824, 110,
+                   f'<div class="lbl" style="width:100%;text-align:center;font-size:38px">{sc["waiting"]}'
+                   f'<span id="@@-dt1">.</span><span id="@@-dt2">.</span><span id="@@-dt3">.</span></div>')
+    body = "\n".join([doc, chips, wait])
+    js = """      const caps = ["@@-h", "@@-c1", "@@-c2", "@@-c3", "@@-w"];
+      caps.forEach(hide);
+      grow(tl, "@@-h", 0);
+      pulse(tl, "#@@-glow", 0.35, 0.35, 1.9);
+      pulse(tl, "#@@-sd", 0.45, 0.55, 1.6);                                      // the idle dot breathes slowly
+      B.chips.forEach((t, i) => { grow(tl, "@@-c" + (i + 1), t); pulse(tl, "#@@-wd" + (i + 1), 0.45, 0.55, 1.1 + 0.25 * i); });
+      grow(tl, "@@-w", B.waiting);
+      [1, 2, 3].forEach((n) => tl.fromTo("#@@-dt" + n, { opacity: 0.2 }, { opacity: 1, duration: 0.5, ease: "sine.inOut", repeat: NF(0, 1), yoyo: true }, B.waiting + 0.2 * n));
+      drift(tl, caps);
+      exitAll(tl, caps);"""
+    return scene(sid, dur_of(sid), body, js)
+
+
+def scene_brief_to_ad_reveal(sid, sc):
+    """Brief in, finished ad out: a header with a tick and the 9:16 tag, and a 9:16 frame taken from the avatar's own clip."""
+    img = V3 / "assets" / "images" / "reveal-frame.jpg"
+    fr = (f'<img src="assets/images/reveal-frame.jpg" alt="frame of the finished ad" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"/>'
+          if img.exists() else
+          '<div style="position:absolute;inset:0;background:linear-gradient(160deg,#1B2030,#0B0E16)"></div>'
+          '<div class="lbl" style="position:absolute;left:0;right:0;top:46%;text-align:center;font-size:28px;color:rgba(255,255,255,0.7)">avatar frame</div>')
+    hdr = capsule(sid, "@@-h", 64, 310, 824, 110,
+                  f'<div style="display:flex;align-items:center;gap:24px;width:100%;padding:0 40px 0 36px"><div class="dot" id="@@-d1">{CHECK}</div>'
+                  f'<span class="lbl" style="font-size:44px;flex:1;white-space:nowrap">{sc["title"]}</span>'
+                  f'<span class="sp" style="font-size:30px;flex:none;white-space:nowrap;padding:9px 24px 10px">{sc["tag"]}</span></div>')
+    frame = capsule(sid, "@@-f", 332, 440, 288, 510, fr, r=44, style="overflow:hidden")
+    body = hdr + "\n" + frame
+    js = """      const caps = ["@@-h", "@@-f"];
+      caps.forEach(hide);
+      grow(tl, "@@-h", Math.max(0, B.frame - 0.1));
+      grow(tl, "@@-f", B.frame + 0.06);
+      tickOn(tl, "#@@-d1", B.done);
+      bounce(tl, "#@@-d1", B.done);
+      drift(tl, caps);
+      exitAll(tl, caps);"""
+    return scene(sid, dur_of(sid), body, js)
+
+
 TYPES = {"drag-drop-file": scene_drag_drop_file, "command-stats": scene_command_stats, "toggles": scene_toggles,
-         "command-timeline": scene_command_timeline, "toolkit": scene_toolkit, "end-card": scene_end_card}
+         "command-timeline": scene_command_timeline, "toolkit": scene_toolkit, "end-card": scene_end_card,
+         "idle-brief": scene_idle_brief, "brief-to-ad-reveal": scene_brief_to_ad_reveal}
 hosts = []
+for sc in SC:  # brief-to-ad-reveal: a frame from the avatar's own base video (nothing generated)
+    if sc["type"] == "brief-to-ad-reveal" and (V3 / "assets" / "base.mp4").exists():
+        (V3 / "assets" / "images").mkdir(parents=True, exist_ok=True)
+        cfgmod.sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(round(trig(sc["triggers"]["frame"]), 2)), "-i", str(V3 / "assets" / "base.mp4"),
+                   "-frames:v", "1", "-vf", "scale=540:960", "-q:v", "3", str(V3 / "assets" / "images" / "reveal-frame.jpg")])
 for sc in SC:
     sid = sc["id"]
     (V3 / "compositions" / f"{sid}.html").write_text(TYPES[sc["type"]](sid, sc))
