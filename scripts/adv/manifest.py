@@ -51,6 +51,28 @@ def _scene_types(src):
     raise SystemExit("studio-manifest: no TYPES table found in scripts/adv/graphics.py")
 
 
+def _options(src, tid, fn, type_looks):
+    """Options of a scene type = keys the scene function branches on (`if sc.get("key")` / `if not sc.get("key")`), each with the looks it works in:
+    D only when that branch calls `_d_only(...)`, else every look of the type. `end` (module-level, any scene) is added when the window code reads it."""
+    tree = ast.parse(src)
+    f = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == fn)
+    opts, seen = [], set()
+    for n in ast.walk(f):
+        if not isinstance(n, ast.If):
+            continue
+        d_only = any(isinstance(c, ast.Call) and getattr(c.func, "id", "") == "_d_only" for b in n.body for c in ast.walk(b))
+        for c in ast.walk(n.test):
+            if isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute) and c.func.attr == "get" and getattr(c.func.value, "id", "") == "sc" and c.args:
+                key = c.args[0].value
+                neg = any(isinstance(u, ast.UnaryOp) and isinstance(u.op, ast.Not) and c in list(ast.walk(u)) for u in ast.walk(n.test))
+                name = f"no_{key}" if neg else key
+                if name not in seen:
+                    seen.add(name); opts.append({"name": name, "looks": ["D"] if d_only else list(type_looks)})
+    if 'sc.get("end")' in src:
+        opts.append({"name": "end", "looks": list(type_looks)})
+    return opts
+
+
 def _trigger(start):
     w = start.get("word")
     t = f"word '{w}'" if w else "line start"
@@ -74,7 +96,7 @@ def build(project=None):
     for tid, fn in types:
         # A, B and D share the capsule layouts (A and B re-skin D with CSS in looks.py); C needs its own `<fn>_c` layout.
         lk = [x for x in looks.LOOKS if x != "C" or f"{fn}_c" in defs]
-        scene_types.append({"id": tid, "looks": lk, "status": "built" if len(lk) == len(looks.LOOKS) else "partial"})
+        scene_types.append({"id": tid, "looks": lk, "status": "built" if len(lk) == len(looks.LOOKS) else "partial", "options": _options(g, tid, fn, lk)})
     fmts = [{"id": f["id"], "status": FORMAT_STATUS[f["build_status"]], "aspects": f.get("aspects", ["9:16"])}
             for f in cfgmod.style("formats.json")["formats"]]
     m = {"studio_manifest": 1,
