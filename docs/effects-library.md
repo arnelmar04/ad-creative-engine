@@ -34,18 +34,20 @@ Full spec and numbers: `docs/ad-video-system.md`. The earlier "iPhone app-screen
 
 ## Effects
 
-| Name | What it is | Use it when he says |
-| --- | --- | --- |
-| `glass-widgets` | Rounded capsule tiles that pop in one by one, each with an app icon and a one-line job | a set of tools |
-| `spotlight` | Everything dims except one capsule that lifts and glows softly | the one thing that matters |
-| `todo` | Checklist whose boxes tick as each item is spoken, with a ding per check | a list of results |
-| `apple-toggles` | iPhone-style switches that turn green one by one | options being chosen or enabled |
-| `match-cut` | A shape or position carries across a cut so two scenes read as one move | a change of place or step |
-| `timeline` | A track with a moving playhead and a progress bar that runs to 100% | something being built or rendered |
-| `typewriter` | Text typed letter by letter with a caret | a command or prompt |
-| `thumbnails` | A row or grid of small preview tiles that slide in | several options or clips |
-| `text-behind` | Big title sits between the wall and the speaker (needs a matte) | a hero word |
-| `news-headline` | A bold banner that slides in with a short headline | a result or announcement |
+Status is `built`, `partial` or `described` (text only). It comes from `python3 scripts/build.py studio-manifest` (read from the code); update this column after every engine change.
+
+| Name | What it is | Use it when he says | Status |
+| --- | --- | --- | --- |
+| `glass-widgets` | Rounded capsule tiles that pop in one by one, each with an app icon and a one-line job | a set of tools | built |
+| `spotlight` | Everything dims except one capsule that lifts and glows softly | the one thing that matters | described |
+| `todo` | Checklist whose boxes tick as each item is spoken, with a ding per check | a list of results | partial |
+| `apple-toggles` | iPhone-style switches that turn green one by one | options being chosen or enabled | built |
+| `match-cut` | A shape or position carries across a cut so two scenes read as one move | a change of place or step | partial |
+| `timeline` | A track with a moving playhead and a progress bar that runs to 100% | something being built or rendered | built |
+| `typewriter` | Text typed letter by letter with a caret | a command or prompt | built |
+| `thumbnails` | A row or grid of small preview tiles that slide in | several options or clips | described |
+| `text-behind` | Big title sits between the wall and the speaker (needs a matte) | a hero word | described |
+| `news-headline` | A bold banner that slides in with a short headline | a result or announcement | described |
 
 ## Scene inserts
 
@@ -71,13 +73,13 @@ Verified: rendered in HyperFrames over a dummy avatar and checked frame by frame
 
 ## UI moves
 
-| Name | What it is |
-| --- | --- |
-| `drag-drop-file` | A cursor drags a file chip or photo into a drop capsule; rows tick in |
-| `slash-menu` | Typing `/` opens a command list |
-| `typed-command` | A command is typed, then sent with a press on the send button |
-| `tap-cta` | A cursor taps each call-to-action row in turn (no URL on screen) |
-| `edited-by-pill` | A small capsule pill credits the maker at the edge of the frame |
+| Name | What it is | Status |
+| --- | --- | --- |
+| `drag-drop-file` | A cursor drags a file chip or photo into a drop capsule; rows tick in | built |
+| `slash-menu` | Typing `/` opens a command list | built |
+| `typed-command` | A command is typed, then sent with a press on the send button | built |
+| `tap-cta` | A cursor taps each call-to-action row in turn (no URL on screen) | built |
+| `edited-by-pill` | A small capsule pill credits the maker at the edge of the frame | described (not one of the 14) |
 
 ## Sound design
 
