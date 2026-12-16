@@ -53,21 +53,23 @@ def _scene_types(src):
 
 def _options(src, tid, fn, type_looks):
     """Options of a scene type = keys the scene function branches on (`if sc.get("key")` / `if not sc.get("key")`), each with the looks it works in:
-    D only when that branch calls `_d_only(...)`, else every look of the type. `end` (module-level, any scene) is added when the window code reads it."""
+    the looks listed in that branch's `_only_looks(what, (...))` call, else every look of the type. `end` (module-level, any scene) is added when the window code reads it."""
     tree = ast.parse(src)
     f = next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name == fn)
     opts, seen = [], set()
     for n in ast.walk(f):
         if not isinstance(n, ast.If):
             continue
-        d_only = any(isinstance(c, ast.Call) and getattr(c.func, "id", "") == "_d_only" for b in n.body for c in ast.walk(b))
+        only = next((c.args[1] for b in n.body for c in ast.walk(b)
+                     if isinstance(c, ast.Call) and getattr(c.func, "id", "") == "_only_looks" and len(c.args) > 1), None)
+        only = [e.value for e in only.elts] if only is not None else None
         for c in ast.walk(n.test):
             if isinstance(c, ast.Call) and isinstance(c.func, ast.Attribute) and c.func.attr == "get" and getattr(c.func.value, "id", "") == "sc" and c.args:
                 key = c.args[0].value
                 neg = any(isinstance(u, ast.UnaryOp) and isinstance(u.op, ast.Not) and c in list(ast.walk(u)) for u in ast.walk(n.test))
                 name = f"no_{key}" if neg else key
                 if name not in seen:
-                    seen.add(name); opts.append({"name": name, "looks": ["D"] if d_only else list(type_looks)})
+                    seen.add(name); opts.append({"name": name, "looks": only if only is not None else list(type_looks)})
     if 'sc.get("end")' in src:
         opts.append({"name": "end", "looks": list(type_looks)})
     return opts
