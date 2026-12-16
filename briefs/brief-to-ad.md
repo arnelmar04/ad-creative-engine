@@ -64,15 +64,19 @@ UNVERIFIED: likeness and voice of the studio avatar (made by Arnel), logo usage 
 ## Deadline
 [PLACEHOLDER]
 
-## Hook options (Gate 2, Claude-written)
+## Hook options (Gate 2, revision 2)
 - A (problem, recommended): "Your brief is sitting idle." 5 words, 2.0 s.
 - B (curiosity): "Your brief isn't the slow part." 6 words, 2.4 s.
 - C (direct): "Brief in. Finished ad out." 5 words, 2.0 s.
+- D (client wording, direct question): "You already wrote the brief. So why isn't the ad made?" 11 words, 4.4 s. Over the 3 s and 10-word hook limit; its first sentence lands at 2.0 s.
 
 ## Script (draft, awaiting approval, hook A)
 - 0-7s: Your brief is sitting idle. It's waiting on an editor, a studio, and a shoot before anything moves.
-- 7-14s: Every day it waits, the idea gets older, and the ad you already planned still isn't live.
+- 7-14s: Each handoff adds more waiting, and every wait pushes the ad you already planned further from going live.
 - 14-22s: You've already done the hard part. The brief is written. It shouldn't take three more handoffs to become an ad.
-- 22-30s: Your brief goes in, a finished ad comes out, and nothing gets lost in between. That's how I work.
-- 30-38s: I build with Claude, FFmpeg, HyperFrames, and Groq. And your brief can be a PDF, a doc, or a message.
+- 22-30s: Here's what I do instead. Your brief goes in, a finished ad comes out, and nothing gets lost in between.
+- 30-38s: Send it however you have it: a PDF, a doc, or a message, and I handle the rest.
 - 38-45s: Send your brief and see what the ad can look like. Check my portfolio, then email or WhatsApp me.
+
+## Build option (chosen at Gate 2, revision 2)
+Add only two scene types: `idle-brief` and `brief-to-ad-reveal`. Reuse `drag-drop-file`, `toolkit` and `end-card`. No stakes card, no objection card.
