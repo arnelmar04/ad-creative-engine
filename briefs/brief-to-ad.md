@@ -28,7 +28,7 @@ Calm, confident, direct and grounded. Masculine, deep, steady voice. No hype. Ne
 ## Format and strategy (supplied)
 - Format: Video sales letter (`vsl`). Steps: Hook, Problem and stakes, New perspective, Solution or mechanism, Evidence, Objections, Offer, CTA.
 - Strategy: PAS (`pas`). Beats: Name the problem, Make it hurt a little, Present the solution, One clear next step.
-- Script mode: `partial`. Keep everything supplied, fill only the gaps, list what was added.
+- Script mode: write all (updated at Gate 1 approval). Kept from the client: key message, offer line, CTA, must-say and must-avoid rules.
 - Look: D (Dynamic Island capsules).
 - Build status: needs-build-support (see `projects/brief-to-ad/` notes after gate 1).
 
@@ -63,3 +63,16 @@ UNVERIFIED: likeness and voice of the studio avatar (made by Arnel), logo usage 
 
 ## Deadline
 [PLACEHOLDER]
+
+## Hook options (Gate 2, Claude-written)
+- A (problem, recommended): "Your brief is sitting idle." 5 words, 2.0 s.
+- B (curiosity): "Your brief isn't the slow part." 6 words, 2.4 s.
+- C (direct): "Brief in. Finished ad out." 5 words, 2.0 s.
+
+## Script (draft, awaiting approval, hook A)
+- 0-7s: Your brief is sitting idle. It's waiting on an editor, a studio, and a shoot before anything moves.
+- 7-14s: Every day it waits, the idea gets older, and the ad you already planned still isn't live.
+- 14-22s: You've already done the hard part. The brief is written. It shouldn't take three more handoffs to become an ad.
+- 22-30s: Your brief goes in, a finished ad comes out, and nothing gets lost in between. That's how I work.
+- 30-38s: I build with Claude, FFmpeg, HyperFrames, and Groq. And your brief can be a PDF, a doc, or a message.
+- 38-45s: Send your brief and see what the ad can look like. Check my portfolio, then email or WhatsApp me.
