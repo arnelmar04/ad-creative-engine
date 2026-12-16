@@ -20,6 +20,8 @@ A video has one look, set with `look` in `project.json`: `A`, `B`, `C` or `D`. D
 | B, smoked glass, champagne | dark glass `rgba(6,8,13,.66)`, backdrop blur 40 px, 1 px champagne hairline `#E6C98F` at 45%, radius 56 | light (300) for titles and labels, small caps step labels with wide letter spacing in champagne | champagne `#E6C98F`; the caption yellow stays | one accent only. Toggles and ticks use champagne. |
 | C, editorial type | no panels: the boxes are invisible and carry only the motion; a soft dark scrim gradient sits behind the text only | headlines 96 px light (300) with the key word bold, body 36 px or more, small caps labels in yellow, 1 px white hairlines between rows, logos 104 px | caption yellow `#FFD27A` | headlines are 84 px where a title is too long for 96 (toolkit); the key word is the last word, or the highlight word on the end card. |
 
+Look A also covers the `single_file` option of `drag-drop-file` and the `together` / `no_pill` options of `toolkit` (checked in stills over the real brief-to-ad avatar, not yet in a rendered video). On that avatar the head sits at about y 620 to 1000 of 1920, so any glass panel below y 620 covers the face; see the brief-to-ad stills.
+
 Notes and limits: B keeps D's separate row pills, so its rows are hairline-edged glass bars, not one ruled table. In A and B the iOS-green toggles become the look's accent. The `Step n` pill in A is a solid yellow label. Verified in HyperFrames over a dummy test-pattern avatar with the numeric safe-zone check (all three PASS); not yet rendered over the real avatar, and the legibility of white text on glass over the real wall is not tested.
 
 ## Look D: Dynamic Island capsules (default)

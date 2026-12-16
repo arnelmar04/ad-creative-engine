@@ -126,6 +126,24 @@
    "kind": "chime",
    "note": "E6",
    "label": "s5:closing line"
+  },
+  {
+   "t": 9.675,
+   "kind": "tick",
+   "note": "F#6",
+   "label": "i1:word 1"
+  },
+  {
+   "t": 10.255,
+   "kind": "tick",
+   "note": "A6",
+   "label": "i1:word 2"
+  },
+  {
+   "t": 10.845,
+   "kind": "tick",
+   "note": "B6",
+   "label": "i1:word 3"
   }
  ],
  "windows": {
@@ -148,6 +166,10 @@
   "s5": [
    38.333,
    43.333
+  ],
+  "i1": [
+   9.495,
+   11.995
   ]
  },
  "beats": {
@@ -344,6 +366,7 @@
     "float": true
    }
   ],
+  "i1": [],
   "cap": []
  }
 }

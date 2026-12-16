@@ -30,7 +30,7 @@ With a project name, `project` is `{"name", "look", "glide", "scenes": [{"line",
 | `formats` | `style/formats.json` | `ready` is `built`, `partly-ready` is `partial`, `needs-build-support` is `not_built`. `aspects` is `["9:16"]` unless the format lists its own, because the safe box and all scene geometry are 9:16 only |
 | `project` | `projects/<name>/project.json` | `scenes` come from `scenes[].start`; `trigger` is the spoken word (with `#n` for a repeat and a signed offset) or `line start` |
 
-Limits: a scene type's `looks` says which looks have code, not that each was rendered; Look D is the only one used in a finished video. Options are listed per scene type under `options`: `drag-drop-file` `single_file` is `["D"]`; `toolkit` `together` and `no_pill` (a toolkit without a `pill` is the logo-only tiles) are `["D"]`; `end` works in every look the type has. Effect statuses are marker checks, not renders.
+Limits: a scene type's `looks` says which looks have code, not that each was rendered; Look D is the only one used in a finished video. Options are listed per scene type under `options`: `drag-drop-file` `single_file` is `["A", "D"]`; `toolkit` `together` and `no_pill` (a toolkit without a `pill` is the logo-only tiles) are `["A", "D"]` (built for Look A in the brief-to-ad build, stills only, not yet rendered as a video); `end` works in every look the type has. Effect statuses are marker checks, not renders.
 
 ## Example (shortened)
 
@@ -41,7 +41,7 @@ Limits: a scene type's `looks` says which looks have code, not that each was ren
   "looks": [{"id": "A", "built": true}, {"id": "D", "built": true}],
   "effects": [{"name": "apple-toggles", "status": "built"}, {"name": "spotlight", "status": "described"}],
   "scene_types": [{"id": "drag-drop-file", "looks": ["A", "B", "C", "D"], "status": "built",
-                   "options": [{"name": "single_file", "looks": ["D"]}, {"name": "end", "looks": ["A", "B", "C", "D"]}]}],
+                   "options": [{"name": "single_file", "looks": ["A", "D"]}, {"name": "end", "looks": ["A", "B", "C", "D"]}]}],
   "formats": [{"id": "talking", "status": "built", "aspects": ["9:16"]}, {"id": "vsl", "status": "not_built", "aspects": ["9:16"]}],
   "project": {"name": "ai-ad-portfolio", "look": "D", "glide": {"line": 1, "split_after_word": null, "seconds": 0.6},
               "scenes": [{"line": 2, "type": "drag-drop-file", "trigger": "line start"}]}

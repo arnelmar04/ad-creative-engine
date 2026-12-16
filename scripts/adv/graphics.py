@@ -411,14 +411,15 @@ SFX.sort()
 
 
 # ------------------------------------------------------------------ scenes
-def _d_only(sc, what):
-    if LOOK != "D":
-        raise SystemExit(f"{what} is built for look D only (project look is {LOOK!r})")
+def _only_looks(what, ok):
+    """The drag-drop-file single_file and toolkit together / no_pill variants are built for these looks only (A and D share the capsule layouts)."""
+    if LOOK not in ok:
+        raise SystemExit(f"{what} is built for look {' and '.join(ok)} only (project look is {LOOK!r})")
 
 
 def scene_drag_drop_file(sid, sc):
     if sc.get("single_file"):
-        _d_only(sc, "drag-drop-file single_file")
+        _only_looks("drag-drop-file single_file", ("A", "D"))
         return scene_drag_drop_single(sid, sc)
     if LOOK == "C":
         return scene_drag_drop_file_c(sid, sc)
@@ -642,7 +643,7 @@ def scene_command_timeline(sid, sc):
 
 def scene_toolkit(sid, sc):
     if sc.get("together") or not sc.get("pill"):
-        _d_only(sc, "toolkit together / no pill")
+        _only_looks("toolkit together / no pill", ("A", "D"))
         return scene_toolkit_together(sid, sc)
     if LOOK == "C":
         return scene_toolkit_c(sid, sc)
