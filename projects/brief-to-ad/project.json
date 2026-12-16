@@ -52,7 +52,21 @@
     "lead_keep": 0.05,
     "tail_keep": 0.1
   },
-  "intro": null,
+  "intro": {
+    "type": "glide",
+    "line": 1,
+    "split_after_word": "idle",
+    "seconds": 0.6,
+    "frames": 18,
+    "scale_end": 0.75,
+    "head": {
+      "source_height": 1280,
+      "centered_top": 326,
+      "centered_xc": 314.5,
+      "low_top": 766,
+      "low_xc": 306.0
+    }
+  },
   "end_hold_seconds": 2.0,
   "look": "D",
   "colors": {
@@ -103,9 +117,9 @@
       "type": "idle-brief",
       "start": {
         "line": 1,
-        "word": null,
+        "word": "it's",
         "nth": 0,
-        "offset": 0.9
+        "offset": 0.0
       },
       "end": {
         "line": 3,
@@ -284,5 +298,5 @@
   "_intro_help": "intro.head holds hand-measured head positions (px on the 720x1280 sources) used for the glide from the centered line-1 clip to the low framing of the other clips. Set \"intro\": null if every clip has the same framing.",
   "_scenes_help": "Each scene starts at a trigger (line, word|null=first word, nth, offset seconds). Inner triggers use the same shape. Example content below comes from the portfolio video: replace the texts and trigger words.",
   "duration_note": "VSL, about 45 s on purpose (supplied range 15 to 60 s); not a 15-30 s Meta cut.",
-  "_notes": "Approved script (hook A). Scenes: s1 idle-brief and s3 brief-to-ad-reveal are new types; s2 single_file and s4 together are options on existing types. Line 3 has no graphic on purpose (s1 has an `end`). UNVERIFIED: intro glide head numbers are copied from the portfolio avatar; measure them on the real clips."
+  "_notes": "Approved script (hook A). Glide: inside line 1, right after \"idle\" (about 2 s), so the avatar is face-on for the hook; the idle-brief starts when it settles. Line 1 is filmed centered; lines 2 to 6 low (same start images as the portfolio). Scenes: s1 idle-brief and s3 brief-to-ad-reveal are new types; s2 single_file and s4 together are options on existing types. Line 3 has no graphic on purpose (s1 has an `end`). UNVERIFIED: the glide head numbers are copied from the portfolio avatar; measure them on the real clips."
 }
