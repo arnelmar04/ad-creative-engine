@@ -87,7 +87,7 @@ In the inbox stage any file named `ref-*` is reference material: copied to `proj
 
 ### Scene types and effect mapping
 
-Only these six exist. A new type needs new code in `graphics.py` (a `scene_<type>`, a `beats_<type>`, an entry in `TYPES`).
+Only these eight exist (the last two were added for `brief-to-ad`). A new type needs new code in `graphics.py` (a `scene_<type>`, a `beats_<type>`, an entry in `TYPES`).
 
 | type | looks like | used for |
 | --- | --- | --- |
@@ -97,6 +97,10 @@ Only these six exist. A new type needs new code in `graphics.py` (a `scene_<type
 | `command-timeline` | typed command, timeline with moving playhead, finished banner, four chips | "paste everything into one folder and type one command" (`typed-command`, `timeline`) |
 | `toolkit` | title, MCP pill, four logo tiles on their spoken names | "built on Claude Code, MCP ..." (`glass-widgets`) |
 | `end-card` | headline, three tap rows (no URL on screen), cursor tap, closing line | CTA (`tap-cta`) |
+| `idle-brief` | document capsule with an idle dot, chips (Editor, Studio, Shoot) on their spoken words, a "Waiting..." capsule | the brief sitting idle (VSL hook and stakes). Optional `end` trigger leaves a gap where the avatar is shown alone |
+| `brief-to-ad-reveal` | "Finished ad" header with a tick and a 9:16 tag, plus a 9:16 frame taken from the avatar's own base video (nothing generated) | brief in, finished ad out |
+
+Options on existing types: `drag-drop-file` with `single_file: true` (one plain file, no rows or photo); `toolkit` with `together: true` or no `pill` (small caption, four logo tiles at once, evenly spaced, no MCP pill). Any scene may carry an `end` trigger (`{line, word, nth, offset}`) to end before the next scene starts. These variants are look D only.
 
 A trigger is `{line, word (null = first word), nth, offset}`: the start time of that spoken word plus an offset in seconds. A scene starts at its trigger and ends where the next one starts.
 

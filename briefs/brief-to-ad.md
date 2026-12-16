@@ -70,7 +70,7 @@ UNVERIFIED: likeness and voice of the studio avatar (made by Arnel), logo usage 
 - C (direct): "Brief in. Finished ad out." 5 words, 2.0 s.
 - D (client wording, direct question): "You already wrote the brief. So why isn't the ad made?" 11 words, 4.4 s. Over the 3 s and 10-word hook limit; its first sentence lands at 2.0 s.
 
-## Script (draft, awaiting approval, hook A)
+## Script (approved, hook A, every spoken line is 16 to 20 words)
 - 0-7s: Your brief is sitting idle. It's waiting on an editor, a studio, and a shoot before anything moves.
 - 7-14s: Each handoff adds more waiting, and every wait pushes the ad you already planned further from going live.
 - 14-22s: You've already done the hard part. The brief is written. It shouldn't take three more handoffs to become an ad.
