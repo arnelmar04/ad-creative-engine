@@ -33,8 +33,13 @@ AMBER = looks.accent(C, LOOK)
 
 (V3 / "compositions").mkdir(parents=True, exist_ok=True)
 (V3 / "assets" / "logos").mkdir(parents=True, exist_ok=True)
+def logo_file(n):
+    """A logo name may carry its own extension ("hyperframes.jpeg"); a bare name means a PNG ("claude" -> claude.png)."""
+    return n if Path(n).suffix else f"{n}.png"
+
+
 for n in C["logos"]["names"]:  # supplied files, byte-for-byte
-    shutil.copyfile(C["paths"]["logos"] / f"{n}.png", V3 / "assets" / "logos" / f"{n}.png")
+    shutil.copyfile(C["paths"]["logos"] / logo_file(n), V3 / "assets" / "logos" / logo_file(n))
 shutil.copyfile(ROOT / "scripts" / "adv" / "hyperframes.json", V3 / "hyperframes.json")
 _base_src = C["paths"]["build"] / "base.mp4"
 if _base_src.exists():
@@ -649,7 +654,7 @@ def scene_toolkit(sid, sc):
     def tool(i, logo, name, job, left, top):
         return capsule(sid, f"@@-t{i}", left, top, 402, 224,
                        f'<div style="display:flex;align-items:center;gap:18px;padding-left:26px;width:100%">'
-                       f'<div class="lg" id="@@-lg{i}"><img src="assets/logos/{logo}.png" alt="{name} logo"/></div>'
+                       f'<div class="lg" id="@@-lg{i}"><img src="assets/logos/{logo_file(logo)}" alt="{name} logo"/></div>'
                        f'<div style="width:232px"><div class="lbl" style="font-size:34px;white-space:nowrap">{name}</div>'
                        f'<div style="font-size:26px;line-height:1.2;margin-top:6px;color:rgba(255,255,255,0.78)">{job}</div></div></div>', r=84)
     tools = "".join(tool(i + 1, x["logo"], x["name"], x["job"], 64 + 422 * (i % 2), 492 + 244 * (i // 2)) for i, x in enumerate(sc["tools"]))
@@ -952,7 +957,7 @@ def scene_toolkit_c(sid, sc):
     def tool(i, logo, name, job, top):
         return capsule(sid, f"@@-t{i}", 64, top, 824, 104,
                        f'<div style="display:flex;align-items:center;gap:22px;width:100%;height:104px;padding-left:4px;{HL}">'
-                       f'<div class="lg" id="@@-lg{i}"><img src="assets/logos/{logo}.png" alt="{name} logo"/></div>'
+                       f'<div class="lg" id="@@-lg{i}"><img src="assets/logos/{logo_file(logo)}" alt="{name} logo"/></div>'
                        f'<div><div class="body" style="font-weight:700;line-height:1.15;white-space:nowrap">{name}</div>'
                        f'<div class="body" style="font-size:36px;line-height:1.15;white-space:nowrap;opacity:.9">{job}</div></div></div>')
     tools = "".join(tool(i + 1, x["logo"], x["name"], x["job"], 524 + 108 * i) for i, x in enumerate(sc["tools"]))
@@ -1093,7 +1098,7 @@ def scene_toolkit_together(sid, sc):
     def tile(i, logo, name, left):
         return capsule(sid, f"@@-t{i}", left, 480, 188, 196,
                        f'<div style="display:flex;flex-direction:column;align-items:center;gap:10px;width:100%">'
-                       f'<div class="lg" id="@@-lg{i}"><img src="assets/logos/{logo}.png" alt="{name} logo"/></div>'
+                       f'<div class="lg" id="@@-lg{i}"><img src="assets/logos/{logo_file(logo)}" alt="{name} logo"/></div>'
                        f'<div class="lbl" style="font-size:26px;white-space:nowrap">{name}</div></div>', r=70)
     tiles = "".join(tile(i + 1, x["logo"], x["name"], 64 + 212 * i) for i, x in enumerate(sc["tools"]))
     body = cap + "\n" + tiles
