@@ -127,6 +127,12 @@ AI Advertising Studio rules (full detail in `docs/ad-video-system.md`):
 - **Reference flow:** inbox files named `ref-*` go to `projects/<name>/reference/`, are never matched to script lines, and are summarised in `reference/notes.md` (sound not heard and links not opened unless they were). Never guess what a link contains.
 - **Assembly is `scripts/build.py` only.** No other editor takes over the edit. If a format needs a scene type that does not exist, list exactly which are missing and what each needs.
 
+## Studio rules (permanent)
+
+- **Never build scenes, graphics, code or video for a project before the owner sends the build prompt (step 6).** That covers new scene types, scene or graphics changes, engine code, renders and stills for that project.
+- **Two gates, always.** Stop at Gate 1 (format, strategy, beats) and wait. Stop at Gate 2 (hooks and script) and wait. Scaffolding with `python3 scripts/build.py <project> new` after Gate 2 is fine; so are the project config and the Flow prompts.
+- **After any engine change** (`scripts/adv/`, `scripts/build.py`, `style/`): update the statuses in `docs/effects-library.md`, then print the studio manifest with `python3 scripts/build.py studio-manifest [project]` (shape in `docs/studio-manifest.md`).
+
 ## Portfolio video length
 
 The AI ad portfolio video (`output/ai-ad-portfolio/`) runs about 52 seconds. That is longer than the 15 to 30 second ad window above, on purpose: it is a portfolio walkthrough, not a Meta ad, so the 15-30 s rule does not apply to it.

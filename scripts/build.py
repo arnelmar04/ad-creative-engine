@@ -13,6 +13,9 @@ Stages (default: everything after the inbox, in order):
   mux          hyperframes check + render, x264 + AAC -> the final mp4
   report       durations, LUFS / true peak, SFX-to-voice table, numeric safe-zone check, stills
 
+Also: `build.py studio-manifest [project]` prints one JSON object (engine commit, looks, the 14 effects, scene types, the 11 formats and, with a
+project, its scene plan), read from the real code and config. Shape: docs/studio-manifest.md.
+
 Options: --final PATH (write/read the final somewhere else), --stills DIR, --confirm (inbox: delete verified originals),
          --assign "<file>=<line>", --ignore "<file>", --replace <line>   (answers to an inbox STOP)
 No MCP, nothing generated, no key is read or printed (Groq is reached through the network proxy).
@@ -63,6 +66,9 @@ def main():
     ap.add_argument("--assign", action="append", default=[]); ap.add_argument("--ignore", action="append", default=[])
     ap.add_argument("--replace", action="append", type=int, default=[])
     a = ap.parse_args()
+    if a.project == "studio-manifest":
+        from adv import manifest
+        return manifest.run(a.stages[0] if a.stages else None)
     if a.stages == ["new"]:
         return new_project(a.project)
     C = cfgmod.load(a.project)
