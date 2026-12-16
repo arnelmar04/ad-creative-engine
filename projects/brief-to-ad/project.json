@@ -20,32 +20,32 @@
     {
       "id": 1,
       "text": "Your brief is sitting idle. It's waiting on an editor, a studio, and a shoot before anything moves.",
-      "clip": ""
+      "clip": "line-1.mp4"
     },
     {
       "id": 2,
       "text": "Each handoff adds more waiting, and every wait pushes the ad you already planned further from going live.",
-      "clip": ""
+      "clip": "line-2.mp4"
     },
     {
       "id": 3,
       "text": "You've already done the hard part. The brief is written. It shouldn't take three more handoffs to become an ad.",
-      "clip": ""
+      "clip": "line-3.mp4"
     },
     {
       "id": 4,
       "text": "Here's what I do instead. Your brief goes in, a finished ad comes out, and nothing gets lost in between.",
-      "clip": ""
+      "clip": "line-4.mp4"
     },
     {
       "id": 5,
       "text": "Send it however you have it: a PDF, a doc, or a message, and I handle the rest.",
-      "clip": ""
+      "clip": "line-5.mp4"
     },
     {
       "id": 6,
       "text": "Send your brief and see what the ad can look like. Check my portfolio, then email or WhatsApp me.",
-      "clip": ""
+      "clip": "line-6.mp4"
     }
   ],
   "trim": {
@@ -106,7 +106,7 @@
     "names": [
       "claude",
       "ffmpeg",
-      "hyperframes",
+      "hyperframes.jpeg",
       "groq"
     ]
   },
@@ -238,7 +238,7 @@
         },
         {
           "name": "HyperFrames",
-          "logo": "hyperframes"
+          "logo": "hyperframes.jpeg"
         },
         {
           "name": "Groq",
