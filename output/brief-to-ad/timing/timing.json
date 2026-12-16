@@ -1,0 +1,576 @@
+{
+ "glide": {
+  "start": 2.0,
+  "end": 2.6,
+  "frames": 18,
+  "scale_end": 0.75,
+  "tx": 105.19,
+  "ty": 782.25,
+  "split": true
+ },
+ "end_hold": 2.0,
+ "speech_end": 41.3333,
+ "total": 43.3333,
+ "lines": [
+  {
+   "line": 1,
+   "file": "line-1.mp4",
+   "approved": "Your brief is sitting idle. It's waiting on an editor, a studio, and a shoot before anything moves.",
+   "whisper": "Your brief is sitting idle. It's waiting on an editor, a studio, and a shoot before anything moves.",
+   "clip_duration": 8.043,
+   "speech_start": 0.517,
+   "speech_end": 7.638,
+   "trim_in": 0.467,
+   "trim_out": 7.734,
+   "offset": 0.0,
+   "length": 7.2667,
+   "diffs": [],
+   "words": [
+    {
+     "w": "Your",
+     "t": 0.033
+    },
+    {
+     "w": "brief",
+     "t": 0.173
+    },
+    {
+     "w": "is",
+     "t": 0.513
+    },
+    {
+     "w": "sitting",
+     "t": 0.733
+    },
+    {
+     "w": "idle.",
+     "t": 0.953
+    },
+    {
+     "w": "It's",
+     "t": 2.653
+    },
+    {
+     "w": "waiting",
+     "t": 2.713
+    },
+    {
+     "w": "on",
+     "t": 2.993
+    },
+    {
+     "w": "an",
+     "t": 3.233
+    },
+    {
+     "w": "editor,",
+     "t": 3.373
+    },
+    {
+     "w": "a",
+     "t": 4.413
+    },
+    {
+     "w": "studio,",
+     "t": 4.433
+    },
+    {
+     "w": "and",
+     "t": 5.513
+    },
+    {
+     "w": "a",
+     "t": 5.613
+    },
+    {
+     "w": "shoot",
+     "t": 5.773
+    },
+    {
+     "w": "before",
+     "t": 6.033
+    },
+    {
+     "w": "anything",
+     "t": 6.753
+    },
+    {
+     "w": "moves.",
+     "t": 7.173
+    }
+   ],
+   "split_frames": 60
+  },
+  {
+   "line": 2,
+   "file": "line-2.mp4",
+   "approved": "Each handoff adds more waiting, and every wait pushes the ad you already planned further from going live.",
+   "whisper": "Each handoff adds more weighting, and every weight pushes the ad you already planned further from going live.",
+   "clip_duration": 8.043,
+   "speech_start": 0.201,
+   "speech_end": 7.409,
+   "trim_in": 0.151,
+   "trim_out": 7.518,
+   "offset": 7.8667,
+   "length": 7.3667,
+   "diffs": [
+    [
+     "replace",
+     "waiting",
+     "weighting"
+    ],
+    [
+     "replace",
+     "wait",
+     "weight"
+    ]
+   ],
+   "words": [
+    {
+     "w": "Each",
+     "t": 8.135
+    },
+    {
+     "w": "handoff",
+     "t": 8.375
+    },
+    {
+     "w": "adds",
+     "t": 8.895
+    },
+    {
+     "w": "more",
+     "t": 9.215
+    },
+    {
+     "w": "waiting,",
+     "t": 9.495
+    },
+    {
+     "w": "and",
+     "t": 10.575
+    },
+    {
+     "w": "every",
+     "t": 10.635
+    },
+    {
+     "w": "wait",
+     "t": 11.035
+    },
+    {
+     "w": "pushes",
+     "t": 11.415
+    },
+    {
+     "w": "the",
+     "t": 11.855
+    },
+    {
+     "w": "ad",
+     "t": 12.115
+    },
+    {
+     "w": "you",
+     "t": 12.395
+    },
+    {
+     "w": "already",
+     "t": 12.495
+    },
+    {
+     "w": "planned",
+     "t": 12.855
+    },
+    {
+     "w": "further",
+     "t": 13.375
+    },
+    {
+     "w": "from",
+     "t": 14.075
+    },
+    {
+     "w": "going",
+     "t": 14.375
+    },
+    {
+     "w": "live.",
+     "t": 14.675
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "file": "line-3.mp4",
+   "approved": "You've already done the hard part. The brief is written. It shouldn't take three more handoffs to become an ad.",
+   "whisper": "You've already done the hard part. The brief is written. It shouldn't take three more handoffs to become an ad.",
+   "clip_duration": 8.043,
+   "speech_start": 0.509,
+   "speech_end": 7.137,
+   "trim_in": 0.459,
+   "trim_out": 7.226,
+   "offset": 15.2333,
+   "length": 6.7667,
+   "diffs": [],
+   "words": [
+    {
+     "w": "You've",
+     "t": 15.254
+    },
+    {
+     "w": "already",
+     "t": 15.414
+    },
+    {
+     "w": "done",
+     "t": 15.714
+    },
+    {
+     "w": "the",
+     "t": 15.954
+    },
+    {
+     "w": "hard",
+     "t": 16.114
+    },
+    {
+     "w": "part.",
+     "t": 16.334
+    },
+    {
+     "w": "The",
+     "t": 17.094
+    },
+    {
+     "w": "brief",
+     "t": 17.214
+    },
+    {
+     "w": "is",
+     "t": 17.514
+    },
+    {
+     "w": "written.",
+     "t": 17.674
+    },
+    {
+     "w": "It",
+     "t": 18.274
+    },
+    {
+     "w": "shouldn't",
+     "t": 19.334
+    },
+    {
+     "w": "take",
+     "t": 19.614
+    },
+    {
+     "w": "three",
+     "t": 19.894
+    },
+    {
+     "w": "more",
+     "t": 20.154
+    },
+    {
+     "w": "handoffs",
+     "t": 20.494
+    },
+    {
+     "w": "to",
+     "t": 20.974
+    },
+    {
+     "w": "become",
+     "t": 21.194
+    },
+    {
+     "w": "an",
+     "t": 21.454
+    },
+    {
+     "w": "ad.",
+     "t": 21.654
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "file": "line-4.mp4",
+   "approved": "Here's what I do instead. Your brief goes in, a finished ad comes out, and nothing gets lost in between.",
+   "whisper": "Here's what I do instead. Your brief goes in, a finished ad comes out, and nothing gets lost in between.",
+   "clip_duration": 8.043,
+   "speech_start": 0.357,
+   "speech_end": 7.449,
+   "trim_in": 0.307,
+   "trim_out": 7.54,
+   "offset": 22.0,
+   "length": 7.2333,
+   "diffs": [],
+   "words": [
+    {
+     "w": "Here's",
+     "t": 22.033
+    },
+    {
+     "w": "what",
+     "t": 22.253
+    },
+    {
+     "w": "I",
+     "t": 22.373
+    },
+    {
+     "w": "do",
+     "t": 22.473
+    },
+    {
+     "w": "instead.",
+     "t": 22.633
+    },
+    {
+     "w": "Your",
+     "t": 23.993
+    },
+    {
+     "w": "brief",
+     "t": 24.093
+    },
+    {
+     "w": "goes",
+     "t": 24.373
+    },
+    {
+     "w": "in,",
+     "t": 24.593
+    },
+    {
+     "w": "a",
+     "t": 25.473
+    },
+    {
+     "w": "finished",
+     "t": 25.513
+    },
+    {
+     "w": "ad",
+     "t": 25.853
+    },
+    {
+     "w": "comes",
+     "t": 26.133
+    },
+    {
+     "w": "out,",
+     "t": 26.373
+    },
+    {
+     "w": "and",
+     "t": 27.353
+    },
+    {
+     "w": "nothing",
+     "t": 27.473
+    },
+    {
+     "w": "gets",
+     "t": 27.953
+    },
+    {
+     "w": "lost",
+     "t": 28.233
+    },
+    {
+     "w": "in",
+     "t": 28.533
+    },
+    {
+     "w": "between.",
+     "t": 28.773
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "file": "line-5.mp4",
+   "approved": "Send it however you have it: a PDF, a doc, or a message, and I handle the rest.",
+   "whisper": "Send it however you have it, a PDF, a doc, or a message, and I handle the rest.",
+   "clip_duration": 8.043,
+   "speech_start": 1.084,
+   "speech_end": 6.393,
+   "trim_in": 1.034,
+   "trim_out": 6.5,
+   "offset": 29.2333,
+   "length": 5.4667,
+   "diffs": [],
+   "words": [
+    {
+     "w": "Send",
+     "t": 29.34
+    },
+    {
+     "w": "it",
+     "t": 29.5
+    },
+    {
+     "w": "however",
+     "t": 29.72
+    },
+    {
+     "w": "you",
+     "t": 29.94
+    },
+    {
+     "w": "have",
+     "t": 30.2
+    },
+    {
+     "w": "it:",
+     "t": 30.42
+    },
+    {
+     "w": "a",
+     "t": 30.6
+    },
+    {
+     "w": "PDF,",
+     "t": 30.98
+    },
+    {
+     "w": "a",
+     "t": 31.74
+    },
+    {
+     "w": "doc,",
+     "t": 31.9
+    },
+    {
+     "w": "or",
+     "t": 32.24
+    },
+    {
+     "w": "a",
+     "t": 32.48
+    },
+    {
+     "w": "message,",
+     "t": 32.56
+    },
+    {
+     "w": "and",
+     "t": 33.02
+    },
+    {
+     "w": "I",
+     "t": 33.66
+    },
+    {
+     "w": "handle",
+     "t": 33.78
+    },
+    {
+     "w": "the",
+     "t": 34.06
+    },
+    {
+     "w": "rest.",
+     "t": 34.22
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "file": "line-6.mp4",
+   "approved": "Send your brief and see what the ad can look like. Check my portfolio, then email or WhatsApp me.",
+   "whisper": "Send your brief and see what the ad can look like. Check my portfolio, then email or WhatsApp me.",
+   "clip_duration": 8.043,
+   "speech_start": 0.877,
+   "speech_end": 7.375,
+   "trim_in": 0.827,
+   "trim_out": 7.461,
+   "offset": 34.7,
+   "length": 6.6333,
+   "diffs": [],
+   "words": [
+    {
+     "w": "Send",
+     "t": 34.793
+    },
+    {
+     "w": "your",
+     "t": 34.953
+    },
+    {
+     "w": "brief",
+     "t": 35.133
+    },
+    {
+     "w": "and",
+     "t": 35.493
+    },
+    {
+     "w": "see",
+     "t": 35.773
+    },
+    {
+     "w": "what",
+     "t": 35.993
+    },
+    {
+     "w": "the",
+     "t": 36.153
+    },
+    {
+     "w": "ad",
+     "t": 36.313
+    },
+    {
+     "w": "can",
+     "t": 36.553
+    },
+    {
+     "w": "look",
+     "t": 36.713
+    },
+    {
+     "w": "like.",
+     "t": 36.933
+    },
+    {
+     "w": "Check",
+     "t": 38.333
+    },
+    {
+     "w": "my",
+     "t": 38.613
+    },
+    {
+     "w": "portfolio,",
+     "t": 38.773
+    },
+    {
+     "w": "then",
+     "t": 39.493
+    },
+    {
+     "w": "email",
+     "t": 39.873
+    },
+    {
+     "w": "or",
+     "t": 40.253
+    },
+    {
+     "w": "WhatsApp",
+     "t": 40.573
+    },
+    {
+     "w": "me.",
+     "t": 40.913
+    }
+   ]
+  }
+ ]
+}
