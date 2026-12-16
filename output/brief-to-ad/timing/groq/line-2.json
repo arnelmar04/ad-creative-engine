@@ -1,0 +1,96 @@
+{
+ "text": " Each handoff adds more weighting, and every weight pushes the ad you already planned further from going live.",
+ "words": [
+  {
+   "word": "Each",
+   "start": 0.42,
+   "end": 0.66
+  },
+  {
+   "word": "handoff",
+   "start": 0.66,
+   "end": 1.18
+  },
+  {
+   "word": "adds",
+   "start": 1.18,
+   "end": 1.5
+  },
+  {
+   "word": "more",
+   "start": 1.5,
+   "end": 1.78
+  },
+  {
+   "word": "weighting,",
+   "start": 1.78,
+   "end": 2.86
+  },
+  {
+   "word": "and",
+   "start": 2.86,
+   "end": 2.92
+  },
+  {
+   "word": "every",
+   "start": 2.92,
+   "end": 3.32
+  },
+  {
+   "word": "weight",
+   "start": 3.32,
+   "end": 3.7
+  },
+  {
+   "word": "pushes",
+   "start": 3.7,
+   "end": 4.14
+  },
+  {
+   "word": "the",
+   "start": 4.14,
+   "end": 4.4
+  },
+  {
+   "word": "ad",
+   "start": 4.4,
+   "end": 4.68
+  },
+  {
+   "word": "you",
+   "start": 4.68,
+   "end": 4.78
+  },
+  {
+   "word": "already",
+   "start": 4.78,
+   "end": 5.14
+  },
+  {
+   "word": "planned",
+   "start": 5.14,
+   "end": 5.66
+  },
+  {
+   "word": "further",
+   "start": 5.66,
+   "end": 6.36
+  },
+  {
+   "word": "from",
+   "start": 6.36,
+   "end": 6.66
+  },
+  {
+   "word": "going",
+   "start": 6.66,
+   "end": 6.96
+  },
+  {
+   "word": "live.",
+   "start": 6.96,
+   "end": 7.38
+  }
+ ],
+ "duration": 8.042687488
+}

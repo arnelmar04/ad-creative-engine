@@ -1,0 +1,101 @@
+{
+ "text": " Send your brief and see what the ad can look like. Check my portfolio, then email or WhatsApp me.",
+ "words": [
+  {
+   "word": "Send",
+   "start": 0.92,
+   "end": 1.08
+  },
+  {
+   "word": "your",
+   "start": 1.08,
+   "end": 1.26
+  },
+  {
+   "word": "brief",
+   "start": 1.26,
+   "end": 1.62
+  },
+  {
+   "word": "and",
+   "start": 1.62,
+   "end": 1.9
+  },
+  {
+   "word": "see",
+   "start": 1.9,
+   "end": 2.12
+  },
+  {
+   "word": "what",
+   "start": 2.12,
+   "end": 2.28
+  },
+  {
+   "word": "the",
+   "start": 2.28,
+   "end": 2.44
+  },
+  {
+   "word": "ad",
+   "start": 2.44,
+   "end": 2.68
+  },
+  {
+   "word": "can",
+   "start": 2.68,
+   "end": 2.84
+  },
+  {
+   "word": "look",
+   "start": 2.84,
+   "end": 3.06
+  },
+  {
+   "word": "like.",
+   "start": 3.06,
+   "end": 4.08
+  },
+  {
+   "word": "Check",
+   "start": 4.46,
+   "end": 4.74
+  },
+  {
+   "word": "my",
+   "start": 4.74,
+   "end": 4.9
+  },
+  {
+   "word": "portfolio,",
+   "start": 4.9,
+   "end": 5.62
+  },
+  {
+   "word": "then",
+   "start": 5.62,
+   "end": 6
+  },
+  {
+   "word": "email",
+   "start": 6,
+   "end": 6.38
+  },
+  {
+   "word": "or",
+   "start": 6.38,
+   "end": 6.7
+  },
+  {
+   "word": "WhatsApp",
+   "start": 6.7,
+   "end": 7.04
+  },
+  {
+   "word": "me.",
+   "start": 7.04,
+   "end": 7.48
+  }
+ ],
+ "duration": 8.042687488
+}

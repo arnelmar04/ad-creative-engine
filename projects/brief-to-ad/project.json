@@ -106,7 +106,7 @@
     "names": [
       "claude",
       "ffmpeg",
-      "hyperframes",
+      "hyperframes.jpeg",
       "groq"
     ]
   },
@@ -238,7 +238,7 @@
         },
         {
           "name": "HyperFrames",
-          "logo": "hyperframes"
+          "logo": "hyperframes.jpeg"
         },
         {
           "name": "Groq",

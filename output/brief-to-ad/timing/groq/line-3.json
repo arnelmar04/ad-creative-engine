@@ -1,0 +1,106 @@
+{
+ "text": " You've already done the hard part. The brief is written. It shouldn't take three more handoffs to become an ad.",
+ "words": [
+  {
+   "word": "You've",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "word": "already",
+   "start": 0.64,
+   "end": 0.94
+  },
+  {
+   "word": "done",
+   "start": 0.94,
+   "end": 1.18
+  },
+  {
+   "word": "the",
+   "start": 1.18,
+   "end": 1.34
+  },
+  {
+   "word": "hard",
+   "start": 1.34,
+   "end": 1.56
+  },
+  {
+   "word": "part.",
+   "start": 1.56,
+   "end": 2.32
+  },
+  {
+   "word": "The",
+   "start": 2.32,
+   "end": 2.44
+  },
+  {
+   "word": "brief",
+   "start": 2.44,
+   "end": 2.74
+  },
+  {
+   "word": "is",
+   "start": 2.74,
+   "end": 2.9
+  },
+  {
+   "word": "written.",
+   "start": 2.9,
+   "end": 3.94
+  },
+  {
+   "word": "It",
+   "start": 3.5,
+   "end": 4.56
+  },
+  {
+   "word": "shouldn't",
+   "start": 4.56,
+   "end": 4.84
+  },
+  {
+   "word": "take",
+   "start": 4.84,
+   "end": 5.12
+  },
+  {
+   "word": "three",
+   "start": 5.12,
+   "end": 5.38
+  },
+  {
+   "word": "more",
+   "start": 5.38,
+   "end": 5.72
+  },
+  {
+   "word": "handoffs",
+   "start": 5.72,
+   "end": 6.2
+  },
+  {
+   "word": "to",
+   "start": 6.2,
+   "end": 6.42
+  },
+  {
+   "word": "become",
+   "start": 6.42,
+   "end": 6.68
+  },
+  {
+   "word": "an",
+   "start": 6.68,
+   "end": 6.88
+  },
+  {
+   "word": "ad.",
+   "start": 6.88,
+   "end": 8.06
+  }
+ ],
+ "duration": 8.042687488
+}
