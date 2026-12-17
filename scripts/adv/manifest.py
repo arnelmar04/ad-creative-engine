@@ -7,7 +7,10 @@ TYPES table in graphics.py (scene types), looks.LOOKS, style/formats.json and, w
 """
 import ast
 import json
+import os
 import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 from . import cfgmod, looks
@@ -85,6 +88,33 @@ def _trigger(start):
     return t
 
 
+def _rects(project, scratch):
+    """Run graphics.py for a project with ADV_SCRATCH set (see cfgmod.load): only HTML and sfx.json are written, into `scratch`; nothing in .build/ or output/ changes.
+    Returns the per-scene `rects` of that sfx.json: default rectangle = union of the scene's resting capsules, in 1080x1920 output px."""
+    env = dict(os.environ, ADV_SCRATCH=str(scratch))
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "adv" / "graphics.py"), project], cwd=ROOT, env=env, capture_output=True, text=True)
+    f = Path(scratch) / project / "timing" / "sfx.json"
+    if r.returncode or not f.exists():
+        return None, (r.stderr or r.stdout)[-300:]
+    return json.loads(f.read_text()).get("rects", {}), None
+
+
+def _xywh(a):
+    return {"x": round(a[0], 1), "y": round(a[1], 1), "w": round(a[2], 1), "h": round(a[3], 1)}
+
+
+def _capabilities(g):
+    """What the engine can do, read from markers in the code (true only when every marker is present)."""
+    rp = (ROOT / "scripts" / "adv" / "report.py").read_text()
+    sz = (ROOT / "scripts" / "adv" / "safezone.js").read_text()
+    fc = ROOT / "scripts" / "adv" / "face.py"
+    return {"caption_line_override": 'def cap_y(' in g and '"until" not in o' in g,
+            "scene_offset_scale": "def _caps_rect(" in g and "XF[sid] =" in g,
+            "face_check": fc.exists() and "def box_at(" in fc.read_text() and "faceAt" in sz,
+            "marked_stills": "def draw_marks(" in rp and "stills_marked(" in rp,
+            "url_guard": "def url_guard(" in g}
+
+
 def build(project=None):
     g = (ROOT / "scripts" / "adv" / "graphics.py").read_text()
     v = (ROOT / "scripts" / "adv" / "video.py").read_text()
@@ -101,16 +131,49 @@ def build(project=None):
         scene_types.append({"id": tid, "looks": lk, "status": "built" if len(lk) == len(looks.LOOKS) else "partial", "options": _options(g, tid, fn, lk)})
     fmts = [{"id": f["id"], "status": FORMAT_STATUS[f["build_status"]], "aspects": f.get("aspects", ["9:16"])}
             for f in cfgmod.style("formats.json")["formats"]]
+    # default rectangle and hides_avatar of every scene type: from a real graphics run of the first project that has a scene of that type
+    projs = [p.parent.name for p in sorted((ROOT / "projects").glob("*/project.json")) if not p.parent.name.startswith("_")]
+    by_type, notes = {}, {}
+    with tempfile.TemporaryDirectory() as tmpd:
+        for pn in projs:
+            cfg = json.loads((ROOT / "projects" / pn / "project.json").read_text())
+            if not any(sc["type"] not in by_type for sc in cfg.get("scenes", [])):
+                continue
+            rc, err = _rects(pn, tmpd)
+            if rc is None:
+                notes[pn] = err; continue
+            for sc in cfg.get("scenes", []):
+                if sc["type"] not in by_type and sc["id"] in rc:
+                    by_type[sc["type"]] = (pn, sc["id"], rc[sc["id"]])
+        proj_rects = None
+        if project:
+            proj_rects, perr = _rects(project, tmpd)
+            if perr:
+                notes[project] = perr
+    for st in scene_types:
+        hit = by_type.get(st["id"])
+        st["rect"] = _xywh(hit[2]["default"]) if hit else None
+        st["hides_avatar"] = hit[2]["hides_avatar"] if hit else None
+        st["rect_from"] = f"{hit[0]}:{hit[1]} (resting capsules, no offset or scale)" if hit else "no project has a scene of this type"
     m = {"studio_manifest": 1,
          "engine": {"commit": _git("rev-parse", "--short", "HEAD"), "date": _git("log", "-1", "--format=%cI")},
          "looks": [{"id": x, "built": x == "D" or (x in looks.CSS and (x != "C" or any(d.endswith("_c") for d in defs)))} for x in looks.LOOKS],
-         "effects": effects, "scene_types": scene_types, "formats": fmts, "project": None}
+         "capabilities": _capabilities(g), "effects": effects, "scene_types": scene_types, "formats": fmts, "project": None}
+    if notes:
+        m["rect_notes"] = notes
     if project:
         c = cfgmod.load(project)
         it = c.get("intro")
         m["project"] = {"name": c["name"], "look": c.get("look", "D"),
                         "glide": ({"line": it["line"], "split_after_word": it.get("split_after_word"), "seconds": it["seconds"]} if it else None),
-                        "scenes": [{"line": s["start"]["line"], "type": s["type"], "trigger": _trigger(s["start"])} for s in c.get("scenes", [])]}
+                        "safe_zone": c.get("safe_zone"), "app_zones": c.get("app_zones", []),
+                        "caption": {"y": c["caption"]["y"], "height": c["caption"]["height"], "overrides": c["caption"].get("overrides", [])},
+                        "face_zone": ({k: v for k, v in it["head"].items() if k != "source_height"} if it and "centered_chin" in it.get("head", {}) else None),
+                        "scenes": [dict({"id": s["id"], "line": s["start"]["line"], "type": s["type"], "trigger": _trigger(s["start"])},
+                                        **({"rect": _xywh(proj_rects[s["id"]]["default"]), "placed": _xywh(proj_rects[s["id"]]["final"]),
+                                            "offset": proj_rects[s["id"]]["offset"], "scale": proj_rects[s["id"]]["scale"],
+                                            "hides_avatar": proj_rects[s["id"]]["hides_avatar"]} if proj_rects and s["id"] in proj_rects else {}))
+                                   for s in c.get("scenes", [])]}
     return m
 
 

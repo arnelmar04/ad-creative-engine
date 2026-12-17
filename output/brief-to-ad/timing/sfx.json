@@ -345,5 +345,422 @@
    }
   ],
   "cap": []
- }
+ },
+ "rects": {
+  "s1": {
+   "type": "idle-brief",
+   "default": [
+    64,
+    320,
+    824,
+    470
+   ],
+   "final": [
+    64,
+    320,
+    824,
+    470
+   ],
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "scale": 1,
+   "hides_avatar": false
+  },
+  "s2": {
+   "type": "drag-drop-file",
+   "default": [
+    64,
+    320,
+    824,
+    370
+   ],
+   "final": [
+    64,
+    320,
+    824,
+    370
+   ],
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "scale": 1,
+   "hides_avatar": false
+  },
+  "s3": {
+   "type": "brief-to-ad-reveal",
+   "default": [
+    64,
+    310,
+    824,
+    640
+   ],
+   "final": [
+    64,
+    310,
+    824,
+    640
+   ],
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "scale": 1,
+   "hides_avatar": false
+  },
+  "s4": {
+   "type": "toolkit",
+   "default": [
+    64,
+    360,
+    824,
+    316
+   ],
+   "final": [
+    64,
+    360,
+    824,
+    316
+   ],
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "scale": 1,
+   "hides_avatar": false
+  },
+  "s5": {
+   "type": "end-card",
+   "default": [
+    64,
+    310,
+    824,
+    650
+   ],
+   "final": [
+    64,
+    310,
+    824,
+    650
+   ],
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "scale": 1,
+   "hides_avatar": false
+  }
+ },
+ "caption_groups": [
+  {
+   "id": "cap-g0",
+   "start": 0.028,
+   "end": 0.728,
+   "y": 500,
+   "text": "Your brief is"
+  },
+  {
+   "id": "cap-g1",
+   "start": 0.728,
+   "end": 2.648,
+   "y": 500,
+   "text": "sitting idle."
+  },
+  {
+   "id": "cap-g2",
+   "start": 2.648,
+   "end": 3.228,
+   "y": 1000,
+   "text": "It's waiting on"
+  },
+  {
+   "id": "cap-g3",
+   "start": 3.228,
+   "end": 4.408,
+   "y": 1000,
+   "text": "an editor,"
+  },
+  {
+   "id": "cap-g4",
+   "start": 4.408,
+   "end": 5.508,
+   "y": 1000,
+   "text": "a studio,"
+  },
+  {
+   "id": "cap-g5",
+   "start": 5.508,
+   "end": 6.028,
+   "y": 1000,
+   "text": "and a shoot"
+  },
+  {
+   "id": "cap-g6",
+   "start": 6.028,
+   "end": 7.317,
+   "y": 1000,
+   "text": "before anything moves."
+  },
+  {
+   "id": "cap-g7",
+   "start": 8.16,
+   "end": 9.24,
+   "y": 1000,
+   "text": "Each handoff adds"
+  },
+  {
+   "id": "cap-g8",
+   "start": 9.24,
+   "end": 10.6,
+   "y": 1000,
+   "text": "more waiting,"
+  },
+  {
+   "id": "cap-g9",
+   "start": 10.6,
+   "end": 11.44,
+   "y": 1000,
+   "text": "and every wait"
+  },
+  {
+   "id": "cap-g10",
+   "start": 11.44,
+   "end": 12.42,
+   "y": 1000,
+   "text": "pushes the ad"
+  },
+  {
+   "id": "cap-g11",
+   "start": 12.42,
+   "end": 13.4,
+   "y": 1000,
+   "text": "you already planned"
+  },
+  {
+   "id": "cap-g12",
+   "start": 13.4,
+   "end": 14.7,
+   "y": 1000,
+   "text": "further from going"
+  },
+  {
+   "id": "cap-g13",
+   "start": 14.7,
+   "end": 15.717,
+   "y": 1000,
+   "text": "live."
+  },
+  {
+   "id": "cap-g14",
+   "start": 15.684,
+   "end": 16.384,
+   "y": 1000,
+   "text": "You've already done"
+  },
+  {
+   "id": "cap-g15",
+   "start": 16.384,
+   "end": 17.524,
+   "y": 1000,
+   "text": "the hard part."
+  },
+  {
+   "id": "cap-g16",
+   "start": 17.524,
+   "end": 18.104,
+   "y": 1000,
+   "text": "The brief is"
+  },
+  {
+   "id": "cap-g17",
+   "start": 18.104,
+   "end": 18.704,
+   "y": 1000,
+   "text": "written."
+  },
+  {
+   "id": "cap-g18",
+   "start": 18.704,
+   "end": 20.324,
+   "y": 1000,
+   "text": "It shouldn't take"
+  },
+  {
+   "id": "cap-g19",
+   "start": 20.324,
+   "end": 21.404,
+   "y": 1000,
+   "text": "three more handoffs"
+  },
+  {
+   "id": "cap-g20",
+   "start": 21.404,
+   "end": 22.084,
+   "y": 1000,
+   "text": "to become an"
+  },
+  {
+   "id": "cap-g21",
+   "start": 22.084,
+   "end": 22.25,
+   "y": 1000,
+   "text": "ad."
+  },
+  {
+   "id": "cap-g22",
+   "start": 22.149,
+   "end": 22.589,
+   "y": 1000,
+   "text": "Here's what I"
+  },
+  {
+   "id": "cap-g23",
+   "start": 22.589,
+   "end": 24.109,
+   "y": 1000,
+   "text": "do instead."
+  },
+  {
+   "id": "cap-g24",
+   "start": 24.109,
+   "end": 24.709,
+   "y": 1000,
+   "text": "Your brief goes"
+  },
+  {
+   "id": "cap-g25",
+   "start": 24.709,
+   "end": 25.589,
+   "y": 1000,
+   "text": "in,"
+  },
+  {
+   "id": "cap-g26",
+   "start": 25.589,
+   "end": 26.249,
+   "y": 1000,
+   "text": "a finished ad"
+  },
+  {
+   "id": "cap-g27",
+   "start": 26.249,
+   "end": 27.469,
+   "y": 1000,
+   "text": "comes out,"
+  },
+  {
+   "id": "cap-g28",
+   "start": 27.469,
+   "end": 28.349,
+   "y": 1000,
+   "text": "and nothing gets"
+  },
+  {
+   "id": "cap-g29",
+   "start": 28.349,
+   "end": 29.083,
+   "y": 1000,
+   "text": "lost in between."
+  },
+  {
+   "id": "cap-g30",
+   "start": 29.872,
+   "end": 30.472,
+   "y": 1000,
+   "text": "Send it however"
+  },
+  {
+   "id": "cap-g31",
+   "start": 30.472,
+   "end": 31.132,
+   "y": 1000,
+   "text": "you have it:"
+  },
+  {
+   "id": "cap-g32",
+   "start": 31.132,
+   "end": 32.272,
+   "y": 1000,
+   "text": "a PDF,"
+  },
+  {
+   "id": "cap-g33",
+   "start": 32.272,
+   "end": 32.772,
+   "y": 1000,
+   "text": "a doc,"
+  },
+  {
+   "id": "cap-g34",
+   "start": 32.772,
+   "end": 33.552,
+   "y": 1000,
+   "text": "or a message,"
+  },
+  {
+   "id": "cap-g35",
+   "start": 33.552,
+   "end": 34.592,
+   "y": 1000,
+   "text": "and I handle"
+  },
+  {
+   "id": "cap-g36",
+   "start": 34.592,
+   "end": 35.65,
+   "y": 1000,
+   "text": "the rest."
+  },
+  {
+   "id": "cap-g37",
+   "start": 36.367,
+   "end": 37.067,
+   "y": 1000,
+   "text": "Send your brief"
+  },
+  {
+   "id": "cap-g38",
+   "start": 37.067,
+   "end": 37.727,
+   "y": 1000,
+   "text": "and see what"
+  },
+  {
+   "id": "cap-g39",
+   "start": 37.727,
+   "end": 38.287,
+   "y": 1000,
+   "text": "the ad can"
+  },
+  {
+   "id": "cap-g40",
+   "start": 38.287,
+   "end": 39.907,
+   "y": 1000,
+   "text": "look like."
+  },
+  {
+   "id": "cap-g41",
+   "start": 39.907,
+   "end": 41.067,
+   "y": 1000,
+   "text": "Check my portfolio,"
+  },
+  {
+   "id": "cap-g42",
+   "start": 41.067,
+   "end": 42.147,
+   "y": 1000,
+   "text": "then email or"
+  },
+  {
+   "id": "cap-g43",
+   "start": 42.147,
+   "end": 42.25,
+   "y": 1000,
+   "text": "WhatsApp me."
+  }
+ ]
 }

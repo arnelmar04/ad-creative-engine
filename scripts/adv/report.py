@@ -3,7 +3,29 @@ import json
 import subprocess
 from pathlib import Path
 
-from . import cfgmod
+from . import cfgmod, face
+
+
+def draw_marks(img, C, tm, t):
+    """Draw on a still (PIL image, 1080x1920): the safe box in green, the face zone at time t in red, the app zones (project.json app_zones, x y w h) in grey."""
+    from PIL import ImageDraw
+    im = img.convert("RGBA"); o = Image_new(im.size); d = ImageDraw.Draw(o)
+    for z in C.get("app_zones", []):
+        d.rectangle([z["x"], z["y"], z["x"] + z["w"] - 1, z["y"] + z["h"] - 1], fill=(150, 150, 150, 70), outline=(190, 190, 190, 255), width=4)
+        d.text((z["x"] + 10, z["y"] + 10), z["name"] + (" (estimate)" if z.get("source") == "estimate" else ""), fill=(235, 235, 235, 255))
+    z = C["safe_zone"]
+    d.rectangle([z["x0"], z["y0"], z["x1"], z["y1"]], outline=(40, 220, 80, 255), width=4)
+    b = face.box_at(C, tm, t)
+    if b:
+        d.rectangle(b, fill=(255, 0, 0, 40), outline=(255, 40, 40, 255), width=4)
+        d.text((b[0] + 6, b[1] - 14), "face zone", fill=(255, 90, 90, 255))
+    from PIL import Image
+    return Image.alpha_composite(im, o).convert("RGB")
+
+
+def Image_new(size):
+    from PIL import Image
+    return Image.new("RGBA", size, (0, 0, 0, 0))
 
 
 def vhash(p):
@@ -49,20 +71,37 @@ def run(C, final=None, stills=None):
         print(f"  {len(ds)} effects, delta min {min(ds)} / max {max(ds)} dB; 1-4 kHz energy share {L['sfx_energy_share_1_4khz']}; voice vs mix max error {L['voice_vs_mix_max_error_lsb']} LSB")
         if max(ds) > want + 0.6:
             ok = False; print("  FAIL: an effect is louder than the target")
-    print("\nsafe-zone check (numeric, every scene, every 40 ms):")
+    ok = safezone(C) and ok
+    ok = stills_marked(C, f, d, stills) and ok
+    print("\nREPORT:", "PASS" if ok else "FAIL")
+    return ok
+
+
+def safezone(C):
+    """Face zone track, then safezone.js (safe box, face zone, captions, graphic-vs-caption). Prints its output; True when it passes."""
+    face.write(C)
+    print("\nsafe-zone and face-zone check (numeric, every scene every 40 ms, every caption frame):")
     r = subprocess.run(["node", str(cfgmod.ROOT / "scripts/adv/safezone.js"), C["name"]], capture_output=True, text=True, cwd=cfgmod.ROOT)
-    print(r.stdout[-2500:] + r.stderr[-500:])
-    if r.returncode:
-        ok = False
+    print(r.stdout[-4000:] + r.stderr[-500:])
+    return r.returncode == 0
+
+
+def stills_marked(C, f, d, stills=None):
+    """Three stills per scene from the final video. Each still has the safe box (green), the face zone (red) and the app zones (grey) drawn on it; clean copies go to <stills>/clean/."""
+    from PIL import Image
+    P = C["paths"]
     sd = Path(stills) if stills else cfgmod.ROOT / "output" / C["name"] / "stills"
-    sd.mkdir(parents=True, exist_ok=True)
+    (sd / "clean").mkdir(parents=True, exist_ok=True)
     sj = P["timing"] / "sfx.json"
     sc = json.loads(sj.read_text()).get("windows") if sj.exists() else None
     wins = [(s, *w) for s, w in (sc or {}).items()] or [("all", 0.0, d)]
+    tm = json.loads(P["timing_file"].read_text())
     n = 0
     for sid, t0, t1 in wins:
         for tag, t in (("start", t0 + 0.6), ("mid", (t0 + t1) / 2), ("end", t1 - 0.5)):
-            cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(0, min(t, d - 0.05)):.3f}", "-i", str(f), "-frames:v", "1", "-q:v", "3", str(sd / f"{sid}-{tag}.jpg")]); n += 1
-    print(f"stills: {n} written to {sd}")
-    print("\nREPORT:", "PASS" if ok else "FAIL")
-    return ok
+            tt = max(0, min(t, d - 0.05))
+            clean = sd / "clean" / f"{sid}-{tag}.jpg"
+            cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{tt:.3f}", "-i", str(f), "-frames:v", "1", "-q:v", "3", str(clean)])
+            draw_marks(Image.open(clean), C, tm, tt).save(sd / f"{sid}-{tag}.jpg", quality=92); n += 1
+    print(f"stills: {n} written to {sd} (marked: safe box green, face zone red, app zones grey; clean copies in {sd / 'clean'})")
+    return True

@@ -248,7 +248,23 @@ def ico(inner, cid=""):
     return f'<div class="ico"><div class="glow" id="{cid}"></div>{inner}</div>'
 
 
+XF = {}      # scene id -> (dx, dy, scale) from scenes[].offset / scenes[].scale
+RECTS = {}   # scene id -> default and final rectangle (resting capsules), offset, scale, hides_avatar
+
+
+def _caps_rect(sid):
+    cs = CAPS.get(sid) or []
+    if not cs:
+        return None
+    return [min(c["left"] for c in cs), min(c["top"] for c in cs), max(c["left"] + c["w"] for c in cs), max(c["top"] + c["h"] for c in cs)]
+
+
 def scene(sid, dur, body, js, extra=""):
+    if sid in XF:
+        dx, dy, sc_ = XF[sid]; r = _caps_rect(sid)
+        if r and (dx or dy or sc_ != 1):   # scene_xf: scale about the default rectangle's top-left, then move by the offset
+            body = (f'    <div id="{sid}-xf" style="position:absolute;inset:0;transform-origin:{r[0]}px {r[1]}px;transform:translate({dx}px,{dy}px) scale({sc_})">\n'
+                    f'{body}\n    </div>')
     body = body.replace("@@", sid)
     js = js.replace("@@", sid)
     css = COMMON_CSS + "\n" + extra
@@ -1013,12 +1029,17 @@ def scene_end_card_c(sid, sc):
 
 
 
+CAP_GROUPS = []
+
+
 def cap_y(line, t):
     """Caption top for a group starting at output time t in script line `line`: caption.y, unless a caption.overrides entry applies.
-    Override {"line": N, "until": "glide_end", "y": Y}: groups of that line that start before the glide ends sit at Y (above the centered head)."""
+    Override {"line": N, "y": Y}: every group of line N sits at Y. With "until": "glide_end" (or "until_t": seconds) only the groups that start before that time do."""
     for o in C["caption"].get("overrides", []):
         if o["line"] != line:
             continue
+        if "until" not in o and "until_t" not in o:
+            return o["y"]                      # no `until`: the whole line
         lim = TM["glide"]["end"] if o.get("until") == "glide_end" and TM.get("glide") else o.get("until_t")
         if lim is not None and t < lim:
             return o["y"]
@@ -1060,6 +1081,7 @@ def captions(total):
             js.append(f'      tl.fromTo("#cap-{gi}-{wi}", {{ color: "#FFFFFF" }}, {{ color: "#FFD27A", duration: 0.05 }}, {t_on});')
             js.append(f'      tl.to("#cap-{gi}-{wi}", {{ color: "#FFFFFF", duration: 0.05 }}, {max(t_on + 0.1, t_off - 0.02)});')
     CAPS["cap"] = []
+    CAP_GROUPS[:] = [dict(id=f"cap-g{gi}", start=g["start"], end=max(g["start"] + 0.1, g["end"]), y=g["y"], text=" ".join(w["w"] for w in g["words"])) for gi, g in enumerate(groups)]
     return scene("cap", total, "\n".join(html), "\n".join(js), extra)
 
 
@@ -1191,9 +1213,19 @@ for sc in SC:  # brief-to-ad-reveal: a frame from the avatar's own base video (n
         (V3 / "assets" / "images").mkdir(parents=True, exist_ok=True)
         cfgmod.sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(round(trig(sc["triggers"]["frame"]), 2)), "-i", str(V3 / "assets" / "base.mp4"),
                    "-frames:v", "1", "-vf", "scale=540:960", "-q:v", "3", str(V3 / "assets" / "images" / "reveal-frame.jpg")])
+HIDES_AVATAR = {t: False for t in TYPES}   # every scene type is translucent capsules above the head; none covers the avatar (a scene may set hides_avatar itself)
 for sc in SC:
     sid = sc["id"]
+    off = sc.get("offset") or {}
+    XF[sid] = (off.get("x", 0), off.get("y", 0), sc.get("scale", 1))
     (V3 / "compositions" / f"{sid}.html").write_text(TYPES[sc["type"]](sid, sc))
+    r = _caps_rect(sid)
+    if r:
+        dx, dy, sc_ = XF[sid]
+        RECTS[sid] = dict(type=sc["type"], default=[r[0], r[1], r[2] - r[0], r[3] - r[1]],
+                          final=[r[0] + dx, r[1] + dy, (r[2] - r[0]) * sc_, (r[3] - r[1]) * sc_], offset=dict(x=dx, y=dy), scale=sc_,
+                          hides_avatar=bool(sc.get("hides_avatar", HIDES_AVATAR[sc["type"]])))
+        CAPS[sid] = [dict(c, left=r[0] + dx + (c["left"] - r[0]) * sc_, top=r[1] + dy + (c["top"] - r[1]) * sc_, w=c["w"] * sc_, h=c["h"] * sc_) for c in CAPS[sid]]
     hosts.append(f'    <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{S[sid][0]}" '
                  f'data-duration="{dur_of(sid)}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>')
 PAL = INS.palette(C)
@@ -1241,7 +1273,29 @@ index = f"""<!doctype html>
 </html>
 """
 (V3 / "index.html").write_text(index)
+
+
+def url_guard():
+    """Fail the build when any on-screen text (scene text, caption words) holds a link: http, www. or a bare domain ending. `on_screen_allow` (project.json) lists exact strings that may appear."""
+    import html as _html
+    tld = r"(?:com|net|org|io|ai|app|co|dev|me|ly|tv|xyz|info|biz|us|uk|ca|de|fr|so|to|gg|sh|cc|link|page|site|store|shop|online)"
+    rx = re.compile(rf"https?://|www\.|\b[a-z0-9][a-z0-9-]*\.{tld}\b", re.I)
+    allow = C.get("on_screen_allow", [])
+    bad = []
+    for f in sorted((V3 / "compositions").glob("*.html")):
+        t = re.sub(r"<(style|script)\b.*?</\1>", " ", f.read_text(), flags=re.S | re.I)
+        t = _html.unescape(re.sub(r"<[^>]+>", " ", t))
+        for m in rx.finditer(t):
+            ctx = t[max(0, m.start() - 20):m.end() + 20].strip()
+            if not any(a and a in ctx for a in allow):
+                bad.append(f"{f.stem}: {m.group(0)!r} in {ctx!r}")
+    if bad:
+        raise SystemExit("url guard: on-screen text holds a link (remove it, or list it in project.json on_screen_allow):\n  " + "\n  ".join(bad))
+
+
+url_guard()
 TIM = C["paths"]["timing"]
+TIM.mkdir(parents=True, exist_ok=True)
 (TIM / "sfx.json").write_text(json.dumps(dict(total=TOTAL, events=[dict(t=t, kind=k, note=n, label=lb) for t, k, n, lb in SFX],
-                                                 windows=S, beats=B, caps={k: v for k, v in CAPS.items()}), indent=1) + "\n")
+                                                 windows=S, beats=B, caps={k: v for k, v in CAPS.items()}, rects=RECTS, caption_groups=CAP_GROUPS), indent=1) + "\n")
 print("built", V3, {k: (round(v[0], 2), round(v[1], 2)) for k, v in S.items()}, "sfx", len(SFX))
