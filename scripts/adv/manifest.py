@@ -112,7 +112,8 @@ def _capabilities(g):
             "scene_offset_scale": "def _caps_rect(" in g and "XF[sid] =" in g,
             "face_check": fc.exists() and "def box_at(" in fc.read_text() and "faceAt" in sz,
             "marked_stills": "def draw_marks(" in rp and "stills_marked(" in rp,
-            "url_guard": "def url_guard(" in g}
+            "url_guard": "def url_guard(" in g,
+            "scene_nonuniform_scale": '"scale_x"' in g and "fitted=(sx != sy)" in g}
 
 
 def build(project=None):
@@ -154,6 +155,7 @@ def build(project=None):
         hit = by_type.get(st["id"])
         st["rect"] = _xywh(hit[2]["default"]) if hit else None
         st["hides_avatar"] = hit[2]["hides_avatar"] if hit else None
+        st["resize"] = "fit" if "STRETCH_OK = {t: False for t in TYPES}" in g else "stretch"   # fit: a non-uniform scale keeps the shape (scale = min(scale_x, scale_y))
         st["rect_from"] = f"{hit[0]}:{hit[1]} (resting capsules, no offset or scale)" if hit else "no project has a scene of this type"
     m = {"studio_manifest": 1,
          "engine": {"commit": _git("rev-parse", "--short", "HEAD"), "date": _git("log", "-1", "--format=%cI")},
@@ -172,6 +174,8 @@ def build(project=None):
                         "scenes": [dict({"id": s["id"], "line": s["start"]["line"], "type": s["type"], "trigger": _trigger(s["start"])},
                                         **({"rect": _xywh(proj_rects[s["id"]]["default"]), "placed": _xywh(proj_rects[s["id"]]["final"]),
                                             "offset": proj_rects[s["id"]]["offset"], "scale": proj_rects[s["id"]]["scale"],
+                                            "scale_x": proj_rects[s["id"]]["scale_x"], "scale_y": proj_rects[s["id"]]["scale_y"],
+                                            "requested": _xywh(proj_rects[s["id"]]["requested"]), "fitted": proj_rects[s["id"]]["fitted"],
                                             "hides_avatar": proj_rects[s["id"]]["hides_avatar"]} if proj_rects and s["id"] in proj_rects else {}))
                                    for s in c.get("scenes", [])]}
     return m
