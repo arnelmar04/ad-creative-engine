@@ -82,7 +82,14 @@
     "height": 60,
     "size": 42,
     "max_words": 3,
-    "font_weight": 900
+    "font_weight": 900,
+    "overrides": [
+      {
+        "line": 1,
+        "until": "glide_end",
+        "y": 500
+      }
+    ]
   },
   "safe_zone": {
     "x0": 64,

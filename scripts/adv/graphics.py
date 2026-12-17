@@ -1013,6 +1013,18 @@ def scene_end_card_c(sid, sc):
 
 
 
+def cap_y(line, t):
+    """Caption top for a group starting at output time t in script line `line`: caption.y, unless a caption.overrides entry applies.
+    Override {"line": N, "until": "glide_end", "y": Y}: groups of that line that start before the glide ends sit at Y (above the centered head)."""
+    for o in C["caption"].get("overrides", []):
+        if o["line"] != line:
+            continue
+        lim = TM["glide"]["end"] if o.get("until") == "glide_end" and TM.get("glide") else o.get("until_t")
+        if lim is not None and t < lim:
+            return o["y"]
+    return CAP_TOP
+
+
 def captions(total):
     groups = []
     for ln in sorted(LINES):
@@ -1029,7 +1041,7 @@ def captions(total):
         line_end = LINES[ln]["offset"] + LINES[ln]["length"] - 0.10 + 0.05
         for gi, g in enumerate(gs):
             gend = gs[gi + 1][0]["t"] if gi + 1 < len(gs) else line_end
-            groups.append(dict(start=g[0]["t"], end=round(gend, 3), words=g))
+            groups.append(dict(start=g[0]["t"], end=round(gend, 3), words=g, y=cap_y(ln, g[0]["t"])))
     extra = f"""
 .cg {{ position: absolute; left: {BOX["x0"]}px; width: {BOX["x1"] - BOX["x0"]}px; top: {CAP_TOP}px; height: {CAP_H}px; text-align: center; }}
 .cp {{ display: inline-block; height: {CAP_H}px; background: #101114; color: #FFFFFF; border-radius: 30px; padding: 0 30px;
@@ -1038,7 +1050,7 @@ def captions(total):
     html, js = [], []
     for gi, g in enumerate(groups):
         ws = "".join(f'<span class="w" id="cap-{gi}-{wi}">{w["w"]}</span> ' for wi, w in enumerate(g["words"])).rstrip()
-        html.append(f'    <div class="cg" id="cap-g{gi}"><span class="cp">{ws}</span></div>')
+        html.append(f'    <div class="cg" id="cap-g{gi}"' + (f' style="top:{g["y"]}px"' if g["y"] != CAP_TOP else "") + f'><span class="cp">{ws}</span></div>')
         js.append(f'      gsap.set("#cap-g{gi}", {{ autoAlpha: 0 }});')
         js.append(f'      tl.set("#cap-g{gi}", {{ autoAlpha: 1 }}, {g["start"]});')
         js.append(f'      tl.set("#cap-g{gi}", {{ autoAlpha: 0 }}, {max(g["start"] + 0.1, g["end"])});')

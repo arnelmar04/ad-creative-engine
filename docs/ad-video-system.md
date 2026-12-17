@@ -145,3 +145,9 @@ The final video is not bit-identical. Frame by frame it is the same picture: PSN
 - Only the six scene types exist; a new one needs code. Glide head positions are measured by hand. Looks A, B, C and D exist (see `docs/effects-library.md`); D is the default and the only one used in a finished video so far.
 - Each Flow prompt ends with `He says: "<the exact approved line>"`; the locks come verbatim from `style/avatar-locks.md`.
 - Groq availability depends on the network proxy; the fresh timing was checked against the lock (0.6 ms).
+
+## Caption height per line (`caption.overrides`)
+
+`caption.y` is the caption pill top for the whole video. A project may add `caption.overrides`, a list of `{"line": N, "until": "glide_end", "y": Y}`:
+caption groups of script line N that start before the glide ends sit at Y instead. Used by `brief-to-ad` so the hook captions sit in the wall above the centered head (y 500) and drop to `caption.y` once the head is low.
+Effects statuses in `docs/effects-library.md` are unchanged (this is a caption option, not an effect).
