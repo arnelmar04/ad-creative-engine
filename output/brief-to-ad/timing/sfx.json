@@ -1,175 +1,153 @@
 {
- "total": 43.333,
+ "total": 44.3,
  "events": [
   {
-   "t": 2.653,
+   "t": 2.648,
    "kind": "pop",
    "note": "E6",
    "label": "s1:brief capsule"
   },
   {
-   "t": 3.373,
+   "t": 3.368,
    "kind": "pop",
    "note": "F#6",
    "label": "s1:Editor chip"
   },
   {
-   "t": 4.433,
+   "t": 4.428,
    "kind": "pop",
    "note": "A6",
    "label": "s1:Studio chip"
   },
   {
-   "t": 5.773,
+   "t": 5.768,
    "kind": "pop",
    "note": "B6",
    "label": "s1:Shoot chip"
   },
   {
-   "t": 9.493,
+   "t": 9.518,
    "kind": "tick",
    "note": "C#7",
    "label": "s1:waiting capsule"
   },
   {
-   "t": 22.533,
+   "t": 22.649,
    "kind": "pop",
    "note": "E6",
    "label": "s2:header"
   },
   {
-   "t": 22.673,
+   "t": 22.789,
    "kind": "tick",
    "note": "F#6",
    "label": "s2:dropzone"
   },
   {
-   "t": 24.423,
+   "t": 24.539,
    "kind": "tick",
    "note": "A6",
    "label": "s2:file drop"
   },
   {
-   "t": 24.623,
+   "t": 24.739,
    "kind": "ding",
    "note": "B6",
    "label": "s2:file tick"
   },
   {
-   "t": 25.513,
+   "t": 25.629,
    "kind": "pop",
    "note": "C#7",
    "label": "s3:finished-ad header"
   },
   {
-   "t": 25.513,
+   "t": 25.629,
    "kind": "pop",
    "note": "E6",
    "label": "s3:ad frame"
   },
   {
-   "t": 26.373,
+   "t": 26.489,
    "kind": "chime",
    "note": "F#6",
    "label": "s3:finished tick"
   },
   {
-   "t": 33.38,
+   "t": 33.912,
    "kind": "pop",
    "note": "A6",
    "label": "s4:built-with caption"
   },
   {
-   "t": 33.48,
+   "t": 34.012,
    "kind": "pop",
    "note": "B6",
    "label": "s4:four logo tiles"
   },
   {
-   "t": 33.62,
+   "t": 34.152,
    "kind": "tick",
    "note": "C#7",
    "label": "s4:logos settle"
   },
   {
-   "t": 38.333,
+   "t": 39.907,
    "kind": "pop",
    "note": "E6",
    "label": "s5:header"
   },
   {
-   "t": 38.483,
+   "t": 40.057,
    "kind": "tick",
    "note": "F#6",
    "label": "s5:Check my portfolio"
   },
   {
-   "t": 39.283,
+   "t": 40.857,
    "kind": "click",
    "note": "C#7",
    "label": "s5:tap"
   },
   {
-   "t": 39.483,
+   "t": 41.057,
    "kind": "tick",
    "note": "A6",
    "label": "s5:Email"
   },
   {
-   "t": 40.183,
+   "t": 41.757,
    "kind": "tick",
    "note": "B6",
    "label": "s5:WhatsApp"
   },
   {
-   "t": 40.933,
+   "t": 42.507,
    "kind": "chime",
    "note": "E6",
    "label": "s5:closing line"
-  },
-  {
-   "t": 9.675,
-   "kind": "tick",
-   "note": "F#6",
-   "label": "i1:word 1"
-  },
-  {
-   "t": 10.255,
-   "kind": "tick",
-   "note": "A6",
-   "label": "i1:word 2"
-  },
-  {
-   "t": 10.845,
-   "kind": "tick",
-   "note": "B6",
-   "label": "i1:word 3"
   }
  ],
  "windows": {
   "s1": [
-   2.653,
-   15.254
+   2.648,
+   15.684
   ],
   "s2": [
-   22.533,
-   25.513
+   22.649,
+   25.629
   ],
   "s3": [
-   25.513,
-   29.34
+   25.629,
+   29.872
   ],
   "s4": [
-   33.38,
-   38.333
+   33.912,
+   39.907
   ],
   "s5": [
-   38.333,
-   43.333
-  ],
-  "i1": [
-   9.495,
-   11.995
+   39.907,
+   44.3
   ]
  },
  "beats": {
@@ -179,7 +157,7 @@
     1.78,
     3.12
    ],
-   "waiting": 6.84
+   "waiting": 6.87
   },
   "s2": {
    "file0": 0.89,
@@ -366,7 +344,6 @@
     "float": true
    }
   ],
-  "i1": [],
   "cap": []
  }
 }
