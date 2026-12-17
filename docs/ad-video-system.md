@@ -74,8 +74,8 @@ In the inbox stage any file named `ref-*` is reference material: copied to `proj
 - Accent amber `#FFB84D`; caption highlight `#FFD27A`; caption pill `#101114`.
 - Radius `min(h/2, 84)`. Icon and logo chips are 104 px. Body text is 26 px or more.
 - Typical sizes: full-width capsules 824 wide (x 64 to 888), heights 84 to 278; half-width tiles 402 wide. Rows and headers per scene are in `scripts/adv/graphics.py`.
-- **Safe box x 64 to 888, y 300 to 960.** Nothing right of x 888. Every graphic, including float, entrances, exits, dragged chips and cursors, is measured every 40 ms by `safezone.js` and must stay inside, and children must stay inside their capsule.
-- **Captions:** fixed pill at y 1000 to 1060 (60 px tall), x 64 to 888, 42 px Inter weight 900, at most 3 words per group, current word in `#FFD27A`. They are on screen from frame 0. His head top is at y about 1146, so the pill never touches his face.
+- **Safe box (brief-to-ad): x 64 to 888, y 290 to 1248, one box for captions and graphics** (`safe_zone.includes_captions: true`). Older projects keep their own `safe_zone` (the portfolio: y 300 to 960, captions below it). Nothing right of x 888. Every graphic, including float, entrances, exits, dragged chips and cursors, is measured every 40 ms by `safezone.js` and must stay inside, and children must stay inside their capsule.
+- **Captions:** pill at `caption.y` (default y 1000 to 1060, 60 px tall; `caption.overrides` can set another y per line), x 64 to 888, 42 px Inter weight 900, at most 3 words per group, current word in `#FFD27A`. They are on screen from frame 0. His head top is at y about 1146, so the pill never touches his face.
 - Logos: the supplied PNGs, byte for byte. Only the chip around a logo moves; the logo image is never animated, drawn or recoloured.
 
 ### Motion rules ("alive")
@@ -156,7 +156,7 @@ Effects statuses in `docs/effects-library.md` are unchanged (this is a caption o
 
 - `caption.overrides`: `{"line": N, "y": Y}` puts every caption of line N at Y; add `"until": "glide_end"` (or `"until_t": seconds`) to limit it to the groups that start before that time.
 - `scenes[].offset {"x","y"}` and `scenes[].scale` (one number): the scene's resting rectangle (union of its capsules, the `rect` in the studio manifest) is scaled about its top-left corner, then moved by the offset. 1080x1920 px. The safe-zone check sees the result. Optional `scenes[].hides_avatar` overrides the type default (all types: false).
-- `safe_zone` {x0, x1, y0, y1, includes_captions}: with `includes_captions: true` there is one box for captions and graphics.
+- `safe_zone` {x0, x1, y0, y1, includes_captions}: with `includes_captions: true` there is one box for captions and graphics. brief-to-ad: x 64 to 888, y 290 to 1248 (the bottom app zone starts at y 1248).
 - `intro.head` face numbers (source px on the 720x1280 clips; output px = source x 1.5): `centered_top`, `centered_chin`, `centered_face_xc`, `centered_half_width`, `low_top`, `low_chin`, `low_face_xc`, `low_half_width`. `face_margin` (output px, default 0) grows the zone. `scripts/adv/face.py` turns them into a face box per frame (`output/<p>/timing/face.json`): centered before the glide, the glide's own transform while it runs, then low.
 - `build.py <p> safezone` (also part of `report`): every graphic over its visible time and every caption pill over its frames against the face zone (scenes with `hides_avatar` true are exempt), caption pills inside the box, graphics against visible caption pills. Exit 1 on any problem. Needs the graphics stage; renders nothing. If the sandbox has no GSAP at the default path, set `GSAP_JS`.
 - `app_zones` [{name, x, y, w, h, source}]: drawn in grey on every report still, with the safe box (green) and the face zone (red). Clean copies go to `stills/clean/`.
