@@ -1213,17 +1213,24 @@ for sc in SC:  # brief-to-ad-reveal: a frame from the avatar's own base video (n
         (V3 / "assets" / "images").mkdir(parents=True, exist_ok=True)
         cfgmod.sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(round(trig(sc["triggers"]["frame"]), 2)), "-i", str(V3 / "assets" / "base.mp4"),
                    "-frames:v", "1", "-vf", "scale=540:960", "-q:v", "3", str(V3 / "assets" / "images" / "reveal-frame.jpg")])
+STRETCH_OK = {t: False for t in TYPES}      # True would mean the type re-lays out for a free width and height; none does yet, so a non-uniform request is fitted
 HIDES_AVATAR = {t: False for t in TYPES}   # every scene type is translucent capsules above the head; none covers the avatar (a scene may set hides_avatar itself)
 for sc in SC:
     sid = sc["id"]
     off = sc.get("offset") or {}
-    XF[sid] = (off.get("x", 0), off.get("y", 0), sc.get("scale", 1))
+    # scale (uniform) is the default for scale_x and scale_y. No scene type re-lays out inside a new width and height (positions, icons and text are fixed px), so when
+    # scale_x != scale_y the scene is NOT stretched: it keeps its shape, scale = min(scale_x, scale_y), top-left on the requested top-left (fit inside the requested rectangle).
+    sx, sy = sc.get("scale_x", sc.get("scale", 1)), sc.get("scale_y", sc.get("scale", 1))
+    assert sx > 0 and sy > 0, f"scene {sid}: scale, scale_x and scale_y must be positive"
+    assert not STRETCH_OK[sc["type"]], "a type with STRETCH_OK true needs its own free width and height layout (not built)"
+    XF[sid] = (off.get("x", 0), off.get("y", 0), min(sx, sy))
     (V3 / "compositions" / f"{sid}.html").write_text(TYPES[sc["type"]](sid, sc))
     r = _caps_rect(sid)
     if r:
-        dx, dy, sc_ = XF[sid]
-        RECTS[sid] = dict(type=sc["type"], default=[r[0], r[1], r[2] - r[0], r[3] - r[1]],
-                          final=[r[0] + dx, r[1] + dy, (r[2] - r[0]) * sc_, (r[3] - r[1]) * sc_], offset=dict(x=dx, y=dy), scale=sc_,
+        dx, dy, sc_ = XF[sid]; w0, h0 = r[2] - r[0], r[3] - r[1]
+        RECTS[sid] = dict(type=sc["type"], default=[r[0], r[1], w0, h0],
+                          requested=[r[0] + dx, r[1] + dy, w0 * sx, h0 * sy], fitted=(sx != sy),
+                          final=[r[0] + dx, r[1] + dy, w0 * sc_, h0 * sc_], offset=dict(x=dx, y=dy), scale=sc_, scale_x=sx, scale_y=sy,
                           hides_avatar=bool(sc.get("hides_avatar", HIDES_AVATAR[sc["type"]])))
         CAPS[sid] = [dict(c, left=r[0] + dx + (c["left"] - r[0]) * sc_, top=r[1] + dy + (c["top"] - r[1]) * sc_, w=c["w"] * sc_, h=c["h"] * sc_) for c in CAPS[sid]]
     hosts.append(f'    <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{S[sid][0]}" '
