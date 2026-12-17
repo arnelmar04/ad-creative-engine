@@ -98,10 +98,10 @@
     ]
   },
   "safe_zone": {
-    "x0": 65,
+    "x0": 64,
     "x1": 888,
     "y0": 290,
-    "y1": 1250,
+    "y1": 1248,
     "includes_captions": true
   },
   "audio": {

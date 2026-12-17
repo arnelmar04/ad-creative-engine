@@ -60,3 +60,5 @@ Limits: a scene type's `looks` says which looks have code, not that each was ren
 ```
 
 `rect` is the default rectangle in 1080x1920 output px (the union of the scene's resting capsules; dragged chips, cursors and float are not part of it). `placed` is the rectangle after `offset` and `scale`. `capabilities` values are true only when the code markers are present.
+
+`project.safe_zone` is the one box the checks use. For brief-to-ad it is `{"x0": 64, "x1": 888, "y0": 290, "y1": 1248, "includes_captions": true}`: captions and graphics share it, and the bottom app zone starts at y 1248.
