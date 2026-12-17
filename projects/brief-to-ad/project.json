@@ -61,10 +61,10 @@
     "scale_end": 0.75,
     "head": {
       "source_height": 1280,
-      "centered_top": 326,
-      "centered_xc": 314.5,
+      "centered_top": 514,
+      "centered_xc": 357.5,
       "low_top": 766,
-      "low_xc": 306.0
+      "low_xc": 307.0
     }
   },
   "end_hold_seconds": 2.0,
@@ -298,5 +298,5 @@
   "_intro_help": "intro.head holds hand-measured head positions (px on the 720x1280 sources) used for the glide from the centered line-1 clip to the low framing of the other clips. Set \"intro\": null if every clip has the same framing.",
   "_scenes_help": "Each scene starts at a trigger (line, word|null=first word, nth, offset seconds). Inner triggers use the same shape. Example content below comes from the portfolio video: replace the texts and trigger words.",
   "duration_note": "VSL, about 45 s on purpose (supplied range 15 to 60 s); not a 15-30 s Meta cut.",
-  "_notes": "Approved script (hook A). Look A (liquid glass). Scenes: s1 idle-brief and s3 brief-to-ad-reveal are new types; s2 single_file and s4 together are options on existing types. Line 3 has no graphic on purpose (s1 has an `end`). No inserts: the kinetic-text on 'waiting' and the todo effect were dropped by the owner. PENDING (owner regenerates lines 2 to 6 from a low start image): re-measure the glide head numbers on the new clips, then measure each clip's chin and set the caption height, then stills for approval. UNVERIFIED: the glide head numbers are copied from the portfolio avatar and do not match these clips."
+  "_notes": "Approved script (hook A). Look A (liquid glass). Scenes: s1 idle-brief and s3 brief-to-ad-reveal are new types; s2 single_file and s4 together are options on existing types. Line 3 has no graphic on purpose (s1 has an `end`). No inserts. New clips (Dec 17) for all six lines: clip 1 centered, clips 2 to 6 low. Glide head numbers measured on the new clips (720x1280 source, frame at 1.0 s, head top = skin above the glasses, x centre of the face). OPEN: caption height. The chin is at about y 1265 (clip 1) and y 1500 (clips 2 to 6) in 1080x1920, both below the safe box limit of 1250, so no caption y clears the chin inside the box. Waiting for the owner's decision; caption.y is unchanged."
 }
