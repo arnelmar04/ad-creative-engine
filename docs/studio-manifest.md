@@ -47,3 +47,16 @@ Limits: a scene type's `looks` says which looks have code, not that each was ren
               "scenes": [{"line": 2, "type": "drag-drop-file", "trigger": "line start"}]}
 }
 ```
+
+
+## Capabilities, rectangles and layout (added)
+
+```json
+"capabilities": {"caption_line_override": true, "scene_offset_scale": true, "face_check": true, "marked_stills": true, "url_guard": true},
+"scene_types": [{"id": "drag-drop-file", "...": "...", "rect": {"x": 64, "y": 320, "w": 824, "h": 634}, "hides_avatar": false,
+                 "rect_from": "ai-ad-portfolio:s1 (resting capsules, no offset or scale)"}],
+"project": {"safe_zone": {}, "app_zones": [], "caption": {"y": 1000, "height": 60, "overrides": []}, "face_zone": {},
+            "scenes": [{"id": "s2", "rect": {}, "placed": {}, "offset": {"x": 0, "y": 0}, "scale": 1, "hides_avatar": false}]}
+```
+
+`rect` is the default rectangle in 1080x1920 output px (the union of the scene's resting capsules; dragged chips, cursors and float are not part of it). `placed` is the rectangle after `offset` and `scale`. `capabilities` values are true only when the code markers are present.

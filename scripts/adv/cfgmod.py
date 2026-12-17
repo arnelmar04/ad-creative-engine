@@ -1,5 +1,6 @@
 """Project config loader shared by every stage of scripts/build.py."""
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -58,6 +59,9 @@ def load(name):
         build=build, graphics=build / "graphics", logos=logos, inbox=ROOT / "inbox" / name, reference=ROOT / "projects" / name / "reference",
         final=ROOT / c.get("final", f"output/{name}/final/{name}.mp4"),
         timing_file=ROOT / c["timing_lock"] if c.get("timing_lock") else out / "timing" / "timing.json")
+    if os.environ.get("ADV_SCRATCH"):   # rects mode (studio-manifest): graphics and sfx.json go to a scratch folder, nothing in .build/ or output/ is touched
+        sc = Path(os.environ["ADV_SCRATCH"]) / name
+        c["paths"]["graphics"], c["paths"]["timing"] = sc / "graphics", sc / "timing"
     if c.get("inserts"):
         from . import inserts
         inserts.validate(c)

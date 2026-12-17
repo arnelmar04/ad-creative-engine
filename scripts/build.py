@@ -11,7 +11,8 @@ Stages (default: everything after the inbox, in order):
   graphics     base video + leveled voice + the HyperFrames capsule project (.build/<p>/graphics) + sfx.json
   audio        synthesized 1-4 kHz effects, 21 dB under the voice, no music -> .build/<p>/audio/mix-final.wav
   mux          hyperframes check + render, x264 + AAC -> the final mp4
-  report       durations, LUFS / true peak, SFX-to-voice table, numeric safe-zone check, stills
+  report       durations, LUFS / true peak, SFX-to-voice table, numeric safe-zone and face-zone check, marked stills
+  safezone     only the numeric safe-zone and face-zone check (needs the graphics stage; no video render): exit 1 on any overlap or box violation
 
 Also: `build.py studio-manifest [project]` prints one JSON object (engine commit, looks, the 14 effects, scene types, the 11 formats and, with a
 project, its scene plan), read from the real code and config. Shape: docs/studio-manifest.md.
@@ -74,8 +75,8 @@ def main():
     C = cfgmod.load(a.project)
     stages = a.stages or ORDER
     for st in stages:
-        if st not in ORDER + ["inbox"]:
-            raise SystemExit(f"unknown stage {st!r}; stages: inbox, {', '.join(ORDER)}")
+        if st not in ORDER + ["inbox", "safezone"]:
+            raise SystemExit(f"unknown stage {st!r}; stages: inbox, {', '.join(ORDER)}, safezone")
     for st in stages:
         print(f"\n=== {a.project}: {st} ===", flush=True)
         if st == "inbox":
@@ -96,6 +97,9 @@ def main():
             sub("audio.py", a.project)
         elif st == "mux":
             mux.run(C, a.final)
+        elif st == "safezone":
+            if not report.safezone(C):
+                raise SystemExit(1)
         elif st == "report":
             if not report.run(C, a.final, a.stills):
                 raise SystemExit(1)

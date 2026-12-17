@@ -151,3 +151,14 @@ The final video is not bit-identical. Frame by frame it is the same picture: PSN
 `caption.y` is the caption pill top for the whole video. A project may add `caption.overrides`, a list of `{"line": N, "until": "glide_end", "y": Y}`:
 caption groups of script line N that start before the glide ends sit at Y instead. Used by `brief-to-ad` so the hook captions sit in the wall above the centered head (y 500) and drop to `caption.y` once the head is low.
 Effects statuses in `docs/effects-library.md` are unchanged (this is a caption option, not an effect).
+
+## Studio layout keys (caption lines, scene offset and scale, face zone, app zones, URL guard)
+
+- `caption.overrides`: `{"line": N, "y": Y}` puts every caption of line N at Y; add `"until": "glide_end"` (or `"until_t": seconds`) to limit it to the groups that start before that time.
+- `scenes[].offset {"x","y"}` and `scenes[].scale` (one number): the scene's resting rectangle (union of its capsules, the `rect` in the studio manifest) is scaled about its top-left corner, then moved by the offset. 1080x1920 px. The safe-zone check sees the result. Optional `scenes[].hides_avatar` overrides the type default (all types: false).
+- `safe_zone` {x0, x1, y0, y1, includes_captions}: with `includes_captions: true` there is one box for captions and graphics.
+- `intro.head` face numbers (source px on the 720x1280 clips; output px = source x 1.5): `centered_top`, `centered_chin`, `centered_face_xc`, `centered_half_width`, `low_top`, `low_chin`, `low_face_xc`, `low_half_width`. `face_margin` (output px, default 0) grows the zone. `scripts/adv/face.py` turns them into a face box per frame (`output/<p>/timing/face.json`): centered before the glide, the glide's own transform while it runs, then low.
+- `build.py <p> safezone` (also part of `report`): every graphic over its visible time and every caption pill over its frames against the face zone (scenes with `hides_avatar` true are exempt), caption pills inside the box, graphics against visible caption pills. Exit 1 on any problem. Needs the graphics stage; renders nothing. If the sandbox has no GSAP at the default path, set `GSAP_JS`.
+- `app_zones` [{name, x, y, w, h, source}]: drawn in grey on every report still, with the safe box (green) and the face zone (red). Clean copies go to `stills/clean/`.
+- `on_screen_allow`: exact strings allowed to pass the URL guard. The graphics stage fails when on-screen text (scene text, caption words) contains `http`, `www.` or a bare domain ending.
+- The studio manifest lists `capabilities`, each scene type's default `rect` and `hides_avatar` (from a real graphics run in a scratch folder: `ADV_SCRATCH`), and for a project each scene's `rect`, `placed`, `offset`, `scale`, `hides_avatar`.
