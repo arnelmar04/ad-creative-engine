@@ -177,6 +177,101 @@
       }
     },
     {
+      "id": "s6",
+      "type": "handoff-wait",
+      "start": {
+        "line": 2,
+        "word": "waiting",
+        "nth": 0,
+        "offset": 0.0
+      },
+      "end": {
+        "line": 2,
+        "word": "waiting",
+        "nth": 0,
+        "offset": 2.6
+      },
+      "chips": [
+        "Editor",
+        "Studio",
+        "Shoot"
+      ],
+      "handoff": "Each handoff",
+      "more": "more waiting",
+      "live": "going live",
+      "triggers": {
+        "chip1": {
+          "line": 2,
+          "word": "waiting",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "chip2": {
+          "line": 2,
+          "word": "waiting",
+          "nth": 0,
+          "offset": 0.35
+        },
+        "chip3": {
+          "line": 2,
+          "word": "waiting",
+          "nth": 0,
+          "offset": 0.7
+        },
+        "bar": {
+          "line": 2,
+          "word": "waiting",
+          "nth": 0,
+          "offset": 1.1
+        }
+      }
+    },
+    {
+      "id": "s7",
+      "type": "brief-written",
+      "start": {
+        "line": 3,
+        "word": "three",
+        "nth": 0,
+        "offset": 0.0
+      },
+      "end": {
+        "line": 3,
+        "word": "three",
+        "nth": 0,
+        "offset": 2.3
+      },
+      "title": "The brief is written",
+      "handoffs": "three more handoffs",
+      "ad": "an ad",
+      "triggers": {
+        "tick": {
+          "line": 3,
+          "word": "three",
+          "nth": 0,
+          "offset": 0.45
+        },
+        "handoffs": {
+          "line": 3,
+          "word": "three",
+          "nth": 0,
+          "offset": 0.7
+        },
+        "strike": {
+          "line": 3,
+          "word": "three",
+          "nth": 0,
+          "offset": 1.15
+        },
+        "ad": {
+          "line": 3,
+          "word": "three",
+          "nth": 0,
+          "offset": 1.45
+        }
+      }
+    },
+    {
       "id": "s2",
       "type": "drag-drop-file",
       "single_file": true,

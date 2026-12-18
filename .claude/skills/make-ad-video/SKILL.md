@@ -14,7 +14,7 @@ One command builds the video once the clips exist. Everything the system does is
 - **Logos are used exactly as supplied.** Never redraw, recolour, resize in place or convert them.
 - **No portfolio link or URL on screen.** **No B-roll** unless the user uploads some and says to use it.
 - **No music baked in** (`audio.music` is `"none"`); uploaded music is stored in `assets/<name>/music/` and not mixed.
-- **Assembly is `scripts/build.py` only.** Do not hand the edit to any other editor or tool. If the chosen format needs a scene type that does not exist (only drag-drop-file, command-stats, toggles, command-timeline, toolkit, idle-brief, brief-to-ad-reveal and end-card exist), say so and list exactly which scene types are missing and what each would need (inputs, motion, triggers, safe-zone behaviour). Do not build around it silently.
+- **Assembly is `scripts/build.py` only.** Do not hand the edit to any other editor or tool. If the chosen format needs a scene type that does not exist (only drag-drop-file, command-stats, toggles, command-timeline, toolkit, idle-brief, brief-to-ad-reveal, handoff-wait, brief-written and end-card exist), say so and list exactly which scene types are missing and what each would need (inputs, motion, triggers, safe-zone behaviour). Do not build around it silently.
 - **Fresh branch off `origin/main` for every task**, then open a PR and merge it (`gh api`, squash). `git fetch origin` first. Do not touch existing finished videos in `output/*/final/`. Never commit `.build/` or inbox files.
 - Never guess: if something is unclear, stop and list the options.
 
