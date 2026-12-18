@@ -20,12 +20,12 @@
     {
       "id": 1,
       "text": "Your kid just found a whole new world inside a single grain of table salt. And honestly, so did I.",
-      "clip": ""
+      "clip": "line-1.mp4"
     },
     {
       "id": 2,
       "text": "Mom, look! There's a whole world inside this leaf! It's amazing! Whoa, that's incredible! What else can you find today?",
-      "clip": "",
+      "clip": "line-2.mp4",
       "speakers": [
         "Juno",
         "Dana"
@@ -34,19 +34,19 @@
     {
       "id": 3,
       "text": "Meet TinyLab, the pocket microscope for curious kids. Point it at a leaf or coin, and a hidden world appears.",
-      "clip": "",
+      "clip": "line-3.mp4",
       "voiceover": true
     },
     {
       "id": 4,
       "text": "While they hunt for tiny wonders around the house, you finally get to enjoy a calm, quiet cup of coffee.",
-      "clip": "",
+      "clip": "line-4.mp4",
       "voiceover": true
     },
     {
       "id": 5,
       "text": "TinyLab. A small gift that opens up a big world. Twenty-nine ninety-nine, free shipping, 30-day returns. Tap the button below.",
-      "clip": "",
+      "clip": "line-5.mp4",
       "voiceover": true
     }
   ],
