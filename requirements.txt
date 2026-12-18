@@ -1,0 +1,4 @@
+# Python packages the build needs beyond the standard library and ffmpeg
+opencv-python-headless==4.10.0.84   # face track (bundled Haar cascades; 5.x dropped them). Nothing is downloaded at run time.
+numpy
+pillow
