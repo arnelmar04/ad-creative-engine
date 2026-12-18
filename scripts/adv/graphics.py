@@ -5,7 +5,7 @@
 
 Reads projects/<project>/project.json and the timing JSON (timing_lock if set, else output/<project>/timing/timing.json).
 Writes .build/<project>/graphics/{index.html,compositions/*,assets/*} and output/<project>/timing/sfx.json (sound-effect events).
-Scene types: drag-drop-file (single_file option), command-stats, toggles, command-timeline, toolkit (together option), idle-brief, brief-to-ad-reveal, end-card (see docs/ad-video-system.md).
+Scene types: drag-drop-file (single_file option), command-stats, toggles, command-timeline, toolkit (together option), idle-brief, brief-to-ad-reveal, handoff-wait, brief-written, end-card (see docs/ad-video-system.md).
 Inserts (optional `inserts` in project.json): kinetic-text, iso-explainer, data-story, photo-promo, walkthrough, ai-glow, minimal-scene (scripts/adv/inserts.py).
 """
 import json
@@ -513,6 +513,22 @@ def beats_idle_brief(sid, sc):
     sfx(sid, B[sid]["waiting"], "tick", "waiting capsule")
 
 
+def beats_handoff_wait(sid, sc):
+    t = sc["triggers"]
+    chips = [rel(sid, trig(t[k])) for k in ("chip1", "chip2", "chip3")]
+    B[sid] = dict(chips=chips, bar=rel(sid, trig(t["bar"])))
+    for lab, c in zip(sc["chips"], chips):
+        sfx(sid, c, "pop", f"{lab} chip")
+    sfx(sid, B[sid]["bar"], "tick", "waiting bar")
+
+
+def beats_brief_written(sid, sc):
+    t = sc["triggers"]
+    B[sid] = dict(tick=rel(sid, trig(t["tick"])), handoffs=rel(sid, trig(t["handoffs"])), strike=rel(sid, trig(t["strike"])), ad=rel(sid, trig(t["ad"])))
+    sfx(sid, 0.0, "pop", "brief card"); sfx(sid, B[sid]["tick"], "chime", "brief tick")
+    sfx(sid, B[sid]["handoffs"], "pop", "handoffs capsule"); sfx(sid, B[sid]["strike"], "tick", "cross-out"); sfx(sid, B[sid]["ad"], "pop", "ad capsule")
+
+
 def beats_brief_to_ad_reveal(sid, sc):
     t = sc["triggers"]
     B[sid] = dict(frame=rel(sid, trig(t["frame"])), done=rel(sid, trig(t["done"])))
@@ -531,7 +547,8 @@ def beats_end_card(sid, sc):
 
 BEATS = {"drag-drop-file": beats_drag_drop_file, "command-stats": beats_command_stats, "toggles": beats_toggles,
          "command-timeline": beats_command_timeline, "toolkit": beats_toolkit, "end-card": beats_end_card,
-         "idle-brief": beats_idle_brief, "brief-to-ad-reveal": beats_brief_to_ad_reveal}
+         "idle-brief": beats_idle_brief, "brief-to-ad-reveal": beats_brief_to_ad_reveal,
+         "handoff-wait": beats_handoff_wait, "brief-written": beats_brief_written}
 for _sc in SC:
     BEATS[_sc["type"]](_sc["id"], _sc)
 SFX.sort()
@@ -1320,6 +1337,59 @@ def scene_idle_brief(sid, sc):
     return scene(sid, dur_of(sid), body, js)
 
 
+def scene_handoff_wait(sid, sc):
+    """Line 2: three chips (Editor, Studio, Shoot) come in one by one, then a waiting bar fills under them. Default 824 x 180 at y 806."""
+    def chip(i, label):
+        return capsule(sid, f"@@-c{i}", 64 + 280 * (i - 1), 806, 264, 84,
+                       f'<div style="display:flex;align-items:center;gap:14px;padding-left:28px"><span id="@@-wd{i}" style="width:20px;height:20px;border-radius:50%;background:{AMBER};display:inline-block"></span>'
+                       f'<span class="lbl" style="font-size:34px">{label}</span></div>')
+    chips = "".join(chip(i + 1, lab) for i, lab in enumerate(sc["chips"]))
+    bar = capsule(sid, "@@-b", 64, 902, 824, 84,
+                  f'<div id="@@-fill" style="position:absolute;left:0;top:0;width:100%;height:100%;border-radius:999px;background:rgba(255,184,77,0.30);transform-origin:0 50%"></div>'
+                  f'<div style="position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 36px">'
+                  f'<span class="lbl" style="font-size:34px;white-space:nowrap">{sc["handoff"]}</span>'
+                  f'<span class="lbl" style="font-size:34px;white-space:nowrap">{sc["more"]}</span>'
+                  f'<span id="@@-live" class="lbl" style="font-size:34px;white-space:nowrap;color:rgba(255,255,255,0.78)">{sc["live"]}</span></div>')
+    body = "\n".join([chips, bar])
+    js = """      const caps = ["@@-c1", "@@-c2", "@@-c3", "@@-b"];
+      caps.forEach(hide);
+      B.chips.forEach((t, i) => { grow(tl, "@@-c" + (i + 1), t); pulse(tl, "#@@-wd" + (i + 1), 0.45, 0.55, 0.9 + 0.2 * i); });
+      grow(tl, "@@-b", B.bar);
+      gsap.set("#@@-fill", { scaleX: 0.03 });
+      tl.to("#@@-fill", { scaleX: 0.86, duration: Math.max(0.5, D - B.bar - 0.5), ease: "none" }, B.bar + 0.1);   // the wait keeps filling, never reaches the end
+      tl.fromTo("#@@-live", { opacity: 0.45 }, { opacity: 1, duration: 0.45, ease: "sine.inOut", repeat: NF(0, 0.45), yoyo: true }, B.bar + 0.2);
+      drift(tl, caps);
+      exitAll(tl, caps, 0.4);"""
+    return scene(sid, dur_of(sid), body, js)
+
+
+def scene_brief_written(sid, sc):
+    """Line 3: a brief card, a tick, then "three more handoffs" is crossed out and "an ad" follows. Default 824 x 450 at y 340."""
+    card = capsule(sid, "@@-h", 64, 340, 824, 150,
+                   f'<div style="display:flex;align-items:center;gap:26px;padding:0 36px 0 40px;width:100%">{ico(ICON_DOC, "@@-glow")}'
+                   f'<div class="lbl" style="font-size:42px;white-space:nowrap;flex:1">{sc["title"]}</div>'
+                   f'<div class="dot" id="@@-d1">{CHECK}</div></div>')
+    hand = capsule(sid, "@@-m", 64, 520, 824, 130,
+                   f'<div style="width:100%;text-align:center"><span id="@@-t2" class="lbl" style="font-size:40px;white-space:nowrap;position:relative;display:inline-block">{sc["handoffs"]}'
+                   f'<span id="@@-x" style="position:absolute;left:-2%;top:54%;width:104%;height:6px;border-radius:3px;background:{AMBER};transform-origin:0 50%"></span></span></div>')
+    ad = capsule(sid, "@@-a", 64, 680, 824, 110,
+                 f'<div class="lbl" style="width:100%;text-align:center;font-size:44px">{sc["ad"]}</div>')
+    body = "\n".join([card, hand, ad])
+    js = """      const caps = ["@@-h", "@@-m", "@@-a"];
+      caps.forEach(hide);
+      grow(tl, "@@-h", 0);
+      pulse(tl, "#@@-glow", 0.35, 0.35, 1.5);
+      tickOn(tl, "#@@-d1", B.tick); bounce(tl, "#@@-d1", B.tick);
+      grow(tl, "@@-m", B.handoffs);
+      gsap.set("#@@-x", { scaleX: 0 });
+      tl.to("#@@-x", { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, B.strike);
+      tl.to("#@@-t2", { opacity: 0.55, duration: 0.3, ease: "sine.out" }, B.strike + 0.3);
+      grow(tl, "@@-a", B.ad);
+      drift(tl, caps);
+      exitAll(tl, caps, 0.35);"""
+    return scene(sid, dur_of(sid), body, js)
+
+
 def scene_brief_to_ad_reveal(sid, sc):
     """Brief in, finished ad out: a header with a tick and the 9:16 tag, and a 9:16 frame taken from the avatar's own clip."""
     img = V3 / "assets" / "images" / "reveal-frame.jpg"
@@ -1349,7 +1419,8 @@ def scene_brief_to_ad_reveal(sid, sc):
 
 TYPES = {"drag-drop-file": scene_drag_drop_file, "command-stats": scene_command_stats, "toggles": scene_toggles,
          "command-timeline": scene_command_timeline, "toolkit": scene_toolkit, "end-card": scene_end_card,
-         "idle-brief": scene_idle_brief, "brief-to-ad-reveal": scene_brief_to_ad_reveal}
+         "idle-brief": scene_idle_brief, "brief-to-ad-reveal": scene_brief_to_ad_reveal,
+         "handoff-wait": scene_handoff_wait, "brief-written": scene_brief_written}
 hosts = []
 for sc in SC:  # brief-to-ad-reveal: a frame from the avatar's own base video (nothing generated)
     if sc["type"] == "brief-to-ad-reveal" and (V3 / "assets" / "base.mp4").exists():
@@ -1364,7 +1435,7 @@ FREE_LOOKS = ("A", "B", "D")               # Look C has its own editorial layout
 # below them text clips or wraps into a neighbour (toolkit pill names, the typed command, stat labels). Maximums are 1.5 of the default, never above the frame.
 MINMAX = {"idle-brief": (0.6, 0.6, 1.5, 1.5), "drag-drop-file": (0.7, 0.6, 1.5, 1.5), "brief-to-ad-reveal": (0.6, 0.5, 1.5, 1.5),
           "toolkit": (0.9, 0.7, 1.5, 1.5), "end-card": (0.7, 0.9, 1.5, 1.5), "command-timeline": (0.7, 0.6, 1.5, 1.5),
-          "command-stats": (0.8, 0.8, 1.5, 1.5)}
+          "command-stats": (0.8, 0.8, 1.5, 1.5), "handoff-wait": (0.8, 0.8, 1.5, 1.5), "brief-written": (0.8, 0.8, 1.5, 1.5)}
 for _t in TYPES:
     MINMAX.setdefault(_t, (0.6, 0.6, 1.5, 1.5))
 MINMAX["toggles"] = (1.0, 1.0, 1.0, 1.0)   # not part of the free layout yet: fixed at the default size
