@@ -551,7 +551,8 @@ def beats_send_any(sid, sc):
     b = B[sid]
     if sc.get("finish"):
         b["fin"] = rel(sid, trig(t["finish"]))
-        sfx(sid, b["fin"] + 0.34, "pop", "finished-ad card")
+        b["card"] = rel(sid, trig(t["card"])) if "card" in t else round(b["fin"] + 0.3, 2)   # when the card itself grows in
+        sfx(sid, b["card"] + 0.04, "pop", "finished-ad card")
     sfx(sid, b["rows"][0], "pop", "format rows")
     for lab, c in zip(sc["rows"], b["ticks"]):
         sfx(sid, c, "tick", f"{lab['label']} tick")
@@ -565,7 +566,9 @@ def beats_brief_to_ad_reveal(sid, sc):
 
 
 def beats_end_card(sid, sc):
-    b = dict(sc["beats"])
+    b = dict(sc.get("beats") or {})
+    for k, v in (sc.get("triggers") or {}).items():   # word triggers (seconds into the scene) replace the fixed beats
+        b[k] = rel(sid, trig(v))
     B[sid] = b
     r = sc["rows"]
     sfx(sid, 0.0, "pop", "header"); sfx(sid, b["row1"], "tick", r[0]["label"])
@@ -901,7 +904,7 @@ def scene_end_card(sid, sc):
       grow(tl, "@@-nb", B.brief);
       // one light tap on "Check my portfolio"
       gsap.set("#@@-cur", { x: __CX0__, y: __CY0__ });
-      tl.to("#@@-cur", { opacity: 1, x: __CX1__, y: __CY1__, duration: 0.55, ease: "power2.inOut" }, B.cursor);
+      tl.to("#@@-cur", { opacity: 1, x: __CX1__, y: __CY1__, duration: Math.min(0.55, B.tap - B.cursor), ease: "power2.inOut" }, B.cursor);
       tl.to("#@@-cur", { scale: 0.88, duration: 0.09 }, B.tap - 0.05);
       tl.to("#@@-cur", { scale: 1, duration: 0.2, ease: "back.out(2)" }, B.tap + 0.04);
       gsap.set("#@@-rip", { scale: 0.4 });
@@ -1193,7 +1196,7 @@ def scene_end_card_c(sid, sc):
       rise(tl, "@@-r1", B.row1); rise(tl, "@@-r2", B.row2); rise(tl, "@@-r3", B.row3);
       grow(tl, "@@-nb", B.brief);
       gsap.set("#@@-cur", { x: 800, y: 694 });
-      tl.to("#@@-cur", { opacity: 1, x: 690, y: 574, duration: 0.55, ease: "power2.inOut" }, B.cursor);
+      tl.to("#@@-cur", { opacity: 1, x: 690, y: 574, duration: Math.min(0.55, B.tap - B.cursor), ease: "power2.inOut" }, B.cursor);
       tl.to("#@@-cur", { scale: 0.88, duration: 0.09 }, B.tap - 0.05);
       tl.to("#@@-cur", { scale: 1, duration: 0.2, ease: "back.out(2)" }, B.tap + 0.04);
       gsap.set("#@@-rip", { scale: 0.4 });
@@ -1239,7 +1242,7 @@ def captions(total):
         if cur:
             gs.append(cur)
         if len(gs) > 1 and len(gs[-1]) == 1 and len(gs[-2]) < 3:
-            gs[-2] += gs.pop()
+            last = gs.pop(); gs[-1] += last   # (gs[-2] += gs.pop() overwrote the wrong group and dropped words)
         line_end = LINES[ln]["offset"] + LINES[ln]["length"] - 0.10 + 0.05
         for gi, g in enumerate(gs):
             gend = gs[gi + 1][0]["t"] if gi + 1 < len(gs) else line_end
@@ -1497,7 +1500,7 @@ def scene_send_any(sid, sc):
         tl.to("#" + id, { x: cc.cx - g.cx, y: cc.cy - g.cy, scaleX: 0.34, scaleY: 0.3, duration: 0.42, ease: "power3.in" }, t);
         tl.to("#" + id, { opacity: 0, duration: 0.08 }, t + 0.38);
       });
-      grow(tl, "@@-c", B.fin + 0.3);
+      grow(tl, "@@-c", B.card);
       drift(tl, caps);
       exitAll(tl, ["@@-c"], 0.26, 0.24);"""
         return scene(sid, dur_of(sid), rows, js)

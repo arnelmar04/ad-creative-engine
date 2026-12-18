@@ -1,0 +1,96 @@
+{
+ "text": " Send it however you have it, a PDF, a doc, or a message, and I handle the rest.",
+ "words": [
+  {
+   "word": "Send",
+   "start": 0.52,
+   "end": 0.66
+  },
+  {
+   "word": "it",
+   "start": 0.66,
+   "end": 0.86
+  },
+  {
+   "word": "however",
+   "start": 0.86,
+   "end": 1.08
+  },
+  {
+   "word": "you",
+   "start": 1.08,
+   "end": 1.32
+  },
+  {
+   "word": "have",
+   "start": 1.32,
+   "end": 1.58
+  },
+  {
+   "word": "it,",
+   "start": 1.58,
+   "end": 1.76
+  },
+  {
+   "word": "a",
+   "start": 1.76,
+   "end": 2.28
+  },
+  {
+   "word": "PDF,",
+   "start": 2.28,
+   "end": 3.52
+  },
+  {
+   "word": "a",
+   "start": 3.52,
+   "end": 3.62
+  },
+  {
+   "word": "doc,",
+   "start": 3.62,
+   "end": 4.04
+  },
+  {
+   "word": "or",
+   "start": 4.04,
+   "end": 4.44
+  },
+  {
+   "word": "a",
+   "start": 4.44,
+   "end": 4.56
+  },
+  {
+   "word": "message,",
+   "start": 4.56,
+   "end": 5.82
+  },
+  {
+   "word": "and",
+   "start": 5.82,
+   "end": 5.92
+  },
+  {
+   "word": "I",
+   "start": 5.92,
+   "end": 6.06
+  },
+  {
+   "word": "handle",
+   "start": 6.06,
+   "end": 6.34
+  },
+  {
+   "word": "the",
+   "start": 6.34,
+   "end": 6.5
+  },
+  {
+   "word": "rest.",
+   "start": 6.5,
+   "end": 6.76
+  }
+ ],
+ "duration": 8.042687488
+}
