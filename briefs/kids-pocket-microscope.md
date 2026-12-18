@@ -37,32 +37,34 @@ Dana delivers one of three hooks to camera in a sunny kitchen, then voiceover cl
 Format id: dr (Direct response). Strategy id: hook-story-offer. Script mode: full.
 
 ## Script
-Recommended hook: A (boredom). Hooks B and C swap into line 1 only; lines 2 to 5 are the shared body. Awaiting Gate 2 approval.
-- 0-8s: It's nine a.m. and they're already bored. Here's a handheld microscope that turns everyday stuff into a tiny adventure.
-- 8-16s: Juno grabs a leaf, a coin, a pinch of sugar, and suddenly the kitchen table is a new world.
-- 16-24s: Juno holds it up, gasps, and calls everyone over to see what was hiding on a simple leaf.
-- 24-32s: Meanwhile I'm sitting here with my coffee, watching Juno hunt for the next tiny thing to look at.
-- 32-40s: That's TinyLab, a gift for curious kids. Like this ad? Check my portfolio. Email or WhatsApp me.
+Mode full: word for word, supplied by the owner. Awaiting the owner's decision on the flags in chat (lines 2, 3, 4, 5 are off the 16 to 20 word window; hook B opening sentence is over 10 words).
+Fictional product "TinyLab Pocket Scope". Concept ad. Hook swap changes clip 1 only.
+- 0-8s: Bored again? Winter break is long. Here's a phone-free gift that turns your backyard, bugs and breakfast into an adventure.
+- 8-16s: Meet TinyLab, the pocket microscope for curious kids. Point it at anything, and the tiny details show up on its screen.
+- 16-24s: A leaf. A coin. A pinch of sand. Everyday things turn into little worlds, and every one of them is a surprise.
+- 24-32s: While they explore, you get to enjoy a calm cup of coffee.
+- 32-40s: TinyLab. A small gift that opens up a big world. $29.99, free shipping, 30-day returns. Tap the button below to get yours.
 
-Hook B (curiosity): Nobody told me counters look like this.
-Hook C (gift fatigue): Another birthday, and I'm out of ideas.
+Hook B: Your kid just found a whole new world inside a single grain of table salt. And honestly, so did I.
+Hook C: Most toys get forgotten by Friday. This one gives kids a reason to keep hunting for the next tiny thing.
 
 ## End card
-CTA: "Check my portfolio". Contact options: email and WhatsApp. No portfolio link or URL on screen.
+CTA: "Tap the button below to get yours." (tap-cta). No portfolio CTA, no email/WhatsApp, no URL. Price $29.99 (owner decision; 48 USD ignored). Small text near the end: "Concept ad. Fictional product."
 
 ## Mandatory
 - Hooks A (boredom), B (curiosity), C (gift fatigue) on the same body.
-- CTA "Check my portfolio" at the end, with email and WhatsApp as contact options.
+- CTA: tap-cta, "Tap the button below to get yours."
 - Captions on from frame 0.
 
 ## Must avoid
 - The portfolio link on screen.
 - Promises of results.
-- Prices (conflicts with the 48 USD offer and the price card, see Gate 1 notes).
+- (Price rule lifted by the owner: $29.99 is shown.)
 - The words "hire me".
 - ElevenLabs by name.
 - Invented testimonials. Dana and Juno are AI characters, never presented as real customers.
-- Unverified claims: "free", discount, urgency, "screen-free".
+- "screen-free": use "phone-free" (the product has its own 2.4-inch screen, owner statement).
+- Claims needing client proof, marked UNVERIFIED: free shipping, 30-day returns, $29.99, 2.4-inch screen, "most toys get forgotten by Friday".
 
 ## Rights
 Likeness, voice, music, footage, fonts: [PLACEHOLDER: owner to state what is owned or licensed]. Dana and Juno are original characters (owner's statement, not checkable here). Not checked.
