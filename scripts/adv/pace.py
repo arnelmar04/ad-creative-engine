@@ -18,6 +18,12 @@ def speech_max(C):
     return float(C.get("speech_max_seconds", C.get("clip_seconds", 8)))
 
 
+def exact_words(C):
+    """Optional `words_exact` in project.json: every spoken line must have exactly this many words. None for old projects."""
+    v = C.get("words_exact")
+    return int(v) if v else None
+
+
 def count_words(text):
     """Spoken words. A [PLACEHOLDER: ...] counts as one word."""
     import re
@@ -43,12 +49,15 @@ def judge(text, wps, clip):
 
 def check_lines(C):
     """Print the per-line table for the written script. Returns the number of lines off target."""
-    wps, clip = settings(C); lo, hi = word_range(wps, clip); off = 0; smax = speech_max(C)
+    wps, clip = settings(C); lo, hi = word_range(wps, clip); off = 0; smax = speech_max(C); ex = exact_words(C)
     cap = "" if smax == clip else f", speech must fit in {smax:g} s"
-    print(f"\nword count: {wps:g} words/s, {clip:g} s clips -> {lo} to {hi} words per line (80% to 100% of the clip{cap})")
+    rng = f"exactly {ex} words per line" if ex else f"{lo} to {hi} words per line (80% to 100% of the clip{cap})"
+    print(f"\nword count: {wps:g} words/s, {clip:g} s clips -> {rng}" + (cap if ex else ""))
     print(f"{'line':>4} {'words':>5} {'est s':>6}  status")
     for L in C["lines"]:
         n, est, ok, adv = judge(L["text"], wps, clip)
+        if ex:
+            ok = n == ex; adv = "" if ok else (f"add {ex - n} word(s) (must be exactly {ex})" if n < ex else f"cut {n - ex} word(s) (must be exactly {ex})")
         if ok and est > smax:
             ok, adv = False, f"about {est:.1f} s is over the {smax:g} s speech cap: cut {math.ceil((est - smax) * wps)} word(s)"
         off += not ok

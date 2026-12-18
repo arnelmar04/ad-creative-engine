@@ -53,6 +53,10 @@
       "default": 2.5,
       "description": "Words per second the clips are written for. A line is on target at 80% to 100% of clip_seconds."
     },
+    "words_exact": {
+      "type": "integer",
+      "description": "Optional. Every spoken line must have exactly this many words."
+    },
     "speech_max_seconds": {
       "type": "number",
       "description": "Optional. Longest speech allowed in one clip (seconds). Defaults to clip_seconds."
