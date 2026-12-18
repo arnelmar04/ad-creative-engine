@@ -381,7 +381,7 @@ def scene(sid, dur, body, js, extra=""):
         css = looks.recolor(css, LOOK, AMBER) + "\n" + looks.CSS[LOOK]
         body, js = looks.recolor(body, LOOK, AMBER), looks.recolor(js, LOOK, AMBER)
     if LY["on"] and (isinstance(LY["fs"], E) or LY["fs"] < 1):      # the step badge (.sp) takes its size from CSS, not inline
-        css += f"\n.sp:not([style*='font-size']) {{ font-size: {fpx(28)}px !important; }}"
+        css += f"\n.sp:not(.spt) {{ font-size: {fpx(28)}px !important; }}"
     return f"""<template>
   <style>
 {css}
@@ -647,7 +647,7 @@ def scene_command_stats(sid, sc):
                   f'<span id="@@-st1" style="position:absolute;left:0;top:0;white-space:nowrap;color:{AMBER}">{sc["status"][0]}</span>'
                   f'<span id="@@-st2" style="position:absolute;left:0;top:0;white-space:nowrap;opacity:0">{sc["status"][1]}</span>'
                   f'<span id="@@-st3" style="position:absolute;left:0;top:0;white-space:nowrap;opacity:0">{sc["status"][2]}</span></div></div>'
-                  f'<div style="position:absolute;left:28px;top:{_n(dys(278) - 106)}px;width:{dxs(768)}px;height:76px;border-radius:38px;background:#12141C;border:1px solid rgba(255,255,255,0.09);display:flex;align-items:center;padding:0 12px 0 28px">'
+                  f'<div class="sk1" style="position:absolute;left:28px;top:{_n(dys(278) - 106)}px;width:{dxs(768)}px;height:76px;border-radius:38px;background:#12141C;border:1px solid rgba(255,255,255,0.09);display:flex;align-items:center;padding:0 12px 0 28px">'
                   '<div style="flex:1;font-size:26px;font-weight:500;white-space:nowrap;overflow:hidden"><span id="@@-typed"></span><span class="caret" id="@@-caret"></span></div>'
                   f'<div class="send" id="@@-send" style="width:52px;height:52px">{SEND}</div></div>', r=84)
     menu = capsule(sid, "@@-menu", 64, 704, 380, 240,
@@ -1400,7 +1400,7 @@ def scene_brief_to_ad_reveal(sid, sc):
     hdr = capsule(sid, "@@-h", 64, 310, 824, 110,
                   f'<div style="display:flex;align-items:center;gap:24px;width:100%;padding:0 40px 0 36px"><div class="dot" id="@@-d1">{CHECK}</div>'
                   f'<span class="lbl" style="font-size:44px;flex:1;white-space:nowrap">{sc["title"]}</span>'
-                  f'<span class="sp" style="font-size:30px;flex:none;white-space:nowrap;padding:9px 24px 10px">{sc["tag"]}</span></div>')
+                  f'<span class="sp spt" style="font-size:30px;flex:none;white-space:nowrap;padding:9px 24px 10px">{sc["tag"]}</span></div>')
     # the frame keeps its 288:510 shape: the largest one that fits the region under the header, centred in it
     rw, rh = dxs(824), dys(510)
     fh = _min(rh, rw * 510 / 288); fw = fh * 288 / 510

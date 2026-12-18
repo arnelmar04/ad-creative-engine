@@ -32,99 +32,153 @@
    "label": "s1:waiting capsule"
   },
   {
-   "t": 22.649,
+   "t": 9.52,
    "kind": "pop",
    "note": "E6",
+   "label": "s6:Editor chip"
+  },
+  {
+   "t": 9.87,
+   "kind": "pop",
+   "note": "F#6",
+   "label": "s6:Studio chip"
+  },
+  {
+   "t": 10.22,
+   "kind": "pop",
+   "note": "A6",
+   "label": "s6:Shoot chip"
+  },
+  {
+   "t": 10.62,
+   "kind": "tick",
+   "note": "B6",
+   "label": "s6:waiting bar"
+  },
+  {
+   "t": 20.324,
+   "kind": "pop",
+   "note": "C#7",
+   "label": "s7:brief card"
+  },
+  {
+   "t": 20.774,
+   "kind": "chime",
+   "note": "E6",
+   "label": "s7:brief tick"
+  },
+  {
+   "t": 21.024,
+   "kind": "pop",
+   "note": "F#6",
+   "label": "s7:handoffs capsule"
+  },
+  {
+   "t": 21.474,
+   "kind": "tick",
+   "note": "A6",
+   "label": "s7:cross-out"
+  },
+  {
+   "t": 21.774,
+   "kind": "pop",
+   "note": "B6",
+   "label": "s7:ad capsule"
+  },
+  {
+   "t": 22.649,
+   "kind": "pop",
+   "note": "C#7",
    "label": "s2:header"
   },
   {
    "t": 22.789,
    "kind": "tick",
-   "note": "F#6",
+   "note": "E6",
    "label": "s2:dropzone"
   },
   {
    "t": 24.539,
    "kind": "tick",
-   "note": "A6",
+   "note": "F#6",
    "label": "s2:file drop"
   },
   {
    "t": 24.739,
    "kind": "ding",
-   "note": "B6",
+   "note": "A6",
    "label": "s2:file tick"
   },
   {
    "t": 25.629,
    "kind": "pop",
-   "note": "C#7",
+   "note": "B6",
    "label": "s3:finished-ad header"
   },
   {
    "t": 25.629,
    "kind": "pop",
-   "note": "E6",
+   "note": "C#7",
    "label": "s3:ad frame"
   },
   {
    "t": 26.489,
    "kind": "chime",
-   "note": "F#6",
+   "note": "E6",
    "label": "s3:finished tick"
   },
   {
    "t": 33.912,
    "kind": "pop",
-   "note": "A6",
+   "note": "F#6",
    "label": "s4:built-with caption"
   },
   {
    "t": 34.012,
    "kind": "pop",
-   "note": "B6",
+   "note": "A6",
    "label": "s4:four logo tiles"
   },
   {
    "t": 34.152,
    "kind": "tick",
-   "note": "C#7",
+   "note": "B6",
    "label": "s4:logos settle"
   },
   {
    "t": 39.907,
    "kind": "pop",
-   "note": "E6",
+   "note": "C#7",
    "label": "s5:header"
   },
   {
    "t": 40.057,
    "kind": "tick",
-   "note": "F#6",
+   "note": "E6",
    "label": "s5:Check my portfolio"
   },
   {
    "t": 40.857,
    "kind": "click",
-   "note": "C#7",
+   "note": "B6",
    "label": "s5:tap"
   },
   {
    "t": 41.057,
    "kind": "tick",
-   "note": "A6",
+   "note": "F#6",
    "label": "s5:Email"
   },
   {
    "t": 41.757,
    "kind": "tick",
-   "note": "B6",
+   "note": "A6",
    "label": "s5:WhatsApp"
   },
   {
    "t": 42.507,
    "kind": "chime",
-   "note": "E6",
+   "note": "C#7",
    "label": "s5:closing line"
   }
  ],
@@ -132,6 +186,14 @@
   "s1": [
    2.648,
    15.684
+  ],
+  "s6": [
+   9.52,
+   12.12
+  ],
+  "s7": [
+   20.324,
+   22.624
   ],
   "s2": [
    22.649,
@@ -159,6 +221,20 @@
    ],
    "waiting": 6.87
   },
+  "s6": {
+   "chips": [
+    0.0,
+    0.35,
+    0.7
+   ],
+   "bar": 1.1
+  },
+  "s7": {
+   "tick": 0.45,
+   "handoffs": 0.7,
+   "strike": 1.15,
+   "ad": 1.45
+  },
   "s2": {
    "file0": 0.89,
    "file_drop": 1.89,
@@ -185,162 +261,222 @@
   "s1": [
    {
     "id": "s1-h",
-    "left": 64,
-    "top": 320,
-    "w": 824,
-    "h": 190,
+    "left": 91,
+    "top": 354,
+    "w": 773,
+    "h": 149.17,
     "float": true
    },
    {
     "id": "s1-c1",
-    "left": 64,
-    "top": 540,
-    "w": 264,
-    "h": 120,
+    "left": 91,
+    "top": 526.72,
+    "w": 247.66,
+    "h": 94.21,
     "float": true
    },
    {
     "id": "s1-c2",
-    "left": 344,
-    "top": 540,
-    "w": 264,
-    "h": 120,
+    "left": 353.67,
+    "top": 526.72,
+    "w": 247.66,
+    "h": 94.21,
     "float": true
    },
    {
     "id": "s1-c3",
-    "left": 624,
-    "top": 540,
-    "w": 264,
-    "h": 120,
+    "left": 616.34,
+    "top": 526.72,
+    "w": 247.66,
+    "h": 94.21,
     "float": true
    },
    {
     "id": "s1-w",
-    "left": 64,
-    "top": 680,
-    "w": 824,
-    "h": 110,
+    "left": 91,
+    "top": 636.64,
+    "w": 773,
+    "h": 86.36,
+    "float": true
+   }
+  ],
+  "s6": [
+   {
+    "id": "s6-c1",
+    "left": 98,
+    "top": 740,
+    "w": 244.46,
+    "h": 114.33,
+    "float": true
+   },
+   {
+    "id": "s6-c2",
+    "left": 357.27,
+    "top": 740,
+    "w": 244.46,
+    "h": 114.33,
+    "float": true
+   },
+   {
+    "id": "s6-c3",
+    "left": 616.54,
+    "top": 740,
+    "w": 244.46,
+    "h": 114.33,
+    "float": true
+   },
+   {
+    "id": "s6-b",
+    "left": 98,
+    "top": 870.67,
+    "w": 763,
+    "h": 114.33,
+    "float": true
+   }
+  ],
+  "s7": [
+   {
+    "id": "s7-h",
+    "left": 79,
+    "top": 460,
+    "w": 794,
+    "h": 141.33,
+    "float": true
+   },
+   {
+    "id": "s7-m",
+    "left": 79,
+    "top": 629.6,
+    "w": 794,
+    "h": 122.49,
+    "float": true
+   },
+   {
+    "id": "s7-a",
+    "left": 79,
+    "top": 780.36,
+    "w": 794,
+    "h": 103.64,
     "float": true
    }
   ],
   "s2": [
    {
     "id": "s2-h",
-    "left": 64,
-    "top": 320,
-    "w": 824,
-    "h": 190,
+    "left": 74,
+    "top": 302,
+    "w": 803,
+    "h": 114,
     "float": true
    },
    {
     "id": "s2-dz",
-    "left": 64,
-    "top": 530,
-    "w": 824,
-    "h": 160,
+    "left": 74,
+    "top": 428,
+    "w": 803,
+    "h": 96,
     "float": true
    }
   ],
   "s3": [
    {
     "id": "s3-h",
-    "left": 64,
-    "top": 310,
-    "w": 824,
-    "h": 110,
+    "left": 79,
+    "top": 556,
+    "w": 799,
+    "h": 84.39,
     "float": true
    },
    {
     "id": "s3-f",
-    "left": 332,
-    "top": 440,
-    "w": 288,
-    "h": 510,
+    "left": 368.02,
+    "top": 655.73,
+    "w": 220.95,
+    "h": 391.27,
     "float": true
    }
   ],
   "s4": [
    {
     "id": "s4-h",
-    "left": 338,
-    "top": 360,
-    "w": 276,
-    "h": 88,
+    "left": 343.02,
+    "top": 421,
+    "w": 265.95,
+    "h": 125.04,
     "float": true
    },
    {
     "id": "s4-t1",
-    "left": 64,
-    "top": 480,
-    "w": 188,
-    "h": 196,
+    "left": 79,
+    "top": 591.51,
+    "w": 181.16,
+    "h": 278.49,
     "float": true
    },
    {
     "id": "s4-t2",
-    "left": 276,
-    "top": 480,
-    "w": 188,
-    "h": 196,
+    "left": 283.28,
+    "top": 591.51,
+    "w": 181.16,
+    "h": 278.49,
     "float": true
    },
    {
     "id": "s4-t3",
-    "left": 488,
-    "top": 480,
-    "w": 188,
-    "h": 196,
+    "left": 487.56,
+    "top": 591.51,
+    "w": 181.16,
+    "h": 278.49,
     "float": true
    },
    {
     "id": "s4-t4",
-    "left": 700,
-    "top": 480,
-    "w": 188,
-    "h": 196,
+    "left": 691.84,
+    "top": 591.51,
+    "w": 181.16,
+    "h": 278.49,
     "float": true
    }
   ],
   "s5": [
    {
     "id": "s5-h",
-    "left": 64,
-    "top": 310,
-    "w": 824,
-    "h": 130,
+    "left": 76,
+    "top": 364,
+    "w": 794,
+    "h": 118.4,
     "float": true
    },
    {
     "id": "s5-r1",
-    "left": 64,
-    "top": 460,
-    "w": 824,
-    "h": 116,
+    "left": 76,
+    "top": 500.62,
+    "w": 794,
+    "h": 105.65,
     "float": true
    },
    {
     "id": "s5-r2",
-    "left": 64,
-    "top": 592,
-    "w": 824,
-    "h": 116,
+    "left": 76,
+    "top": 620.84,
+    "w": 794,
+    "h": 105.65,
     "float": true
    },
    {
     "id": "s5-r3",
-    "left": 64,
-    "top": 724,
-    "w": 824,
-    "h": 116,
+    "left": 76,
+    "top": 741.06,
+    "w": 794,
+    "h": 105.65,
     "float": true
    },
    {
     "id": "s5-nb",
-    "left": 64,
-    "top": 856,
-    "w": 824,
-    "h": 104,
+    "left": 76,
+    "top": 861.28,
+    "w": 794,
+    "h": 94.72,
     "float": true
    }
   ],
@@ -356,33 +492,112 @@
     470
    ],
    "requested": [
-    64,
-    320,
-    824,
-    470
+    91,
+    354,
+    773,
+    369
    ],
    "clamped": false,
-   "fitted": false,
    "final": [
-    64,
-    320,
-    824,
-    470
+    91,
+    354,
+    773,
+    369.0
    ],
    "offset": {
-    "x": 0,
-    "y": 0
+    "x": 27,
+    "y": 34
    },
    "scale": 1,
    "scale_x": 1,
    "scale_y": 1,
-   "free": false,
+   "fitted": false,
+   "free": true,
    "limits": {
     "min_w": 495,
     "min_h": 282,
     "max_w": 1080,
     "max_h": 705
    },
+   "font_scale": 0.785,
+   "hides_avatar": false
+  },
+  "s6": {
+   "type": "handoff-wait",
+   "default": [
+    64,
+    806,
+    824,
+    180
+   ],
+   "requested": [
+    98,
+    740,
+    763,
+    245
+   ],
+   "clamped": false,
+   "final": [
+    98,
+    740,
+    763.0,
+    245.0
+   ],
+   "offset": {
+    "x": 34,
+    "y": -66
+   },
+   "scale": 1,
+   "scale_x": 1,
+   "scale_y": 1,
+   "fitted": false,
+   "free": true,
+   "limits": {
+    "min_w": 660,
+    "min_h": 144,
+    "max_w": 1080,
+    "max_h": 270
+   },
+   "font_scale": 0.926,
+   "hides_avatar": false
+  },
+  "s7": {
+   "type": "brief-written",
+   "default": [
+    64,
+    340,
+    824,
+    450
+   ],
+   "requested": [
+    79,
+    460,
+    794,
+    424
+   ],
+   "clamped": false,
+   "final": [
+    79,
+    460,
+    794,
+    424.0
+   ],
+   "offset": {
+    "x": 15,
+    "y": 120
+   },
+   "scale": 1,
+   "scale_x": 1,
+   "scale_y": 1,
+   "fitted": false,
+   "free": true,
+   "limits": {
+    "min_w": 660,
+    "min_h": 360,
+    "max_w": 1080,
+    "max_h": 675
+   },
+   "font_scale": 0.942,
    "hides_avatar": false
   },
   "s2": {
@@ -394,33 +609,34 @@
     370
    ],
    "requested": [
-    64,
-    320,
-    824,
-    370
+    74,
+    302,
+    803,
+    222
    ],
    "clamped": false,
-   "fitted": false,
    "final": [
-    64,
-    320,
-    824,
-    370
+    74,
+    302,
+    803,
+    222
    ],
    "offset": {
-    "x": 0,
-    "y": 0
+    "x": 10,
+    "y": -18
    },
    "scale": 1,
    "scale_x": 1,
    "scale_y": 1,
-   "free": false,
+   "fitted": false,
+   "free": true,
    "limits": {
     "min_w": 577,
     "min_h": 222,
     "max_w": 1080,
     "max_h": 555
    },
+   "font_scale": 0.6,
    "hides_avatar": false
   },
   "s3": {
@@ -432,33 +648,34 @@
     640
    ],
    "requested": [
-    64,
-    310,
-    824,
-    640
+    79,
+    556,
+    799,
+    491
    ],
    "clamped": false,
-   "fitted": false,
    "final": [
-    64,
-    310,
-    824,
-    640
+    79,
+    556,
+    799,
+    491.0
    ],
    "offset": {
-    "x": 0,
-    "y": 0
+    "x": 15,
+    "y": 246
    },
    "scale": 1,
    "scale_x": 1,
    "scale_y": 1,
-   "free": false,
+   "fitted": false,
+   "free": true,
    "limits": {
     "min_w": 495,
     "min_h": 320,
     "max_w": 1080,
     "max_h": 960
    },
+   "font_scale": 0.767,
    "hides_avatar": false
   },
   "s4": {
@@ -470,33 +687,34 @@
     316
    ],
    "requested": [
-    64,
-    360,
-    824,
-    316
+    79,
+    421,
+    794,
+    449
    ],
    "clamped": false,
-   "fitted": false,
    "final": [
-    64,
-    360,
-    824,
-    316
+    79,
+    421,
+    794.0,
+    449.0
    ],
    "offset": {
-    "x": 0,
-    "y": 0
+    "x": 15,
+    "y": 61
    },
    "scale": 1,
    "scale_x": 1,
    "scale_y": 1,
-   "free": false,
+   "fitted": false,
+   "free": true,
    "limits": {
     "min_w": 742,
     "min_h": 222,
     "max_w": 1080,
     "max_h": 474
    },
+   "font_scale": 0.964,
    "hides_avatar": false
   },
   "s5": {
@@ -508,33 +726,34 @@
     650
    ],
    "requested": [
-    64,
-    310,
-    824,
-    650
+    76,
+    364,
+    794,
+    592
    ],
    "clamped": false,
-   "fitted": false,
    "final": [
-    64,
-    310,
-    824,
-    650
+    76,
+    364,
+    794,
+    592.0
    ],
    "offset": {
-    "x": 0,
-    "y": 0
+    "x": 12,
+    "y": 54
    },
    "scale": 1,
    "scale_x": 1,
    "scale_y": 1,
-   "free": false,
+   "fitted": false,
+   "free": true,
    "limits": {
     "min_w": 577,
     "min_h": 585,
     "max_w": 1080,
     "max_h": 975
    },
+   "font_scale": 0.911,
    "hides_avatar": false
   }
  },
@@ -543,308 +762,308 @@
    "id": "cap-g0",
    "start": 0.028,
    "end": 0.728,
-   "y": 500,
+   "y": 621,
    "text": "Your brief is"
   },
   {
    "id": "cap-g1",
    "start": 0.728,
    "end": 2.648,
-   "y": 500,
+   "y": 621,
    "text": "sitting idle."
   },
   {
    "id": "cap-g2",
    "start": 2.648,
    "end": 3.228,
-   "y": 1000,
+   "y": 1052,
    "text": "It's waiting on"
   },
   {
    "id": "cap-g3",
    "start": 3.228,
    "end": 4.408,
-   "y": 1000,
+   "y": 1052,
    "text": "an editor,"
   },
   {
    "id": "cap-g4",
    "start": 4.408,
    "end": 5.508,
-   "y": 1000,
+   "y": 1052,
    "text": "a studio,"
   },
   {
    "id": "cap-g5",
    "start": 5.508,
    "end": 6.028,
-   "y": 1000,
+   "y": 1052,
    "text": "and a shoot"
   },
   {
    "id": "cap-g6",
    "start": 6.028,
    "end": 7.317,
-   "y": 1000,
+   "y": 1052,
    "text": "before anything moves."
   },
   {
    "id": "cap-g7",
    "start": 8.16,
    "end": 9.24,
-   "y": 1000,
+   "y": 1052,
    "text": "Each handoff adds"
   },
   {
    "id": "cap-g8",
    "start": 9.24,
    "end": 10.6,
-   "y": 1000,
+   "y": 1052,
    "text": "more waiting,"
   },
   {
    "id": "cap-g9",
    "start": 10.6,
    "end": 11.44,
-   "y": 1000,
+   "y": 1052,
    "text": "and every wait"
   },
   {
    "id": "cap-g10",
    "start": 11.44,
    "end": 12.42,
-   "y": 1000,
+   "y": 1052,
    "text": "pushes the ad"
   },
   {
    "id": "cap-g11",
    "start": 12.42,
    "end": 13.4,
-   "y": 1000,
+   "y": 1052,
    "text": "you already planned"
   },
   {
    "id": "cap-g12",
    "start": 13.4,
    "end": 14.7,
-   "y": 1000,
+   "y": 1052,
    "text": "further from going"
   },
   {
    "id": "cap-g13",
    "start": 14.7,
    "end": 15.717,
-   "y": 1000,
+   "y": 1052,
    "text": "live."
   },
   {
    "id": "cap-g14",
    "start": 15.684,
    "end": 16.384,
-   "y": 1000,
+   "y": 1052,
    "text": "You've already done"
   },
   {
    "id": "cap-g15",
    "start": 16.384,
    "end": 17.524,
-   "y": 1000,
+   "y": 1052,
    "text": "the hard part."
   },
   {
    "id": "cap-g16",
    "start": 17.524,
    "end": 18.104,
-   "y": 1000,
+   "y": 1052,
    "text": "The brief is"
   },
   {
    "id": "cap-g17",
    "start": 18.104,
    "end": 18.704,
-   "y": 1000,
+   "y": 1052,
    "text": "written."
   },
   {
    "id": "cap-g18",
    "start": 18.704,
    "end": 20.324,
-   "y": 1000,
+   "y": 1052,
    "text": "It shouldn't take"
   },
   {
    "id": "cap-g19",
    "start": 20.324,
    "end": 21.404,
-   "y": 1000,
+   "y": 1052,
    "text": "three more handoffs"
   },
   {
    "id": "cap-g20",
    "start": 21.404,
    "end": 22.084,
-   "y": 1000,
+   "y": 1052,
    "text": "to become an"
   },
   {
    "id": "cap-g21",
    "start": 22.084,
    "end": 22.25,
-   "y": 1000,
+   "y": 1052,
    "text": "ad."
   },
   {
    "id": "cap-g22",
    "start": 22.149,
    "end": 22.589,
-   "y": 1000,
+   "y": 1052,
    "text": "Here's what I"
   },
   {
    "id": "cap-g23",
    "start": 22.589,
    "end": 24.109,
-   "y": 1000,
+   "y": 1052,
    "text": "do instead."
   },
   {
    "id": "cap-g24",
    "start": 24.109,
    "end": 24.709,
-   "y": 1000,
+   "y": 1052,
    "text": "Your brief goes"
   },
   {
    "id": "cap-g25",
    "start": 24.709,
    "end": 25.589,
-   "y": 1000,
+   "y": 1052,
    "text": "in,"
   },
   {
    "id": "cap-g26",
    "start": 25.589,
    "end": 26.249,
-   "y": 1000,
+   "y": 1052,
    "text": "a finished ad"
   },
   {
    "id": "cap-g27",
    "start": 26.249,
    "end": 27.469,
-   "y": 1000,
+   "y": 1052,
    "text": "comes out,"
   },
   {
    "id": "cap-g28",
    "start": 27.469,
    "end": 28.349,
-   "y": 1000,
+   "y": 1052,
    "text": "and nothing gets"
   },
   {
    "id": "cap-g29",
    "start": 28.349,
    "end": 29.083,
-   "y": 1000,
+   "y": 1052,
    "text": "lost in between."
   },
   {
    "id": "cap-g30",
    "start": 29.872,
    "end": 30.472,
-   "y": 1000,
+   "y": 1052,
    "text": "Send it however"
   },
   {
    "id": "cap-g31",
    "start": 30.472,
    "end": 31.132,
-   "y": 1000,
+   "y": 1052,
    "text": "you have it:"
   },
   {
    "id": "cap-g32",
    "start": 31.132,
    "end": 32.272,
-   "y": 1000,
+   "y": 1052,
    "text": "a PDF,"
   },
   {
    "id": "cap-g33",
    "start": 32.272,
    "end": 32.772,
-   "y": 1000,
+   "y": 1052,
    "text": "a doc,"
   },
   {
    "id": "cap-g34",
    "start": 32.772,
    "end": 33.552,
-   "y": 1000,
+   "y": 1052,
    "text": "or a message,"
   },
   {
    "id": "cap-g35",
    "start": 33.552,
    "end": 34.592,
-   "y": 1000,
+   "y": 1052,
    "text": "and I handle"
   },
   {
    "id": "cap-g36",
    "start": 34.592,
    "end": 35.65,
-   "y": 1000,
+   "y": 1052,
    "text": "the rest."
   },
   {
    "id": "cap-g37",
    "start": 36.367,
    "end": 37.067,
-   "y": 1000,
+   "y": 1052,
    "text": "Send your brief"
   },
   {
    "id": "cap-g38",
    "start": 37.067,
    "end": 37.727,
-   "y": 1000,
+   "y": 1052,
    "text": "and see what"
   },
   {
    "id": "cap-g39",
    "start": 37.727,
    "end": 38.287,
-   "y": 1000,
+   "y": 1052,
    "text": "the ad can"
   },
   {
    "id": "cap-g40",
    "start": 38.287,
    "end": 39.907,
-   "y": 1000,
+   "y": 1052,
    "text": "look like."
   },
   {
    "id": "cap-g41",
    "start": 39.907,
    "end": 41.067,
-   "y": 1000,
+   "y": 1052,
    "text": "Check my portfolio,"
   },
   {
    "id": "cap-g42",
    "start": 41.067,
    "end": 42.147,
-   "y": 1000,
+   "y": 1052,
    "text": "then email or"
   },
   {
    "id": "cap-g43",
    "start": 42.147,
    "end": 42.25,
-   "y": 1000,
+   "y": 1052,
    "text": "WhatsApp me."
   }
  ]
