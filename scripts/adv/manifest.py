@@ -115,6 +115,7 @@ def _capabilities(g):
             "marked_stills": "def draw_marks(" in rp and "stills_marked(" in rp,
             "url_guard": "def url_guard(" in g,
             "scene_nonuniform_scale": '"scale_x"' in g and "fitted=(sx != sy)" in g,
+            "face_track": (ROOT / "scripts" / "adv" / "facetrack.py").exists() and "face_track" in (ROOT / "scripts" / "adv" / "manifest.py").read_text(),
             "scene_free_resize": "def build_scene(" in g and 'sc.get("width"' in g and "MINMAX" in g}
 
 
@@ -175,12 +176,20 @@ def build(project=None):
         m["rect_notes"] = notes
     if project:
         c = cfgmod.load(project)
+        from . import facetrack
+        ft = facetrack.track(c)
+        ft_checks = facetrack.framing(c, ft)
+        ft_info = {"units": "px at 1080x1920 (clip pixels x 1080 / clip width); intro.head / face_zone numbers in this manifest are source px on the 720x1280 clips (x1.5 = these)",
+                   "every_seconds": facetrack.SAMPLE_STEP, "plus": "first and last frame", "detector": "OpenCV Haar cascades (bundled with opencv-python-headless)",
+                   "box": "xc = centre x, half_w = half the face width, top = top of the Haar box (brow), chin = bottom of the box; null = no face found, never guessed",
+                   "missed": {str(e["line"]): e["missed"] for e in ft if e["missed"]}}
         it = c.get("intro")
         m["project"] = {"name": c["name"], "look": c.get("look", "D"),
                         "glide": ({"line": it["line"], "split_after_word": it.get("split_after_word"), "seconds": it["seconds"]} if it else None),
                         "safe_zone": c.get("safe_zone"), "app_zones": c.get("app_zones", []),
                         "caption": {"y": c["caption"]["y"], "height": c["caption"]["height"], "overrides": c["caption"].get("overrides", [])},
                         "face_zone": ({k: v for k, v in it["head"].items() if k != "source_height"} if it and "centered_chin" in it.get("head", {}) else None),
+                        "face_track": ft, "face_track_info": ft_info, "clip_checks": ft_checks,
                         "scenes": [dict({"id": s["id"], "line": s["start"]["line"], "type": s["type"], "trigger": _trigger(s["start"])},
                                         **({"rect": _xywh(proj_rects[s["id"]]["default"]), "placed": _xywh(proj_rects[s["id"]]["final"]),
                                             "offset": proj_rects[s["id"]]["offset"], "scale": proj_rects[s["id"]]["scale"],
