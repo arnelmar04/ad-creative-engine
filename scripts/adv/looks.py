@@ -39,8 +39,7 @@ CSS_A = """
 .ico { background: rgba(255,255,255,0.18) !important; border: 1px solid rgba(255,255,255,0.5) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,0.7); }
 .dot { border-color: rgba(255,255,255,0.7) !important; }
 .sp { color: #05060A; }
-[style*="#1A1D26"], [style*="#12141C"] { background: rgba(255,255,255,0.18) !important; border-color: rgba(255,255,255,0.5) !important; }
-[style*="#2A2D38"] { background: rgba(255,255,255,0.3) !important; }
+.sk1 { background: rgba(255,255,255,0.18) !important; border-color: rgba(255,255,255,0.5) !important; }
 [id$="-bn"] { background: rgba(255,210,122,0.34) !important; border-color: rgba(255,255,255,0.5) !important; }
 [id$="-bn"] div { color: #FFFFFF !important; text-shadow: 0 1px 12px rgba(0,0,0,0.4); }
 """
@@ -53,8 +52,7 @@ CSS_B = """
   font-size: 26px !important; padding: 0 !important; border-radius: 0 !important; }
 .ico { background: rgba(230,201,143,0.1) !important; border: 1px solid rgba(230,201,143,0.45) !important; }
 .dot { border-color: rgba(230,201,143,0.6) !important; }
-[style*="#1A1D26"], [style*="#12141C"] { background: rgba(230,201,143,0.1) !important; border-color: rgba(230,201,143,0.45) !important; }
-[style*="#2A2D38"] { background: rgba(255,255,255,0.18) !important; }
+.sk1 { background: rgba(230,201,143,0.1) !important; border-color: rgba(230,201,143,0.45) !important; }
 [id$="-bn"] { background: rgba(230,201,143,0.18) !important; border-color: rgba(230,201,143,0.6) !important; }
 [id$="-bn"] div { color: #E6C98F !important; }
 [style*="font-size:28px;font-weight:500"] { text-transform: none; }
