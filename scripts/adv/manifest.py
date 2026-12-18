@@ -8,6 +8,7 @@ TYPES table in graphics.py (scene types), looks.LOOKS, style/formats.json and, w
 import ast
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -113,7 +114,8 @@ def _capabilities(g):
             "face_check": fc.exists() and "def box_at(" in fc.read_text() and "faceAt" in sz,
             "marked_stills": "def draw_marks(" in rp and "stills_marked(" in rp,
             "url_guard": "def url_guard(" in g,
-            "scene_nonuniform_scale": '"scale_x"' in g and "fitted=(sx != sy)" in g}
+            "scene_nonuniform_scale": '"scale_x"' in g and "fitted=(sx != sy)" in g,
+            "scene_free_resize": "def build_scene(" in g and 'sc.get("width"' in g and "MINMAX" in g}
 
 
 def build(project=None):
@@ -125,6 +127,9 @@ def build(project=None):
         st = "built" if all(m in code for m in built) else "partial" if any(m in code for m in partial) else "described"
         effects.append({"name": name, "status": st})
     types, defs = _scene_types(g)
+    mm_types = [t for t, _ in types if re.search(rf'"{re.escape(t)}": \(([^)]*)\)', g) and t != "toggles" and re.search(rf'"{re.escape(t)}": \((?!1\.0, 1\.0, 1\.0, 1\.0)', g)] or []
+    free_looks_ = re.search(r'FREE_LOOKS = \(([^)]*)\)', g)
+    free_looks_ = [x.strip(' "') for x in free_looks_.group(1).split(",") if x.strip()] if free_looks_ else []
     scene_types = []
     for tid, fn in types:
         # A, B and D share the capsule layouts (A and B re-skin D with CSS in looks.py); C needs its own `<fn>_c` layout.
@@ -151,11 +156,16 @@ def build(project=None):
             proj_rects, perr = _rects(project, tmpd)
             if perr:
                 notes[project] = perr
+    free_types = set(mm_types); free_looks = free_looks_
     for st in scene_types:
         hit = by_type.get(st["id"])
         st["rect"] = _xywh(hit[2]["default"]) if hit else None
         st["hides_avatar"] = hit[2]["hides_avatar"] if hit else None
-        st["resize"] = "fit" if "STRETCH_OK = {t: False for t in TYPES}" in g else "stretch"   # fit: a non-uniform scale keeps the shape (scale = min(scale_x, scale_y))
+        st["resize"] = "free" if "def build_scene(" in g and st["id"] in free_types else "fit"   # free: scenes[].width / .height lay the scene out in that rectangle; fit: only scale (uniform)
+        lim = hit[2].get("limits") if hit else None
+        st["limits"] = ({**lim, "from": f"{hit[0]}:{hit[1]} (limits follow the scene's own default size and variant)"} if lim and st["resize"] == "free" else
+                        {**lim, "note": "fixed size: not part of the free layout"} if lim else None)
+        st["free_looks"] = list(free_looks) if st["resize"] == "free" else []
         st["rect_from"] = f"{hit[0]}:{hit[1]} (resting capsules, no offset or scale)" if hit else "no project has a scene of this type"
     m = {"studio_manifest": 1,
          "engine": {"commit": _git("rev-parse", "--short", "HEAD"), "date": _git("log", "-1", "--format=%cI")},
@@ -176,6 +186,8 @@ def build(project=None):
                                             "offset": proj_rects[s["id"]]["offset"], "scale": proj_rects[s["id"]]["scale"],
                                             "scale_x": proj_rects[s["id"]]["scale_x"], "scale_y": proj_rects[s["id"]]["scale_y"],
                                             "requested": _xywh(proj_rects[s["id"]]["requested"]), "fitted": proj_rects[s["id"]]["fitted"],
+                                            "clamped": proj_rects[s["id"]]["clamped"], "free": proj_rects[s["id"]]["free"], "limits": proj_rects[s["id"]]["limits"],
+                                            "font_scale": proj_rects[s["id"]].get("font_scale", 1),
                                             "hides_avatar": proj_rects[s["id"]]["hides_avatar"]} if proj_rects and s["id"] in proj_rects else {}))
                                    for s in c.get("scenes", [])]}
     return m

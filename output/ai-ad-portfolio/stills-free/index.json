@@ -1,0 +1,446 @@
+{
+ "s1": {
+  "default": {
+   "file": "s1-drag-drop-file-default.jpg",
+   "type": "drag-drop-file",
+   "requested": [
+    64,
+    320,
+    824,
+    634
+   ],
+   "placed": [
+    64,
+    320,
+    824,
+    634
+   ],
+   "clamped": false,
+   "limits": {
+    "min_w": 577,
+    "min_h": 381,
+    "max_w": 1080,
+    "max_h": 951
+   },
+   "t": 13.62
+  },
+  "wide-short": {
+   "file": "s1-drag-drop-file-wide-short.jpg",
+   "type": "drag-drop-file",
+   "requested": [
+    64,
+    320,
+    824,
+    444
+   ],
+   "placed": [
+    64,
+    320,
+    824,
+    444
+   ],
+   "clamped": false,
+   "limits": {
+    "min_w": 577,
+    "min_h": 381,
+    "max_w": 1080,
+    "max_h": 951
+   },
+   "t": 13.62
+  },
+  "narrow-tall": {
+   "file": "s1-drag-drop-file-narrow-tall.jpg",
+   "type": "drag-drop-file",
+   "requested": [
+    64,
+    320,
+    577,
+    824
+   ],
+   "placed": [
+    64,
+    320,
+    577,
+    824
+   ],
+   "clamped": false,
+   "limits": {
+    "min_w": 577,
+    "min_h": 381,
+    "max_w": 1080,
+    "max_h": 951
+   },
+   "t": 13.62
+  }
+ },
+ "s2": {
+  "default": {
+   "file": "s2-command-stats-default.jpg",
+   "type": "command-stats",
+   "requested": [
+    64,
+    400,
+    824,
+    548
+   ],
+   "placed": [
+    64,
+    400,
+    824,
+    548
+   ],
+   "clamped": false,
+   "limits": {
+    "min_w": 660,
+    "min_h": 439,
+    "max_w": 1080,
+    "max_h": 822
+   },
+   "t": 20.674
+  },
+  "wide-short": {
+   "file": "s2-command-stats-wide-short.jpg",
+   "type": "command-stats",
+   "requested": [
+    64,
+    400,
+    824,
+    384
+   ],
+   "placed": [
+    64,
+    400,
+    824,
+    439
+   ],
+   "clamped": true,
+   "limits": {
+    "min_w": 660,
+    "min_h": 439,
+    "max_w": 1080,
+    "max_h": 822
+   },
+   "t": 20.674
+  },
+  "narrow-tall": {
+   "file": "s2-command-stats-narrow-tall.jpg",
+   "type": "command-stats",
+   "requested": [
+    64,
+    400,
+    577,
+    712
+   ],
+   "placed": [
+    64,
+    400,
+    660,
+    712
+   ],
+   "clamped": true,
+   "limits": {
+    "min_w": 660,
+    "min_h": 439,
+    "max_w": 1080,
+    "max_h": 822
+   },
+   "t": 20.674
+  }
+ },
+ "s3": {
+  "default": {
+   "file": "s3-toggles-default.jpg",
+   "type": "toggles",
+   "requested": [
+    64,
+    300,
+    824,
+    644
+   ],
+   "placed": [
+    64,
+    300,
+    824,
+    644
+   ],
+   "clamped": false,
+   "limits": {
+    "min_w": 824,
+    "min_h": 644,
+    "max_w": 824,
+    "max_h": 644
+   },
+   "t": 28.141
+  },
+  "wide-short": {
+   "file": "s3-toggles-wide-short.jpg",
+   "type": "toggles",
+   "requested": [
+    64,
+    300,
+    824,
+    451
+   ],
+   "placed": [
+    64,
+    300,
+    824,
+    644
+   ],
+   "clamped": true,
+   "limits": {
+    "min_w": 824,
+    "min_h": 644,
+    "max_w": 824,
+    "max_h": 644
+   },
+   "t": 28.141
+  },
+  "narrow-tall": {
+   "file": "s3-toggles-narrow-tall.jpg",
+   "type": "toggles",
+   "requested": [
+    64,
+    300,
+    577,
+    837
+   ],
+   "placed": [
+    64,
+    300,
+    824,
+    644
+   ],
+   "clamped": true,
+   "limits": {
+    "min_w": 824,
+    "min_h": 644,
+    "max_w": 824,
+    "max_h": 644
+   },
+   "t": 28.141
+  }
+ },
+ "s4": {
+  "default": {
+   "file": "s4-command-timeline-default.jpg",
+   "type": "command-timeline",
+   "requested": [
+    64,
+    320,
+    824,
+    624
+   ],
+   "placed": [
+    64,
+    320,
+    824,
+    624
+   ],
+   "clamped": false,
+   "limits": {
+    "min_w": 577,
+    "min_h": 375,
+    "max_w": 1080,
+    "max_h": 936
+   },
+   "t": 35.87
+  },
+  "wide-short": {
+   "file": "s4-command-timeline-wide-short.jpg",
+   "type": "command-timeline",
+   "requested": [
+    64,
+    320,
+    824,
+    437
+   ],
+   "placed": [
+    64,
+    320,
+    824,
+    437
+   ],
+   "clamped": false,
+   "limits": {
+    "min_w": 577,
+    "min_h": 375,
+    "max_w": 1080,
+    "max_h": 936
+   },
+   "t": 35.87
+  },
+  "narrow-tall": {
+   "file": "s4-command-timeline-narrow-tall.jpg",
+   "type": "command-timeline",
+   "requested": [
+    64,
+    320,
+    577,
+    811
+   ],
+   "placed": [
+    64,
+    320,
+    577,
+    811
+   ],
+   "clamped": false,
+   "limits": {
+    "min_w": 577,
+    "min_h": 375,
+    "max_w": 1080,
+    "max_h": 936
+   },
+   "t": 35.87
+  }
+ },
+ "s5": {
+  "default": {
+   "file": "s5-toolkit-default.jpg",
+   "type": "toolkit",
+   "requested": [
+    64,
+    300,
+    824,
+    660
+   ],
+   "placed": [
+    64,
+    300,
+    824,
+    660
+   ],
+   "clamped": false,
+   "limits": {
+    "min_w": 742,
+    "min_h": 462,
+    "max_w": 1080,
+    "max_h": 990
+   },
+   "t": 45.53
+  },
+  "wide-short": {
+   "file": "s5-toolkit-wide-short.jpg",
+   "type": "toolkit",
+   "requested": [
+    64,
+    300,
+    824,
+    462
+   ],
+   "placed": [
+    64,
+    300,
+    824,
+    462
+   ],
+   "clamped": false,
+   "limits": {
+    "min_w": 742,
+    "min_h": 462,
+    "max_w": 1080,
+    "max_h": 990
+   },
+   "t": 45.53
+  },
+  "narrow-tall": {
+   "file": "s5-toolkit-narrow-tall.jpg",
+   "type": "toolkit",
+   "requested": [
+    64,
+    300,
+    577,
+    858
+   ],
+   "placed": [
+    64,
+    300,
+    742,
+    858
+   ],
+   "clamped": true,
+   "limits": {
+    "min_w": 742,
+    "min_h": 462,
+    "max_w": 1080,
+    "max_h": 990
+   },
+   "t": 45.53
+  }
+ },
+ "s6": {
+  "default": {
+   "file": "s6-end-card-default.jpg",
+   "type": "end-card",
+   "requested": [
+    64,
+    310,
+    824,
+    650
+   ],
+   "placed": [
+    64,
+    310,
+    824,
+    650
+   ],
+   "clamped": false,
+   "limits": {
+    "min_w": 577,
+    "min_h": 585,
+    "max_w": 1080,
+    "max_h": 975
+   },
+   "t": 52.166
+  },
+  "wide-short": {
+   "file": "s6-end-card-wide-short.jpg",
+   "type": "end-card",
+   "requested": [
+    64,
+    310,
+    824,
+    455
+   ],
+   "placed": [
+    64,
+    310,
+    824,
+    585
+   ],
+   "clamped": true,
+   "limits": {
+    "min_w": 577,
+    "min_h": 585,
+    "max_w": 1080,
+    "max_h": 975
+   },
+   "t": 52.166
+  },
+  "narrow-tall": {
+   "file": "s6-end-card-narrow-tall.jpg",
+   "type": "end-card",
+   "requested": [
+    64,
+    310,
+    577,
+    845
+   ],
+   "placed": [
+    64,
+    310,
+    577,
+    845
+   ],
+   "clamped": false,
+   "limits": {
+    "min_w": 577,
+    "min_h": 585,
+    "max_w": 1080,
+    "max_h": 975
+   },
+   "t": 52.166
+  }
+ }
+}

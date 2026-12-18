@@ -9,6 +9,8 @@ Scene types: drag-drop-file (single_file option), command-stats, toggles, comman
 Inserts (optional `inserts` in project.json): kinetic-text, iso-explainer, data-story, photo-promo, walkthrough, ai-glow, minimal-scene (scripts/adv/inserts.py).
 """
 import json
+import math
+import os
 import re
 import shutil
 import sys
@@ -27,7 +29,7 @@ LINES = {it["line"]: it for it in TM["lines"]}
 BOX = dict(x0=C["safe_zone"]["x0"], x1=C["safe_zone"]["x1"], y0=C["safe_zone"]["y0"], y1=C["safe_zone"]["y1"])
 CAP_TOP, CAP_H = C["caption"]["y"], C["caption"]["height"]
 CAP_SIZE, CAP_MAXW = C["caption"]["size"], C["caption"]["max_words"]
-LOOK = C["look"]
+LOOK = (os.environ.get("ADV_LOOK") if os.environ.get("ADV_PACK") else None) or C["look"]   # ADV_LOOK: only for the preview pack run (scripts/adv/preview.py)
 assert LOOK in looks.LOOKS, f"look must be one of {looks.LOOKS}, got {LOOK!r}"
 AMBER = looks.accent(C, LOOK)
 
@@ -116,19 +118,126 @@ def sfx(sid, r, kind, label, note=None):
 CAPS = {}
 
 
-def capsule(sid, cid, left, top, w, h, inner, r=None, float_=True, style=""):
+# Free width and height (scenes[].width / scenes[].height): the scene is laid out again inside the requested rectangle, never stretched.
+# LY holds the mapping from the scene's default design rectangle (x0, y0) to the requested top-left (X0, Y0): positions move by kx / ky, capsule sizes grow or
+# shrink by kx / ky, text keeps its shape (font sizes only step down, never below FONT_MIN px), circles and icons keep their size.
+# At the default rectangle kx = ky = 1 and every helper returns its argument unchanged, so the default render is the same as before.
+LY = dict(on=False, x0=0, y0=0, X0=0, Y0=0, kx=1.0, ky=1.0, fs=1.0)
+FONT_MIN = 26      # px at 1080 wide (about 9 pt on a 390 pt wide phone): no text is stepped down below this
+
+
+class E:
+    """A symbolic length (unitless px) for the preview pack: the same layout code runs on E values and yields CSS calc() with var(--X) var(--Y) var(--W) var(--H).
+    Printing an E gives \x01expr\x02 (pack_css() turns `\x01expr\x02px` into calc((expr)*1px))."""
+    def __init__(self, x):
+        self.x = x
+
+    @staticmethod
+    def c(v):
+        if isinstance(v, E):
+            return v.x
+        v = round(float(v), 4)
+        return str(int(v)) if v == int(v) else repr(v)
+
+    def _op(self, o, op, rev=False):
+        a, b = (E.c(o), self.x) if rev else (self.x, E.c(o))
+        return E(f"({a} {op} {b})")
+    __add__ = lambda s, o: s._op(o, "+")
+    __radd__ = lambda s, o: s._op(o, "+", True)
+    __sub__ = lambda s, o: s._op(o, "-")
+    __rsub__ = lambda s, o: s._op(o, "-", True)
+    __mul__ = lambda s, o: s._op(o, "*")
+    __rmul__ = lambda s, o: s._op(o, "*", True)
+    __truediv__ = lambda s, o: s._op(o, "/")
+    __rtruediv__ = lambda s, o: s._op(o, "/", True)
+    __floordiv__ = __truediv__
+    __neg__ = lambda s: E(f"(-{s.x})")
+    __round__ = lambda s, n=None: s
+
+    def __lt__(s, o):
+        raise TypeError("E cannot be compared: use _min / _max")
+    __gt__ = __le__ = __ge__ = __lt__
+
+    def __format__(self, spec):
+        return f"\x01{self.x}\x02"
+    __str__ = lambda s: s.__format__("")
+
+
+def _min(*a):
+    return E("min(" + ", ".join(E.c(x) for x in a) + ")") if any(isinstance(x, E) for x in a) else min(*a)
+
+
+def _max(*a):
+    return E("max(" + ", ".join(E.c(x) for x in a) + ")") if any(isinstance(x, E) for x in a) else max(*a)
+
+
+def pack_css(t):
+    """\x01expr\x02px -> calc((expr) * 1px)"""
+    t = re.sub(r"\x01([^\x02]*)\x02px", lambda m: f"calc(({m.group(1)}) * 1px)", t)
+    assert "\x01" not in t, "a symbolic length was used without px"
+    return t
+
+
+def _n(v):
+    if isinstance(v, E):
+        return v
+    v = round(v, 2)
+    return int(v) if v == int(v) else v
+
+
+def mx(v):
+    """x position in the scene's design coordinates -> output x."""
+    return _n(LY["X0"] + (v - LY["x0"]) * LY["kx"]) if LY["on"] else v
+
+
+def my(v):
+    return _n(LY["Y0"] + (v - LY["y0"]) * LY["ky"]) if LY["on"] else v
+
+
+def dxs(v):
+    """a horizontal length that follows the rectangle (capsule width, travel distance)."""
+    return _n(v * LY["kx"]) if LY["on"] else v
+
+
+def dys(v):
+    return _n(v * LY["ky"]) if LY["on"] else v
+
+
+def fpx(n):
+    """font size: unchanged at fs 1; otherwise scaled by fs but never below min(n, FONT_MIN)."""
+    if not LY["on"] or (not isinstance(LY["fs"], E) and LY["fs"] >= 1):
+        return n
+    if isinstance(LY["fs"], E):
+        return _max(min(n, FONT_MIN), n * LY["fs"])
+    return max(min(n, FONT_MIN), round(n * LY["fs"]))
+
+
+def fonts(html):
+    """step every inline font-size down with the layout (text is never stretched)."""
+    if not LY["on"] or (not isinstance(LY["fs"], E) and LY["fs"] >= 1):
+        return html
+    return re.sub(r"font-size:\s*(\d+(?:\.\d+)?)px", lambda m: f"font-size:{fpx(float(m.group(1)))}px", html)
+
+
+def capsule(sid, cid, left, top, w, h, inner, r=None, float_=True, style="", raw=False):
     cid = cid.replace("@@", sid)
     inner = inner.replace("@@", sid)
-    r = r if r is not None else min(h // 2, 84)
+    if LY["on"]:
+        if not raw:                      # raw: the caller already computed the output rectangle
+            left, top, w, h = mx(left), my(top), dxs(w), dys(h)
+        inner, style = fonts(inner), fonts(style)
+    r = r if r is not None else _min(h // 2, 84)
     if LOOK in looks.RADIUS:
-        r = min(r, looks.RADIUS[LOOK], h // 2)
+        r = _min(r, looks.RADIUS[LOOK], h // 2)
     CAPS.setdefault(sid, []).append(dict(id=cid, left=left, top=top, w=w, h=h, float=float_))
     return (f'    <div class="fl" id="{cid}-fl" style="left:{left}px;top:{top}px;width:{w}px;height:{h}px">'
-            f'<div class="cap" id="{cid}" style="border-radius:{r}px;{style}"><div class="ct" id="{cid}-ct">{inner}</div></div></div>')
+            f'<div class="cap" id="{cid}" style="border-radius:{_n(r)}px;{style}"><div class="ct" id="{cid}-ct">{inner}</div></div></div>')
 
 
 def geom_json(sid):
     g = {}
+    if LY.get("sym"):
+        return "{}"
     for c in CAPS[sid]:
         head = min(c["top"] - BOX["y0"], BOX["y1"] - (c["top"] + c["h"]))
         f = min(0.06, 2 * head / c["h"]) if head > 0 else 0
@@ -271,6 +380,8 @@ def scene(sid, dur, body, js, extra=""):
     if LOOK != "D" and sid != "cap":
         css = looks.recolor(css, LOOK, AMBER) + "\n" + looks.CSS[LOOK]
         body, js = looks.recolor(body, LOOK, AMBER), looks.recolor(js, LOOK, AMBER)
+    if LY["on"] and (isinstance(LY["fs"], E) or LY["fs"] < 1):      # the step badge (.sp) takes its size from CSS, not inline
+        css += f"\n.sp:not([style*='font-size']) {{ font-size: {fpx(28)}px !important; }}"
     return f"""<template>
   <style>
 {css}
@@ -449,14 +560,20 @@ def scene_drag_drop_file(sid, sc):
     dz = capsule(sid, "@@-dz", 64, 530, 824, 160,
                  f'<div id="@@-ring" style="position:absolute;left:16px;top:16px;right:16px;bottom:16px;border-radius:64px;border:3px dashed rgba(255,184,77,0.55)"></div>'
                  f'<div id="@@-hint" class="lbl" style="position:absolute;left:0;right:0;text-align:center;font-size:34px;opacity:.75">{sc["drop_hint"]}</div>'
-                 f'<div id="@@-filedone" style="position:absolute;left:60px;top:48px;height:64px;padding:0 24px;border-radius:32px;background:#1A1D26;display:flex;align-items:center;gap:12px;opacity:0">{FILE}<span class="lbl" style="font-size:30px">{sc["file_name"]}</span></div>'
-                 f'<div id="@@-photodone" style="position:absolute;left:340px;top:38px;width:84px;height:84px;opacity:0">{PHOTO}</div>')
+                 f'<div id="@@-filedone" style="position:absolute;left:60px;top:{_n((dys(160) - 64) / 2)}px;height:64px;padding:0 24px;border-radius:32px;background:#1A1D26;display:flex;align-items:center;gap:12px;opacity:0">{FILE}<span class="lbl" style="font-size:30px">{sc["file_name"]}</span></div>'
+                 f'<div id="@@-photodone" style="position:absolute;left:340px;top:{_n((dys(160) - 84) / 2)}px;width:84px;height:84px;opacity:0">{PHOTO}</div>')
     rows = "".join(row(i + 1, lab, 64 + 422 * (i % 2), 710 + 132 * (i // 2)) for i, lab in enumerate(sc["rows"]))
-    drag = (f'<div id="@@-file" style="position:absolute;left:600px;top:800px;height:64px;padding:0 24px;border-radius:32px;background:#1A1D26;border:1px solid rgba(255,255,255,0.18);'
-            f'display:flex;align-items:center;gap:12px;opacity:0">{FILE}<span class="lbl" style="font-size:30px">{sc["file_name"]}</span></div>'
-            f'<div id="@@-photo" style="position:absolute;left:700px;top:840px;width:84px;height:84px;opacity:0">{PHOTO}</div>'
-            f'<div id="@@-cur1" style="position:absolute;left:700px;top:830px;opacity:0">{CURSOR}</div>'
-            f'<div id="@@-cur2" style="position:absolute;left:760px;top:880px;opacity:0">{CURSOR}</div>')
+    # dragged chips start at their design position (mapped) and travel to the drop zone's real position, so the travel follows the layout
+    dzr = next(c for c in CAPS[sid] if c["id"].endswith("-dz"))
+    f0 = (mx(600), my(800)); p0 = (mx(700), my(840)); c1 = (mx(700), my(830)); c2 = (mx(760), my(880))
+    fe = (dzr["left"] + 60, dzr["top"] + (dzr["h"] - 64) / 2); pe = (dzr["left"] + 320, dzr["top"] + (dzr["h"] - 84) / 2)
+    TW = dict(file=(_n(fe[0] - f0[0]), _n(fe[1] - f0[1])), cur1=(_n(fe[0] + 124 - c1[0]), _n(fe[1] + 26 - c1[1])),
+              photo=(_n(pe[0] - p0[0]), _n(pe[1] - p0[1])), cur2=(_n(pe[0] + 80 - c2[0]), _n(pe[1] + 48 - c2[1])))
+    drag = (f'<div id="@@-file" style="position:absolute;left:{f0[0]}px;top:{f0[1]}px;height:64px;padding:0 24px;border-radius:32px;background:#1A1D26;border:1px solid rgba(255,255,255,0.18);'
+            f'display:flex;align-items:center;gap:12px;opacity:0">{FILE}<span class="lbl" style="font-size:{fpx(30)}px">{sc["file_name"]}</span></div>'
+            f'<div id="@@-photo" style="position:absolute;left:{p0[0]}px;top:{p0[1]}px;width:84px;height:84px;opacity:0">{PHOTO}</div>'
+            f'<div id="@@-cur1" style="position:absolute;left:{c1[0]}px;top:{c1[1]}px;opacity:0">{CURSOR}</div>'
+            f'<div id="@@-cur2" style="position:absolute;left:{c2[0]}px;top:{c2[1]}px;opacity:0">{CURSOR}</div>')
     body = "\n".join([hdr, dz, rows, drag])
     js = """      const caps = ["@@-h", "@@-dz", "@@-r1", "@@-r2", "@@-r3", "@@-r4"];
       caps.forEach(hide);
@@ -465,8 +582,8 @@ def scene_drag_drop_file(sid, sc):
       pulse(tl, "#@@-glow", 0.55, 0.45, 1.3);
       // file drag: a chip + cursor travel into the drop zone, the zone brightens, the chip lands
       tl.to(["#@@-file", "#@@-cur1"], { opacity: 1, duration: 0.2 }, B.file0);
-      tl.to("#@@-file", { x: -476, y: -222, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
-      tl.to("#@@-cur1", { x: -452, y: -226, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
+      tl.to("#@@-file", { x: __FX__, y: __FY__, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
+      tl.to("#@@-cur1", { x: __C1X__, y: __C1Y__, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
       tl.to("#@@-ring", { borderColor: "#FFB84D", duration: 0.2 }, B.file_drop - 0.3);
       tl.to("#@@-file", { opacity: 0, scale: 0.85, duration: 0.14 }, B.file_drop);
       tl.to("#@@-hint", { opacity: 0, duration: 0.1 }, B.file_drop);
@@ -477,8 +594,8 @@ def scene_drag_drop_file(sid, sc):
       grow(tl, "@@-r2", B.row_website); tickOn(tl, "#@@-d2", B.row_website + 0.2);
       // photo drag
       tl.to(["#@@-photo", "#@@-cur2"], { opacity: 1, duration: 0.2 }, B.photo0);
-      tl.to("#@@-photo", { x: -316, y: -272, duration: B.photo_drop - B.photo0 - 0.25, ease: "power2.inOut" }, B.photo0 + 0.2);
-      tl.to("#@@-cur2", { x: -296, y: -264, duration: B.photo_drop - B.photo0 - 0.25, ease: "power2.inOut" }, B.photo0 + 0.2);
+      tl.to("#@@-photo", { x: __PX__, y: __PY__, duration: B.photo_drop - B.photo0 - 0.25, ease: "power2.inOut" }, B.photo0 + 0.2);
+      tl.to("#@@-cur2", { x: __C2X__, y: __C2Y__, duration: B.photo_drop - B.photo0 - 0.25, ease: "power2.inOut" }, B.photo0 + 0.2);
       tl.to("#@@-photo", { opacity: 0, scale: 0.85, duration: 0.14 }, B.photo_drop);
       tl.to("#@@-cur2", { opacity: 0, duration: 0.2 }, B.photo_drop + 0.1);
       gsap.set("#@@-photodone", { scale: 0.7 });
@@ -487,6 +604,9 @@ def scene_drag_drop_file(sid, sc):
       grow(tl, "@@-r4", B.row_audience); tickOn(tl, "#@@-d4", B.row_audience + 0.2);
       drift(tl, caps);
       exitAll(tl, caps);"""
+    for k, v in (("__FX__", TW["file"][0]), ("__FY__", TW["file"][1]), ("__C1X__", TW["cur1"][0]), ("__C1Y__", TW["cur1"][1]),
+                 ("__PX__", TW["photo"][0]), ("__PY__", TW["photo"][1]), ("__C2X__", TW["cur2"][0]), ("__C2Y__", TW["cur2"][1])):
+        js = js.replace(k, str(v))
     return scene(sid, dur_of(sid), body, js)
 
 
@@ -510,12 +630,12 @@ def scene_command_stats(sid, sc):
                   f'<span id="@@-st1" style="position:absolute;left:0;top:0;white-space:nowrap;color:{AMBER}">{sc["status"][0]}</span>'
                   f'<span id="@@-st2" style="position:absolute;left:0;top:0;white-space:nowrap;opacity:0">{sc["status"][1]}</span>'
                   f'<span id="@@-st3" style="position:absolute;left:0;top:0;white-space:nowrap;opacity:0">{sc["status"][2]}</span></div></div>'
-                  '<div style="position:absolute;left:28px;top:172px;width:768px;height:76px;border-radius:38px;background:#12141C;border:1px solid rgba(255,255,255,0.09);display:flex;align-items:center;padding:0 12px 0 28px">'
+                  f'<div style="position:absolute;left:28px;top:{_n(dys(278) - 106)}px;width:{dxs(768)}px;height:76px;border-radius:38px;background:#12141C;border:1px solid rgba(255,255,255,0.09);display:flex;align-items:center;padding:0 12px 0 28px">'
                   '<div style="flex:1;font-size:26px;font-weight:500;white-space:nowrap;overflow:hidden"><span id="@@-typed"></span><span class="caret" id="@@-caret"></span></div>'
                   f'<div class="send" id="@@-send" style="width:52px;height:52px">{SEND}</div></div>', r=84)
     menu = capsule(sid, "@@-menu", 64, 704, 380, 240,
                    '<div style="padding-left:34px;width:100%;display:flex;flex-direction:column;gap:6px">'
-                   f'<div id="@@-m1" class="lbl" style="font-size:34px;padding:8px 22px;border-radius:30px;width:300px">{sc["menu"][0]}</div>'
+                   f'<div id="@@-m1" class="lbl" style="font-size:34px;padding:8px 22px;border-radius:30px;width:{dxs(300)}px">{sc["menu"][0]}</div>'
                    f'<div class="lbl" style="font-size:34px;padding:8px 22px;opacity:.6">{sc["menu"][1]}</div>'
                    f'<div class="lbl" style="font-size:34px;padding:8px 22px;opacity:.6">{sc["menu"][2]}</div></div>', r=84)
 
@@ -612,12 +732,19 @@ def scene_command_timeline(sid, sc):
                   '<div style="display:flex;align-items:center;width:100%;padding:0 22px 0 44px">'
                   '<div style="flex:1;font-size:42px;font-weight:600"><span id="@@-typed"></span><span class="caret" id="@@-caret"></span></div>'
                   f'<div class="send" id="@@-send" style="width:64px;height:64px">{SEND}</div></div>')
+    # bars: the track area is the capsule minus 54 px each side; bar lengths and x follow its width, bar height and row gap follow the capsule height (never above their default)
+    tw, th = dxs(824), dys(190)
+    kin = (tw - 108) / 716.0; kb = _min(1.0, th / 190.0)
+    bh, gap = 34 * kb, 8 * kb; top0 = (th - (3 * bh + 2 * gap)) / 2
+
+    def bar(i, left, width, bg, extra_style=""):
+        row = {1: 0, 2: 0, 3: 1, 4: 2}[i]
+        return (f'<div id="@@-b{i}" style="position:absolute;left:{_n(54 + (left - 54) * kin)}px;top:{_n(top0 + row * (bh + gap))}px;height:{_n(bh)}px;'
+                f'width:{_n(width * kin)}px;border-radius:{_n(bh / 2)}px;background:{bg};{extra_style}"></div>')
     bars = ('<div style="position:relative;width:100%;height:100%;padding:0 54px">'
-            '<div id="@@-b1" style="position:absolute;left:54px;top:36px;height:34px;width:300px;border-radius:17px;background:rgba(255,255,255,.34)"></div>'
-            '<div id="@@-b2" style="position:absolute;left:366px;top:36px;height:34px;width:190px;border-radius:17px;background:rgba(255,255,255,.22)"></div>'
-            f'<div id="@@-b3" style="position:absolute;left:54px;top:78px;height:34px;width:560px;border-radius:17px;background:{AMBER};opacity:.8"></div>'
-            '<div id="@@-b4" style="position:absolute;left:120px;top:120px;height:34px;width:420px;border-radius:17px;background:rgba(255,255,255,.18)"></div>'
-            '<div id="@@-head" style="position:absolute;left:54px;top:22px;width:5px;height:146px;border-radius:3px;background:#FFFFFF"></div></div>')
+            + bar(1, 54, 300, "rgba(255,255,255,.34)") + bar(2, 366, 190, "rgba(255,255,255,.22)") + bar(3, 54, 560, AMBER, "opacity:.8")
+            + bar(4, 120, 420, "rgba(255,255,255,.18)")
+            + f'<div id="@@-head" data-rest-tx="{_n(640 * kin)}px" style="position:absolute;left:54px;top:{_n(th * 22 / 190)}px;width:5px;height:{_n(th - 2 * th * 22 / 190)}px;border-radius:3px;background:#FFFFFF"></div></div>')
     tlc = capsule(sid, "@@-tl", 64, 610, 824, 190, bars, r=80)
     prog = capsule(sid, "@@-p", 64, 820, 824, 120,
                    '<div style="display:flex;align-items:center;gap:22px;width:100%;padding:0 40px 0 52px">'
@@ -642,7 +769,7 @@ def scene_command_timeline(sid, sc):
       // timeline + render bar: the playhead runs, the bar fills to 100 %
       grow(tl, "@@-tl", B.run0 - 0.05); grow(tl, "@@-p", B.run0 + 0.08);
       const run = B.run1 - B.run0;
-      tl.fromTo("#@@-head", { x: 0 }, { x: 640, duration: run, ease: "none" }, B.run0 + 0.2);
+      tl.fromTo("#@@-head", { x: 0 }, { x: __HEADX__, duration: run, ease: "none" }, B.run0 + 0.2);
       tl.to("#@@-fill", { scaleX: 1, duration: run, ease: "none" }, B.run0 + 0.2);
       const pc = { n: 0 };
       tl.to(pc, { n: 100, duration: run, ease: "none", onUpdate() { SEL("#@@-pct").textContent = Math.round(pc.n) + "%"; } }, B.run0 + 0.2);
@@ -651,7 +778,7 @@ def scene_command_timeline(sid, sc):
       B.chips.forEach((t, i) => grow(tl, "@@-k" + (i + 1), t));
       drift(tl, caps);
       exitAll(tl, ["@@-h", "@@-c", "@@-bn", "@@-k1", "@@-k2", "@@-k3", "@@-k4"]);"""
-    js = js.replace("__CMD__", json.dumps(sc["command"]))
+    js = js.replace("__CMD__", json.dumps(sc["command"])).replace("__HEADX__", str(_n(640 * kin)))
     return scene(sid, dur_of(sid), body, js)
 
 
@@ -672,7 +799,7 @@ def scene_toolkit(sid, sc):
         return capsule(sid, f"@@-t{i}", left, top, 402, 224,
                        f'<div style="display:flex;align-items:center;gap:18px;padding-left:26px;width:100%">'
                        f'<div class="lg" id="@@-lg{i}"><img src="assets/logos/{logo_file(logo)}" alt="{name} logo"/></div>'
-                       f'<div style="width:232px"><div class="lbl" style="font-size:34px;white-space:nowrap">{name}</div>'
+                       f'<div style="width:{dxs(232)}px"><div class="lbl" style="font-size:34px;white-space:nowrap">{name}</div>'
                        f'<div style="font-size:26px;line-height:1.2;margin-top:6px;color:rgba(255,255,255,0.78)">{job}</div></div></div>', r=84)
     tools = "".join(tool(i + 1, x["logo"], x["name"], x["job"], 64 + 422 * (i % 2), 492 + 244 * (i // 2)) for i, x in enumerate(sc["tools"]))
     body = hdr + "\n" + tools
@@ -694,11 +821,18 @@ def scene_toolkit(sid, sc):
 
 
 
+def _hl(sc):
+    """the end-card headline with its highlighted word in the accent colour (the preview pack draws this from the texts instead: {{hl}})."""
+    if LY.get("sym"):
+        return "{{hl}}"
+    return sc["headline"].replace(sc["highlight"], '<span style="color:' + AMBER + '">' + sc["highlight"] + "</span>")
+
+
 def scene_end_card(sid, sc):
     if LOOK == "C":
         return scene_end_card_c(sid, sc)
     hdr = capsule(sid, "@@-h", 64, 310, 824, 130,
-                  f'<div class="lbl" style="font-size:58px;width:100%;text-align:center;letter-spacing:-0.02em">{sc["headline"].replace(sc["highlight"], '<span style="color:' + AMBER + '">' + sc["highlight"] + "</span>")}</div>')
+                  f'<div class="lbl" style="font-size:58px;width:100%;text-align:center;letter-spacing:-0.02em">{_hl(sc)}</div>')
 
     def row(i, label, icon, top):
         return capsule(sid, f"@@-r{i}", 64, top, 824, 116,
@@ -710,9 +844,9 @@ def scene_end_card(sid, sc):
     nb = capsule(sid, "@@-nb", 64, 856, 824, 104,
                  '<div style="width:100%;padding:0 44px;font-size:30px;font-weight:500;line-height:1.25;text-align:center;text-wrap:balance">'
                  + sc["closing"] + '</div>')
-    extra = (f'<div id="@@-flash" style="position:absolute;left:64px;top:460px;width:824px;height:116px;border-radius:58px;background:{AMBER};opacity:0"></div>'
+    extra = (f'<div id="@@-flash" style="position:absolute;left:{mx(64)}px;top:{my(460)}px;width:{dxs(824)}px;height:{dys(116)}px;border-radius:{_n(dys(116) / 2)}px;background:{AMBER};opacity:0"></div>'
              f'<div id="@@-cur" style="position:absolute;left:0;top:0;opacity:0">{CURSOR}</div>'
-             f'<div id="@@-rip" style="position:absolute;left:668px;top:488px;width:60px;height:60px;border-radius:50%;border:4px solid {AMBER};opacity:0"></div>')
+             f'<div id="@@-rip" style="position:absolute;left:{_n(mx(698) - 30)}px;top:{_n(my(518) - 30)}px;width:60px;height:60px;border-radius:50%;border:4px solid {AMBER};opacity:0"></div>')
     body = "\n".join([hdr, rows, nb, extra])
     js = """      const caps = ["@@-h", "@@-r1", "@@-r2", "@@-r3", "@@-nb"];
       hide("@@-h"); hide("@@-nb");
@@ -720,8 +854,8 @@ def scene_end_card(sid, sc):
       rise(tl, "@@-r1", B.row1); rise(tl, "@@-r2", B.row2); rise(tl, "@@-r3", B.row3);
       grow(tl, "@@-nb", B.brief);
       // one light tap on "Check my portfolio"
-      gsap.set("#@@-cur", { x: 800, y: 640 });
-      tl.to("#@@-cur", { opacity: 1, x: 690, y: 520, duration: 0.55, ease: "power2.inOut" }, B.cursor);
+      gsap.set("#@@-cur", { x: __CX0__, y: __CY0__ });
+      tl.to("#@@-cur", { opacity: 1, x: __CX1__, y: __CY1__, duration: 0.55, ease: "power2.inOut" }, B.cursor);
       tl.to("#@@-cur", { scale: 0.88, duration: 0.09 }, B.tap - 0.05);
       tl.to("#@@-cur", { scale: 1, duration: 0.2, ease: "back.out(2)" }, B.tap + 0.04);
       gsap.set("#@@-rip", { scale: 0.4 });
@@ -734,6 +868,7 @@ def scene_end_card(sid, sc):
       tl.to("#@@-r1", { scale: 1, duration: 0.3, ease: "power2.out" }, B.tap + 0.09);
       tl.to("#@@-cur", { opacity: 0, duration: 0.4 }, B.tap + 0.7);
       drift(tl, caps);"""
+    js = js.replace("__CX0__", str(mx(800))).replace("__CY0__", str(my(640))).replace("__CX1__", str(mx(690))).replace("__CY1__", str(my(520)))
     return scene(sid, dur_of(sid), body, js)
 
 
@@ -1099,11 +1234,14 @@ def scene_drag_drop_single(sid, sc):
     dz = capsule(sid, "@@-dz", 64, 530, 824, 160,
                  f'<div id="@@-ring" style="position:absolute;left:16px;top:16px;right:16px;bottom:16px;border-radius:64px;border:3px dashed rgba(255,184,77,0.55)"></div>'
                  f'<div id="@@-hint" class="lbl" style="position:absolute;left:0;right:0;text-align:center;font-size:34px;opacity:.75">{sc["drop_hint"]}</div>'
-                 f'<div id="@@-filedone" style="position:absolute;left:60px;top:48px;height:64px;padding:0 24px;border-radius:32px;background:#1A1D26;display:flex;align-items:center;gap:12px;opacity:0">{FILE}<span class="lbl" style="font-size:30px">{sc["file_name"]}</span></div>'
-                 f'<div class="dot" id="@@-d1" style="position:absolute;right:56px;top:52px">{CHECK}</div>')
-    drag = (f'<div id="@@-file" style="position:absolute;left:600px;top:800px;height:64px;padding:0 24px;border-radius:32px;background:#1A1D26;border:1px solid rgba(255,255,255,0.18);'
-            f'display:flex;align-items:center;gap:12px;opacity:0">{FILE}<span class="lbl" style="font-size:30px">{sc["file_name"]}</span></div>'
-            f'<div id="@@-cur1" style="position:absolute;left:700px;top:830px;opacity:0">{CURSOR}</div>')
+                 f'<div id="@@-filedone" style="position:absolute;left:60px;top:{_n((dys(160) - 64) / 2)}px;height:64px;padding:0 24px;border-radius:32px;background:#1A1D26;display:flex;align-items:center;gap:12px;opacity:0">{FILE}<span class="lbl" style="font-size:30px">{sc["file_name"]}</span></div>'
+                 f'<div class="dot" id="@@-d1" style="position:absolute;right:56px;top:{_n((dys(160) - 56) / 2)}px">{CHECK}</div>')
+    dzr = next(c for c in CAPS[sid] if c["id"].endswith("-dz"))
+    f0 = (mx(600), my(800)); c1 = (mx(700), my(830)); fe = (dzr["left"] + 60, dzr["top"] + (dzr["h"] - 64) / 2)
+    TW = dict(file=(_n(fe[0] - f0[0]), _n(fe[1] - f0[1])), cur1=(_n(fe[0] + 124 - c1[0]), _n(fe[1] + 26 - c1[1])))
+    drag = (f'<div id="@@-file" style="position:absolute;left:{f0[0]}px;top:{f0[1]}px;height:64px;padding:0 24px;border-radius:32px;background:#1A1D26;border:1px solid rgba(255,255,255,0.18);'
+            f'display:flex;align-items:center;gap:12px;opacity:0">{FILE}<span class="lbl" style="font-size:{fpx(30)}px">{sc["file_name"]}</span></div>'
+            f'<div id="@@-cur1" style="position:absolute;left:{c1[0]}px;top:{c1[1]}px;opacity:0">{CURSOR}</div>')
     body = "\n".join([hdr, dz, drag])
     js = """      const caps = ["@@-h", "@@-dz"];
       caps.forEach(hide);
@@ -1111,8 +1249,8 @@ def scene_drag_drop_single(sid, sc):
       grow(tl, "@@-h", 0); grow(tl, "@@-dz", 0.14);
       pulse(tl, "#@@-glow", 0.55, 0.45, 1.3);
       tl.to(["#@@-file", "#@@-cur1"], { opacity: 1, duration: 0.2 }, B.file0);
-      tl.to("#@@-file", { x: -476, y: -222, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
-      tl.to("#@@-cur1", { x: -452, y: -226, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
+      tl.to("#@@-file", { x: __FX__, y: __FY__, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
+      tl.to("#@@-cur1", { x: __C1X__, y: __C1Y__, duration: B.file_drop - B.file0 - 0.25, ease: "power2.inOut" }, B.file0 + 0.2);
       tl.to("#@@-ring", { borderColor: "#FFB84D", duration: 0.2 }, B.file_drop - 0.3);
       tl.to("#@@-file", { opacity: 0, scale: 0.85, duration: 0.14 }, B.file_drop);
       tl.to("#@@-hint", { opacity: 0, duration: 0.1 }, B.file_drop);
@@ -1122,6 +1260,8 @@ def scene_drag_drop_single(sid, sc):
       tickOn(tl, "#@@-d1", B.tick);
       drift(tl, caps);
       exitAll(tl, caps);"""
+    for k, v in (("__FX__", TW["file"][0]), ("__FY__", TW["file"][1]), ("__C1X__", TW["cur1"][0]), ("__C1Y__", TW["cur1"][1])):
+        js = js.replace(k, str(v))
     return scene(sid, dur_of(sid), body, js)
 
 
@@ -1191,7 +1331,10 @@ def scene_brief_to_ad_reveal(sid, sc):
                   f'<div style="display:flex;align-items:center;gap:24px;width:100%;padding:0 40px 0 36px"><div class="dot" id="@@-d1">{CHECK}</div>'
                   f'<span class="lbl" style="font-size:44px;flex:1;white-space:nowrap">{sc["title"]}</span>'
                   f'<span class="sp" style="font-size:30px;flex:none;white-space:nowrap;padding:9px 24px 10px">{sc["tag"]}</span></div>')
-    frame = capsule(sid, "@@-f", 332, 440, 288, 510, fr, r=44, style="overflow:hidden")
+    # the frame keeps its 288:510 shape: the largest one that fits the region under the header, centred in it
+    rw, rh = dxs(824), dys(510)
+    fh = _min(rh, rw * 510 / 288); fw = fh * 288 / 510
+    frame = capsule(sid, "@@-f", _n(mx(476) - fw / 2), _n(my(440) + (rh - fh) / 2), _n(fw), _n(fh), fr, r=44, style="overflow:hidden", raw=True)
     body = hdr + "\n" + frame
     js = """      const caps = ["@@-h", "@@-f"];
       caps.forEach(hide);
@@ -1213,26 +1356,83 @@ for sc in SC:  # brief-to-ad-reveal: a frame from the avatar's own base video (n
         (V3 / "assets" / "images").mkdir(parents=True, exist_ok=True)
         cfgmod.sh(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(round(trig(sc["triggers"]["frame"]), 2)), "-i", str(V3 / "assets" / "base.mp4"),
                    "-frames:v", "1", "-vf", "scale=540:960", "-q:v", "3", str(V3 / "assets" / "images" / "reveal-frame.jpg")])
-STRETCH_OK = {t: False for t in TYPES}      # True would mean the type re-lays out for a free width and height; none does yet, so a non-uniform request is fitted
 HIDES_AVATAR = {t: False for t in TYPES}   # every scene type is translucent capsules above the head; none covers the avatar (a scene may set hides_avatar itself)
+# Free width and height. Per scene type (and option variant) the allowed size as fractions of the default rectangle: (min_kx, min_ky, max_kx, max_ky).
+# Below the minimum or above the maximum the scene is clamped (never distorted). Types without a free layout are fixed at their default size.
+FREE_LOOKS = ("A", "B", "D")               # Look C has its own editorial layouts (scene_*_c): default size only
+# (min_kx, min_ky, max_kx, max_ky) as fractions of each type's default rectangle. Minimums come from a sweep at 0.6 / 0.7 / 0.8 of the default:
+# below them text clips or wraps into a neighbour (toolkit pill names, the typed command, stat labels). Maximums are 1.5 of the default, never above the frame.
+MINMAX = {"idle-brief": (0.6, 0.6, 1.5, 1.5), "drag-drop-file": (0.7, 0.6, 1.5, 1.5), "brief-to-ad-reveal": (0.6, 0.5, 1.5, 1.5),
+          "toolkit": (0.9, 0.7, 1.5, 1.5), "end-card": (0.7, 0.9, 1.5, 1.5), "command-timeline": (0.7, 0.6, 1.5, 1.5),
+          "command-stats": (0.8, 0.8, 1.5, 1.5)}
+for _t in TYPES:
+    MINMAX.setdefault(_t, (0.6, 0.6, 1.5, 1.5))
+MINMAX["toggles"] = (1.0, 1.0, 1.0, 1.0)   # not part of the free layout yet: fixed at the default size
+
+
+def variant(sc):
+    return "single_file" if sc.get("single_file") else "together" if (sc.get("together") or ("pill" in sc and not sc.get("pill"))) else ""
+
+
+def build_scene(sid, sc):
+    """The scene html, laid out in its requested width and height (scenes[].width / .height, scenes[].offset = top-left shift). Returns (html, info)."""
+    off = sc.get("offset") or {}
+    ox, oy = off.get("x", 0), off.get("y", 0)
+    t = sc["type"]
+    if "width" not in sc and "height" not in sc:
+        XF[sid] = (ox, oy, min(sc.get("scale_x", sc.get("scale", 1)), sc.get("scale_y", sc.get("scale", 1))))
+        html = TYPES[t](sid, sc)
+        r = _caps_rect(sid); w0, h0 = r[2] - r[0], r[3] - r[1]
+        return html, dict(free=False, default=[r[0], r[1], w0, h0], requested=None, clamped=None)
+    XF[sid] = (0, 0, 1)
+    LY.update(on=True, x0=0, y0=0, X0=0, Y0=0, kx=1.0, ky=1.0, fs=1.0)
+    CAPS[sid] = []
+    TYPES[t](sid, sc)                       # pass 1: the default layout, to learn the default rectangle
+    r0 = _caps_rect(sid); w0, h0 = r0[2] - r0[0], r0[3] - r0[1]
+    CAPS[sid] = []
+    mnx, mny, mxx, mxy = MINMAX[t]
+    if LOOK not in FREE_LOOKS:
+        mnx = mny = mxx = mxy = 1.0
+    lim = [math.ceil(mnx * w0), math.ceil(mny * h0), min(1080, math.floor(mxx * w0)), min(1920, math.floor(mxy * h0))]
+    req_w, req_h = sc.get("width", w0), sc.get("height", h0)
+    w = min(max(req_w, lim[0]), max(lim[0], lim[2])); h = min(max(req_h, lim[1]), max(lim[1], lim[3]))
+    kx, ky = w / w0, h / h0
+    LY.update(on=True, x0=r0[0], y0=r0[1], X0=r0[0] + ox, Y0=r0[1] + oy, kx=kx, ky=ky, fs=min(1.0, kx, ky))
+    html = TYPES[t](sid, sc)
+    LY.update(on=False, x0=0, y0=0, X0=0, Y0=0, kx=1.0, ky=1.0, fs=1.0)
+    return html, dict(free=True, default=[r0[0], r0[1], w0, h0], requested=[r0[0] + ox, r0[1] + oy, req_w, req_h], clamped=(abs(w - req_w) > 0.5 or abs(h - req_h) > 0.5),
+                      limits=dict(min_w=lim[0], min_h=lim[1], max_w=lim[2], max_h=lim[3]), kx=kx, ky=ky, fs=min(1.0, kx, ky))
+
+
+PACK_SKIP = {}
 for sc in SC:
     sid = sc["id"]
-    off = sc.get("offset") or {}
-    # scale (uniform) is the default for scale_x and scale_y. No scene type re-lays out inside a new width and height (positions, icons and text are fixed px), so when
-    # scale_x != scale_y the scene is NOT stretched: it keeps its shape, scale = min(scale_x, scale_y), top-left on the requested top-left (fit inside the requested rectangle).
-    sx, sy = sc.get("scale_x", sc.get("scale", 1)), sc.get("scale_y", sc.get("scale", 1))
-    assert sx > 0 and sy > 0, f"scene {sid}: scale, scale_x and scale_y must be positive"
-    assert not STRETCH_OK[sc["type"]], "a type with STRETCH_OK true needs its own free width and height layout (not built)"
-    XF[sid] = (off.get("x", 0), off.get("y", 0), min(sx, sy))
-    (V3 / "compositions" / f"{sid}.html").write_text(TYPES[sc["type"]](sid, sc))
+    try:
+        html, info = build_scene(sid, sc)
+    except SystemExit as ex:           # a scene variant that this look does not have (preview pack runs every look)
+        if not os.environ.get("ADV_PACK"):
+            raise
+        PACK_SKIP[sid] = str(ex); CAPS.pop(sid, None); LY.update(on=False, sym=False, x0=0, y0=0, X0=0, Y0=0, kx=1.0, ky=1.0, fs=1.0)
+        continue
+    (V3 / "compositions" / f"{sid}.html").write_text(html)
     r = _caps_rect(sid)
     if r:
-        dx, dy, sc_ = XF[sid]; w0, h0 = r[2] - r[0], r[3] - r[1]
-        RECTS[sid] = dict(type=sc["type"], default=[r[0], r[1], w0, h0],
-                          requested=[r[0] + dx, r[1] + dy, w0 * sx, h0 * sy], fitted=(sx != sy),
-                          final=[r[0] + dx, r[1] + dy, w0 * sc_, h0 * sc_], offset=dict(x=dx, y=dy), scale=sc_, scale_x=sx, scale_y=sy,
-                          hides_avatar=bool(sc.get("hides_avatar", HIDES_AVATAR[sc["type"]])))
-        CAPS[sid] = [dict(c, left=r[0] + dx + (c["left"] - r[0]) * sc_, top=r[1] + dy + (c["top"] - r[1]) * sc_, w=c["w"] * sc_, h=c["h"] * sc_) for c in CAPS[sid]]
+        dx, dy, sc_ = XF[sid]
+        d = info["default"]; w0, h0 = d[2], d[3]
+        mn = MINMAX[sc["type"]] if LOOK in FREE_LOOKS else (1.0, 1.0, 1.0, 1.0)
+        if info["free"]:
+            fin = [r[0], r[1], r[2] - r[0], r[3] - r[1]]
+            RECTS[sid] = dict(type=sc["type"], default=d, requested=info["requested"], clamped=info["clamped"], final=fin, offset=dict(x=sc.get("offset", {}).get("x", 0), y=sc.get("offset", {}).get("y", 0)),
+                              scale=1, scale_x=1, scale_y=1, fitted=False, free=True, limits=info["limits"], font_scale=round(info["fs"], 3),
+                              hides_avatar=bool(sc.get("hides_avatar", HIDES_AVATAR[sc["type"]])))
+        else:
+            sx, sy = sc.get("scale_x", sc.get("scale", 1)), sc.get("scale_y", sc.get("scale", 1))
+            assert sx > 0 and sy > 0, f"scene {sid}: scale, scale_x and scale_y must be positive"
+            RECTS[sid] = dict(type=sc["type"], default=d, requested=[d[0] + dx, d[1] + dy, w0 * sx, h0 * sy], clamped=False, fitted=(sx != sy),
+                              final=[d[0] + dx, d[1] + dy, w0 * sc_, h0 * sc_], offset=dict(x=dx, y=dy), scale=sc_, scale_x=sx, scale_y=sy, free=False,
+                              limits=dict(min_w=math.ceil(mn[0] * w0), min_h=math.ceil(mn[1] * h0), max_w=min(1080, math.floor(mn[2] * w0)), max_h=min(1920, math.floor(mn[3] * h0))),
+                              hides_avatar=bool(sc.get("hides_avatar", HIDES_AVATAR[sc["type"]])))
+            CAPS[sid] = [dict(c, left=r[0] + dx + (c["left"] - r[0]) * sc_, top=r[1] + dy + (c["top"] - r[1]) * sc_, w=c["w"] * sc_, h=c["h"] * sc_) for c in CAPS[sid]]
     hosts.append(f'    <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{S[sid][0]}" '
                  f'data-duration="{dur_of(sid)}" data-track-index="1" data-track-kind="graphics" data-width="{W}" data-height="{H}"></div>')
 PAL = INS.palette(C)
@@ -1301,6 +1501,68 @@ def url_guard():
 
 
 url_guard()
+if os.environ.get("ADV_PACK"):
+    # preview pack (scripts/adv/preview.py): the same scene functions, run on symbolic lengths with the text replaced by {{tokens}}
+    RAW_KEEP = {"id", "type", "icon", "start", "end", "triggers", "trigger", "mode", "beats", "together", "single_file", "pill_flag"}
+    LOGO_NAMES = {}
+
+    def _tok(v, path, key=""):
+        if key in RAW_KEEP:
+            return v
+        if isinstance(v, dict):
+            return {k: _tok(x, f"{path}.{k}" if path else k, k) for k, x in v.items()}
+        if isinstance(v, list):
+            return [_tok(x, f"{path}.{i}") for i, x in enumerate(v)]
+        if isinstance(v, str) or (key == "step" and isinstance(v, int)):
+            return "{{" + path + "}}"
+        return v
+
+    def _flat(v, path, key="", out=None):
+        out = {} if out is None else out
+        if key in RAW_KEEP:
+            return out
+        if isinstance(v, dict):
+            for k, x in v.items():
+                _flat(x, f"{path}.{k}" if path else k, k, out)
+        elif isinstance(v, list):
+            for i, x in enumerate(v):
+                _flat(x, f"{path}.{i}", "", out)
+        elif isinstance(v, str) or (key == "step" and isinstance(v, int)):
+            out[path] = str(v)
+        return out
+
+    def _pack_logo_file(n):
+        return n
+    _real_logo_file = logo_file
+    PACK = {}
+    _sfx_keep = len(SFX)
+    for sc in SC:
+        sid = sc["id"]
+        if sid in PACK_SKIP:
+            PACK[sid] = dict(type=sc["type"], variant=variant(sc), look=LOOK, skipped=PACK_SKIP[sid]); continue
+        d = RECTS[sid]["default"]
+        tsc = _tok(sc, "")
+        logo_file = _pack_logo_file
+        _xf, _caps = XF.pop(sid, None), CAPS.get(sid)
+        CAPS[sid] = []
+        LY.update(on=True, sym=True, x0=d[0], y0=d[1], X0=E("var(--X)"), Y0=E("var(--Y)"), kx=E("var(--W)") / d[2], ky=E("var(--H)") / d[3])
+        LY["fs"] = _min(1.0, LY["kx"], LY["ky"])
+        html = TYPES[sc["type"]](sid, tsc)
+        LY.update(on=False, sym=False, x0=0, y0=0, X0=0, Y0=0, kx=1.0, ky=1.0, fs=1.0)
+        logo_file = _real_logo_file
+        CAPS[sid] = _caps
+        if _xf:
+            XF[sid] = _xf
+        texts = _flat(sc, "")
+        for pth, val in list(texts.items()):
+            if pth.endswith(".logo"):
+                texts[pth] = _real_logo_file(val)
+        css = re.search(r"<style>(.*?)</style>", html, re.S).group(1)
+        body = re.search(r'<div id="root"[^>]*>(.*?)\n  </div>\n  <script>', html, re.S).group(1)
+        PACK[sid] = dict(type=sc["type"], variant=variant(sc), look=LOOK, default=d, limits=RECTS[sid]["limits"], css=pack_css(css), body=pack_css(body), texts=texts, free=RECTS[sid]["free"] or sc["type"] != "toggles")
+    del SFX[_sfx_keep:]
+    (TIM := C["paths"]["timing"]).mkdir(parents=True, exist_ok=True)
+    (TIM / "pack-raw.json").write_text(json.dumps(PACK))
 TIM = C["paths"]["timing"]
 TIM.mkdir(parents=True, exist_ok=True)
 (TIM / "sfx.json").write_text(json.dumps(dict(total=TOTAL, events=[dict(t=t, kind=k, note=n, label=lb) for t, k, n, lb in SFX],
