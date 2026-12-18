@@ -13,8 +13,12 @@ def settings(C):
     return float(C.get("speaking_pace_wps", 2.5)), float(C.get("clip_seconds", 8))
 
 
-def speech_max(C):
-    """Longest speech allowed in one clip. Optional `speech_max_seconds` in project.json; defaults to clip_seconds (no change for old projects)."""
+def speech_max(C, line_id=None):
+    """Longest speech allowed in one clip. Optional `speech_max_seconds` in project.json (default clip_seconds), and optional
+    `speech_max_by_line` {"<line id>": seconds} for single clips that need a different limit. No change for old projects."""
+    by = C.get("speech_max_by_line") or {}
+    if line_id is not None and str(line_id) in by:
+        return float(by[str(line_id)])
     return float(C.get("speech_max_seconds", C.get("clip_seconds", 8)))
 
 
@@ -51,6 +55,8 @@ def check_lines(C):
     """Print the per-line table for the written script. Returns the number of lines off target."""
     wps, clip = settings(C); lo, hi = word_range(wps, clip); off = 0; smax = speech_max(C); ex = exact_words(C)
     cap = "" if smax == clip else f", speech must fit in {smax:g} s"
+    for k, v in sorted((C.get("speech_max_by_line") or {}).items()):
+        cap += f" (line {k}: {float(v):g} s)"
     rng = f"exactly {ex} words per line" if ex else f"{lo} to {hi} words per line (80% to 100% of the clip{cap})"
     print(f"\nword count: {wps:g} words/s, {clip:g} s clips -> {rng}" + (cap if ex else ""))
     print(f"{'line':>4} {'words':>5} {'est s':>6}  status")
@@ -58,8 +64,9 @@ def check_lines(C):
         n, est, ok, adv = judge(L["text"], wps, clip)
         if ex:
             ok = n == ex; adv = "" if ok else (f"add {ex - n} word(s) (must be exactly {ex})" if n < ex else f"cut {n - ex} word(s) (must be exactly {ex})")
-        if ok and est > smax:
-            ok, adv = False, f"about {est:.1f} s is over the {smax:g} s speech cap: cut {math.ceil((est - smax) * wps)} word(s)"
+        sm = speech_max(C, L["id"])
+        if ok and est > sm:
+            ok, adv = False, f"about {est:.1f} s is over the {sm:g} s speech cap: cut {math.ceil((est - sm) * wps)} word(s)"
         off += not ok
         print(f"{L['id']:>4} {n:>5} {est:>6.1f}  {'OK' if ok else 'OFF: ' + adv}")
     print(f"word count: {'all lines on target' if not off else f'{off} line(s) off target (a warning: the script is yours to decide)'}")
@@ -74,9 +81,9 @@ def check_measured(C, measured):
     print(f"\nmeasured speech vs {clip:g} s clips (speech edges from audio energy; word counts from the Groq transcript)")
     print(f"{'line':>4} {'speech s':>8} {'of clip':>7}  status")
     for i, n, sp in measured:
-        r = sp / clip
-        if sp > smax:
-            st = f"RUNS LONG: {sp - smax:.1f} s over {smax:g} s; cut about {math.ceil((sp - smax) * wps)} word(s) or split into 2 clips"
+        r = sp / clip; sm = speech_max(C, i)
+        if sp > sm:
+            st = f"RUNS LONG: {sp - sm:.1f} s over {sm:g} s; cut about {math.ceil((sp - sm) * wps)} word(s) or split into 2 clips"
         elif r < LO:
             st = f"LONG SILENCE: {clip - sp:.1f} s of the clip has no speech; add about {math.ceil((clip * LO - sp) * wps)} word(s) or trim the clip"
         else:

@@ -124,6 +124,9 @@
   "_product_facts_fictional": "2.4-inch screen, up to 200x, 4 LED lights, photo and video to a 16 GB microSD card (included), USB-C rechargeable about 2 hours per charge, ages 6-12 (adult supervision suggested for 6-8), $29.99, free pouch and microSD card, free US shipping about 5-8 business days, 30-day money-back return, 1-year limited warranty. All fictional, owner-supplied, UNVERIFIED. Add nothing else.",
   "_lead_hook": "B",
   "speech_max_seconds": 7.4,
-  "_pace_note": "Every spoken clip is exactly 20 words (words_exact), 2.75 wps, speech within 7.4 s of the 8.04 s clip. Clips 1 and 2 are on-camera speech (clip 2: Juno 11 words, then Dana 9). Clips 3-5 are narrator voiceover over B-roll with no faces; each clip carries its own audio, so there is no voiceover-first sync.",
-  "words_exact": 20
+  "_pace_note": "Every spoken clip is exactly 20 words (words_exact), 2.75 wps. Speech limit 7.4 s per clip, except clip 2 (both speakers plus the short pause): 7.7 s (speech_max_by_line). Clips 1 and 2 are on-camera speech; clips 3-5 are narrator voiceover over B-roll with no faces; each clip carries its own audio, no voiceover-first sync. If a voice does not match, the owner regenerates that clip.",
+  "words_exact": 20,
+  "speech_max_by_line": {
+    "2": 7.7
+  }
 }

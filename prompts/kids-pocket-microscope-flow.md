@@ -1,17 +1,19 @@
-# Flow prompts: kids-pocket-microscope (clips 1 and 2)
-Fictional product, concept ad. You run these in Flow; nothing is generated here. Locks come from `projects/kids-pocket-microscope/avatar-locks.md`, pasted in full in every prompt (one copy of each lock, voice locks included). Clips 3 to 5 are not written yet. Hook B is the lead hook.
+# Flow prompts: kids-pocket-microscope (product, clips 1 and 2)
+Fictional product, concept ad. You run these in Flow; nothing is generated here. Locks come from `projects/kids-pocket-microscope/avatar-locks.md`. Video prompts paste the whole lock block (one copy of each lock). The three image prompts (product, Dana/Juno, clip 2 start image) use the subset of locks named in them. Clips 3 to 5 are not written yet. Hook B is the lead hook. If a generated voice does not match, regenerate that clip.
 
 ## Order
 1. Dana reference image (clip 1 centered start image).
 2. Juno reference image.
-3. Clip 1 video: hook B (lead), then A and C to test. Hook swap changes clip 1 only.
-4. Clip 2 start image (Juno and Dana, low framing), then the clip 2 video.
+3. PRODUCT reference image (approve it before anything that shows the product).
+4. Clip 1 video: hook B (lead), then A and C to test. Hook swap changes clip 1 only.
+5. Clip 2 start image (attach three references).
+6. Clip 2 video.
 
-Pronunciation lock: not included, no line names MCP, FFmpeg, HyperFrames or Groq. Each spoken clip is exactly 20 words; speech finishes by about 7.4 s.
+Pronunciation lock: not included, no line names MCP, FFmpeg, HyperFrames or Groq. Each spoken clip is exactly 20 words; speech finishes by about 7.4 s (clip 2: 7.7 s).
 
 ## 1. Dana reference image (centered start image)
 ```
-AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project file, not the shared style/avatar-locks.md)
+AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow video prompt; the image prompts use the subset they name; project file, not the shared style/avatar-locks.md)
 - LOOK: cinematic stylized 3D family-animation look, bright warm daylight, shallow depth of field, rich clean colors, big expressive eyes. Original animated characters only: no real-person likeness, no existing characters. No text, no logos and no brand names anywhere in the footage.
 - CAMERA: static, locked-off, 9:16 vertical. No zoom, no pan, no handheld.
 - REFERENCE LOCK: the start frame is the final approved image, used exactly as it is. Faces, outfits, kitchen, objects, lighting and framing do not change. Add nothing.
@@ -19,11 +21,12 @@ AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project fil
 - DANA LOCK (hard rule): Dana is a parent in her early 30s, light-tan skin, freckles, hazel eyes, auburn messy bun, gold stud earrings, sage-green hoodie over a white tee. Same face, hair and outfit in every clip. Warm, friendly, quick but not hyper, with light humor. Relaxed shoulders, natural small gestures, hands relaxed. Never stiff, never salesy, never shouting.
 - JUNO LOCK (hard rule): Juno is a child of about 7, medium-brown skin, dark-brown eyes, curly black hair in two puffs, yellow raincoat, teal tee, denim shorts, red boots. Same face, hair and outfit in every clip. Juno speaks only in clip 2. In every other clip Juno has no dialogue and no lip movement: reactions only (wide eyes, a gasp, a grin).
 - NOT REAL PEOPLE: Dana and Juno are original animated characters, never presented as real customers. No reviews, no stars, no testimonials, no "tested" or "approved" signs.
+- PRODUCT LOCK (hard rule): the TinyLab pocket microscope is the same object in every clip and matches the approved product image exactly. SHAPE: a chunky rounded-rectangle handheld with soft corners, small enough for a 7-year-old to hold in one hand, with a short round lens barrel sticking out of the top end and a slim grip. COLORS: body coral orange (#FF7A59); front bezel and two small round buttons off-white (#FFF6EC); one large round shutter button sunny yellow (#FFC93C); lens barrel ring and the four small round LED lights around the lens warm white. SCREEN: one 2.4-inch rounded-rectangle screen on the front with a thin off-white bezel, showing a glowing green magnified leaf with visible veins, no text, no icons, no numbers. BUTTONS: three round buttons in one row under the screen: the large yellow shutter button in the middle, one small off-white button on each side. USB-C port: a small slot on the bottom edge. No logos, no printed text, no brand names, no labels, no stickers on the product. Same shape, colors, screen and buttons in every clip; add nothing.
 - B-ROLL LOCK (clips 3 to 5): no faces, no one speaks on camera, no lips visible. Only hands, the product, macro close-ups, steam, kitchen details, or shots from behind. The narrator speaks as a voiceover.
 - FOCUS LOCK: the camera focus stays on the speaker (clips 1 and 2) or the subject of the shot. Sharp subject, background softly blurred, no refocusing.
 - EYES (clips 1 and 2): Dana looks at the camera in clip 1. In clip 2 Juno and Dana look at the leaf and at each other.
 - AUDIO: clean, close, professional studio-microphone sound for every voice: crisp, full, no room echo, no background noise, no music, no hiss.
-- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds; after that every mouth is closed and still.
+- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds (7.7 seconds in clip 2); after that every mouth is closed and still.
 - DANA and NARRATOR VOICE LOCK (one shared lock): a warm, friendly adult woman in her early 30s, American English, medium-low pitch, smooth and calm with a gentle smile in the voice, brisk but relaxed pace of about 2.75 words per second, recorded with a professional studio condenser microphone: crisp, full, close, clean, even volume, no room echo, no background noise. The same voice in every clip.
 - JUNO VOICE LOCK (clip 2 only): a bright, curious child of about 7, American English, clear and excited, natural child pitch, not cartoonish, professional studio microphone quality, clean and close. The same voice in every clip.
 - ENDINGS: talking and dialogue clips end with the exact spoken lines, one per speaker: Dana says: "<line>" (clip 1); Juno says: "<line>" then Dana says: "<line>" (clip 2). Voiceover clips (3 to 5) end with: A female narrator says as a voiceover: "<the exact line>". No one speaks on camera.
@@ -33,7 +36,7 @@ SHOT: One still image, 9:16 vertical. Dana stands centered in the sunny family k
 
 ## 2. Juno reference image
 ```
-AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project file, not the shared style/avatar-locks.md)
+AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow video prompt; the image prompts use the subset they name; project file, not the shared style/avatar-locks.md)
 - LOOK: cinematic stylized 3D family-animation look, bright warm daylight, shallow depth of field, rich clean colors, big expressive eyes. Original animated characters only: no real-person likeness, no existing characters. No text, no logos and no brand names anywhere in the footage.
 - CAMERA: static, locked-off, 9:16 vertical. No zoom, no pan, no handheld.
 - REFERENCE LOCK: the start frame is the final approved image, used exactly as it is. Faces, outfits, kitchen, objects, lighting and framing do not change. Add nothing.
@@ -41,11 +44,12 @@ AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project fil
 - DANA LOCK (hard rule): Dana is a parent in her early 30s, light-tan skin, freckles, hazel eyes, auburn messy bun, gold stud earrings, sage-green hoodie over a white tee. Same face, hair and outfit in every clip. Warm, friendly, quick but not hyper, with light humor. Relaxed shoulders, natural small gestures, hands relaxed. Never stiff, never salesy, never shouting.
 - JUNO LOCK (hard rule): Juno is a child of about 7, medium-brown skin, dark-brown eyes, curly black hair in two puffs, yellow raincoat, teal tee, denim shorts, red boots. Same face, hair and outfit in every clip. Juno speaks only in clip 2. In every other clip Juno has no dialogue and no lip movement: reactions only (wide eyes, a gasp, a grin).
 - NOT REAL PEOPLE: Dana and Juno are original animated characters, never presented as real customers. No reviews, no stars, no testimonials, no "tested" or "approved" signs.
+- PRODUCT LOCK (hard rule): the TinyLab pocket microscope is the same object in every clip and matches the approved product image exactly. SHAPE: a chunky rounded-rectangle handheld with soft corners, small enough for a 7-year-old to hold in one hand, with a short round lens barrel sticking out of the top end and a slim grip. COLORS: body coral orange (#FF7A59); front bezel and two small round buttons off-white (#FFF6EC); one large round shutter button sunny yellow (#FFC93C); lens barrel ring and the four small round LED lights around the lens warm white. SCREEN: one 2.4-inch rounded-rectangle screen on the front with a thin off-white bezel, showing a glowing green magnified leaf with visible veins, no text, no icons, no numbers. BUTTONS: three round buttons in one row under the screen: the large yellow shutter button in the middle, one small off-white button on each side. USB-C port: a small slot on the bottom edge. No logos, no printed text, no brand names, no labels, no stickers on the product. Same shape, colors, screen and buttons in every clip; add nothing.
 - B-ROLL LOCK (clips 3 to 5): no faces, no one speaks on camera, no lips visible. Only hands, the product, macro close-ups, steam, kitchen details, or shots from behind. The narrator speaks as a voiceover.
 - FOCUS LOCK: the camera focus stays on the speaker (clips 1 and 2) or the subject of the shot. Sharp subject, background softly blurred, no refocusing.
 - EYES (clips 1 and 2): Dana looks at the camera in clip 1. In clip 2 Juno and Dana look at the leaf and at each other.
 - AUDIO: clean, close, professional studio-microphone sound for every voice: crisp, full, no room echo, no background noise, no music, no hiss.
-- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds; after that every mouth is closed and still.
+- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds (7.7 seconds in clip 2); after that every mouth is closed and still.
 - DANA and NARRATOR VOICE LOCK (one shared lock): a warm, friendly adult woman in her early 30s, American English, medium-low pitch, smooth and calm with a gentle smile in the voice, brisk but relaxed pace of about 2.75 words per second, recorded with a professional studio condenser microphone: crisp, full, close, clean, even volume, no room echo, no background noise. The same voice in every clip.
 - JUNO VOICE LOCK (clip 2 only): a bright, curious child of about 7, American English, clear and excited, natural child pitch, not cartoonish, professional studio microphone quality, clean and close. The same voice in every clip.
 - ENDINGS: talking and dialogue clips end with the exact spoken lines, one per speaker: Dana says: "<line>" (clip 1); Juno says: "<line>" then Dana says: "<line>" (clip 2). Voiceover clips (3 to 5) end with: A female narrator says as a voiceover: "<the exact line>". No one speaks on camera.
@@ -53,9 +57,19 @@ AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project fil
 SHOT: One still image, 9:16 vertical. Juno stands in the same sunny family kitchen as the Dana reference, full body, in the low-left part of the frame, looking up with wide curious eyes and a small grin. Same window light and kitchen layout as the Dana image. Nothing in the hands. No text, no logos, no product.
 ```
 
-## 3b. Clip 1, hook B
+## 3. PRODUCT reference image (one hero shot)
 ```
-AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project file, not the shared style/avatar-locks.md)
+AVATAR LOCKS (subset for the product image)
+- LOOK: cinematic stylized 3D family-animation look, bright warm daylight, shallow depth of field, rich clean colors, big expressive eyes. Original animated characters only: no real-person likeness, no existing characters. No text, no logos and no brand names anywhere in the footage.
+- KITCHEN LOCK: the same sunny family kitchen in every clip: same layout, same window light, same table and counters, same colors.
+- PRODUCT LOCK (hard rule): the TinyLab pocket microscope is the same object in every clip and matches the approved product image exactly. SHAPE: a chunky rounded-rectangle handheld with soft corners, small enough for a 7-year-old to hold in one hand, with a short round lens barrel sticking out of the top end and a slim grip. COLORS: body coral orange (#FF7A59); front bezel and two small round buttons off-white (#FFF6EC); one large round shutter button sunny yellow (#FFC93C); lens barrel ring and the four small round LED lights around the lens warm white. SCREEN: one 2.4-inch rounded-rectangle screen on the front with a thin off-white bezel, showing a glowing green magnified leaf with visible veins, no text, no icons, no numbers. BUTTONS: three round buttons in one row under the screen: the large yellow shutter button in the middle, one small off-white button on each side. USB-C port: a small slot on the bottom edge. No logos, no printed text, no brand names, no labels, no stickers on the product. Same shape, colors, screen and buttons in every clip; add nothing.
+
+SHOT: One still image, 9:16 vertical, a single hero shot of the TinyLab handheld pocket microscope lying on the same sunny family kitchen table, front side up with the screen facing the camera at a slight angle, a single green leaf resting beside it. The 2.4-inch screen shows a glowing magnified green leaf with veins and no text. Exactly the shape, colors, screen and three buttons from the PRODUCT LOCK. No hands, no people, no faces. Soft window light from one side, warm and bright, shallow depth of field, kitchen softly blurred behind. Simple friendly colors. No logos, no printed text, no brand names anywhere.
+```
+
+## 4b. Clip 1, hook B
+```
+AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow video prompt; the image prompts use the subset they name; project file, not the shared style/avatar-locks.md)
 - LOOK: cinematic stylized 3D family-animation look, bright warm daylight, shallow depth of field, rich clean colors, big expressive eyes. Original animated characters only: no real-person likeness, no existing characters. No text, no logos and no brand names anywhere in the footage.
 - CAMERA: static, locked-off, 9:16 vertical. No zoom, no pan, no handheld.
 - REFERENCE LOCK: the start frame is the final approved image, used exactly as it is. Faces, outfits, kitchen, objects, lighting and framing do not change. Add nothing.
@@ -63,11 +77,12 @@ AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project fil
 - DANA LOCK (hard rule): Dana is a parent in her early 30s, light-tan skin, freckles, hazel eyes, auburn messy bun, gold stud earrings, sage-green hoodie over a white tee. Same face, hair and outfit in every clip. Warm, friendly, quick but not hyper, with light humor. Relaxed shoulders, natural small gestures, hands relaxed. Never stiff, never salesy, never shouting.
 - JUNO LOCK (hard rule): Juno is a child of about 7, medium-brown skin, dark-brown eyes, curly black hair in two puffs, yellow raincoat, teal tee, denim shorts, red boots. Same face, hair and outfit in every clip. Juno speaks only in clip 2. In every other clip Juno has no dialogue and no lip movement: reactions only (wide eyes, a gasp, a grin).
 - NOT REAL PEOPLE: Dana and Juno are original animated characters, never presented as real customers. No reviews, no stars, no testimonials, no "tested" or "approved" signs.
+- PRODUCT LOCK (hard rule): the TinyLab pocket microscope is the same object in every clip and matches the approved product image exactly. SHAPE: a chunky rounded-rectangle handheld with soft corners, small enough for a 7-year-old to hold in one hand, with a short round lens barrel sticking out of the top end and a slim grip. COLORS: body coral orange (#FF7A59); front bezel and two small round buttons off-white (#FFF6EC); one large round shutter button sunny yellow (#FFC93C); lens barrel ring and the four small round LED lights around the lens warm white. SCREEN: one 2.4-inch rounded-rectangle screen on the front with a thin off-white bezel, showing a glowing green magnified leaf with visible veins, no text, no icons, no numbers. BUTTONS: three round buttons in one row under the screen: the large yellow shutter button in the middle, one small off-white button on each side. USB-C port: a small slot on the bottom edge. No logos, no printed text, no brand names, no labels, no stickers on the product. Same shape, colors, screen and buttons in every clip; add nothing.
 - B-ROLL LOCK (clips 3 to 5): no faces, no one speaks on camera, no lips visible. Only hands, the product, macro close-ups, steam, kitchen details, or shots from behind. The narrator speaks as a voiceover.
 - FOCUS LOCK: the camera focus stays on the speaker (clips 1 and 2) or the subject of the shot. Sharp subject, background softly blurred, no refocusing.
 - EYES (clips 1 and 2): Dana looks at the camera in clip 1. In clip 2 Juno and Dana look at the leaf and at each other.
 - AUDIO: clean, close, professional studio-microphone sound for every voice: crisp, full, no room echo, no background noise, no music, no hiss.
-- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds; after that every mouth is closed and still.
+- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds (7.7 seconds in clip 2); after that every mouth is closed and still.
 - DANA and NARRATOR VOICE LOCK (one shared lock): a warm, friendly adult woman in her early 30s, American English, medium-low pitch, smooth and calm with a gentle smile in the voice, brisk but relaxed pace of about 2.75 words per second, recorded with a professional studio condenser microphone: crisp, full, close, clean, even volume, no room echo, no background noise. The same voice in every clip.
 - JUNO VOICE LOCK (clip 2 only): a bright, curious child of about 7, American English, clear and excited, natural child pitch, not cartoonish, professional studio microphone quality, clean and close. The same voice in every clip.
 - ENDINGS: talking and dialogue clips end with the exact spoken lines, one per speaker: Dana says: "<line>" (clip 1); Juno says: "<line>" then Dana says: "<line>" (clip 2). Voiceover clips (3 to 5) end with: A female narrator says as a voiceover: "<the exact line>". No one speaks on camera.
@@ -77,9 +92,9 @@ SHOT: Start image: the Dana CENTERED reference image, used exactly as it is. Dan
 Dana says: "Your kid just found a whole new world inside a single grain of table salt. And honestly, so did I."
 ```
 
-## 3a. Clip 1, hook A
+## 4a. Clip 1, hook A
 ```
-AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project file, not the shared style/avatar-locks.md)
+AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow video prompt; the image prompts use the subset they name; project file, not the shared style/avatar-locks.md)
 - LOOK: cinematic stylized 3D family-animation look, bright warm daylight, shallow depth of field, rich clean colors, big expressive eyes. Original animated characters only: no real-person likeness, no existing characters. No text, no logos and no brand names anywhere in the footage.
 - CAMERA: static, locked-off, 9:16 vertical. No zoom, no pan, no handheld.
 - REFERENCE LOCK: the start frame is the final approved image, used exactly as it is. Faces, outfits, kitchen, objects, lighting and framing do not change. Add nothing.
@@ -87,11 +102,12 @@ AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project fil
 - DANA LOCK (hard rule): Dana is a parent in her early 30s, light-tan skin, freckles, hazel eyes, auburn messy bun, gold stud earrings, sage-green hoodie over a white tee. Same face, hair and outfit in every clip. Warm, friendly, quick but not hyper, with light humor. Relaxed shoulders, natural small gestures, hands relaxed. Never stiff, never salesy, never shouting.
 - JUNO LOCK (hard rule): Juno is a child of about 7, medium-brown skin, dark-brown eyes, curly black hair in two puffs, yellow raincoat, teal tee, denim shorts, red boots. Same face, hair and outfit in every clip. Juno speaks only in clip 2. In every other clip Juno has no dialogue and no lip movement: reactions only (wide eyes, a gasp, a grin).
 - NOT REAL PEOPLE: Dana and Juno are original animated characters, never presented as real customers. No reviews, no stars, no testimonials, no "tested" or "approved" signs.
+- PRODUCT LOCK (hard rule): the TinyLab pocket microscope is the same object in every clip and matches the approved product image exactly. SHAPE: a chunky rounded-rectangle handheld with soft corners, small enough for a 7-year-old to hold in one hand, with a short round lens barrel sticking out of the top end and a slim grip. COLORS: body coral orange (#FF7A59); front bezel and two small round buttons off-white (#FFF6EC); one large round shutter button sunny yellow (#FFC93C); lens barrel ring and the four small round LED lights around the lens warm white. SCREEN: one 2.4-inch rounded-rectangle screen on the front with a thin off-white bezel, showing a glowing green magnified leaf with visible veins, no text, no icons, no numbers. BUTTONS: three round buttons in one row under the screen: the large yellow shutter button in the middle, one small off-white button on each side. USB-C port: a small slot on the bottom edge. No logos, no printed text, no brand names, no labels, no stickers on the product. Same shape, colors, screen and buttons in every clip; add nothing.
 - B-ROLL LOCK (clips 3 to 5): no faces, no one speaks on camera, no lips visible. Only hands, the product, macro close-ups, steam, kitchen details, or shots from behind. The narrator speaks as a voiceover.
 - FOCUS LOCK: the camera focus stays on the speaker (clips 1 and 2) or the subject of the shot. Sharp subject, background softly blurred, no refocusing.
 - EYES (clips 1 and 2): Dana looks at the camera in clip 1. In clip 2 Juno and Dana look at the leaf and at each other.
 - AUDIO: clean, close, professional studio-microphone sound for every voice: crisp, full, no room echo, no background noise, no music, no hiss.
-- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds; after that every mouth is closed and still.
+- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds (7.7 seconds in clip 2); after that every mouth is closed and still.
 - DANA and NARRATOR VOICE LOCK (one shared lock): a warm, friendly adult woman in her early 30s, American English, medium-low pitch, smooth and calm with a gentle smile in the voice, brisk but relaxed pace of about 2.75 words per second, recorded with a professional studio condenser microphone: crisp, full, close, clean, even volume, no room echo, no background noise. The same voice in every clip.
 - JUNO VOICE LOCK (clip 2 only): a bright, curious child of about 7, American English, clear and excited, natural child pitch, not cartoonish, professional studio microphone quality, clean and close. The same voice in every clip.
 - ENDINGS: talking and dialogue clips end with the exact spoken lines, one per speaker: Dana says: "<line>" (clip 1); Juno says: "<line>" then Dana says: "<line>" (clip 2). Voiceover clips (3 to 5) end with: A female narrator says as a voiceover: "<the exact line>". No one speaks on camera.
@@ -101,9 +117,9 @@ SHOT: Start image: the Dana CENTERED reference image, used exactly as it is. Dan
 Dana says: "Bored again? Winter break is long. Here's a phone-free gift that turns your backyard, bugs and breakfast into an adventure."
 ```
 
-## 3c. Clip 1, hook C
+## 4c. Clip 1, hook C
 ```
-AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project file, not the shared style/avatar-locks.md)
+AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow video prompt; the image prompts use the subset they name; project file, not the shared style/avatar-locks.md)
 - LOOK: cinematic stylized 3D family-animation look, bright warm daylight, shallow depth of field, rich clean colors, big expressive eyes. Original animated characters only: no real-person likeness, no existing characters. No text, no logos and no brand names anywhere in the footage.
 - CAMERA: static, locked-off, 9:16 vertical. No zoom, no pan, no handheld.
 - REFERENCE LOCK: the start frame is the final approved image, used exactly as it is. Faces, outfits, kitchen, objects, lighting and framing do not change. Add nothing.
@@ -111,11 +127,12 @@ AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project fil
 - DANA LOCK (hard rule): Dana is a parent in her early 30s, light-tan skin, freckles, hazel eyes, auburn messy bun, gold stud earrings, sage-green hoodie over a white tee. Same face, hair and outfit in every clip. Warm, friendly, quick but not hyper, with light humor. Relaxed shoulders, natural small gestures, hands relaxed. Never stiff, never salesy, never shouting.
 - JUNO LOCK (hard rule): Juno is a child of about 7, medium-brown skin, dark-brown eyes, curly black hair in two puffs, yellow raincoat, teal tee, denim shorts, red boots. Same face, hair and outfit in every clip. Juno speaks only in clip 2. In every other clip Juno has no dialogue and no lip movement: reactions only (wide eyes, a gasp, a grin).
 - NOT REAL PEOPLE: Dana and Juno are original animated characters, never presented as real customers. No reviews, no stars, no testimonials, no "tested" or "approved" signs.
+- PRODUCT LOCK (hard rule): the TinyLab pocket microscope is the same object in every clip and matches the approved product image exactly. SHAPE: a chunky rounded-rectangle handheld with soft corners, small enough for a 7-year-old to hold in one hand, with a short round lens barrel sticking out of the top end and a slim grip. COLORS: body coral orange (#FF7A59); front bezel and two small round buttons off-white (#FFF6EC); one large round shutter button sunny yellow (#FFC93C); lens barrel ring and the four small round LED lights around the lens warm white. SCREEN: one 2.4-inch rounded-rectangle screen on the front with a thin off-white bezel, showing a glowing green magnified leaf with visible veins, no text, no icons, no numbers. BUTTONS: three round buttons in one row under the screen: the large yellow shutter button in the middle, one small off-white button on each side. USB-C port: a small slot on the bottom edge. No logos, no printed text, no brand names, no labels, no stickers on the product. Same shape, colors, screen and buttons in every clip; add nothing.
 - B-ROLL LOCK (clips 3 to 5): no faces, no one speaks on camera, no lips visible. Only hands, the product, macro close-ups, steam, kitchen details, or shots from behind. The narrator speaks as a voiceover.
 - FOCUS LOCK: the camera focus stays on the speaker (clips 1 and 2) or the subject of the shot. Sharp subject, background softly blurred, no refocusing.
 - EYES (clips 1 and 2): Dana looks at the camera in clip 1. In clip 2 Juno and Dana look at the leaf and at each other.
 - AUDIO: clean, close, professional studio-microphone sound for every voice: crisp, full, no room echo, no background noise, no music, no hiss.
-- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds; after that every mouth is closed and still.
+- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds (7.7 seconds in clip 2); after that every mouth is closed and still.
 - DANA and NARRATOR VOICE LOCK (one shared lock): a warm, friendly adult woman in her early 30s, American English, medium-low pitch, smooth and calm with a gentle smile in the voice, brisk but relaxed pace of about 2.75 words per second, recorded with a professional studio condenser microphone: crisp, full, close, clean, even volume, no room echo, no background noise. The same voice in every clip.
 - JUNO VOICE LOCK (clip 2 only): a bright, curious child of about 7, American English, clear and excited, natural child pitch, not cartoonish, professional studio microphone quality, clean and close. The same voice in every clip.
 - ENDINGS: talking and dialogue clips end with the exact spoken lines, one per speaker: Dana says: "<line>" (clip 1); Juno says: "<line>" then Dana says: "<line>" (clip 2). Voiceover clips (3 to 5) end with: A female narrator says as a voiceover: "<the exact line>". No one speaks on camera.
@@ -125,9 +142,23 @@ SHOT: Start image: the Dana CENTERED reference image, used exactly as it is. Dan
 Dana says: "Most toys get forgotten by Friday. This one gives kids a reason to keep hunting for the next tiny thing."
 ```
 
-## 4a. Clip 2 start image (Juno and Dana, low framing)
+## 5. Clip 2 start image (Juno and Dana, low framing)
+ATTACH THREE REFERENCES in Flow before you run it: (1) the Dana centered image, (2) the Juno image, (3) the approved product image.
 ```
-AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project file, not the shared style/avatar-locks.md)
+AVATAR LOCKS (subset for image prompts)
+- LOOK: cinematic stylized 3D family-animation look, bright warm daylight, shallow depth of field, rich clean colors, big expressive eyes. Original animated characters only: no real-person likeness, no existing characters. No text, no logos and no brand names anywhere in the footage.
+- KITCHEN LOCK: the same sunny family kitchen in every clip: same layout, same window light, same table and counters, same colors.
+- DANA LOCK (hard rule): Dana is a parent in her early 30s, light-tan skin, freckles, hazel eyes, auburn messy bun, gold stud earrings, sage-green hoodie over a white tee. Same face, hair and outfit in every clip. Warm, friendly, quick but not hyper, with light humor. Relaxed shoulders, natural small gestures, hands relaxed. Never stiff, never salesy, never shouting.
+- JUNO LOCK (hard rule): Juno is a child of about 7, medium-brown skin, dark-brown eyes, curly black hair in two puffs, yellow raincoat, teal tee, denim shorts, red boots. Same face, hair and outfit in every clip. Juno speaks only in clip 2. In every other clip Juno has no dialogue and no lip movement: reactions only (wide eyes, a gasp, a grin).
+- NOT REAL PEOPLE: Dana and Juno are original animated characters, never presented as real customers. No reviews, no stars, no testimonials, no "tested" or "approved" signs.
+- PRODUCT LOCK (hard rule): the TinyLab pocket microscope is the same object in every clip and matches the approved product image exactly. SHAPE: a chunky rounded-rectangle handheld with soft corners, small enough for a 7-year-old to hold in one hand, with a short round lens barrel sticking out of the top end and a slim grip. COLORS: body coral orange (#FF7A59); front bezel and two small round buttons off-white (#FFF6EC); one large round shutter button sunny yellow (#FFC93C); lens barrel ring and the four small round LED lights around the lens warm white. SCREEN: one 2.4-inch rounded-rectangle screen on the front with a thin off-white bezel, showing a glowing green magnified leaf with visible veins, no text, no icons, no numbers. BUTTONS: three round buttons in one row under the screen: the large yellow shutter button in the middle, one small off-white button on each side. USB-C port: a small slot on the bottom edge. No logos, no printed text, no brand names, no labels, no stickers on the product. Same shape, colors, screen and buttons in every clip; add nothing.
+
+SHOT: One still image, 9:16 vertical, LOW framing (both characters sit low in the frame, empty space above their heads). The same sunny family kitchen as the references. Juno stands at the kitchen table on the left holding the product from the approved product image, exactly as in the PRODUCT LOCK, over a single green leaf lying on the table; its screen shows the glowing magnified leaf. Dana stands on the right, leaning in, looking at the screen with a warm surprised smile, hands relaxed. Same faces, outfits and kitchen as the Dana and Juno references. Window light, shallow depth of field. No text, no logos, no brand names.
+```
+
+## 6. Clip 2 video (dialogue: Juno, then Dana)
+```
+AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow video prompt; the image prompts use the subset they name; project file, not the shared style/avatar-locks.md)
 - LOOK: cinematic stylized 3D family-animation look, bright warm daylight, shallow depth of field, rich clean colors, big expressive eyes. Original animated characters only: no real-person likeness, no existing characters. No text, no logos and no brand names anywhere in the footage.
 - CAMERA: static, locked-off, 9:16 vertical. No zoom, no pan, no handheld.
 - REFERENCE LOCK: the start frame is the final approved image, used exactly as it is. Faces, outfits, kitchen, objects, lighting and framing do not change. Add nothing.
@@ -135,38 +166,17 @@ AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project fil
 - DANA LOCK (hard rule): Dana is a parent in her early 30s, light-tan skin, freckles, hazel eyes, auburn messy bun, gold stud earrings, sage-green hoodie over a white tee. Same face, hair and outfit in every clip. Warm, friendly, quick but not hyper, with light humor. Relaxed shoulders, natural small gestures, hands relaxed. Never stiff, never salesy, never shouting.
 - JUNO LOCK (hard rule): Juno is a child of about 7, medium-brown skin, dark-brown eyes, curly black hair in two puffs, yellow raincoat, teal tee, denim shorts, red boots. Same face, hair and outfit in every clip. Juno speaks only in clip 2. In every other clip Juno has no dialogue and no lip movement: reactions only (wide eyes, a gasp, a grin).
 - NOT REAL PEOPLE: Dana and Juno are original animated characters, never presented as real customers. No reviews, no stars, no testimonials, no "tested" or "approved" signs.
+- PRODUCT LOCK (hard rule): the TinyLab pocket microscope is the same object in every clip and matches the approved product image exactly. SHAPE: a chunky rounded-rectangle handheld with soft corners, small enough for a 7-year-old to hold in one hand, with a short round lens barrel sticking out of the top end and a slim grip. COLORS: body coral orange (#FF7A59); front bezel and two small round buttons off-white (#FFF6EC); one large round shutter button sunny yellow (#FFC93C); lens barrel ring and the four small round LED lights around the lens warm white. SCREEN: one 2.4-inch rounded-rectangle screen on the front with a thin off-white bezel, showing a glowing green magnified leaf with visible veins, no text, no icons, no numbers. BUTTONS: three round buttons in one row under the screen: the large yellow shutter button in the middle, one small off-white button on each side. USB-C port: a small slot on the bottom edge. No logos, no printed text, no brand names, no labels, no stickers on the product. Same shape, colors, screen and buttons in every clip; add nothing.
 - B-ROLL LOCK (clips 3 to 5): no faces, no one speaks on camera, no lips visible. Only hands, the product, macro close-ups, steam, kitchen details, or shots from behind. The narrator speaks as a voiceover.
 - FOCUS LOCK: the camera focus stays on the speaker (clips 1 and 2) or the subject of the shot. Sharp subject, background softly blurred, no refocusing.
 - EYES (clips 1 and 2): Dana looks at the camera in clip 1. In clip 2 Juno and Dana look at the leaf and at each other.
 - AUDIO: clean, close, professional studio-microphone sound for every voice: crisp, full, no room echo, no background noise, no music, no hiss.
-- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds; after that every mouth is closed and still.
+- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds (7.7 seconds in clip 2); after that every mouth is closed and still.
 - DANA and NARRATOR VOICE LOCK (one shared lock): a warm, friendly adult woman in her early 30s, American English, medium-low pitch, smooth and calm with a gentle smile in the voice, brisk but relaxed pace of about 2.75 words per second, recorded with a professional studio condenser microphone: crisp, full, close, clean, even volume, no room echo, no background noise. The same voice in every clip.
 - JUNO VOICE LOCK (clip 2 only): a bright, curious child of about 7, American English, clear and excited, natural child pitch, not cartoonish, professional studio microphone quality, clean and close. The same voice in every clip.
 - ENDINGS: talking and dialogue clips end with the exact spoken lines, one per speaker: Dana says: "<line>" (clip 1); Juno says: "<line>" then Dana says: "<line>" (clip 2). Voiceover clips (3 to 5) end with: A female narrator says as a voiceover: "<the exact line>". No one speaks on camera.
 
-SHOT: One still image, 9:16 vertical, LOW framing (both characters sit low in the frame, empty space above their heads). The same sunny family kitchen. Juno stands at the kitchen table on the left holding a small handheld pocket microscope with a 2.4-inch screen over a single green leaf lying on the table; the little screen shows a glowing magnified leaf with veins (no text on it). Dana stands on the right, leaning in, looking at the screen with a warm surprised smile, hands relaxed. Same faces, outfits and kitchen as the reference images. Window light, shallow depth of field. No text, no logos, no brand names.
-```
-
-## 4b. Clip 2 video (dialogue: Juno, then Dana)
-```
-AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project file, not the shared style/avatar-locks.md)
-- LOOK: cinematic stylized 3D family-animation look, bright warm daylight, shallow depth of field, rich clean colors, big expressive eyes. Original animated characters only: no real-person likeness, no existing characters. No text, no logos and no brand names anywhere in the footage.
-- CAMERA: static, locked-off, 9:16 vertical. No zoom, no pan, no handheld.
-- REFERENCE LOCK: the start frame is the final approved image, used exactly as it is. Faces, outfits, kitchen, objects, lighting and framing do not change. Add nothing.
-- KITCHEN LOCK: the same sunny family kitchen in every clip: same layout, same window light, same table and counters, same colors.
-- DANA LOCK (hard rule): Dana is a parent in her early 30s, light-tan skin, freckles, hazel eyes, auburn messy bun, gold stud earrings, sage-green hoodie over a white tee. Same face, hair and outfit in every clip. Warm, friendly, quick but not hyper, with light humor. Relaxed shoulders, natural small gestures, hands relaxed. Never stiff, never salesy, never shouting.
-- JUNO LOCK (hard rule): Juno is a child of about 7, medium-brown skin, dark-brown eyes, curly black hair in two puffs, yellow raincoat, teal tee, denim shorts, red boots. Same face, hair and outfit in every clip. Juno speaks only in clip 2. In every other clip Juno has no dialogue and no lip movement: reactions only (wide eyes, a gasp, a grin).
-- NOT REAL PEOPLE: Dana and Juno are original animated characters, never presented as real customers. No reviews, no stars, no testimonials, no "tested" or "approved" signs.
-- B-ROLL LOCK (clips 3 to 5): no faces, no one speaks on camera, no lips visible. Only hands, the product, macro close-ups, steam, kitchen details, or shots from behind. The narrator speaks as a voiceover.
-- FOCUS LOCK: the camera focus stays on the speaker (clips 1 and 2) or the subject of the shot. Sharp subject, background softly blurred, no refocusing.
-- EYES (clips 1 and 2): Dana looks at the camera in clip 1. In clip 2 Juno and Dana look at the leaf and at each other.
-- AUDIO: clean, close, professional studio-microphone sound for every voice: crisp, full, no room echo, no background noise, no music, no hiss.
-- LIPS (clips 1 and 2): lip movement matches the spoken words exactly. Same start pose and same end pose. Speech finishes by about 7.4 seconds; after that every mouth is closed and still.
-- DANA and NARRATOR VOICE LOCK (one shared lock): a warm, friendly adult woman in her early 30s, American English, medium-low pitch, smooth and calm with a gentle smile in the voice, brisk but relaxed pace of about 2.75 words per second, recorded with a professional studio condenser microphone: crisp, full, close, clean, even volume, no room echo, no background noise. The same voice in every clip.
-- JUNO VOICE LOCK (clip 2 only): a bright, curious child of about 7, American English, clear and excited, natural child pitch, not cartoonish, professional studio microphone quality, clean and close. The same voice in every clip.
-- ENDINGS: talking and dialogue clips end with the exact spoken lines, one per speaker: Dana says: "<line>" (clip 1); Juno says: "<line>" then Dana says: "<line>" (clip 2). Voiceover clips (3 to 5) end with: A female narrator says as a voiceover: "<the exact line>". No one speaks on camera.
-
-SHOT: Start image: the clip 2 start image from 4a, used exactly as it is. Camera locked off. Juno looks at the little screen, then up at Dana, and says the first line with wide, excited eyes and a big grin. Dana reacts with a delighted "whoa" face, then answers in a warm, amazed voice, glancing from the screen to Juno. Only the speaker's lips move; the other mouth stays closed. Juno speaks first (about 4 seconds), Dana answers right after with a natural short beat between. Both finish speaking by about 7.4 seconds, then both mouths are closed and still until the clip ends at 8 seconds.
+SHOT: Start image: the clip 2 start image, used exactly as it is. Camera locked off. Juno looks at the little screen, then up at Dana, and says the first line with wide, excited eyes and a big grin. Dana reacts with a delighted "whoa" face, then answers in a warm, amazed voice, glancing from the screen to Juno. Only the speaker's lips move; the other mouth stays closed. Juno speaks first (about 4 seconds), Dana answers right after with a natural short pause between. Both finish speaking by about 7.7 seconds, then both mouths are closed and still until the clip ends at 8 seconds.
 
 Juno says: "Mom, look! There's a whole world inside this leaf! It's amazing!"
 Dana says: "Whoa, that's incredible! What else can you find today?"
