@@ -549,6 +549,9 @@ def beats_send_any(sid, sc):
     t = sc["triggers"]
     B[sid] = dict(rows=[rel(sid, trig(t[k])) for k in ("row1", "row2", "row3")], ticks=[rel(sid, trig(t[k])) for k in ("tick1", "tick2", "tick3")])
     b = B[sid]
+    if sc.get("finish"):
+        b["fin"] = rel(sid, trig(t["finish"]))
+        sfx(sid, b["fin"] + 0.34, "pop", "finished-ad card")
     sfx(sid, b["rows"][0], "pop", "format rows")
     for lab, c in zip(sc["rows"], b["ticks"]):
         sfx(sid, c, "tick", f"{lab['label']} tick")
@@ -1473,6 +1476,31 @@ def scene_send_any(sid, sc):
                        f'<div style="display:flex;align-items:center;gap:26px;width:100%;padding:0 36px 0 22px">{ico(_IC[icon])}'
                        f'<span class="lbl" style="font-size:{sc.get("size", 46)}px;flex:1">{label}</span><div class="dot" id="@@-d{i}">{CHECK}</div></div>')
     rows = "".join(row(i + 1, x["label"], x["icon"], 340 + 140 * i) for i, x in enumerate(sc["rows"]))
+    fin = sc.get("finish")
+    if fin:   # the three rows slide into one phone-shaped finished-ad card: a picture area and a short bar that holds the label (script words only)
+        cw, ch = 394, 700
+        pic = ('<div style="flex:1;border-radius:34px;position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(255,184,77,0.62),rgba(255,184,77,0.14) 58%,rgba(255,255,255,0.10))">'
+               '<div style="position:absolute;left:50%;top:21%;width:128px;height:128px;margin-left:-64px;border-radius:50%;background:rgba(255,255,255,0.88)"></div>'
+               '<div style="position:absolute;left:0;right:0;bottom:0;height:34%;border-radius:50% 50% 0 0 / 90% 90% 0 0;background:rgba(5,6,10,0.42)"></div></div>')
+        bar = (f'<div style="height:92px;border-radius:46px;background:#FFB84D;display:flex;align-items:center;justify-content:center">'
+               f'<span class="lbl" style="font-size:{fin.get("size", 38)}px;font-weight:800;color:#05060A;white-space:nowrap">{fin["label"]}</span></div>')
+        rows += "\n" + capsule(sid, "@@-c", 476 - cw // 2, 220, cw, ch,
+                               f'<div style="display:flex;flex-direction:column;gap:18px;width:100%;height:100%;padding:22px;box-sizing:border-box">{pic}{bar}</div>', r=60)
+        js = """      const caps = ["@@-r1", "@@-r2", "@@-r3", "@@-c"];
+      caps.forEach(hide);
+      B.rows.forEach((t, i) => grow(tl, "@@-r" + (i + 1), t));
+      B.ticks.forEach((t, i) => { tickOn(tl, "#@@-d" + (i + 1), t); bounce(tl, "#@@-d" + (i + 1), t); tl.fromTo("#@@-r" + (i + 1), { borderColor: "rgba(255,184,77,0.9)" }, { borderColor: "rgba(255,255,255,0.09)", duration: 0.6, ease: "power2.out" }, t); });
+      const cc = G["@@-c"];
+      [1, 2, 3].forEach((i, k) => {                   // the rows slide into the card, shrinking as they go
+        const id = "@@-r" + i, g = G[id], t = B.fin + 0.06 * k;
+        tl.to("#" + id + "-ct", { opacity: 0, duration: 0.2, ease: "power2.in" }, t);
+        tl.to("#" + id, { x: cc.cx - g.cx, y: cc.cy - g.cy, scaleX: 0.34, scaleY: 0.3, duration: 0.42, ease: "power3.in" }, t);
+        tl.to("#" + id, { opacity: 0, duration: 0.08 }, t + 0.38);
+      });
+      grow(tl, "@@-c", B.fin + 0.3);
+      drift(tl, caps);
+      exitAll(tl, ["@@-c"], 0.26, 0.24);"""
+        return scene(sid, dur_of(sid), rows, js)
     js = """      const caps = ["@@-r1", "@@-r2", "@@-r3"];
       caps.forEach(hide);
       B.rows.forEach((t, i) => grow(tl, "@@-r" + (i + 1), t));
