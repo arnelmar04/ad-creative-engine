@@ -1,0 +1,303 @@
+{
+ "below_voice_db": 21.0,
+ "voice_gain_db": 0.0,
+ "limiter": "none",
+ "music": "none",
+ "voice_vs_mix_max_error_lsb": 1.84,
+ "lufs": -14.2,
+ "true_peak_dbtp": -1.3,
+ "sfx_count": 30,
+ "sfx_energy_share_1_4khz": 0.9968,
+ "effects_dipped": [
+  {
+   "t": 24.74,
+   "kind": "ding",
+   "label": "s2:file tick",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.02
+  },
+  {
+   "t": 26.49,
+   "kind": "chime",
+   "label": "s3:finished tick",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.06
+  }
+ ],
+ "effects": [
+  {
+   "t": 2.65,
+   "kind": "pop",
+   "label": "s1:brief capsule",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 3.37,
+   "kind": "pop",
+   "label": "s1:Editor chip",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 4.43,
+   "kind": "pop",
+   "label": "s1:Studio chip",
+   "sfx_peak_dbfs": -25.4,
+   "voice_peak_dbfs": -4.4,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 5.77,
+   "kind": "pop",
+   "label": "s1:Shoot chip",
+   "sfx_peak_dbfs": -25.6,
+   "voice_peak_dbfs": -4.6,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 9.52,
+   "kind": "tick",
+   "label": "s1:waiting capsule",
+   "sfx_peak_dbfs": -24.9,
+   "voice_peak_dbfs": -3.9,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 9.52,
+   "kind": "pop",
+   "label": "s6:Editor chip",
+   "sfx_peak_dbfs": -24.9,
+   "voice_peak_dbfs": -3.9,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 9.87,
+   "kind": "pop",
+   "label": "s6:Studio chip",
+   "sfx_peak_dbfs": -25.0,
+   "voice_peak_dbfs": -4.0,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 10.22,
+   "kind": "pop",
+   "label": "s6:Shoot chip",
+   "sfx_peak_dbfs": -25.0,
+   "voice_peak_dbfs": -4.0,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 10.62,
+   "kind": "tick",
+   "label": "s6:waiting bar",
+   "sfx_peak_dbfs": -23.9,
+   "voice_peak_dbfs": -2.9,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 20.32,
+   "kind": "pop",
+   "label": "s7:brief card",
+   "sfx_peak_dbfs": -22.9,
+   "voice_peak_dbfs": -1.9,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 20.77,
+   "kind": "chime",
+   "label": "s7:brief tick",
+   "sfx_peak_dbfs": -24.6,
+   "voice_peak_dbfs": -3.6,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 21.02,
+   "kind": "pop",
+   "label": "s7:handoffs capsule",
+   "sfx_peak_dbfs": -24.6,
+   "voice_peak_dbfs": -3.6,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 21.47,
+   "kind": "tick",
+   "label": "s7:cross-out",
+   "sfx_peak_dbfs": -25.1,
+   "voice_peak_dbfs": -4.1,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 21.77,
+   "kind": "pop",
+   "label": "s7:ad capsule",
+   "sfx_peak_dbfs": -25.1,
+   "voice_peak_dbfs": -4.1,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 22.65,
+   "kind": "pop",
+   "label": "s2:header",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 22.79,
+   "kind": "tick",
+   "label": "s2:dropzone",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 24.54,
+   "kind": "tick",
+   "label": "s2:file drop",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 24.74,
+   "kind": "ding",
+   "label": "s2:file tick",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.02
+  },
+  {
+   "t": 25.63,
+   "kind": "pop",
+   "label": "s3:finished-ad header",
+   "sfx_peak_dbfs": -22.7,
+   "voice_peak_dbfs": -1.7,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 25.63,
+   "kind": "pop",
+   "label": "s3:ad frame",
+   "sfx_peak_dbfs": -22.7,
+   "voice_peak_dbfs": -1.7,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 26.49,
+   "kind": "chime",
+   "label": "s3:finished tick",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.06
+  },
+  {
+   "t": 33.91,
+   "kind": "pop",
+   "label": "s4:built-with caption",
+   "sfx_peak_dbfs": -26.5,
+   "voice_peak_dbfs": -5.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 34.01,
+   "kind": "pop",
+   "label": "s4:four logo tiles",
+   "sfx_peak_dbfs": -36.2,
+   "voice_peak_dbfs": -15.2,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 34.15,
+   "kind": "tick",
+   "label": "s4:logos settle",
+   "sfx_peak_dbfs": -26.0,
+   "voice_peak_dbfs": -5.0,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 39.91,
+   "kind": "pop",
+   "label": "s5:header",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 40.06,
+   "kind": "tick",
+   "label": "s5:Check my portfolio",
+   "sfx_peak_dbfs": -26.5,
+   "voice_peak_dbfs": -5.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 40.86,
+   "kind": "click",
+   "label": "s5:tap",
+   "sfx_peak_dbfs": -24.7,
+   "voice_peak_dbfs": -3.7,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 41.06,
+   "kind": "tick",
+   "label": "s5:Email",
+   "sfx_peak_dbfs": -24.7,
+   "voice_peak_dbfs": -3.7,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 41.76,
+   "kind": "tick",
+   "label": "s5:WhatsApp",
+   "sfx_peak_dbfs": -23.4,
+   "voice_peak_dbfs": -2.4,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 42.51,
+   "kind": "chime",
+   "label": "s5:closing line",
+   "sfx_peak_dbfs": -23.4,
+   "voice_peak_dbfs": -2.4,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  }
+ ]
+}
