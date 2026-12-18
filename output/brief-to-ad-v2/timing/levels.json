@@ -1,0 +1,339 @@
+{
+ "below_voice_db": 21.0,
+ "voice_gain_db": 0.0,
+ "limiter": "none",
+ "music": "none",
+ "voice_vs_mix_max_error_lsb": 1.83,
+ "lufs": -14.2,
+ "true_peak_dbtp": -1.4,
+ "sfx_count": 35,
+ "sfx_energy_share_1_4khz": 0.9964,
+ "effects_dipped": [
+  {
+   "t": 26.07,
+   "kind": "chime",
+   "label": "s4:finished ad",
+   "sfx_peak_dbfs": -23.0,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.5,
+   "dip_ms": 0.19
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.05,
+   "kind": "pop",
+   "label": "s1:brief capsule",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 1.11,
+   "kind": "tick",
+   "label": "s1:idle flash",
+   "sfx_peak_dbfs": -24.4,
+   "voice_peak_dbfs": -3.4,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 3.93,
+   "kind": "pop",
+   "label": "s1:Editor chip",
+   "sfx_peak_dbfs": -25.0,
+   "voice_peak_dbfs": -4.0,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 4.65,
+   "kind": "pop",
+   "label": "s1:Studio chip",
+   "sfx_peak_dbfs": -25.4,
+   "voice_peak_dbfs": -4.4,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 6.09,
+   "kind": "pop",
+   "label": "s1:Shoot chip",
+   "sfx_peak_dbfs": -24.3,
+   "voice_peak_dbfs": -3.3,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 6.39,
+   "kind": "tick",
+   "label": "s1:waiting capsule",
+   "sfx_peak_dbfs": -24.3,
+   "voice_peak_dbfs": -3.3,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 8.58,
+   "kind": "pop",
+   "label": "s2:Editor chip",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 9.08,
+   "kind": "pop",
+   "label": "s2:Studio chip",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 9.44,
+   "kind": "pop",
+   "label": "s2:Shoot chip",
+   "sfx_peak_dbfs": -24.9,
+   "voice_peak_dbfs": -3.9,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 9.7,
+   "kind": "tick",
+   "label": "s2:waiting bar",
+   "sfx_peak_dbfs": -25.0,
+   "voice_peak_dbfs": -4.0,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 11.34,
+   "kind": "tick",
+   "label": "s2:wait pushed",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 13.3,
+   "kind": "tick",
+   "label": "s2:wait pushed",
+   "sfx_peak_dbfs": -26.9,
+   "voice_peak_dbfs": -5.9,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 16.2,
+   "kind": "pop",
+   "label": "s3:brief card",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 18.5,
+   "kind": "chime",
+   "label": "s3:brief tick",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 19.99,
+   "kind": "pop",
+   "label": "s3:handoffs capsule",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 20.73,
+   "kind": "tick",
+   "label": "s3:cross-out",
+   "sfx_peak_dbfs": -22.9,
+   "voice_peak_dbfs": -1.9,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 21.44,
+   "kind": "pop",
+   "label": "s3:ad capsule",
+   "sfx_peak_dbfs": -25.1,
+   "voice_peak_dbfs": -4.1,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 22.51,
+   "kind": "pop",
+   "label": "s4:role chips",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 22.89,
+   "kind": "tick",
+   "label": "s4:chips struck out",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 24.21,
+   "kind": "pop",
+   "label": "s4:straight line capsule",
+   "sfx_peak_dbfs": -25.9,
+   "voice_peak_dbfs": -4.9,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 24.99,
+   "kind": "tick",
+   "label": "s4:brief goes in",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 26.07,
+   "kind": "chime",
+   "label": "s4:finished ad",
+   "sfx_peak_dbfs": -23.0,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.5,
+   "dip_ms": 0.19
+  },
+  {
+   "t": 29.25,
+   "kind": "pop",
+   "label": "s5:format rows",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 31.01,
+   "kind": "tick",
+   "label": "s5:PDF tick",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 32.35,
+   "kind": "tick",
+   "label": "s5:doc tick",
+   "sfx_peak_dbfs": -22.6,
+   "voice_peak_dbfs": -1.6,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 33.29,
+   "kind": "tick",
+   "label": "s5:message tick",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 34.32,
+   "kind": "pop",
+   "label": "s6:built-with caption",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 34.44,
+   "kind": "pop",
+   "label": "s6:four logo tiles",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 34.58,
+   "kind": "tick",
+   "label": "s6:logos settle",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 35.89,
+   "kind": "pop",
+   "label": "s7:header",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 36.69,
+   "kind": "chime",
+   "label": "s7:closing line",
+   "sfx_peak_dbfs": -24.9,
+   "voice_peak_dbfs": -3.9,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 38.99,
+   "kind": "tick",
+   "label": "s7:Check my portfolio",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 39.79,
+   "kind": "click",
+   "label": "s7:tap",
+   "sfx_peak_dbfs": -22.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 40.69,
+   "kind": "tick",
+   "label": "s7:Email",
+   "sfx_peak_dbfs": -24.7,
+   "voice_peak_dbfs": -3.7,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 41.51,
+   "kind": "tick",
+   "label": "s7:WhatsApp",
+   "sfx_peak_dbfs": -23.4,
+   "voice_peak_dbfs": -2.4,
+   "delta_db": -21.0,
+   "dip_ms": 0.0
+  }
+ ]
+}

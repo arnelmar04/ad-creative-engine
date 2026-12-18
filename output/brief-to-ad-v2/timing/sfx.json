@@ -1,0 +1,1242 @@
+{
+ "total": 44.3,
+ "events": [
+  {
+   "t": 0.048,
+   "kind": "pop",
+   "note": "F#6",
+   "label": "s1:brief capsule"
+  },
+  {
+   "t": 1.108,
+   "kind": "tick",
+   "note": "E6",
+   "label": "s1:idle flash"
+  },
+  {
+   "t": 3.928,
+   "kind": "pop",
+   "note": "A6",
+   "label": "s1:Editor chip"
+  },
+  {
+   "t": 4.648,
+   "kind": "pop",
+   "note": "B6",
+   "label": "s1:Studio chip"
+  },
+  {
+   "t": 6.088,
+   "kind": "pop",
+   "note": "C#7",
+   "label": "s1:Shoot chip"
+  },
+  {
+   "t": 6.388,
+   "kind": "tick",
+   "note": "E6",
+   "label": "s1:waiting capsule"
+  },
+  {
+   "t": 8.58,
+   "kind": "pop",
+   "note": "B6",
+   "label": "s2:Editor chip"
+  },
+  {
+   "t": 9.08,
+   "kind": "pop",
+   "note": "C#7",
+   "label": "s2:Studio chip"
+  },
+  {
+   "t": 9.44,
+   "kind": "pop",
+   "note": "E6",
+   "label": "s2:Shoot chip"
+  },
+  {
+   "t": 9.7,
+   "kind": "tick",
+   "note": "F#6",
+   "label": "s2:waiting bar"
+  },
+  {
+   "t": 11.34,
+   "kind": "tick",
+   "note": "F#6",
+   "label": "s2:wait pushed"
+  },
+  {
+   "t": 13.3,
+   "kind": "tick",
+   "note": "A6",
+   "label": "s2:wait pushed"
+  },
+  {
+   "t": 16.204,
+   "kind": "pop",
+   "note": "A6",
+   "label": "s3:brief card"
+  },
+  {
+   "t": 18.504,
+   "kind": "chime",
+   "note": "B6",
+   "label": "s3:brief tick"
+  },
+  {
+   "t": 19.994,
+   "kind": "pop",
+   "note": "C#7",
+   "label": "s3:handoffs capsule"
+  },
+  {
+   "t": 20.734,
+   "kind": "tick",
+   "note": "E6",
+   "label": "s3:cross-out"
+  },
+  {
+   "t": 21.444,
+   "kind": "pop",
+   "note": "F#6",
+   "label": "s3:ad capsule"
+  },
+  {
+   "t": 22.509,
+   "kind": "pop",
+   "note": "A6",
+   "label": "s4:role chips"
+  },
+  {
+   "t": 22.889,
+   "kind": "tick",
+   "note": "B6",
+   "label": "s4:chips struck out"
+  },
+  {
+   "t": 24.209,
+   "kind": "pop",
+   "note": "C#7",
+   "label": "s4:straight line capsule"
+  },
+  {
+   "t": 24.989,
+   "kind": "tick",
+   "note": "E6",
+   "label": "s4:brief goes in"
+  },
+  {
+   "t": 26.069,
+   "kind": "chime",
+   "note": "F#6",
+   "label": "s4:finished ad"
+  },
+  {
+   "t": 29.252,
+   "kind": "pop",
+   "note": "A6",
+   "label": "s5:format rows"
+  },
+  {
+   "t": 31.012,
+   "kind": "tick",
+   "note": "B6",
+   "label": "s5:PDF tick"
+  },
+  {
+   "t": 32.352,
+   "kind": "tick",
+   "note": "C#7",
+   "label": "s5:doc tick"
+  },
+  {
+   "t": 33.292,
+   "kind": "tick",
+   "note": "E6",
+   "label": "s5:message tick"
+  },
+  {
+   "t": 34.322,
+   "kind": "pop",
+   "note": "F#6",
+   "label": "s6:built-with caption"
+  },
+  {
+   "t": 34.442,
+   "kind": "pop",
+   "note": "A6",
+   "label": "s6:four logo tiles"
+  },
+  {
+   "t": 34.582,
+   "kind": "tick",
+   "note": "B6",
+   "label": "s6:logos settle"
+  },
+  {
+   "t": 35.887,
+   "kind": "pop",
+   "note": "C#7",
+   "label": "s7:header"
+  },
+  {
+   "t": 36.687,
+   "kind": "chime",
+   "note": "C#7",
+   "label": "s7:closing line"
+  },
+  {
+   "t": 38.987,
+   "kind": "tick",
+   "note": "E6",
+   "label": "s7:Check my portfolio"
+  },
+  {
+   "t": 39.787,
+   "kind": "click",
+   "note": "B6",
+   "label": "s7:tap"
+  },
+  {
+   "t": 40.687,
+   "kind": "tick",
+   "note": "F#6",
+   "label": "s7:Email"
+  },
+  {
+   "t": 41.507,
+   "kind": "tick",
+   "note": "A6",
+   "label": "s7:WhatsApp"
+  }
+ ],
+ "windows": {
+  "s1": [
+   0.048,
+   8.14
+  ],
+  "s2": [
+   8.58,
+   15.04
+  ],
+  "s3": [
+   16.204,
+   22.449
+  ],
+  "s4": [
+   22.509,
+   29.202
+  ],
+  "s5": [
+   29.252,
+   34.292
+  ],
+  "s6": [
+   34.242,
+   35.887
+  ],
+  "s7": [
+   35.887,
+   44.3
+  ]
+ },
+ "beats": {
+  "s1": {
+   "chips": [
+    3.88,
+    4.6,
+    6.04
+   ],
+   "waiting": 6.34,
+   "idle": 1.06
+  },
+  "s2": {
+   "chips": [
+    0.0,
+    0.5,
+    0.86
+   ],
+   "bar": 1.12,
+   "push": [
+    2.76,
+    4.72
+   ]
+  },
+  "s3": {
+   "tick": 2.3,
+   "handoffs": 3.79,
+   "strike": 4.53,
+   "ad": 5.24
+  },
+  "s4": {
+   "chips": [
+    0.0,
+    0.12,
+    0.22
+   ],
+   "strike": 0.38,
+   "main": 1.7,
+   "go": 2.48,
+   "done": 3.56
+  },
+  "s5": {
+   "rows": [
+    0.0,
+    0.34,
+    0.8
+   ],
+   "ticks": [
+    1.76,
+    3.1,
+    4.04
+   ]
+  },
+  "s6": {
+   "caption": 0.08,
+   "tiles": 0.2
+  },
+  "s7": {
+   "row1": 3.1,
+   "row2": 4.8,
+   "row3": 5.62,
+   "cursor": 3.35,
+   "tap": 3.9,
+   "brief": 0.8
+  }
+ },
+ "caps": {
+  "s1": [
+   {
+    "id": "s1-h",
+    "left": 64,
+    "top": 320,
+    "w": 824,
+    "h": 190,
+    "float": true
+   },
+   {
+    "id": "s1-c1",
+    "left": 64,
+    "top": 540,
+    "w": 264,
+    "h": 120,
+    "float": true
+   },
+   {
+    "id": "s1-c2",
+    "left": 344,
+    "top": 540,
+    "w": 264,
+    "h": 120,
+    "float": true
+   },
+   {
+    "id": "s1-c3",
+    "left": 624,
+    "top": 540,
+    "w": 264,
+    "h": 120,
+    "float": true
+   },
+   {
+    "id": "s1-w",
+    "left": 64,
+    "top": 680,
+    "w": 824,
+    "h": 110,
+    "float": true
+   }
+  ],
+  "s2": [
+   {
+    "id": "s2-c1",
+    "left": 64,
+    "top": 460,
+    "w": 264,
+    "h": 126,
+    "float": true
+   },
+   {
+    "id": "s2-c2",
+    "left": 344,
+    "top": 460,
+    "w": 264,
+    "h": 126,
+    "float": true
+   },
+   {
+    "id": "s2-c3",
+    "left": 624,
+    "top": 460,
+    "w": 264,
+    "h": 126,
+    "float": true
+   },
+   {
+    "id": "s2-b",
+    "left": 64,
+    "top": 604,
+    "w": 824,
+    "h": 126,
+    "float": true
+   }
+  ],
+  "s3": [
+   {
+    "id": "s3-h",
+    "left": 64,
+    "top": 420,
+    "w": 824,
+    "h": 150,
+    "float": true
+   },
+   {
+    "id": "s3-m",
+    "left": 64,
+    "top": 600,
+    "w": 824,
+    "h": 130,
+    "float": true
+   },
+   {
+    "id": "s3-a",
+    "left": 64,
+    "top": 760,
+    "w": 824,
+    "h": 110,
+    "float": true
+   }
+  ],
+  "s4": [
+   {
+    "id": "s4-c1",
+    "left": 64,
+    "top": 420,
+    "w": 264,
+    "h": 84,
+    "float": true
+   },
+   {
+    "id": "s4-c2",
+    "left": 344,
+    "top": 420,
+    "w": 264,
+    "h": 84,
+    "float": true
+   },
+   {
+    "id": "s4-c3",
+    "left": 624,
+    "top": 420,
+    "w": 264,
+    "h": 84,
+    "float": true
+   },
+   {
+    "id": "s4-m",
+    "left": 64,
+    "top": 534,
+    "w": 824,
+    "h": 190,
+    "float": true
+   }
+  ],
+  "s5": [
+   {
+    "id": "s5-r1",
+    "left": 64,
+    "top": 440,
+    "w": 824,
+    "h": 120,
+    "float": true
+   },
+   {
+    "id": "s5-r2",
+    "left": 64,
+    "top": 580,
+    "w": 824,
+    "h": 120,
+    "float": true
+   },
+   {
+    "id": "s5-r3",
+    "left": 64,
+    "top": 720,
+    "w": 824,
+    "h": 120,
+    "float": true
+   }
+  ],
+  "s6": [
+   {
+    "id": "s6-h",
+    "left": 241,
+    "top": 380,
+    "w": 470,
+    "h": 104,
+    "float": true
+   },
+   {
+    "id": "s6-t1",
+    "left": 64,
+    "top": 500,
+    "w": 188,
+    "h": 196,
+    "float": true
+   },
+   {
+    "id": "s6-t2",
+    "left": 276,
+    "top": 500,
+    "w": 188,
+    "h": 196,
+    "float": true
+   },
+   {
+    "id": "s6-t3",
+    "left": 488,
+    "top": 500,
+    "w": 188,
+    "h": 196,
+    "float": true
+   },
+   {
+    "id": "s6-t4",
+    "left": 700,
+    "top": 500,
+    "w": 188,
+    "h": 196,
+    "float": true
+   }
+  ],
+  "s7": [
+   {
+    "id": "s7-h",
+    "left": 64,
+    "top": 310,
+    "w": 824,
+    "h": 130,
+    "float": true
+   },
+   {
+    "id": "s7-r1",
+    "left": 64,
+    "top": 460,
+    "w": 824,
+    "h": 116,
+    "float": true
+   },
+   {
+    "id": "s7-r2",
+    "left": 64,
+    "top": 592,
+    "w": 824,
+    "h": 116,
+    "float": true
+   },
+   {
+    "id": "s7-r3",
+    "left": 64,
+    "top": 724,
+    "w": 824,
+    "h": 116,
+    "float": true
+   },
+   {
+    "id": "s7-nb",
+    "left": 64,
+    "top": 856,
+    "w": 824,
+    "h": 104,
+    "float": true
+   }
+  ],
+  "cap": []
+ },
+ "rects": {
+  "s1": {
+   "type": "idle-brief",
+   "default": [
+    64,
+    320,
+    824,
+    470
+   ],
+   "requested": [
+    64,
+    320,
+    824,
+    470
+   ],
+   "clamped": false,
+   "fitted": false,
+   "final": [
+    64,
+    320,
+    824,
+    470
+   ],
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "scale": 1,
+   "scale_x": 1,
+   "scale_y": 1,
+   "free": false,
+   "limits": {
+    "min_w": 495,
+    "min_h": 282,
+    "max_w": 1080,
+    "max_h": 705
+   },
+   "hides_avatar": false
+  },
+  "s2": {
+   "type": "handoff-wait",
+   "default": [
+    64,
+    806,
+    824,
+    180
+   ],
+   "requested": [
+    64,
+    460,
+    824,
+    270
+   ],
+   "clamped": false,
+   "final": [
+    64,
+    460,
+    824,
+    270
+   ],
+   "offset": {
+    "x": 0,
+    "y": -346
+   },
+   "scale": 1,
+   "scale_x": 1,
+   "scale_y": 1,
+   "fitted": false,
+   "free": true,
+   "limits": {
+    "min_w": 660,
+    "min_h": 144,
+    "max_w": 1080,
+    "max_h": 270
+   },
+   "font_scale": 1.0,
+   "hides_avatar": false
+  },
+  "s3": {
+   "type": "brief-written",
+   "default": [
+    64,
+    340,
+    824,
+    450
+   ],
+   "requested": [
+    64,
+    420,
+    824,
+    450
+   ],
+   "clamped": false,
+   "fitted": false,
+   "final": [
+    64,
+    420,
+    824,
+    450
+   ],
+   "offset": {
+    "x": 0,
+    "y": 80
+   },
+   "scale": 1,
+   "scale_x": 1,
+   "scale_y": 1,
+   "free": false,
+   "limits": {
+    "min_w": 660,
+    "min_h": 360,
+    "max_w": 1080,
+    "max_h": 675
+   },
+   "hides_avatar": false
+  },
+  "s4": {
+   "type": "straight-through",
+   "default": [
+    64,
+    310,
+    824,
+    304
+   ],
+   "requested": [
+    64,
+    420,
+    824,
+    304
+   ],
+   "clamped": false,
+   "fitted": false,
+   "final": [
+    64,
+    420,
+    824,
+    304
+   ],
+   "offset": {
+    "x": 0,
+    "y": 110
+   },
+   "scale": 1,
+   "scale_x": 1,
+   "scale_y": 1,
+   "free": false,
+   "limits": {
+    "min_w": 660,
+    "min_h": 244,
+    "max_w": 1080,
+    "max_h": 456
+   },
+   "hides_avatar": false
+  },
+  "s5": {
+   "type": "send-any",
+   "default": [
+    64,
+    340,
+    824,
+    400
+   ],
+   "requested": [
+    64,
+    440,
+    824,
+    400
+   ],
+   "clamped": false,
+   "fitted": false,
+   "final": [
+    64,
+    440,
+    824,
+    400
+   ],
+   "offset": {
+    "x": 0,
+    "y": 100
+   },
+   "scale": 1,
+   "scale_x": 1,
+   "scale_y": 1,
+   "free": false,
+   "limits": {
+    "min_w": 660,
+    "min_h": 360,
+    "max_w": 1080,
+    "max_h": 600
+   },
+   "hides_avatar": false
+  },
+  "s6": {
+   "type": "toolkit",
+   "default": [
+    64,
+    360,
+    824,
+    316
+   ],
+   "requested": [
+    64,
+    380,
+    824,
+    316
+   ],
+   "clamped": false,
+   "fitted": false,
+   "final": [
+    64,
+    380,
+    824,
+    316
+   ],
+   "offset": {
+    "x": 0,
+    "y": 20
+   },
+   "scale": 1,
+   "scale_x": 1,
+   "scale_y": 1,
+   "free": false,
+   "limits": {
+    "min_w": 742,
+    "min_h": 222,
+    "max_w": 1080,
+    "max_h": 474
+   },
+   "hides_avatar": false
+  },
+  "s7": {
+   "type": "end-card",
+   "default": [
+    64,
+    310,
+    824,
+    650
+   ],
+   "requested": [
+    64,
+    310,
+    824,
+    650
+   ],
+   "clamped": false,
+   "fitted": false,
+   "final": [
+    64,
+    310,
+    824,
+    650
+   ],
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "scale": 1,
+   "scale_x": 1,
+   "scale_y": 1,
+   "free": false,
+   "limits": {
+    "min_w": 577,
+    "min_h": 585,
+    "max_w": 1080,
+    "max_h": 975
+   },
+   "hides_avatar": false
+  }
+ },
+ "caption_groups": [
+  {
+   "id": "cap-g0",
+   "start": 0.048,
+   "end": 0.568,
+   "y": 621,
+   "text": "Your brief"
+  },
+  {
+   "id": "cap-g1",
+   "start": 0.568,
+   "end": 1.108,
+   "y": 621,
+   "text": "is sitting"
+  },
+  {
+   "id": "cap-g2",
+   "start": 1.108,
+   "end": 3.168,
+   "y": 621,
+   "text": "idle."
+  },
+  {
+   "id": "cap-g3",
+   "start": 3.168,
+   "end": 3.588,
+   "y": 1052,
+   "text": "It's waiting"
+  },
+  {
+   "id": "cap-g4",
+   "start": 3.588,
+   "end": 3.928,
+   "y": 1052,
+   "text": "on an"
+  },
+  {
+   "id": "cap-g5",
+   "start": 3.928,
+   "end": 4.628,
+   "y": 1052,
+   "text": "editor,"
+  },
+  {
+   "id": "cap-g6",
+   "start": 4.628,
+   "end": 5.948,
+   "y": 1052,
+   "text": "a studio,"
+  },
+  {
+   "id": "cap-g7",
+   "start": 5.948,
+   "end": 6.088,
+   "y": 1052,
+   "text": "and a"
+  },
+  {
+   "id": "cap-g8",
+   "start": 6.088,
+   "end": 6.808,
+   "y": 1052,
+   "text": "shoot before"
+  },
+  {
+   "id": "cap-g9",
+   "start": 6.808,
+   "end": 7.317,
+   "y": 1052,
+   "text": "anything moves."
+  },
+  {
+   "id": "cap-g10",
+   "start": 8.34,
+   "end": 9.08,
+   "y": 1052,
+   "text": "Each handoff"
+  },
+  {
+   "id": "cap-g11",
+   "start": 9.08,
+   "end": 9.7,
+   "y": 1052,
+   "text": "adds more"
+  },
+  {
+   "id": "cap-g12",
+   "start": 9.7,
+   "end": 10.66,
+   "y": 1052,
+   "text": "waiting,"
+  },
+  {
+   "id": "cap-g13",
+   "start": 10.66,
+   "end": 11.0,
+   "y": 1052,
+   "text": "and every"
+  },
+  {
+   "id": "cap-g14",
+   "start": 11.0,
+   "end": 11.74,
+   "y": 1052,
+   "text": "wait pushes"
+  },
+  {
+   "id": "cap-g15",
+   "start": 11.74,
+   "end": 12.32,
+   "y": 1052,
+   "text": "the ad"
+  },
+  {
+   "id": "cap-g16",
+   "start": 12.32,
+   "end": 13.9,
+   "y": 1052,
+   "text": "you already"
+  },
+  {
+   "id": "cap-g17",
+   "start": 13.9,
+   "end": 14.0,
+   "y": 1052,
+   "text": "from going live."
+  },
+  {
+   "id": "cap-g18",
+   "start": 13.9,
+   "end": 15.717,
+   "y": 1052,
+   "text": "from going live."
+  },
+  {
+   "id": "cap-g19",
+   "start": 15.804,
+   "end": 16.204,
+   "y": 1052,
+   "text": "You've already"
+  },
+  {
+   "id": "cap-g20",
+   "start": 16.204,
+   "end": 16.584,
+   "y": 1052,
+   "text": "done the"
+  },
+  {
+   "id": "cap-g21",
+   "start": 16.584,
+   "end": 17.844,
+   "y": 1052,
+   "text": "hard part."
+  },
+  {
+   "id": "cap-g22",
+   "start": 17.844,
+   "end": 18.244,
+   "y": 1052,
+   "text": "The brief"
+  },
+  {
+   "id": "cap-g23",
+   "start": 18.244,
+   "end": 19.464,
+   "y": 1052,
+   "text": "is written."
+  },
+  {
+   "id": "cap-g24",
+   "start": 19.464,
+   "end": 19.884,
+   "y": 1052,
+   "text": "It shouldn't"
+  },
+  {
+   "id": "cap-g25",
+   "start": 19.884,
+   "end": 20.424,
+   "y": 1052,
+   "text": "take three"
+  },
+  {
+   "id": "cap-g26",
+   "start": 20.424,
+   "end": 21.204,
+   "y": 1052,
+   "text": "more handoffs"
+  },
+  {
+   "id": "cap-g27",
+   "start": 21.204,
+   "end": 21.704,
+   "y": 1052,
+   "text": "to become"
+  },
+  {
+   "id": "cap-g28",
+   "start": 21.704,
+   "end": 22.25,
+   "y": 1052,
+   "text": "an ad."
+  },
+  {
+   "id": "cap-g29",
+   "start": 22.289,
+   "end": 22.629,
+   "y": 1052,
+   "text": "Here's what"
+  },
+  {
+   "id": "cap-g30",
+   "start": 22.629,
+   "end": 22.889,
+   "y": 1052,
+   "text": "I do"
+  },
+  {
+   "id": "cap-g31",
+   "start": 22.889,
+   "end": 24.209,
+   "y": 1052,
+   "text": "instead."
+  },
+  {
+   "id": "cap-g32",
+   "start": 24.209,
+   "end": 24.989,
+   "y": 1052,
+   "text": "Your brief"
+  },
+  {
+   "id": "cap-g33",
+   "start": 24.989,
+   "end": 25.569,
+   "y": 1052,
+   "text": "goes in,"
+  },
+  {
+   "id": "cap-g34",
+   "start": 25.569,
+   "end": 26.409,
+   "y": 1052,
+   "text": "a finished"
+  },
+  {
+   "id": "cap-g35",
+   "start": 26.409,
+   "end": 26.889,
+   "y": 1052,
+   "text": "ad comes"
+  },
+  {
+   "id": "cap-g36",
+   "start": 26.889,
+   "end": 27.449,
+   "y": 1052,
+   "text": "out,"
+  },
+  {
+   "id": "cap-g37",
+   "start": 27.449,
+   "end": 27.869,
+   "y": 1052,
+   "text": "and nothing"
+  },
+  {
+   "id": "cap-g38",
+   "start": 27.869,
+   "end": 28.429,
+   "y": 1052,
+   "text": "gets lost"
+  },
+  {
+   "id": "cap-g39",
+   "start": 28.429,
+   "end": 29.083,
+   "y": 1052,
+   "text": "in between."
+  },
+  {
+   "id": "cap-g40",
+   "start": 29.252,
+   "end": 29.592,
+   "y": 1052,
+   "text": "Send it"
+  },
+  {
+   "id": "cap-g41",
+   "start": 29.592,
+   "end": 30.052,
+   "y": 1052,
+   "text": "however you"
+  },
+  {
+   "id": "cap-g42",
+   "start": 30.052,
+   "end": 30.492,
+   "y": 1052,
+   "text": "have it:"
+  },
+  {
+   "id": "cap-g43",
+   "start": 30.492,
+   "end": 32.252,
+   "y": 1052,
+   "text": "a PDF,"
+  },
+  {
+   "id": "cap-g44",
+   "start": 32.252,
+   "end": 32.772,
+   "y": 1052,
+   "text": "a doc,"
+  },
+  {
+   "id": "cap-g45",
+   "start": 32.772,
+   "end": 33.292,
+   "y": 1052,
+   "text": "or a"
+  },
+  {
+   "id": "cap-g46",
+   "start": 33.292,
+   "end": 34.792,
+   "y": 1052,
+   "text": "message,"
+  },
+  {
+   "id": "cap-g47",
+   "start": 34.792,
+   "end": 34.892,
+   "y": 1052,
+   "text": "handle the rest."
+  },
+  {
+   "id": "cap-g48",
+   "start": 34.792,
+   "end": 35.65,
+   "y": 1052,
+   "text": "handle the rest."
+  },
+  {
+   "id": "cap-g49",
+   "start": 35.787,
+   "end": 36.107,
+   "y": 1052,
+   "text": "Send your"
+  },
+  {
+   "id": "cap-g50",
+   "start": 36.107,
+   "end": 36.687,
+   "y": 1052,
+   "text": "brief and"
+  },
+  {
+   "id": "cap-g51",
+   "start": 36.687,
+   "end": 36.987,
+   "y": 1052,
+   "text": "see what"
+  },
+  {
+   "id": "cap-g52",
+   "start": 36.987,
+   "end": 37.287,
+   "y": 1052,
+   "text": "the ad"
+  },
+  {
+   "id": "cap-g53",
+   "start": 37.287,
+   "end": 37.607,
+   "y": 1052,
+   "text": "can look"
+  },
+  {
+   "id": "cap-g54",
+   "start": 37.607,
+   "end": 38.967,
+   "y": 1052,
+   "text": "like."
+  },
+  {
+   "id": "cap-g55",
+   "start": 38.967,
+   "end": 39.267,
+   "y": 1052,
+   "text": "Check my"
+  },
+  {
+   "id": "cap-g56",
+   "start": 39.267,
+   "end": 41.107,
+   "y": 1052,
+   "text": "portfolio,"
+  },
+  {
+   "id": "cap-g57",
+   "start": 41.107,
+   "end": 41.207,
+   "y": 1052,
+   "text": "or WhatsApp me."
+  },
+  {
+   "id": "cap-g58",
+   "start": 41.107,
+   "end": 42.25,
+   "y": 1052,
+   "text": "or WhatsApp me."
+  }
+ ]
+}

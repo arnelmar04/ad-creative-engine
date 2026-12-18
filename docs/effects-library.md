@@ -48,6 +48,8 @@ Status is `built`, `partial` or `described` (text only). It comes from `python3 
 | `timeline` | A track with a moving playhead and a progress bar that runs to 100% | something being built or rendered | built |
 | `handoff-wait` | Three chips (Editor, Studio, Shoot) come in one by one, then a waiting bar fills under them (scene type, talking format, Looks A, B, D) | waiting on handoffs | partial |
 | `brief-written` | A brief card, a tick, then "three more handoffs" is crossed out and "an ad" follows (scene type, talking format, Looks A, B, D) | a finished brief that should not need more handoffs | partial |
+| `straight-through` | The three role chips are struck out, then the brief runs straight through one line and a finished ad comes out (scene type, Looks A, B, D) | the old way replaced by one step | partial |
+| `send-any` | Three accepted formats (PDF, doc, message) as rows that tick on their spoken words (scene type, Looks A, B, D) | any input format works | partial |
 | `typewriter` | Text typed letter by letter with a caret | a command or prompt | built |
 | `thumbnails` | A row or grid of small preview tiles that slide in | several options or clips | described |
 | `text-behind` | Big title sits between the wall and the speaker (needs a matte) | a hero word | described |

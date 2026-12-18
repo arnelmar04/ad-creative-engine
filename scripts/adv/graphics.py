@@ -5,7 +5,7 @@
 
 Reads projects/<project>/project.json and the timing JSON (timing_lock if set, else output/<project>/timing/timing.json).
 Writes .build/<project>/graphics/{index.html,compositions/*,assets/*} and output/<project>/timing/sfx.json (sound-effect events).
-Scene types: drag-drop-file (single_file option), command-stats, toggles, command-timeline, toolkit (together option), idle-brief, brief-to-ad-reveal, handoff-wait, brief-written, end-card (see docs/ad-video-system.md).
+Scene types: drag-drop-file (single_file option), command-stats, toggles, command-timeline, toolkit (together option), idle-brief, brief-to-ad-reveal, handoff-wait, brief-written, straight-through, send-any, end-card (see docs/ad-video-system.md).
 Inserts (optional `inserts` in project.json): kinetic-text, iso-explainer, data-story, photo-promo, walkthrough, ai-glow, minimal-scene (scripts/adv/inserts.py).
 """
 import json
@@ -507,6 +507,9 @@ def beats_idle_brief(sid, sc):
     t = sc["triggers"]
     chips = [rel(sid, trig(t[k])) for k in ("editor", "studio", "shoot")]
     B[sid] = dict(chips=chips, waiting=rel(sid, trig(t["waiting"])))
+    if t.get("idle"):                           # optional: the status dot flashes on the spoken word "idle"
+        B[sid]["idle"] = rel(sid, trig(t["idle"]))
+        sfx(sid, B[sid]["idle"], "tick", "idle flash")
     sfx(sid, 0.0, "pop", "brief capsule")
     for lab, c in zip(("Editor", "Studio", "Shoot"), chips):
         sfx(sid, c, "pop", f"{lab} chip")
@@ -517,6 +520,10 @@ def beats_handoff_wait(sid, sc):
     t = sc["triggers"]
     chips = [rel(sid, trig(t[k])) for k in ("chip1", "chip2", "chip3")]
     B[sid] = dict(chips=chips, bar=rel(sid, trig(t["bar"])))
+    if t.get("push"):                           # optional: the wait gets pushed (bar bounce, "going live" dims), one beat per entry
+        B[sid]["push"] = [rel(sid, trig(x)) for x in t["push"]]
+        for c in B[sid]["push"]:
+            sfx(sid, c, "tick", "wait pushed")
     for lab, c in zip(sc["chips"], chips):
         sfx(sid, c, "pop", f"{lab} chip")
     sfx(sid, B[sid]["bar"], "tick", "waiting bar")
@@ -527,6 +534,24 @@ def beats_brief_written(sid, sc):
     B[sid] = dict(tick=rel(sid, trig(t["tick"])), handoffs=rel(sid, trig(t["handoffs"])), strike=rel(sid, trig(t["strike"])), ad=rel(sid, trig(t["ad"])))
     sfx(sid, 0.0, "pop", "brief card"); sfx(sid, B[sid]["tick"], "chime", "brief tick")
     sfx(sid, B[sid]["handoffs"], "pop", "handoffs capsule"); sfx(sid, B[sid]["strike"], "tick", "cross-out"); sfx(sid, B[sid]["ad"], "pop", "ad capsule")
+
+
+def beats_straight_through(sid, sc):
+    t = sc["triggers"]
+    B[sid] = dict(chips=[rel(sid, trig(t[k])) for k in ("chip1", "chip2", "chip3")], strike=rel(sid, trig(t["strike"])), main=rel(sid, trig(t["main"])),
+                  go=rel(sid, trig(t["go"])), done=rel(sid, trig(t["done"])))
+    b = B[sid]
+    sfx(sid, b["chips"][0], "pop", "role chips"); sfx(sid, b["strike"], "tick", "chips struck out")
+    sfx(sid, b["main"], "pop", "straight line capsule"); sfx(sid, b["go"], "tick", "brief goes in"); sfx(sid, b["done"], "chime", "finished ad")
+
+
+def beats_send_any(sid, sc):
+    t = sc["triggers"]
+    B[sid] = dict(rows=[rel(sid, trig(t[k])) for k in ("row1", "row2", "row3")], ticks=[rel(sid, trig(t[k])) for k in ("tick1", "tick2", "tick3")])
+    b = B[sid]
+    sfx(sid, b["rows"][0], "pop", "format rows")
+    for lab, c in zip(sc["rows"], b["ticks"]):
+        sfx(sid, c, "tick", f"{lab['label']} tick")
 
 
 def beats_brief_to_ad_reveal(sid, sc):
@@ -548,7 +573,8 @@ def beats_end_card(sid, sc):
 BEATS = {"drag-drop-file": beats_drag_drop_file, "command-stats": beats_command_stats, "toggles": beats_toggles,
          "command-timeline": beats_command_timeline, "toolkit": beats_toolkit, "end-card": beats_end_card,
          "idle-brief": beats_idle_brief, "brief-to-ad-reveal": beats_brief_to_ad_reveal,
-         "handoff-wait": beats_handoff_wait, "brief-written": beats_brief_written}
+         "handoff-wait": beats_handoff_wait, "brief-written": beats_brief_written,
+         "straight-through": beats_straight_through, "send-any": beats_send_any}
 for _sc in SC:
     BEATS[_sc["type"]](_sc["id"], _sc)
 SFX.sort()
@@ -1284,8 +1310,9 @@ def scene_drag_drop_single(sid, sc):
 
 def scene_toolkit_together(sid, sc):
     """toolkit with `together: true` (or no `pill`): a small caption, then the four supplied logos appear together, evenly spaced. No pill."""
-    cap = capsule(sid, "@@-h", 338, 360, 276, 88,
-                  f'<div class="lbl" style="width:100%;text-align:center;font-size:32px">{sc["caption"]}</div>')
+    cw = sc.get("cap_w", 276)                   # optional caption width and size (defaults = the original 276 px, 32 px); centred on the tiles
+    cap = capsule(sid, "@@-h", 64 + (824 - cw) // 2, 360, cw, sc.get("cap_h", 88),
+                  f'<div class="lbl" style="width:100%;text-align:center;font-size:{sc.get("cap_size", 32)}px">{sc["caption"]}</div>')
 
     def tile(i, logo, name, left):
         return capsule(sid, f"@@-t{i}", left, 480, 188, 196,
@@ -1311,17 +1338,17 @@ def scene_idle_brief(sid, sc):
     """The brief sits idle: a document capsule with an idle status, three chips (Editor, Studio, Shoot) on their spoken words, then a waiting capsule."""
     doc = capsule(sid, "@@-h", 64, 320, 824, 190,
                   f'<div style="display:flex;align-items:center;gap:26px;padding-left:44px;width:100%">{ico(ICON_DOC, "@@-glow")}'
-                  f'<div><div class="lbl" style="font-size:44px;white-space:nowrap">{sc["title"]}</div>'
+                  f'<div><div class="lbl" style="font-size:{sc.get("title_size", 44)}px;white-space:nowrap">{sc["title"]}</div>'
                   f'<div style="display:flex;align-items:center;gap:14px;margin-top:12px"><span id="@@-sd" style="width:20px;height:20px;border-radius:50%;background:#8A90A0;display:inline-block"></span>'
-                  f'<span style="font-size:32px;color:rgba(255,255,255,0.78)">{sc["status"]}</span></div></div></div>')
+                  f'<span style="font-size:{sc.get("status_size", 32)}px;color:rgba(255,255,255,0.78)">{sc["status"]}</span></div></div></div>')
 
     def chip(i, label):
         return capsule(sid, f"@@-c{i}", 64 + 280 * (i - 1), 540, 264, 120,
                        f'<div style="display:flex;align-items:center;gap:16px;padding-left:30px"><span id="@@-wd{i}" style="width:22px;height:22px;border-radius:50%;background:{AMBER};display:inline-block"></span>'
-                       f'<span class="lbl" style="font-size:34px">{label}</span></div>')
+                       f'<span class="lbl" style="font-size:{sc.get("chip_size", 34)}px">{label}</span></div>')
     chips = "".join(chip(i + 1, lab) for i, lab in enumerate(sc["chips"]))
     wait = capsule(sid, "@@-w", 64, 680, 824, 110,
-                   f'<div class="lbl" style="width:100%;text-align:center;font-size:38px">{sc["waiting"]}'
+                   f'<div class="lbl" style="width:100%;text-align:center;font-size:{sc.get("wait_size", 38)}px">{sc["waiting"]}'
                    f'<span id="@@-dt1">.</span><span id="@@-dt2">.</span><span id="@@-dt3">.</span></div>')
     body = "\n".join([doc, chips, wait])
     js = """      const caps = ["@@-h", "@@-c1", "@@-c2", "@@-c3", "@@-w"];
@@ -1332,6 +1359,9 @@ def scene_idle_brief(sid, sc):
       B.chips.forEach((t, i) => { grow(tl, "@@-c" + (i + 1), t); pulse(tl, "#@@-wd" + (i + 1), 0.45, 0.55, 1.1 + 0.25 * i); });
       grow(tl, "@@-w", B.waiting);
       [1, 2, 3].forEach((n) => tl.fromTo("#@@-dt" + n, { opacity: 0.2 }, { opacity: 1, duration: 0.5, ease: "sine.inOut", repeat: NF(0, 1), yoyo: true }, B.waiting + 0.2 * n));
+      if (B.idle != null) {                                                       // optional: the idle dot flashes amber and settles back to grey
+        tl.fromTo("#@@-sd", { backgroundColor: "#FFB84D", scale: 2.2 }, { backgroundColor: "#8A90A0", scale: 1, duration: 0.9, ease: "power2.out" }, B.idle);
+      }
       drift(tl, caps);
       exitAll(tl, caps);"""
     return scene(sid, dur_of(sid), body, js)
@@ -1342,14 +1372,14 @@ def scene_handoff_wait(sid, sc):
     def chip(i, label):
         return capsule(sid, f"@@-c{i}", 64 + 280 * (i - 1), 806, 264, 84,
                        f'<div style="display:flex;align-items:center;gap:14px;padding-left:28px"><span id="@@-wd{i}" style="width:20px;height:20px;border-radius:50%;background:{AMBER};display:inline-block"></span>'
-                       f'<span class="lbl" style="font-size:34px">{label}</span></div>')
+                       f'<span class="lbl" style="font-size:{sc.get("size", 34)}px">{label}</span></div>')
     chips = "".join(chip(i + 1, lab) for i, lab in enumerate(sc["chips"]))
     bar = capsule(sid, "@@-b", 64, 902, 824, 84,
                   f'<div id="@@-fill" style="position:absolute;left:0;top:0;width:100%;height:100%;border-radius:999px;background:rgba(255,184,77,0.30);transform-origin:0 50%"></div>'
-                  f'<div style="position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 36px">'
-                  f'<span class="lbl" style="font-size:34px;white-space:nowrap">{sc["handoff"]}</span>'
-                  f'<span class="lbl" style="font-size:34px;white-space:nowrap">{sc["more"]}</span>'
-                  f'<span id="@@-live" class="lbl" style="font-size:34px;white-space:nowrap;color:rgba(255,255,255,0.78)">{sc["live"]}</span></div>')
+                  f'<div style="position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 {sc.get("pad", 36)}px">'
+                  f'<span class="lbl" style="font-size:{sc.get("size", 34)}px;white-space:nowrap">{sc["handoff"]}</span>'
+                  f'<span class="lbl" style="font-size:{sc.get("size", 34)}px;white-space:nowrap">{sc["more"]}</span>'
+                  f'<span id="@@-live" class="lbl" style="font-size:{sc.get("size", 34)}px;white-space:nowrap;color:rgba(255,255,255,0.78)">{sc["live"]}</span></div>')
     body = "\n".join([chips, bar])
     js = """      const caps = ["@@-c1", "@@-c2", "@@-c3", "@@-b"];
       caps.forEach(hide);
@@ -1358,6 +1388,10 @@ def scene_handoff_wait(sid, sc):
       gsap.set("#@@-fill", { scaleX: 0.03 });
       tl.to("#@@-fill", { scaleX: 0.86, duration: Math.max(0.5, D - B.bar - 0.5), ease: "none" }, B.bar + 0.1);   // the wait keeps filling, never reaches the end
       tl.fromTo("#@@-live", { opacity: 0.45 }, { opacity: 1, duration: 0.45, ease: "sine.inOut", repeat: NF(0, 0.45), yoyo: true }, B.bar + 0.2);
+      (B.push || []).forEach((t, i) => {            // optional push beats: the bar bounces, "going live" dims further each time
+        tl.fromTo("#@@-fill", { backgroundColor: "rgba(255,184,77,0.62)" }, { backgroundColor: "rgba(255,184,77,0.30)", duration: 0.5, ease: "power2.out" }, t);   // the fill flashes: the wait just got longer
+        tl.to("#@@-live", { color: "rgba(255,255,255," + (0.55 - 0.12 * i) + ")", duration: 0.3 }, t);
+      });
       drift(tl, caps);
       exitAll(tl, caps, 0.4);"""
     return scene(sid, dur_of(sid), body, js)
@@ -1367,13 +1401,13 @@ def scene_brief_written(sid, sc):
     """Line 3: a brief card, a tick, then "three more handoffs" is crossed out and "an ad" follows. Default 824 x 450 at y 340."""
     card = capsule(sid, "@@-h", 64, 340, 824, 150,
                    f'<div style="display:flex;align-items:center;gap:26px;padding:0 36px 0 40px;width:100%">{ico(ICON_DOC, "@@-glow")}'
-                   f'<div class="lbl" style="font-size:42px;white-space:nowrap;flex:1">{sc["title"]}</div>'
+                   f'<div class="lbl" style="font-size:{sc.get("title_size", 42)}px;white-space:nowrap;flex:1">{sc["title"]}</div>'
                    f'<div class="dot" id="@@-d1">{CHECK}</div></div>')
     hand = capsule(sid, "@@-m", 64, 520, 824, 130,
-                   f'<div style="width:100%;text-align:center"><span id="@@-t2" class="lbl" style="font-size:40px;white-space:nowrap;position:relative;display:inline-block">{sc["handoffs"]}'
+                   f'<div style="width:100%;text-align:center"><span id="@@-t2" class="lbl" style="font-size:{sc.get("hand_size", 40)}px;white-space:nowrap;position:relative;display:inline-block">{sc["handoffs"]}'
                    f'<span id="@@-x" style="position:absolute;left:-2%;top:54%;width:104%;height:6px;border-radius:3px;background:{AMBER};transform-origin:0 50%"></span></span></div>')
     ad = capsule(sid, "@@-a", 64, 680, 824, 110,
-                 f'<div class="lbl" style="width:100%;text-align:center;font-size:44px">{sc["ad"]}</div>')
+                 f'<div class="lbl" style="width:100%;text-align:center;font-size:{sc.get("ad_size", 44)}px">{sc["ad"]}</div>')
     body = "\n".join([card, hand, ad])
     js = """      const caps = ["@@-h", "@@-m", "@@-a"];
       caps.forEach(hide);
@@ -1388,6 +1422,64 @@ def scene_brief_written(sid, sc):
       drift(tl, caps);
       exitAll(tl, caps, 0.35);"""
     return scene(sid, dur_of(sid), body, js)
+
+
+def scene_straight_through(sid, sc):
+    """Line 4: the three role chips come in and are struck out, then the brief goes straight through one line and a finished ad comes out. Default 824 x 300 at y 310."""
+    def chip(i, label):
+        return capsule(sid, f"@@-c{i}", 64 + 280 * (i - 1), 310, 264, 84,
+                       f'<div style="display:flex;align-items:center;gap:14px;padding-left:28px"><span id="@@-wd{i}" style="width:20px;height:20px;border-radius:50%;background:{AMBER};display:inline-block"></span>'
+                       f'<span id="@@-l{i}" class="lbl" style="font-size:{sc.get("chip_size", 34)}px;position:relative;display:inline-block">{label}'
+                       f'<span id="@@-k{i}" style="position:absolute;left:-3%;top:54%;width:106%;height:5px;border-radius:3px;background:{AMBER};transform-origin:0 50%"></span></span></div>')
+    chips = "".join(chip(i + 1, lab) for i, lab in enumerate(sc["chips"]))
+    main = capsule(sid, "@@-m", 64, 424, 824, 190,
+                   f'<div style="display:flex;align-items:center;gap:22px;width:100%;padding:0 30px 0 {sc.get("pad", 36)}px">'
+                   f'<span class="lbl" style="font-size:{sc.get("size", 40)}px;white-space:nowrap">{sc["title"]}</span>'
+                   f'<div id="@@-trk" style="position:relative;flex:1;height:{sc.get("track", 14)}px;border-radius:{sc.get("track", 14) // 2}px;background:rgba(255,255,255,0.20);overflow:hidden">'
+                   f'<div id="@@-fill" style="position:absolute;left:0;top:0;width:100%;height:100%;background:{AMBER};transform-origin:0 50%"></div>'
+                   f'<div id="@@-sw" style="position:absolute;top:0;left:-30%;width:30%;height:100%;border-radius:7px;background:rgba(255,255,255,0.9);opacity:0"></div></div>'
+                   f'<span id="@@-rl" class="lbl" style="font-size:{sc.get("size", 40)}px;white-space:nowrap">{sc["result"]}</span>'
+                   f'<div class="dot" id="@@-d1">{CHECK}</div></div>')
+    body = "\n".join([chips, main])
+    js = """      const caps = ["@@-c1", "@@-c2", "@@-c3", "@@-m"];
+      caps.forEach(hide);
+      B.chips.forEach((t, i) => { grow(tl, "@@-c" + (i + 1), t); pulse(tl, "#@@-wd" + (i + 1), 0.45, 0.55, 0.9 + 0.2 * i); });
+      gsap.set(["#@@-k1", "#@@-k2", "#@@-k3"], { scaleX: 0 });
+      [1, 2, 3].forEach((n) => {                       // the old way is struck out and dims
+        tl.to("#@@-k" + n, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, B.strike + 0.14 * (n - 1));
+        tl.to("#@@-l" + n, { opacity: 0.5, duration: 0.3 }, B.strike + 0.14 * (n - 1) + 0.15);
+      });
+      grow(tl, "@@-m", B.main);
+      gsap.set("#@@-fill", { scaleX: 0 }); gsap.set("#@@-rl", { opacity: 0.45 });
+      tl.to("#@@-fill", { scaleX: 1, duration: Math.max(0.5, B.done - B.go), ease: "power1.inOut" }, B.go);   // the brief runs the whole line in one go
+      tl.to("#@@-rl", { opacity: 1, duration: 0.3 }, B.done - 0.1);
+      tickOn(tl, "#@@-d1", B.done); bounce(tl, "#@@-d1", B.done);
+      tl.set("#@@-sw", { opacity: 1 }, B.done + 0.3);   // then a light keeps running straight along the line until the scene ends
+      tl.fromTo("#@@-sw", { xPercent: 0 }, { xPercent: 430, duration: 0.8, ease: "power1.inOut", repeat: NF(0, 1.0), repeatDelay: 0.2 }, B.done + 0.3);
+      drift(tl, caps);
+      exitAll(tl, caps, 0.4);"""
+    return scene(sid, dur_of(sid), body, js)
+
+
+ICON_LINES = IC('<path d="M14 6h16l10 10v30H14z"/><path d="M30 6v10h10"/><path d="M20 28h14M20 36h14"/>')
+
+
+def scene_send_any(sid, sc):
+    """Line 5: three accepted formats (PDF, doc, message) as rows; each ticks on its spoken word. Default 824 x 400 at y 340."""
+    _IC = {"page": ICON_LINES, "doc": ICON_DOC, "chat": ICON_CHAT}
+
+    def row(i, label, icon, top):
+        return capsule(sid, f"@@-r{i}", 64, top, 824, 120,
+                       f'<div style="display:flex;align-items:center;gap:26px;width:100%;padding:0 36px 0 22px">{ico(_IC[icon])}'
+                       f'<span class="lbl" style="font-size:{sc.get("size", 46)}px;flex:1">{label}</span><div class="dot" id="@@-d{i}">{CHECK}</div></div>')
+    rows = "".join(row(i + 1, x["label"], x["icon"], 340 + 140 * i) for i, x in enumerate(sc["rows"]))
+    js = """      const caps = ["@@-r1", "@@-r2", "@@-r3"];
+      caps.forEach(hide);
+      B.rows.forEach((t, i) => grow(tl, "@@-r" + (i + 1), t));
+      B.ticks.forEach((t, i) => { tickOn(tl, "#@@-d" + (i + 1), t); bounce(tl, "#@@-d" + (i + 1), t); tl.fromTo("#@@-r" + (i + 1), { borderColor: "rgba(255,184,77,0.9)" }, { borderColor: "rgba(255,255,255,0.09)", duration: 0.6, ease: "power2.out" }, t); });
+      drift(tl, caps);
+      exitAll(tl, caps, 0.4);"""
+    return scene(sid, dur_of(sid), rows, js)
 
 
 def scene_brief_to_ad_reveal(sid, sc):
@@ -1420,7 +1512,8 @@ def scene_brief_to_ad_reveal(sid, sc):
 TYPES = {"drag-drop-file": scene_drag_drop_file, "command-stats": scene_command_stats, "toggles": scene_toggles,
          "command-timeline": scene_command_timeline, "toolkit": scene_toolkit, "end-card": scene_end_card,
          "idle-brief": scene_idle_brief, "brief-to-ad-reveal": scene_brief_to_ad_reveal,
-         "handoff-wait": scene_handoff_wait, "brief-written": scene_brief_written}
+         "handoff-wait": scene_handoff_wait, "brief-written": scene_brief_written,
+         "straight-through": scene_straight_through, "send-any": scene_send_any}
 hosts = []
 for sc in SC:  # brief-to-ad-reveal: a frame from the avatar's own base video (nothing generated)
     if sc["type"] == "brief-to-ad-reveal" and (V3 / "assets" / "base.mp4").exists():
@@ -1435,7 +1528,8 @@ FREE_LOOKS = ("A", "B", "D")               # Look C has its own editorial layout
 # below them text clips or wraps into a neighbour (toolkit pill names, the typed command, stat labels). Maximums are 1.5 of the default, never above the frame.
 MINMAX = {"idle-brief": (0.6, 0.6, 1.5, 1.5), "drag-drop-file": (0.7, 0.6, 1.5, 1.5), "brief-to-ad-reveal": (0.6, 0.5, 1.5, 1.5),
           "toolkit": (0.9, 0.7, 1.5, 1.5), "end-card": (0.7, 0.9, 1.5, 1.5), "command-timeline": (0.7, 0.6, 1.5, 1.5),
-          "command-stats": (0.8, 0.8, 1.5, 1.5), "handoff-wait": (0.8, 0.8, 1.5, 1.5), "brief-written": (0.8, 0.8, 1.5, 1.5)}
+          "command-stats": (0.8, 0.8, 1.5, 1.5), "handoff-wait": (0.8, 0.8, 1.5, 1.5), "brief-written": (0.8, 0.8, 1.5, 1.5),
+          "straight-through": (0.8, 0.8, 1.5, 1.5), "send-any": (0.8, 0.9, 1.5, 1.5)}
 for _t in TYPES:
     MINMAX.setdefault(_t, (0.6, 0.6, 1.5, 1.5))
 MINMAX["toggles"] = (1.0, 1.0, 1.0, 1.0)   # not part of the free layout yet: fixed at the default size
