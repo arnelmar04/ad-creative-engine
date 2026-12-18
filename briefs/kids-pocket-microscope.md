@@ -37,7 +37,15 @@ Dana delivers one of three hooks to camera in a sunny kitchen, then voiceover cl
 Format id: dr (Direct response). Strategy id: hook-story-offer. Script mode: full.
 
 ## Script
-- [PLACEHOLDER: the complete script was announced but no script text arrived with the request. Paste it, word for word, with the three hooks A, B, C and the body.]
+Recommended hook: A (boredom). Hooks B and C swap into line 1 only; lines 2 to 5 are the shared body. Awaiting Gate 2 approval.
+- 0-8s: It's nine a.m. and they're already bored. Here's a handheld microscope that turns everyday stuff into a tiny adventure.
+- 8-16s: Juno grabs a leaf, a coin, a pinch of sugar, and suddenly the kitchen table is a new world.
+- 16-24s: Juno holds it up, gasps, and calls everyone over to see what was hiding on a simple leaf.
+- 24-32s: Meanwhile I'm sitting here with my coffee, watching Juno hunt for the next tiny thing to look at.
+- 32-40s: That's TinyLab, a gift for curious kids. Like this ad? Check my portfolio. Email or WhatsApp me.
+
+Hook B (curiosity): Nobody told me counters look like this.
+Hook C (gift fatigue): Another birthday, and I'm out of ideas.
 
 ## End card
 CTA: "Check my portfolio". Contact options: email and WhatsApp. No portfolio link or URL on screen.
