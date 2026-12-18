@@ -1,0 +1,799 @@
+{
+  "studio_manifest": 1,
+  "engine": {
+    "commit": "f77dfef",
+    "date": "2026-12-18T03:54:41+00:00"
+  },
+  "looks": [
+    {
+      "id": "A",
+      "built": true
+    },
+    {
+      "id": "B",
+      "built": true
+    },
+    {
+      "id": "C",
+      "built": true
+    },
+    {
+      "id": "D",
+      "built": true
+    }
+  ],
+  "capabilities": {
+    "caption_line_override": true,
+    "scene_offset_scale": true,
+    "face_check": true,
+    "marked_stills": true,
+    "url_guard": true,
+    "scene_nonuniform_scale": true,
+    "scene_free_resize": true
+  },
+  "effects": [
+    {
+      "name": "glass-widgets",
+      "status": "built"
+    },
+    {
+      "name": "spotlight",
+      "status": "described"
+    },
+    {
+      "name": "todo",
+      "status": "partial"
+    },
+    {
+      "name": "apple-toggles",
+      "status": "built"
+    },
+    {
+      "name": "match-cut",
+      "status": "partial"
+    },
+    {
+      "name": "timeline",
+      "status": "built"
+    },
+    {
+      "name": "typewriter",
+      "status": "built"
+    },
+    {
+      "name": "thumbnails",
+      "status": "described"
+    },
+    {
+      "name": "text-behind",
+      "status": "described"
+    },
+    {
+      "name": "news-headline",
+      "status": "described"
+    },
+    {
+      "name": "drag-drop-file",
+      "status": "built"
+    },
+    {
+      "name": "slash-menu",
+      "status": "built"
+    },
+    {
+      "name": "typed-command",
+      "status": "built"
+    },
+    {
+      "name": "tap-cta",
+      "status": "built"
+    }
+  ],
+  "scene_types": [
+    {
+      "id": "drag-drop-file",
+      "looks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "built",
+      "options": [
+        {
+          "name": "single_file",
+          "looks": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 320,
+        "w": 824,
+        "h": 634
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 577,
+        "min_h": 381,
+        "max_w": 1080,
+        "max_h": 951,
+        "from": "ai-ad-portfolio:s1 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "ai-ad-portfolio:s1 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "command-stats",
+      "looks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "built",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 400,
+        "w": 824,
+        "h": 548
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 660,
+        "min_h": 439,
+        "max_w": 1080,
+        "max_h": 822,
+        "from": "ai-ad-portfolio:s2 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "ai-ad-portfolio:s2 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "toggles",
+      "looks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "built",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 300,
+        "w": 824,
+        "h": 644
+      },
+      "hides_avatar": false,
+      "resize": "fit",
+      "limits": {
+        "min_w": 824,
+        "min_h": 644,
+        "max_w": 824,
+        "max_h": 644,
+        "note": "fixed size: not part of the free layout"
+      },
+      "free_looks": [],
+      "rect_from": "ai-ad-portfolio:s3 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "command-timeline",
+      "looks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "built",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 320,
+        "w": 824,
+        "h": 624
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 577,
+        "min_h": 375,
+        "max_w": 1080,
+        "max_h": 936,
+        "from": "ai-ad-portfolio:s4 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "ai-ad-portfolio:s4 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "toolkit",
+      "looks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "built",
+      "options": [
+        {
+          "name": "together",
+          "looks": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "name": "no_pill",
+          "looks": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 300,
+        "w": 824,
+        "h": 660
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 742,
+        "min_h": 462,
+        "max_w": 1080,
+        "max_h": 990,
+        "from": "ai-ad-portfolio:s5 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "ai-ad-portfolio:s5 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "end-card",
+      "looks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "built",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 310,
+        "w": 824,
+        "h": 650
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 577,
+        "min_h": 585,
+        "max_w": 1080,
+        "max_h": 975,
+        "from": "ai-ad-portfolio:s6 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "ai-ad-portfolio:s6 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "idle-brief",
+      "looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "status": "partial",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 320,
+        "w": 824,
+        "h": 470
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 495,
+        "min_h": 282,
+        "max_w": 1080,
+        "max_h": 705,
+        "from": "brief-to-ad:s1 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "brief-to-ad:s1 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "brief-to-ad-reveal",
+      "looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "status": "partial",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 310,
+        "w": 824,
+        "h": 640
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 495,
+        "min_h": 320,
+        "max_w": 1080,
+        "max_h": 960,
+        "from": "brief-to-ad:s3 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "brief-to-ad:s3 (resting capsules, no offset or scale)"
+    }
+  ],
+  "formats": [
+    {
+      "id": "talking",
+      "status": "built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "ugc",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "dr",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "vsl",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "product",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "brand",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "explainer",
+      "status": "partial",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "hospitality",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "testimonial",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "cutdowns",
+      "status": "partial",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "motion",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    }
+  ],
+  "project": {
+    "name": "brief-to-ad",
+    "look": "A",
+    "glide": {
+      "line": 1,
+      "split_after_word": "idle",
+      "seconds": 0.6
+    },
+    "safe_zone": {
+      "x0": 64,
+      "x1": 888,
+      "y0": 290,
+      "y1": 1248,
+      "includes_captions": true
+    },
+    "app_zones": [
+      {
+        "name": "top bar",
+        "x": 0,
+        "y": 0,
+        "w": 1080,
+        "h": 269,
+        "source": "Meta and Google ad guides"
+      },
+      {
+        "name": "bottom area",
+        "x": 0,
+        "y": 1248,
+        "w": 1080,
+        "h": 672,
+        "source": "Meta and Google ad guides"
+      },
+      {
+        "name": "like/comment/share column",
+        "x": 930,
+        "y": 840,
+        "w": 150,
+        "h": 600,
+        "source": "estimate"
+      }
+    ],
+    "caption": {
+      "y": 1000,
+      "height": 60,
+      "overrides": [
+        {
+          "line": 1,
+          "until": "glide_end",
+          "y": 500
+        }
+      ]
+    },
+    "face_zone": {
+      "centered_top": 514,
+      "centered_xc": 357.5,
+      "low_top": 766,
+      "low_xc": 307.0,
+      "centered_chin": 843.33,
+      "low_chin": 1000.0,
+      "centered_face_xc": 355.53,
+      "centered_half_width": 127.53,
+      "low_face_xc": 306.39,
+      "low_half_width": 98.61
+    },
+    "scenes": [
+      {
+        "id": "s1",
+        "line": 1,
+        "type": "idle-brief",
+        "trigger": "word 'it's'",
+        "rect": {
+          "x": 64,
+          "y": 320,
+          "w": 824,
+          "h": 470
+        },
+        "placed": {
+          "x": 64,
+          "y": 320,
+          "w": 824,
+          "h": 470
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1,
+        "scale_x": 1,
+        "scale_y": 1,
+        "requested": {
+          "x": 64,
+          "y": 320,
+          "w": 824,
+          "h": 470
+        },
+        "fitted": false,
+        "clamped": false,
+        "free": false,
+        "limits": {
+          "min_w": 495,
+          "min_h": 282,
+          "max_w": 1080,
+          "max_h": 705
+        },
+        "font_scale": 1,
+        "hides_avatar": false
+      },
+      {
+        "id": "s2",
+        "line": 4,
+        "type": "drag-drop-file",
+        "trigger": "line start +0.5s",
+        "rect": {
+          "x": 64,
+          "y": 320,
+          "w": 824,
+          "h": 370
+        },
+        "placed": {
+          "x": 64,
+          "y": 320,
+          "w": 824,
+          "h": 370
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1,
+        "scale_x": 1,
+        "scale_y": 1,
+        "requested": {
+          "x": 64,
+          "y": 320,
+          "w": 824,
+          "h": 370
+        },
+        "fitted": false,
+        "clamped": false,
+        "free": false,
+        "limits": {
+          "min_w": 577,
+          "min_h": 222,
+          "max_w": 1080,
+          "max_h": 555
+        },
+        "font_scale": 1,
+        "hides_avatar": false
+      },
+      {
+        "id": "s3",
+        "line": 4,
+        "type": "brief-to-ad-reveal",
+        "trigger": "word 'finished'",
+        "rect": {
+          "x": 64,
+          "y": 310,
+          "w": 824,
+          "h": 640
+        },
+        "placed": {
+          "x": 64,
+          "y": 310,
+          "w": 824,
+          "h": 640
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1,
+        "scale_x": 1,
+        "scale_y": 1,
+        "requested": {
+          "x": 64,
+          "y": 310,
+          "w": 824,
+          "h": 640
+        },
+        "fitted": false,
+        "clamped": false,
+        "free": false,
+        "limits": {
+          "min_w": 495,
+          "min_h": 320,
+          "max_w": 1080,
+          "max_h": 960
+        },
+        "font_scale": 1,
+        "hides_avatar": false
+      },
+      {
+        "id": "s4",
+        "line": 5,
+        "type": "toolkit",
+        "trigger": "word 'handle' -0.4s",
+        "rect": {
+          "x": 64,
+          "y": 360,
+          "w": 824,
+          "h": 316
+        },
+        "placed": {
+          "x": 64,
+          "y": 360,
+          "w": 824,
+          "h": 316
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1,
+        "scale_x": 1,
+        "scale_y": 1,
+        "requested": {
+          "x": 64,
+          "y": 360,
+          "w": 824,
+          "h": 316
+        },
+        "fitted": false,
+        "clamped": false,
+        "free": false,
+        "limits": {
+          "min_w": 742,
+          "min_h": 222,
+          "max_w": 1080,
+          "max_h": 474
+        },
+        "font_scale": 1,
+        "hides_avatar": false
+      },
+      {
+        "id": "s5",
+        "line": 6,
+        "type": "end-card",
+        "trigger": "word 'check'",
+        "rect": {
+          "x": 64,
+          "y": 310,
+          "w": 824,
+          "h": 650
+        },
+        "placed": {
+          "x": 64,
+          "y": 310,
+          "w": 824,
+          "h": 650
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1,
+        "scale_x": 1,
+        "scale_y": 1,
+        "requested": {
+          "x": 64,
+          "y": 310,
+          "w": 824,
+          "h": 650
+        },
+        "fitted": false,
+        "clamped": false,
+        "free": false,
+        "limits": {
+          "min_w": 577,
+          "min_h": 585,
+          "max_w": 1080,
+          "max_h": 975
+        },
+        "font_scale": 1,
+        "hides_avatar": false
+      }
+    ]
+  }
+}
