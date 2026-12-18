@@ -9,8 +9,8 @@
     "links": [],
     "notes": "Animated 3D family-style concept ad (fictional product). No reference files supplied; sound not heard, no links opened. UNVERIFIED."
   },
-  "speaking_pace_wps": 2.5,
-  "clip_seconds": 8,
+  "speaking_pace_wps": 2.6,
+  "clip_seconds": 8.04,
   "video": {
     "width": 1080,
     "height": 1920,
@@ -19,27 +19,27 @@
   "lines": [
     {
       "id": 1,
-      "text": "Bored again? Winter break is long. Here's a phone-free gift that turns your backyard, bugs and breakfast into an adventure.",
+      "text": "Your kid just found a whole new world inside a single grain of table salt. And honestly, so did I.",
       "clip": ""
     },
     {
       "id": 2,
-      "text": "Meet TinyLab, the pocket microscope for curious kids. Point it at anything, and the tiny details show up on its screen.",
+      "text": "Meet TinyLab, the pocket microscope for curious kids. Point it at a leaf, and a hidden world appears.",
       "clip": ""
     },
     {
       "id": 3,
-      "text": "A leaf. A coin. A pinch of sand. Everyday things turn into little worlds, and every one of them is a surprise.",
+      "text": "Then a coin. Then a pinch of sand. Suddenly everything is a mystery, and they want the next one.",
       "clip": ""
     },
     {
       "id": 4,
-      "text": "While they explore, you get to enjoy a calm cup of coffee.",
+      "text": "While they hunt for tiny wonders, you finally get to enjoy a calm, quiet cup of coffee.",
       "clip": ""
     },
     {
       "id": 5,
-      "text": "TinyLab. A small gift that opens up a big world. $29.99, free shipping, 30-day returns. Tap the button below to get yours.",
+      "text": "TinyLab. A small gift that opens up a big world. Twenty-nine ninety-nine, free shipping, 30-day returns. Tap the button below.",
       "clip": ""
     }
   ],
@@ -109,11 +109,14 @@
   "_intro_help": "intro.head holds hand-measured head positions (px on the 720x1280 sources) used for the glide from the centered line-1 clip to the low framing of the other clips. Set \"intro\": null if every clip has the same framing.",
   "_scenes_help": "Each scene starts at a trigger (line, word|null=first word, nth, offset seconds). Inner triggers use the same shape. Example content below comes from the portfolio video: replace the texts and trigger words.",
   "_hook_swaps": {
-    "B": "Your kid just found a whole new world inside a single grain of table salt. And honestly, so did I.",
+    "A": "Bored again? Winter break is long. Here's a phone-free gift that turns your backyard, bugs and breakfast into an adventure.",
     "C": "Most toys get forgotten by Friday. This one gives kids a reason to keep hunting for the next tiny thing."
   },
   "_scenes_note": "Empty on purpose: no scene types are built before the step 6 build prompt. Safe zone for scenes/text: x 120-920 (scene boxes start at x 120, max 800 wide), y 290-1440.",
   "_intro_note": "Glide applies to talking-head clip 1 only. intro.head values are copied from the portfolio template (another avatar) and are ignored: measure from the real start images after upload. split_after_word is not set yet.",
   "_voiceover_note": "Clips 2-5 are voiceover only. Plan: separate voiceover track laid over clips 2-4 (one continuous track, starts 0.2 s into clip 2, about 0.5 s gaps, 23.0 s in 24 s), line 5 over clip 5 plus the end hold. Fallback: owner pre-mixes the voiceover onto clips 2-5 before upload.",
-  "_product_facts_fictional": "2.4-inch screen, up to 200x, 4 LED lights, photo and video to a 16 GB microSD card (included), USB-C rechargeable about 2 hours per charge, ages 6-12 (adult supervision suggested for 6-8), $29.99, free pouch and microSD card, free US shipping about 5-8 business days, 30-day money-back return, 1-year limited warranty. All fictional, owner-supplied, UNVERIFIED. Add nothing else."
+  "_product_facts_fictional": "2.4-inch screen, up to 200x, 4 LED lights, photo and video to a 16 GB microSD card (included), USB-C rechargeable about 2 hours per charge, ages 6-12 (adult supervision suggested for 6-8), $29.99, free pouch and microSD card, free US shipping about 5-8 business days, 30-day money-back return, 1-year limited warranty. All fictional, owner-supplied, UNVERIFIED. Add nothing else.",
+  "_lead_hook": "B",
+  "speech_max_seconds": 7.8,
+  "_pace_note": "2.6 wps and 8.04 s clips give 17 to 20 words per line (80% to 100% of the clip); speech_max_seconds 7.8 is the cap on speech in one clip. Lines 2-5 are voiceover (no speech in the clip): the measured-clip check needs the voiceover-first build."
 }

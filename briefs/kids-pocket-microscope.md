@@ -37,16 +37,18 @@ Dana delivers one of three hooks to camera in a sunny kitchen, then voiceover cl
 Format id: dr (Direct response). Strategy id: hook-story-offer. Script mode: full.
 
 ## Script
-Mode full: word for word, supplied by the owner. Awaiting the owner's decision on the flags in chat (lines 2, 3, 4, 5 are off the 16 to 20 word window; hook B opening sentence is over 10 words).
-Fictional product "TinyLab Pocket Scope". Concept ad. Hook swap changes clip 1 only.
-- 0-8s: Bored again? Winter break is long. Here's a phone-free gift that turns your backyard, bugs and breakfast into an adventure.
-- 8-16s: Meet TinyLab, the pocket microscope for curious kids. Point it at anything, and the tiny details show up on its screen.
-- 16-24s: A leaf. A coin. A pinch of sand. Everyday things turn into little worlds, and every one of them is a surprise.
-- 24-32s: While they explore, you get to enjoy a calm cup of coffee.
-- 32-40s: TinyLab. A small gift that opens up a big world. $29.99, free shipping, 30-day returns. Tap the button below to get yours.
+Mode full. Owner-approved wording; hook swap changes clip 1 only; hook B is the lead hook. Lines 2 to 5 are voiceover, 17 to 20 words each (2.6 words per second, 8.04 s clips, speech within 7.8 s).
+Fictional product. Concept ad.
+- Clip 1 (hook B): Your kid just found a whole new world inside a single grain of table salt. And honestly, so did I.
+- Clip 2 (voiceover): Meet TinyLab, the pocket microscope for curious kids. Point it at a leaf, and a hidden world appears.
+- Clip 3 (voiceover): Then a coin. Then a pinch of sand. Suddenly everything is a mystery, and they want the next one.
+- Clip 4 (voiceover): While they hunt for tiny wonders, you finally get to enjoy a calm, quiet cup of coffee.
+- Clip 5 (voiceover): TinyLab. A small gift that opens up a big world. Twenty-nine ninety-nine, free shipping, 30-day returns. Tap the button below.
 
-Hook B: Your kid just found a whole new world inside a single grain of table salt. And honestly, so did I.
+Hook A: Bored again? Winter break is long. Here's a phone-free gift that turns your backyard, bugs and breakfast into an adventure.
 Hook C: Most toys get forgotten by Friday. This one gives kids a reason to keep hunting for the next tiny thing.
+
+Story arc for clips 2 to 5 (prompts not written yet): clip 2 a kid points the scope at a leaf and the magnified detail appears; clip 3 the kid moves to a coin and sand with growing wonder; clip 4 the parent relaxes with coffee while the kid explores; clip 5 product and offer.
 
 ## End card
 CTA: "Tap the button below to get yours." (tap-cta). No portfolio CTA, no email/WhatsApp, no URL. Price $29.99 (owner decision; 48 USD ignored). Small text near the end: "Concept ad. Fictional product."

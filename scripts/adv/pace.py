@@ -13,6 +13,11 @@ def settings(C):
     return float(C.get("speaking_pace_wps", 2.5)), float(C.get("clip_seconds", 8))
 
 
+def speech_max(C):
+    """Longest speech allowed in one clip. Optional `speech_max_seconds` in project.json; defaults to clip_seconds (no change for old projects)."""
+    return float(C.get("speech_max_seconds", C.get("clip_seconds", 8)))
+
+
 def count_words(text):
     """Spoken words. A [PLACEHOLDER: ...] counts as one word."""
     import re
@@ -38,11 +43,14 @@ def judge(text, wps, clip):
 
 def check_lines(C):
     """Print the per-line table for the written script. Returns the number of lines off target."""
-    wps, clip = settings(C); lo, hi = word_range(wps, clip); off = 0
-    print(f"\nword count: {wps:g} words/s, {clip:g} s clips -> {lo} to {hi} words per line (80% to 100% of the clip)")
+    wps, clip = settings(C); lo, hi = word_range(wps, clip); off = 0; smax = speech_max(C)
+    cap = "" if smax == clip else f", speech must fit in {smax:g} s"
+    print(f"\nword count: {wps:g} words/s, {clip:g} s clips -> {lo} to {hi} words per line (80% to 100% of the clip{cap})")
     print(f"{'line':>4} {'words':>5} {'est s':>6}  status")
     for L in C["lines"]:
         n, est, ok, adv = judge(L["text"], wps, clip)
+        if ok and est > smax:
+            ok, adv = False, f"about {est:.1f} s is over the {smax:g} s speech cap: cut {math.ceil((est - smax) * wps)} word(s)"
         off += not ok
         print(f"{L['id']:>4} {n:>5} {est:>6.1f}  {'OK' if ok else 'OFF: ' + adv}")
     print(f"word count: {'all lines on target' if not off else f'{off} line(s) off target (a warning: the script is yours to decide)'}")
@@ -51,15 +59,15 @@ def check_lines(C):
 
 def check_measured(C, measured):
     """measured: list of (line_id, words_spoken, speech_seconds). Print long/silent lines and the measured pace."""
-    wps, clip = settings(C)
+    wps, clip = settings(C); smax = speech_max(C)
     if not measured:
         return
     print(f"\nmeasured speech vs {clip:g} s clips (speech edges from audio energy; word counts from the Groq transcript)")
     print(f"{'line':>4} {'speech s':>8} {'of clip':>7}  status")
     for i, n, sp in measured:
         r = sp / clip
-        if r > HI:
-            st = f"RUNS LONG: {sp - clip:.1f} s over {clip:g} s; cut about {math.ceil((sp - clip) * wps)} word(s) or split into 2 clips"
+        if sp > smax:
+            st = f"RUNS LONG: {sp - smax:.1f} s over {smax:g} s; cut about {math.ceil((sp - smax) * wps)} word(s) or split into 2 clips"
         elif r < LO:
             st = f"LONG SILENCE: {clip - sp:.1f} s of the clip has no speech; add about {math.ceil((clip * LO - sp) * wps)} word(s) or trim the clip"
         else:

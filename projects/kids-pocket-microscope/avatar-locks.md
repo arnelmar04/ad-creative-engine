@@ -11,3 +11,4 @@ AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project fil
 - AUDIO (Dana, clip 1 only): clean, close voice, no room echo, no background noise, no music.
 - LIPS (Dana, clip 1 only): lip movement matches the spoken line exactly. Same start pose and same end pose; the mouth is closed and still for the last half second.
 - ENDINGS: Dana talking clips end with: She says: "<the exact line>". Voiceover-only clips (2 to 5) end with: No one speaks on camera. No dialogue, no lip movement. Natural ambient sound only.
+- VOICE LOCK: a warm, friendly adult woman in her mid-30s, American English, medium-low pitch, smooth and calm with a gentle smile in the voice, clear studio-quality voiceover, even volume, brisk but relaxed pace of about 2.6 words per second. The same voice in every clip. Clips 2 to 5 only: She is heard only as a voiceover. No one on camera speaks and no lips move.
