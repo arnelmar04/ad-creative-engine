@@ -34,7 +34,7 @@ def speech_bounds(p, d):
     return lead, trail
 
 
-def align(approved, gwords, off, tin, shift=None):
+def align(approved, gwords, off, tin, shift=None, tmap=None):
     """Word times on the output timeline. `shift` = (split_t, seconds): words spoken at or after source time split_t move later by `seconds` (the glide)."""
     a = [cfgmod.norm(w) for w in approved.split()]
     g = [cfgmod.norm(w["word"]) for w in gwords]
@@ -49,7 +49,77 @@ def align(approved, gwords, off, tin, shift=None):
             t1 = st[b2] if b2 < len(st) else st[-1] + 0.3
             for k in range(a2 - a1):
                 times[a1 + k] = t0 + (t1 - t0) * k / max(1, a2 - a1)
+    if tmap:   # pause-cut timeline: source time -> seconds into the line (cuts and the glide already applied)
+        return [dict(w=w, t=round(off + tmap(t), 3)) for w, t in zip(approved.split(), times)]
     return [dict(w=w, t=round(off + (t - tin) + (shift[1] if shift and t >= shift[0] else 0.0), 3)) for w, t in zip(approved.split(), times)]
+
+
+def _seq_len(segs, X):
+    return sum(b - a for a, b in segs) - X * (len(segs) - 1)
+
+
+def leveled_silences(C, p, d, noise_db):
+    """Silent intervals of a clip measured on its leveled audio (the same loudnorm gain the final voice gets)."""
+    af = loudnorm_filter(p, C["audio"]["target_lufs"])
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(p), "-af", f"{af},silencedetect=noise={noise_db}dB:d=0.1", "-vn", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", r)]
+    en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r)]
+    return [(max(0.0, s_), en[i] if i < len(en) else d) for i, s_ in enumerate(st)]
+
+
+def plan_cuts(C, p, d, gwords, split_idx=None):
+    """Pause cutting on the frame grid. Every silence longer than trim.pause_cut.min_s keeps `keep_frames` frames each side and the two sides cross-dissolve
+    over `xfade_frames` (silence left = 2*keep - xfade frames). Clip edges keep lead_frames / tail_frames. Returns frame numbers relative to the trimmed start."""
+    import math
+    pc = C["trim"]["pause_cut"]; fps = C["video"]["fps"]; K, X = pc["keep_frames"], pc["xfade_frames"]
+    raw = leveled_silences(C, p, d, pc["noise_db"]); last_f = int(d * fps) - 1
+    iv = []
+    for a_, b_ in raw:   # a blip shorter than 60 ms between two silences does not break the pause
+        if iv and a_ - iv[-1][1] < 0.06:
+            iv[-1] = (iv[-1][0], b_)
+        else:
+            iv.append((a_, b_))
+    Fin, Fout = 0, last_f
+    if iv and iv[0][0] < 0.03:
+        Fin = max(0, math.floor(iv[0][1] * fps) - pc["lead_frames"])
+    if iv and iv[-1][1] > d - 0.1:
+        Fout = min(last_f, math.ceil(iv[-1][0] * fps) + pc["tail_frames"])
+    cuts = []
+    for s_, e_ in iv:
+        if s_ < 0.03 or e_ > d - 0.1 or e_ - s_ <= pc["min_s"]:
+            continue
+        f0, f1 = math.ceil(s_ * fps), math.floor(e_ * fps)
+        if f1 - f0 > 2 * K and Fin < f0 + K and f1 - K < Fout:
+            cuts.append((f0, f1, s_, e_))
+    segs, cur = [], Fin
+    for f0, f1, _, _ in cuts:
+        segs.append([cur, f0 + K]); cur = f1 - K
+    segs.append([cur, Fout + 1])
+    segs = [[a - Fin, b - Fin] for a, b in segs]
+    groups = [segs]; glide_ref = None
+    if split_idx is not None:   # the glide sits inside the cut that holds the pause after the split word
+        w0, w1 = gwords[split_idx], gwords[split_idx + 1] if split_idx + 1 < len(gwords) else None
+        lo = w0["start"] + 0.1; hi = w1["start"] if w1 else w0["end"]
+        j = next((i for i, c in enumerate(cuts) if c[0] / fps < hi and c[1] / fps > lo), None)
+        if j is None:
+            raise SystemExit(f"pause cut: no cuttable pause after the glide word in {p.name} (words {[(w['word'], w['start']) for w in gwords[split_idx:split_idx+2]]})")
+        groups = [segs[:j + 1], segs[j + 1:]]; glide_ref = segs[j][1]
+    return dict(Fin=Fin, Fout=Fout, groups=groups, glide_ref=glide_ref, silences=[[round(a, 3), round(b, 3)] for a, b in iv],
+                cuts=[dict(src_start=round(c[2], 3), src_end=round(c[3], 3), f0=c[0] - Fin, f1=c[1] - Fin) for c in cuts])
+
+
+def _map_time(groups, X, fps, gl_frames, f):
+    """Line-relative source frame (float) -> seconds into the line on the cut timeline (glide frames sit between group 0 and group 1)."""
+    base = 0
+    for gi, segs in enumerate(groups):
+        cum = 0
+        for si, (a, b) in enumerate(segs):
+            if f < b:
+                return (base + cum + max(0.0, f - a)) / fps
+            cum += b - a - X
+        base += _seq_len(segs, X) + (gl_frames if gi == 0 and len(groups) > 1 else 0)
+    return base / fps
 
 
 def glide_params(C):
@@ -64,21 +134,39 @@ def glide_params(C):
 def timing(C):
     P = C["paths"]; fps = C["video"]["fps"]; lk, tk = C["trim"]["lead_keep"], C["trim"]["tail_keep"]
     G = glide_params(C); out_lines, off = [], 0.0
+    if C["trim"].get("pause_cut") and G and not C["intro"].get("split_after_word"):
+        raise SystemExit("trim.pause_cut needs the split glide (intro.split_after_word)")
     for L in C["lines"]:
         p = P["clips"] / L["clip"]
         g = groq.transcribe(p, P["groq"] / f"{cfgmod.groq_key(L['clip'])}.json")
         a_tok = [cfgmod.norm(w) for w in L["text"].split()]
         g_tok = [cfgmod.norm(w["word"]) for w in g["words"]]
         d = dur(p); lead, trail = speech_bounds(p, d)
-        tin = max(0.0, lead - lk); tout = min(d, trail + tk)
-        n = round((tout - tin) * fps)
-        if tin + n / fps > d:
-            n -= 1
-        tout = tin + n / fps
+        pcut = C["trim"].get("pause_cut"); plan = None
+        if pcut:
+            si = None
+            if G and L["id"] == C["intro"]["line"] and C["intro"].get("split_after_word"):
+                key = cfgmod.norm(C["intro"]["split_after_word"])
+                si = next((i for i, w in enumerate(g["words"]) if cfgmod.norm(w["word"]) == key), None)
+                if si is None:
+                    raise SystemExit(f"intro.split_after_word {key!r} not found in the transcript of line {L['id']}")
+            plan = plan_cuts(C, p, d, g["words"], si)
+            tin = plan["Fin"] / fps; tout = (plan["Fout"] + 1) / fps
+            n = sum(_seq_len(gs, pcut["xfade_frames"]) for gs in plan["groups"])
+        else:
+            tin = max(0.0, lead - lk); tout = min(d, trail + tk)
+            n = round((tout - tin) * fps)
+            if tin + n / fps > d:
+                n -= 1
+            tout = tin + n / fps
         sm = difflib.SequenceMatcher(None, a_tok, g_tok)
         diffs = [(op, " ".join(a_tok[a1:a2]), " ".join(g_tok[b1:b2])) for op, a1, a2, b1, b2 in sm.get_opcodes() if op != "equal"]
         split_n, shift = None, None
-        if G and L["id"] == C["intro"]["line"] and C["intro"].get("split_after_word"):
+        if plan:
+            X = pcut["xfade_frames"]
+            split_n = _seq_len(plan["groups"][0], X) if len(plan["groups"]) > 1 else None
+            tmap = lambda t, _p=plan, _tin=tin: _map_time(_p["groups"], X, fps, G["frames"] if G else 0, (t - _tin) * fps)
+        elif G and L["id"] == C["intro"]["line"] and C["intro"].get("split_after_word"):
             # the glide happens inside this line, right after this word (speech pauses for the glide); the clip is cut at the pause
             key = cfgmod.norm(C["intro"]["split_after_word"]); gw = g["words"]
             idx = next((i for i, w in enumerate(gw) if cfgmod.norm(w["word"]) == key), None)
@@ -92,8 +180,9 @@ def timing(C):
             shift = (tin + split_n / fps, G["seconds"])
         out_lines.append(dict(line=L["id"], file=L["clip"], approved=L["text"], whisper=g["text"].strip(), clip_duration=round(d, 3),
                               speech_start=round(lead, 3), speech_end=round(trail, 3), trim_in=round(tin, 3), trim_out=round(tout, 3),
-                              offset=round(off, 4), length=round(n / fps, 4), diffs=diffs, words=align(L["text"], g["words"], off, tin, shift),
-                              **({"split_frames": split_n} if split_n else {})))
+                              offset=round(off, 4), length=round(n / fps, 4), diffs=diffs, words=align(L["text"], g["words"], off, tin, shift, tmap if plan else None),
+                              **({"split_frames": split_n} if split_n else {}),
+                              **({"groups": plan["groups"], "glide_ref": plan["glide_ref"], "cuts": plan["cuts"], "silences": plan["silences"]} if plan else {})))
         off += n / fps
         if G and L["id"] == C["intro"]["line"]:
             off += G["seconds"]
@@ -159,6 +248,8 @@ def glide_split_frames(C, tm, work):
     then the rest of the line plays from the same centered clip held in the low position. Returns (glide dir, rest-of-line dir)."""
     fps = C["video"]["fps"]; g = tm["glide"]; N = g["frames"]; S = g["scale_end"]; TX, TY = g["tx"], g["ty"]
     l1 = next(x for x in tm["lines"] if x["line"] == C["intro"]["line"]); nA = l1["split_frames"]; nB = round(l1["length"] * fps) - nA
+    if l1.get("groups"):   # pause cuts: the freeze frame is the last kept frame before the glide, the rest of the line starts at the same frame
+        nA = l1["glide_ref"]; nB = max(b for a, b in l1["groups"][1]) - nA
     P = C["paths"]["clips"]; tsplit = l1["trim_in"] + nA / fps
     G = work / "glide"; R = work / "glide_rest"; tmp = work / "g_src"
     for d_ in (G, R, tmp):
@@ -201,9 +292,61 @@ def glide_frames(C, tm, work):
     return G
 
 
+def _vchain(src, segs, X, fps, tag, r0=0):
+    """Filter strings: cut `segs` (frames, minus r0) from the 30 fps stream [src] and cross-dissolve the joins over X frames. Returns (parts, label, frames)."""
+    m = len(segs); parts = []
+    if m == 1:
+        a, b = segs[0]
+        return [f"[{src}]trim=start_frame={a - r0}:end_frame={b - r0},setpts=PTS-STARTPTS[{tag}]"], tag, b - a
+    parts.append(f"[{src}]split={m}" + "".join(f"[{tag}i{i}]" for i in range(m)))
+    for i, (a, b) in enumerate(segs):
+        parts.append(f"[{tag}i{i}]trim=start_frame={a - r0}:end_frame={b - r0},setpts=PTS-STARTPTS[{tag}t{i}]")
+    cur, ln = f"{tag}t0", segs[0][1] - segs[0][0]
+    for i in range(1, m):
+        nxt = f"{tag}x{i}" if i < m - 1 else tag
+        parts.append(f"[{cur}][{tag}t{i}]xfade=transition=fade:duration={X / fps:.6f}:offset={(ln - X) / fps:.6f}[{nxt}]")
+        ln += segs[i][1] - segs[i][0] - X; cur = nxt
+    return parts, tag, ln
+
+
+def _base_cut(C, tm):
+    P = C["paths"]; fps = C["video"]["fps"]; X = C["trim"]["pause_cut"]["xfade_frames"]; work = P["build"] / "work"
+    G, R = glide_split_frames(C, tm, work)
+    inputs, parts, order, k = [], [], [], 0
+    for it in tm["lines"]:
+        last = it is tm["lines"][-1]; groups = it["groups"]
+        mx = max(b for gs in groups for a, b in gs)
+        inputs += ["-ss", f"{it['trim_in']:.6f}", "-t", f"{(mx + 8) / fps:.6f}", "-i", str(P["clips"] / it["file"])]
+        parts.append(f"[{k}:v]setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,fps={fps},setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.3[c{k}]")
+        ck = k; k += 1
+        outs = []
+        p0, l0, n0 = _vchain(f"c{ck}", groups[0], X, fps, f"l{ck}a")
+        parts += p0; outs.append((l0, n0))
+        if len(groups) > 1:
+            gl = tm["glide"]; ref = it["glide_ref"]
+            inputs += ["-framerate", str(fps), "-i", str(G / "%03d.png")]
+            parts.append(f"[{k}:v]setpts=PTS-STARTPTS,setsar=1,format=yuv420p,trim=end_frame={gl['frames']},setpts=PTS-STARTPTS[g{k}]")
+            outs.append((f"g{k}", gl["frames"])); k += 1
+            inputs += ["-framerate", str(fps), "-i", str(R / "%03d.png")]
+            parts.append(f"[{k}:v]setpts=PTS-STARTPTS,setsar=1,format=yuv420p[r{k}]")
+            p1, l1, n1 = _vchain(f"r{k}", groups[1], X, fps, f"l{ck}b", r0=ref); k += 1
+            parts += p1; outs.append((l1, n1))
+        if last:
+            lab, n_ = outs[-1]; extra = round(tm["end_hold"] * fps)
+            parts.append(f"[{lab}]tpad=stop_mode=clone:stop_duration={extra / fps:.6f}[{lab}h]"); outs[-1] = (f"{lab}h", n_ + extra)
+        order += [o[0] for o in outs]
+    cat = "".join(f"[{o}]" for o in order) + f"concat=n={len(order)}:v=1:a=0[v]"
+    out = P["build"] / "base.mp4"
+    cfgmod.sh(["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", ";".join(parts + [cat]), "-map", "[v]", "-c:v", "libx264", "-crf", "16",
+               "-preset", "medium", "-g", str(fps), "-pix_fmt", "yuv420p", "-r", str(fps), "-an", str(out)])
+    print(f"base: {out.relative_to(P['root'])} {dur(out):.4f} s (expected {tm['total']})")
+
+
 def base(C):
     """Trim + join the clips (+ glide) into .build/<p>/base.mp4 (silent), at exact whole-frame lengths."""
     P = C["paths"]; fps = C["video"]["fps"]; tm = load_timing(C); work = P["build"] / "work"; work.mkdir(parents=True, exist_ok=True)
+    if tm["lines"][0].get("groups"):
+        return _base_cut(C, tm)
     inputs, vparts, order, k = [], [], [], 0
     gl = tm.get("glide"); split = bool(gl and gl.get("split"))
     if split:
@@ -248,10 +391,58 @@ def loudnorm_filter(path, i_target=-14.0):
             f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
 
 
+def _achain(segs, X, fps, gain=None, total=None):
+    """filter_complex string cutting `segs` (frames) from [0:a] (48 kHz) and cross-fading the joins over X frames."""
+    m = len(segs); parts = [f"[0:a]aresample=48000,asplit={m}" + "".join(f"[i{i}]" for i in range(m)) if m > 1
+                             else f"[0:a]aresample=48000[i0]"]
+    for i, (a, b) in enumerate(segs):
+        parts.append(f"[i{i}]atrim=start={a / fps:.6f}:end={b / fps:.6f},asetpts=PTS-STARTPTS[t{i}]")
+    cur = "t0"
+    for i in range(1, m):
+        nxt = f"x{i}"
+        parts.append(f"[{cur}][t{i}]acrossfade=d={X / fps:.6f}:c1=tri:c2=tri[{nxt}]"); cur = nxt
+    if total:
+        parts.append(f"[{cur}]{gain + ',aresample=48000,' if gain else ''}apad=whole_len={total},atrim=end_sample={total},asetpts=PTS-STARTPTS[o]")
+    else:
+        parts.append(f"[{cur}]anull[o]")
+    return ";".join(parts)
+
+
+def _voice_cut(C, tm):
+    P = C["paths"]; fps = C["video"]["fps"]; work = P["build"] / "work"; X = C["trim"]["pause_cut"]["xfade_frames"]; tgt = C["audio"]["target_lufs"]
+    parts = []
+    for it in tm["lines"]:
+        last = it is tm["lines"][-1]; src = P["clips"] / it["file"]; groups = it["groups"]; raws = []
+        for gi, segs in enumerate(groups):
+            mx = max(b for a, b in segs); r = work / f"line{it['line']}_g{gi}_raw.wav"
+            cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{it['trim_in']:.6f}", "-t", f"{(mx + 8) / fps:.6f}", "-i", str(src), "-vn", "-filter_complex",
+                       _achain(segs, X, fps), "-map", "[o]", "-ac", "2", "-ar", "48000", str(r)])
+            raws.append(r)
+        lst = work / f"line{it['line']}_raw_list.txt"; lst.write_text("".join(f"file '{r}'\n" for r in raws))
+        joined = work / f"line{it['line']}_raw.wav"
+        cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(joined)])
+        af = loudnorm_filter(joined, tgt)
+        for gi, segs in enumerate(groups):
+            mx = max(b for a, b in segs); n = _seq_len(segs, X) + (round(tm["end_hold"] * fps) if last and gi == len(groups) - 1 else 0)
+            o = work / f"line{it['line']}_g{gi}.wav"
+            cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{it['trim_in']:.6f}", "-t", f"{(mx + 8) / fps:.6f}", "-i", str(src), "-vn", "-filter_complex",
+                       _achain(segs, X, fps, af, round(n / fps * 48000)), "-map", "[o]", "-ac", "2", "-ar", "48000", str(o)])
+            parts.append(o)
+            if gi == 0 and len(groups) > 1:
+                s_ = work / "glide.wav"
+                cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{C['intro']['seconds']:.6f}", str(s_)])
+                parts.append(s_)
+    lst = work / "voice_list.txt"; lst.write_text("".join(f"file '{p}'\n" for p in parts))
+    cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(P["build"] / "voice.wav")])
+    print(f"voice: {dur(P['build'] / 'voice.wav'):.4f} s (expected {tm['total']})")
+
+
 def voice(C):
     """Leveled voice (each clip two-pass loudnorm) + silence over the glide, exact length of the video -> .build/<p>/voice.wav."""
     P = C["paths"]; fps = C["video"]["fps"]; tm = load_timing(C); work = P["build"] / "work"; work.mkdir(parents=True, exist_ok=True)
     tgt = C["audio"]["target_lufs"]
+    if tm["lines"][0].get("groups"):
+        return _voice_cut(C, tm)
     parts = []
     for it in tm["lines"]:
         src = P["clips"] / it["file"]; n = round(it["length"] * fps); last = it is tm["lines"][-1]
