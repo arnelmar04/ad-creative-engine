@@ -9,7 +9,7 @@
     "links": [],
     "notes": "Animated 3D family-style concept ad (fictional product). No reference files supplied; sound not heard, no links opened. UNVERIFIED."
   },
-  "speaking_pace_wps": 2.75,
+  "speaking_pace_wps": 2.63,
   "clip_seconds": 8.04,
   "video": {
     "width": 1080,
@@ -33,7 +33,7 @@
     },
     {
       "id": 3,
-      "text": "Meet TinyLab, the pocket microscope for curious kids. Point it at a leaf or coin, and a hidden world appears.",
+      "text": "Meet TinyLab, the pocket microscope for curious kids. Point it at anything you find, and a whole hidden world appears.",
       "clip": "line-3.mp4",
       "voiceover": true
     },
@@ -124,9 +124,12 @@
   "_product_facts_fictional": "2.4-inch screen, up to 200x, 4 LED lights, photo and video to a 16 GB microSD card (included), USB-C rechargeable about 2 hours per charge, ages 6-12 (adult supervision suggested for 6-8), $29.99, free pouch and microSD card, free US shipping about 5-8 business days, 30-day money-back return, 1-year limited warranty. All fictional, owner-supplied, UNVERIFIED. Add nothing else.",
   "_lead_hook": "B",
   "speech_max_seconds": 7.4,
-  "_pace_note": "Every spoken clip is exactly 20 words (words_exact), 2.75 wps. Speech limit 7.4 s per clip, except clip 2 (both speakers plus the short pause): 7.7 s (speech_max_by_line). Clips 1 and 2 are on-camera speech; clips 3-5 are narrator voiceover over B-roll with no faces; each clip carries its own audio, no voiceover-first sync. If a voice does not match, the owner regenerates that clip.",
+  "_pace_note": "Every spoken clip is exactly 20 words (words_exact). Pace 2.63 wps = measured on the 5 approved clips. Speech limit 7.4 s per clip except clips 2 to 5 (7.8, 7.9, 7.7, 8.04), accepted by the owner. Line 3 wording was changed on purpose by the owner (Dec 19). Clips 1 and 2 are on-camera speech; clips 3-5 are narrator voiceover over B-roll with no faces; each clip carries its own audio, no voiceover-first sync.",
   "words_exact": 20,
   "speech_max_by_line": {
-    "2": 7.7
+    "2": 7.8,
+    "3": 7.9,
+    "4": 7.7,
+    "5": 8.05
   }
 }

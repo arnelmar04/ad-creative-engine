@@ -40,7 +40,7 @@ Format id: dr (Direct response). Strategy id: hook-story-offer. Script mode: ful
 Mode full. Owner-approved wording. 5 clips of 8 s. Every spoken clip is exactly 20 words, speech done by about 7.4 s. Hook swap changes clip 1 only; hook B is the lead hook. Fictional product. Concept ad.
 - Clip 1 (Dana on camera, hook B): Your kid just found a whole new world inside a single grain of table salt. And honestly, so did I.
 - Clip 2 (dialogue, on camera): Juno: "Mom, look! There's a whole world inside this leaf! It's amazing!" Dana: "Whoa, that's incredible! What else can you find today?"
-- Clip 3 (narrator voiceover, B-roll, no faces): Meet TinyLab, the pocket microscope for curious kids. Point it at a leaf or coin, and a hidden world appears.
+- Clip 3 (narrator voiceover, B-roll, no faces): Meet TinyLab, the pocket microscope for curious kids. Point it at anything you find, and a whole hidden world appears.
 - Clip 4 (narrator voiceover, B-roll, no faces): While they hunt for tiny wonders around the house, you finally get to enjoy a calm, quiet cup of coffee.
 - Clip 5 (narrator voiceover, B-roll, no faces): TinyLab. A small gift that opens up a big world. Twenty-nine ninety-nine, free shipping, 30-day returns. Tap the button below.
 
