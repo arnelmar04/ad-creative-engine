@@ -1560,12 +1560,12 @@ def scene_brief_to_ad_reveal(sid, sc):
 
 
 def scene_price_card(sid, sc):
-    """price-card: one plain card (price, then two short lines), each shown at its spoken word. No sound effects. Rect [x, y, w, h], default 120, 300, 800, 240."""
-    x, y, w, h = sc.get("rect", [120, 300, 800, 240])
+    """price-card: one plain card (price, then two short lines), each shown at its spoken word. No sound effects. Rect [x, y, w, h], default 120, 300, 800, 250; the price and the two lines are stacked and centred."""
+    x, y, w, h = sc.get("rect", [120, 300, 800, 250])
     inner = ('<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%">'
-             f'<div id="@@-price" style="font-size:{sc.get("price_size", 112)}px;font-weight:900;letter-spacing:-0.02em;line-height:1;color:{AMBER};opacity:0">{sc["price"]}</div>'
-             f'<div style="display:flex;gap:40px;font-size:{sc.get("line_size", 40)}px;font-weight:700;letter-spacing:-0.01em;line-height:1.1">'
-             f'<span id="@@-l1" style="opacity:0">{sc["line1"]}</span><span id="@@-l2" style="opacity:0">{sc["line2"]}</span></div></div>')
+             f'<div id="@@-price" style="font-size:{sc.get("price_size", 96)}px;font-weight:900;letter-spacing:-0.02em;line-height:1;color:{AMBER};opacity:0">{sc["price"]}</div>'
+             f'<div id="@@-l1" style="font-size:{sc.get("line_size", 40)}px;font-weight:700;letter-spacing:-0.01em;line-height:1.1;text-align:center;opacity:0">{sc["line1"]}</div>'
+             f'<div id="@@-l2" style="font-size:{sc.get("line_size", 40)}px;font-weight:700;letter-spacing:-0.01em;line-height:1.1;text-align:center;opacity:0">{sc["line2"]}</div></div>')
     body = capsule(sid, "@@-card", x, y, w, h, inner, float_=False)
     js = """      hide("@@-card");
       grow(tl, "@@-card", 0);

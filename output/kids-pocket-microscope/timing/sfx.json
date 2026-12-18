@@ -26,7 +26,7 @@
     "left": 120,
     "top": 300,
     "w": 800,
-    "h": 240,
+    "h": 250,
     "float": false
    }
   ],
@@ -49,13 +49,13 @@
     120,
     300,
     800,
-    240
+    250
    ],
    "requested": [
     120,
     300,
     800,
-    240
+    250
    ],
    "clamped": false,
    "fitted": false,
@@ -63,7 +63,7 @@
     120,
     300,
     800,
-    240
+    250
    ],
    "offset": {
     "x": 0,
@@ -75,9 +75,9 @@
    "free": false,
    "limits": {
     "min_w": 480,
-    "min_h": 144,
+    "min_h": 150,
     "max_w": 1080,
-    "max_h": 360
+    "max_h": 375
    },
    "hides_avatar": false
   },
