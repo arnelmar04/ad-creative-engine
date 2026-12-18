@@ -67,6 +67,12 @@ def main():
     ap.add_argument("--assign", action="append", default=[]); ap.add_argument("--ignore", action="append", default=[])
     ap.add_argument("--replace", action="append", type=int, default=[])
     a = ap.parse_args()
+    if a.stages == ["preview-pack"]:
+        from adv import preview
+        return preview.run(a.project)
+    if a.stages == ["preview-pack-test"]:
+        from adv import preview
+        return preview.test(a.project)
     if a.project == "studio-manifest":
         from adv import manifest
         return manifest.run(a.stages[0] if a.stages else None)
