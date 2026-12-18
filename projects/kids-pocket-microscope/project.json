@@ -52,38 +52,67 @@
   ],
   "trim": {
     "lead_keep": 0.05,
-    "tail_keep": 0.1
+    "tail_keep": 0.1,
+    "pause_cut": {
+      "noise_db": -35,
+      "min_s": 0.6,
+      "keep_frames": 4,
+      "xfade_frames": 3,
+      "lead_frames": 2,
+      "tail_frames": 3,
+      "glide_pre_frames": 1,
+      "glide_post_frames": 1
+    }
   },
   "intro": {
     "type": "glide",
     "line": 1,
-    "seconds": 0.6,
-    "frames": 18,
-    "scale_end": 0.75,
+    "split_after_word": "salt",
+    "seconds": 0.3,
+    "frames": 9,
+    "scale_end": 0.56,
     "head": {
       "source_height": 1280,
-      "centered_top": 326,
-      "centered_xc": 314.5,
-      "low_top": 766,
-      "low_xc": 306.0
+      "centered_top": 262,
+      "centered_xc": 361,
+      "low_top": 510,
+      "low_xc": 452,
+      "centered_chin": 720,
+      "low_chin": 775,
+      "centered_face_xc": 361,
+      "centered_half_width": 155,
+      "low_face_xc": 452,
+      "low_half_width": 87
     }
   },
-  "end_hold_seconds": 2.0,
+  "end_hold_seconds": 3.0,
   "look": "D",
   "colors": {
     "capsule": "#05060A",
     "border": "rgba(255,255,255,.09)",
-    "accent": "#FFB84D",
+    "accent": "#FFC93C",
     "caption_bg": "#101114",
-    "caption_highlight": "#FFD27A",
+    "caption_highlight": "#FFC93C",
     "text": "#FFFFFF"
   },
   "caption": {
-    "y": 1000,
-    "height": 60,
-    "size": 42,
-    "max_words": 3,
-    "font_weight": 900
+    "y": 330,
+    "height": 65,
+    "size": 50,
+    "max_words": 4,
+    "font_weight": 900,
+    "style": "outline",
+    "highlight": "#FFC93C",
+    "overrides": [
+      {
+        "line": 1,
+        "y": 1180
+      },
+      {
+        "line": 5,
+        "y": 1370
+      }
+    ]
   },
   "safe_zone": {
     "x0": 120,
@@ -100,14 +129,66 @@
     ],
     "peak_cap": 0.86,
     "target_lufs": -14,
-    "max_true_peak_db": -1
+    "max_true_peak_db": -1,
+    "limiter": {
+      "ceiling_db": -1.5,
+      "max_gr_db": 3
+    }
   },
   "logos": {
     "dir": "assets/kids-pocket-microscope/brand",
     "names": []
   },
   "final": "output/kids-pocket-microscope/final/kids-pocket-microscope.mp4",
-  "scenes": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "price-card",
+      "start": {
+        "line": 5,
+        "word": "twentynine"
+      },
+      "until_end": true,
+      "rect": [
+        120,
+        300,
+        800,
+        240
+      ],
+      "price": "$29.99",
+      "line1": "Free shipping",
+      "line2": "30-day returns",
+      "triggers": {
+        "price": {
+          "line": 5,
+          "word": "twentynine"
+        },
+        "l1": {
+          "line": 5,
+          "word": "free"
+        },
+        "l2": {
+          "line": 5,
+          "word": "30day"
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "type": "text-overlay",
+      "start": {
+        "at": "end_hold"
+      },
+      "until_end": true,
+      "rect": [
+        260,
+        1340,
+        560,
+        60
+      ],
+      "text": "Concept ad. Fictional product."
+    }
+  ],
   "duration_range": [
     40,
     50
@@ -130,6 +211,14 @@
     "2": 7.8,
     "3": 7.9,
     "4": 7.7,
-    "5": 8.05
+    "5": 8.05,
+    "1": 7.6
+  },
+  "crop": {
+    "4": {
+      "zoom": 1.1,
+      "anchor_x": "left",
+      "anchor_y": "center"
+    }
   }
 }

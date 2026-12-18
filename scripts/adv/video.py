@@ -60,12 +60,24 @@ def _seq_len(segs, X):
 
 def leveled_silences(C, p, d, noise_db):
     """Silent intervals of a clip measured on its leveled audio (the same loudnorm gain the final voice gets)."""
-    af = loudnorm_filter(p, C["audio"]["target_lufs"])
+    af = level_filter(C, p)
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(p), "-af", f"{af},silencedetect=noise={noise_db}dB:d=0.1", "-vn", "-f", "null", "-"],
                        capture_output=True, text=True).stderr
     st = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", r)]
     en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r)]
     return [(max(0.0, s_), en[i] if i < len(en) else d) for i, s_ in enumerate(st)]
+
+
+def _fit(C, line_id):
+    """Optional per-line crop of the 720x1280 source before the 1080x1920 scale: project.json crop {"<line>": {zoom, anchor_x left|center|right, anchor_y top|center|bottom}}.
+    Returns "crop=...," (with trailing comma) or ""."""
+    c = (C.get("crop") or {}).get(str(line_id))
+    if not c or c.get("zoom", 1) <= 1:
+        return ""
+    W, H = 720, 1280; z = c["zoom"]; w = int(W / z) // 2 * 2; h = int(H / z) // 2 * 2
+    x = {"left": 0, "center": (W - w) // 2, "right": W - w}[c.get("anchor_x", "center")]
+    y = {"top": 0, "center": (H - h) // 2, "bottom": H - h}[c.get("anchor_y", "center")]
+    return f"crop={w}:{h}:{x}:{y},"
 
 
 def plan_cuts(C, p, d, gwords, split_idx=None):
@@ -321,7 +333,7 @@ def _base_cut(C, tm):
         last = it is tm["lines"][-1]; groups = it["groups"]
         mx = max(b for gs in groups for a, b in gs)
         inputs += ["-ss", f"{it['trim_in']:.6f}", "-t", f"{(mx + 8) / fps:.6f}", "-i", str(P["clips"] / it["file"])]
-        parts.append(f"[{k}:v]setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,fps={fps},setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.3[c{k}]")
+        parts.append(f"[{k}:v]setpts=PTS-STARTPTS,{_fit(C, it['line'])}scale=1080:1920:flags=lanczos,fps={fps},setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.3[c{k}]")
         ck = k; k += 1
         outs = []
         p0, l0, n0 = _vchain(f"c{ck}", groups[0], X, fps, f"l{ck}a")
@@ -364,7 +376,7 @@ def base(C):
             n = it["split_frames"]
         inputs += ["-ss", str(it["trim_in"]), "-t", f"{n / fps:.6f}", "-i", str(P["clips"] / it["file"])]
         extra = round(tm["end_hold"] * fps) if last else 0
-        v = f"[{k}:v]setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,fps={fps},setsar=1,format=yuv420p,"
+        v = f"[{k}:v]setpts=PTS-STARTPTS,{_fit(C, it['line'])}scale=1080:1920:flags=lanczos,fps={fps},setsar=1,format=yuv420p,"
         if k == 0:
             v += f"trim=end_frame={n},setpts=PTS-STARTPTS"
         else:
@@ -393,6 +405,25 @@ def loudnorm_filter(path, i_target=-14.0):
     m = json.loads(r[r.rindex("{"):])
     return (f"loudnorm=I={i_target}:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
             f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+
+
+GR_LOG = []   # (path name, gain dB, gain reduction dB) for every limiter-leveled piece
+
+
+def level_filter(C, path):
+    """Voice leveling: by default the two-pass loudnorm. With audio.limiter {ceiling_db, max_gr_db}: one plain gain to audio.target_lufs and a limiter at the
+    ceiling (no loudnorm dynamics). The sample-peak gain reduction of the piece is logged in GR_LOG."""
+    tgt = C["audio"]["target_lufs"]; lim = C["audio"].get("limiter")
+    if not lim:
+        return loudnorm_filter(path, tgt)
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", f"loudnorm=I={tgt}:print_format=json", "-vn", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    gain = round(tgt - float(json.loads(r[r.rindex("{"):])["input_i"]), 2)
+    v = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", f"aformat=sample_fmts=fltp,volume={gain}dB:precision=float,astats=measure_perchannel=none:measure_overall=Peak_level", "-vn", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    peak = float(re.findall(r"Peak level dB: (-?[\d.]+)", v)[-1]); ceil = lim.get("ceiling_db", -1.5)
+    GR_LOG.append((Path(path).name, gain, round(max(0.0, peak - ceil), 2)))
+    return f"volume={gain}dB,alimiter=limit={10 ** (ceil / 20):.5f}:attack=5:release=50:level=disabled"
 
 
 def _achain(segs, X, fps, gain=None, total=None):
@@ -425,7 +456,7 @@ def _voice_cut(C, tm):
         lst = work / f"line{it['line']}_raw_list.txt"; lst.write_text("".join(f"file '{r}'\n" for r in raws))
         joined = work / f"line{it['line']}_raw.wav"
         cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(joined)])
-        af = loudnorm_filter(joined, tgt)
+        af = level_filter(C, joined)
         for gi, segs in enumerate(groups):
             mx = max(b for a, b in segs); n = _seq_len(segs, X) + (round(tm["end_hold"] * fps) if last and gi == len(groups) - 1 else 0)
             o = work / f"line{it['line']}_g{gi}.wav"
@@ -442,6 +473,16 @@ def _voice_cut(C, tm):
 
 
 def voice(C):
+    GR_LOG.clear()
+    _voice(C)
+    if GR_LOG:
+        lim = C["audio"]["limiter"]; worst = max(g for _, _, g in GR_LOG)
+        for n_, g_, r_ in GR_LOG:
+            print(f"limiter: {n_}: gain {g_:+.2f} dB, gain reduction {r_:.2f} dB")
+        print(f"limiter: worst gain reduction {worst:.2f} dB (STOP limit {lim.get('max_gr_db', 3)} dB)" + ("  ** OVER LIMIT: STOP **" if worst > lim.get("max_gr_db", 3) else ""))
+
+
+def _voice(C):
     """Leveled voice (each clip two-pass loudnorm) + silence over the glide, exact length of the video -> .build/<p>/voice.wav."""
     P = C["paths"]; fps = C["video"]["fps"]; tm = load_timing(C); work = P["build"] / "work"; work.mkdir(parents=True, exist_ok=True)
     tgt = C["audio"]["target_lufs"]
@@ -452,7 +493,7 @@ def voice(C):
         src = P["clips"] / it["file"]; n = round(it["length"] * fps); last = it is tm["lines"][-1]
         tmp = work / f"line{it['line']}_trim.wav"
         cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-ss", str(it["trim_in"]), "-t", f"{n / fps:.6f}", "-i", str(src), "-vn", "-ac", "2", "-ar", "48000", str(tmp)])
-        af = loudnorm_filter(tmp, tgt)
+        af = level_filter(C, tmp)
         extra = round(tm["end_hold"] * fps) if last else 0
         da = (n + extra) / fps; o = work / f"line{it['line']}.wav"
         cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-ss", str(it["trim_in"]), "-t", f"{n / fps:.6f}", "-i", str(src), "-vn", "-af",

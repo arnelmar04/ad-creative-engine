@@ -60,6 +60,8 @@ def wt(ln, key, nth=0):
 
 
 def trig(spec):
+    if spec.get("at") == "end_hold":   # the start of the end hold (the last frame of the last clip held at the end)
+        return TOTAL - TM["end_hold"] + spec.get("offset", 0.0)
     return wt(spec["line"], spec.get("word"), spec.get("nth", 0)) + spec.get("offset", 0.0)
 
 
@@ -69,7 +71,9 @@ S = {}
 for k, sc in enumerate(SC):
     st = round(trig(sc["start"]), 3) if sc["start"].get("offset") else trig(sc["start"])
     en = None
-    if sc.get("end"):  # optional: end here instead of at the next scene's start (the avatar is shown alone in the gap)
+    if sc.get("until_end"):  # optional: stay on screen until the end of the video (scenes may overlap)
+        en = TOTAL
+    elif sc.get("end"):  # optional: end here instead of at the next scene's start (the avatar is shown alone in the gap)
         en = round(trig(sc["end"]), 3) if sc["end"].get("offset") else trig(sc["end"])
     elif k + 1 < len(SC):
         nx = SC[k + 1]["start"]
@@ -576,7 +580,15 @@ def beats_end_card(sid, sc):
     sfx(sid, b["tap"], "click", "tap"); sfx(sid, b["brief"], "chime", "closing line")
 
 
-BEATS = {"drag-drop-file": beats_drag_drop_file, "command-stats": beats_command_stats, "toggles": beats_toggles,
+def beats_price_card(sid, sc):
+    B[sid] = {k: rel(sid, trig(v)) for k, v in sc["triggers"].items()}
+
+
+def beats_text_overlay(sid, sc):
+    B[sid] = {}
+
+
+BEATS = {"price-card": beats_price_card, "text-overlay": beats_text_overlay, "drag-drop-file": beats_drag_drop_file, "command-stats": beats_command_stats, "toggles": beats_toggles,
          "command-timeline": beats_command_timeline, "toolkit": beats_toolkit, "end-card": beats_end_card,
          "idle-brief": beats_idle_brief, "brief-to-ad-reveal": beats_brief_to_ad_reveal,
          "handoff-wait": beats_handoff_wait, "brief-written": beats_brief_written,
@@ -1247,10 +1259,17 @@ def captions(total):
         for gi, g in enumerate(gs):
             gend = gs[gi + 1][0]["t"] if gi + 1 < len(gs) else line_end
             groups.append(dict(start=g[0]["t"], end=round(gend, 3), words=g, y=cap_y(ln, g[0]["t"])))
+    OUTLINE = C["caption"].get("style") == "outline"   # white text, dark outline, no pill
+    HL = C["caption"].get("highlight", "#FFD27A")
     extra = f"""
 .cg {{ position: absolute; left: {BOX["x0"]}px; width: {BOX["x1"] - BOX["x0"]}px; top: {CAP_TOP}px; height: {CAP_H}px; text-align: center; }}
 .cp {{ display: inline-block; height: {CAP_H}px; background: #101114; color: #FFFFFF; border-radius: 30px; padding: 0 30px;
   font-weight: 900; font-size: {CAP_SIZE}px; line-height: {CAP_H}px; letter-spacing: -0.01em; white-space: nowrap; }}
+"""
+    if OUTLINE:
+        extra += f"""
+.cp {{ background: none; border-radius: 0; padding: 0; color: #FFFFFF; paint-order: stroke fill; -webkit-text-stroke: 10px #0B0C10;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.5); font-family: 'Inter', sans-serif; }}
 """
     html, js = [], []
     for gi, g in enumerate(groups):
@@ -1262,7 +1281,7 @@ def captions(total):
         for wi, w in enumerate(g["words"]):
             t_on = w["t"]
             t_off = g["words"][wi + 1]["t"] if wi + 1 < len(g["words"]) else g["end"]
-            js.append(f'      tl.fromTo("#cap-{gi}-{wi}", {{ color: "#FFFFFF" }}, {{ color: "#FFD27A", duration: 0.05 }}, {t_on});')
+            js.append(f'      tl.fromTo("#cap-{gi}-{wi}", {{ color: "#FFFFFF" }}, {{ color: "{HL}", duration: 0.05 }}, {t_on});')
             js.append(f'      tl.to("#cap-{gi}-{wi}", {{ color: "#FFFFFF", duration: 0.05 }}, {max(t_on + 0.1, t_off - 0.02)});')
     CAPS["cap"] = []
     CAP_GROUPS[:] = [dict(id=f"cap-g{gi}", start=g["start"], end=max(g["start"] + 0.1, g["end"]), y=g["y"], text=" ".join(w["w"] for w in g["words"])) for gi, g in enumerate(groups)]
@@ -1540,7 +1559,33 @@ def scene_brief_to_ad_reveal(sid, sc):
     return scene(sid, dur_of(sid), body, js)
 
 
-TYPES = {"drag-drop-file": scene_drag_drop_file, "command-stats": scene_command_stats, "toggles": scene_toggles,
+def scene_price_card(sid, sc):
+    """price-card: one plain card (price, then two short lines), each shown at its spoken word. No sound effects. Rect [x, y, w, h], default 120, 300, 800, 240."""
+    x, y, w, h = sc.get("rect", [120, 300, 800, 240])
+    inner = ('<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%">'
+             f'<div id="@@-price" style="font-size:{sc.get("price_size", 112)}px;font-weight:900;letter-spacing:-0.02em;line-height:1;color:{AMBER};opacity:0">{sc["price"]}</div>'
+             f'<div style="display:flex;gap:40px;font-size:{sc.get("line_size", 40)}px;font-weight:700;letter-spacing:-0.01em;line-height:1.1">'
+             f'<span id="@@-l1" style="opacity:0">{sc["line1"]}</span><span id="@@-l2" style="opacity:0">{sc["line2"]}</span></div></div>')
+    body = capsule(sid, "@@-card", x, y, w, h, inner, float_=False)
+    js = """      hide("@@-card");
+      grow(tl, "@@-card", 0);
+      tl.to("#@@-price", { opacity: 1, duration: 0.2 }, Math.max(B.price, 0.1));
+      tl.to("#@@-l1", { opacity: 1, duration: 0.2 }, Math.max(B.l1, 0.1));
+      tl.to("#@@-l2", { opacity: 1, duration: 0.2 }, Math.max(B.l2, 0.1));"""
+    return scene(sid, dur_of(sid), body, js)
+
+
+def scene_text_overlay(sid, sc):
+    """text-overlay: one short line of small text in a dark pill, faded in at the start of its window. Rect [x, y, w, h]; `size` is the font size in px."""
+    x, y, w, h = sc.get("rect", [260, 1340, 560, 60])
+    inner = f'<div style="width:100%;text-align:center;font-size:{sc.get("size", 27)}px;font-weight:600;letter-spacing:0">{sc["text"]}</div>'
+    body = capsule(sid, "@@-t", x, y, w, h, inner, float_=False)
+    js = """      gsap.set("#@@-t", { opacity: 0 });
+      tl.to("#@@-t", { opacity: 1, duration: 0.3 }, 0.1);"""
+    return scene(sid, dur_of(sid), body, js)
+
+
+TYPES = {"price-card": scene_price_card, "text-overlay": scene_text_overlay, "drag-drop-file": scene_drag_drop_file, "command-stats": scene_command_stats, "toggles": scene_toggles,
          "command-timeline": scene_command_timeline, "toolkit": scene_toolkit, "end-card": scene_end_card,
          "idle-brief": scene_idle_brief, "brief-to-ad-reveal": scene_brief_to_ad_reveal,
          "handoff-wait": scene_handoff_wait, "brief-written": scene_brief_written,

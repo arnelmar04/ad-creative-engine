@@ -96,3 +96,13 @@ Verified: rendered in HyperFrames over a dummy avatar and checked frame by frame
 ## Music
 
 **No music is baked into the video.** The owner adds music in their own editor. If a track is uploaded it is stored in `assets/<project>/music/` and left alone. (The old music direction, an A-D-E-D progression at 96 BPM, was dropped in v3.)
+
+## Direct-response additions (kids-pocket-microscope)
+
+| Name | What it is | Status |
+| --- | --- | --- |
+| `price-card` scene | One dark card (price, then two short lines), each shown at its spoken word, no sound effects; `until_end` keeps it to the last frame | built (stills checked, not yet rendered) |
+| `text-overlay` scene | One small line of text in a dark pill; `start: {"at": "end_hold"}` shows it only during the end hold | built (stills checked, not yet rendered) |
+| `caption.style: "outline"` | White bold text with a dark outline, no pill; `caption.highlight` sets the active-word colour | built (stills checked, not yet rendered) |
+| `crop` (per line) | `{"<line>": {zoom, anchor_x, anchor_y}}` crops the 720x1280 source before the 1080x1920 scale | built (stills checked, not yet rendered) |
+| `audio.limiter` | Plain gain to target LUFS plus a limiter at `ceiling_db`; prints per-clip gain reduction and flags a worst case over `max_gr_db` | built (measured, not yet heard) |
