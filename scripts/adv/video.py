@@ -91,20 +91,24 @@ def plan_cuts(C, p, d, gwords, split_idx=None):
             continue
         f0, f1 = math.ceil(s_ * fps), math.floor(e_ * fps)
         if f1 - f0 > 2 * K and Fin < f0 + K and f1 - K < Fout:
-            cuts.append((f0, f1, s_, e_))
-    segs, cur = [], Fin
-    for f0, f1, _, _ in cuts:
-        segs.append([cur, f0 + K]); cur = f1 - K
-    segs.append([cur, Fout + 1])
-    segs = [[a - Fin, b - Fin] for a, b in segs]
-    groups = [segs]; glide_ref = None
+            cuts.append([f0, f1, s_, e_, K, K])
+    groups_at = None
     if split_idx is not None:   # the glide sits inside the cut that holds the pause after the split word
         w0, w1 = gwords[split_idx], gwords[split_idx + 1] if split_idx + 1 < len(gwords) else None
         lo = w0["start"] + 0.1; hi = w1["start"] if w1 else w0["end"]
         j = next((i for i, c in enumerate(cuts) if c[0] / fps < hi and c[1] / fps > lo), None)
         if j is None:
             raise SystemExit(f"pause cut: no cuttable pause after the glide word in {p.name} (words {[(w['word'], w['start']) for w in gwords[split_idx:split_idx+2]]})")
-        groups = [segs[:j + 1], segs[j + 1:]]; glide_ref = segs[j][1]
+        cuts[j][4] = pc.get("glide_pre_frames", K); cuts[j][5] = pc.get("glide_post_frames", K)   # the glide starts right after the last voiced sound
+        groups_at = j
+    segs, cur = [], Fin
+    for f0, f1, _, _, ka, kb in cuts:
+        segs.append([cur, f0 + ka]); cur = f1 - kb
+    segs.append([cur, Fout + 1])
+    segs = [[a - Fin, b - Fin] for a, b in segs]
+    groups = [segs]; glide_ref = None
+    if groups_at is not None:
+        groups = [segs[:groups_at + 1], segs[groups_at + 1:]]; glide_ref = segs[groups_at][1]
     return dict(Fin=Fin, Fout=Fout, groups=groups, glide_ref=glide_ref, silences=[[round(a, 3), round(b, 3)] for a, b in iv],
                 cuts=[dict(src_start=round(c[2], 3), src_end=round(c[3], 3), f0=c[0] - Fin, f1=c[1] - Fin) for c in cuts])
 

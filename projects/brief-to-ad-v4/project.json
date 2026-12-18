@@ -1,0 +1,608 @@
+{
+  "_readme": "Copy of the ai-ad-portfolio config with the content blanked. `python3 scripts/build.py <new-name> new` copies this folder to projects/<new-name>/, sets name, brief and final, and creates assets/<new-name>/ and inbox/<new-name>/. Then fill: lines (the approved script, one clip per line; clip stays empty until `inbox` fills it), end_hold_seconds, intro (null if there is no centered-to-low glide), scenes (type + trigger words that must appear in the line text), logos. Keys starting with _ are ignored. New keys: format and strategy (ids from style/formats.json and style/strategies.json), mode (lead|partial|full), reference {links, notes}, speaking_pace_wps (words per second, default 2.5), clip_seconds (default 8), video (the output size; older configs called it format). See projects/project.schema.json. Only the six scene types exist: drag-drop-file, command-stats, toggles, command-timeline, toolkit, end-card. look is A, B, C or D (D default); audio.music is always none.",
+  "name": "brief-to-ad-v4",
+  "brief": "briefs/brief-to-ad-v4.md",
+  "format": "vsl",
+  "strategy": "pas",
+  "mode": "lead",
+  "reference": {
+    "links": [],
+    "notes": ""
+  },
+  "speaking_pace_wps": 2.5,
+  "clip_seconds": 8,
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "lines": [
+    {
+      "id": 1,
+      "text": "Your brief is sitting idle. It's waiting on an editor, a studio, and a shoot before anything moves.",
+      "clip": "line-1.mp4"
+    },
+    {
+      "id": 2,
+      "text": "Each handoff adds more waiting, and every wait pushes the ad you already planned further from going live.",
+      "clip": "line-2.mp4"
+    },
+    {
+      "id": 3,
+      "text": "You've already done the hard part. The brief is written. It shouldn't take three more handoffs to become an ad.",
+      "clip": "line-3.mp4"
+    },
+    {
+      "id": 4,
+      "text": "Here's what I do instead. Your brief goes in, a finished ad comes out, and nothing gets lost in between.",
+      "clip": "line-4.mp4"
+    },
+    {
+      "id": 5,
+      "text": "Send it however you have it: a PDF, a doc, or a message, and I handle the rest.",
+      "clip": "line-5.mp4"
+    },
+    {
+      "id": 6,
+      "text": "Send your brief and see what the ad can look like. Check my portfolio, then email or WhatsApp me.",
+      "clip": "line-6.mp4"
+    }
+  ],
+  "trim": {
+    "lead_keep": 0.05,
+    "tail_keep": 0.1,
+    "pause_cut": {
+      "noise_db": -35,
+      "min_s": 0.35,
+      "keep_frames": 4,
+      "xfade_frames": 3,
+      "lead_frames": 2,
+      "tail_frames": 3,
+      "glide_pre_frames": 1,
+      "glide_post_frames": 3
+    }
+  },
+  "intro": {
+    "type": "glide",
+    "line": 1,
+    "split_after_word": "idle",
+    "seconds": 0.6,
+    "frames": 18,
+    "scale_end": 0.75,
+    "head": {
+      "source_height": 1280,
+      "centered_top": 514,
+      "centered_xc": 357.5,
+      "low_top": 766,
+      "low_xc": 307.0,
+      "centered_chin": 843.33,
+      "low_chin": 1000.0,
+      "centered_face_xc": 355.53,
+      "centered_half_width": 127.53,
+      "low_face_xc": 306.39,
+      "low_half_width": 98.61
+    }
+  },
+  "end_hold_seconds": 0.9,
+  "look": "A",
+  "colors": {
+    "capsule": "#05060A",
+    "border": "rgba(255,255,255,.09)",
+    "accent": "#FFB84D",
+    "caption_bg": "#101114",
+    "caption_highlight": "#FFD27A",
+    "text": "#FFFFFF"
+  },
+  "caption": {
+    "y": 1000,
+    "height": 60,
+    "size": 50,
+    "max_words": 2,
+    "font_weight": 900,
+    "overrides": [
+      {
+        "line": 1,
+        "until": "glide_end",
+        "y": 621
+      },
+      {
+        "line": 1,
+        "y": 1052
+      },
+      {
+        "line": 2,
+        "y": 1052
+      },
+      {
+        "line": 3,
+        "y": 1052
+      },
+      {
+        "line": 4,
+        "y": 1052
+      },
+      {
+        "line": 5,
+        "y": 1052
+      },
+      {
+        "line": 6,
+        "y": 1052
+      }
+    ]
+  },
+  "safe_zone": {
+    "x0": 64,
+    "x1": 888,
+    "y0": 290,
+    "y1": 1248,
+    "includes_captions": true
+  },
+  "audio": {
+    "music": "none",
+    "sfx_under_voice_db": 21,
+    "sfx_band_hz": [
+      1000,
+      4000
+    ],
+    "peak_cap": 0.86,
+    "target_lufs": -14,
+    "max_true_peak_db": -1
+  },
+  "logos": {
+    "dir": "assets/brief-to-ad-v4/brand",
+    "names": []
+  },
+  "final": "output/brief-to-ad-v4/final/brief-to-ad-v4.mp4",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "idle-brief",
+      "start": {
+        "line": 1,
+        "word": "your",
+        "nth": 0,
+        "offset": 0.0
+      },
+      "end": {
+        "line": 2,
+        "word": null,
+        "nth": 0,
+        "offset": -0.2
+      },
+      "title": "Your brief",
+      "status": "Idle",
+      "chips": [
+        "Editor",
+        "Studio",
+        "Shoot"
+      ],
+      "waiting": "Waiting",
+      "triggers": {
+        "editor": {
+          "line": 1,
+          "word": "editor",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "studio": {
+          "line": 1,
+          "word": "studio",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "shoot": {
+          "line": 1,
+          "word": "shoot",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "waiting": {
+          "line": 1,
+          "word": "before",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "idle": {
+          "line": 1,
+          "word": "idle",
+          "nth": 0,
+          "offset": 0.0
+        }
+      },
+      "title_size": 64,
+      "status_size": 40,
+      "chip_size": 42,
+      "wait_size": 46
+    },
+    {
+      "id": "s2",
+      "type": "handoff-wait",
+      "start": {
+        "line": 2,
+        "word": "handoff",
+        "nth": 0,
+        "offset": 0.0
+      },
+      "end": {
+        "line": 2,
+        "word": "live",
+        "nth": 0,
+        "offset": 0.6
+      },
+      "chips": [
+        "Editor",
+        "Studio",
+        "Shoot"
+      ],
+      "handoff": "Each handoff",
+      "more": "more waiting",
+      "live": "going live",
+      "width": 824,
+      "height": 270,
+      "offset": {
+        "x": 0,
+        "y": -346
+      },
+      "triggers": {
+        "chip1": {
+          "line": 2,
+          "word": "handoff",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "chip2": {
+          "line": 2,
+          "word": "adds",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "chip3": {
+          "line": 2,
+          "word": "more",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "bar": {
+          "line": 2,
+          "word": "waiting",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "push": [
+          {
+            "line": 2,
+            "word": "pushes",
+            "nth": 0,
+            "offset": 0.0
+          },
+          {
+            "line": 2,
+            "word": "further",
+            "nth": 0,
+            "offset": 0.0
+          }
+        ]
+      },
+      "size": 38,
+      "pad": 60
+    },
+    {
+      "id": "s3",
+      "type": "brief-written",
+      "start": {
+        "line": 3,
+        "word": "done",
+        "nth": 0,
+        "offset": 0.0
+      },
+      "end": {
+        "line": 4,
+        "word": "what",
+        "nth": 0,
+        "offset": -0.06
+      },
+      "title": "The brief is written",
+      "handoffs": "three more handoffs",
+      "ad": "an ad",
+      "offset": {
+        "x": 0,
+        "y": 80
+      },
+      "triggers": {
+        "tick": {
+          "line": 3,
+          "word": "written",
+          "nth": 0,
+          "offset": 0.1
+        },
+        "handoffs": {
+          "line": 3,
+          "word": "three",
+          "nth": 0,
+          "offset": -0.13
+        },
+        "strike": {
+          "line": 3,
+          "word": "handoffs",
+          "nth": 0,
+          "offset": 0.05
+        },
+        "ad": {
+          "line": 3,
+          "word": "become",
+          "nth": 0,
+          "offset": 0.0
+        }
+      },
+      "title_size": 48,
+      "hand_size": 54,
+      "ad_size": 64
+    },
+    {
+      "id": "s4",
+      "type": "straight-through",
+      "start": {
+        "line": 4,
+        "word": "what",
+        "nth": 0,
+        "offset": 0.0
+      },
+      "end": {
+        "line": 5,
+        "word": null,
+        "nth": 0,
+        "offset": -0.05
+      },
+      "chips": [
+        "Editor",
+        "Studio",
+        "Shoot"
+      ],
+      "title": "Your brief",
+      "result": "finished ad",
+      "offset": {
+        "x": 0,
+        "y": 110
+      },
+      "triggers": {
+        "chip1": {
+          "line": 4,
+          "word": "what",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "chip2": {
+          "line": 4,
+          "word": "i",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "chip3": {
+          "line": 4,
+          "word": "do",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "strike": {
+          "line": 4,
+          "word": "instead",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "main": {
+          "line": 4,
+          "word": "your",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "go": {
+          "line": 4,
+          "word": "goes",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "done": {
+          "line": 4,
+          "word": "finished",
+          "nth": 0,
+          "offset": 0.0
+        }
+      },
+      "chip_size": 40,
+      "size": 46,
+      "pad": 60,
+      "track": 26
+    },
+    {
+      "id": "s5",
+      "type": "send-any",
+      "start": {
+        "line": 5,
+        "word": "send",
+        "nth": 0,
+        "offset": 0.0
+      },
+      "end": {
+        "line": 6,
+        "word": "send",
+        "nth": 0,
+        "offset": 0.1
+      },
+      "rows": [
+        {
+          "label": "PDF",
+          "icon": "page"
+        },
+        {
+          "label": "doc",
+          "icon": "doc"
+        },
+        {
+          "label": "message",
+          "icon": "chat"
+        }
+      ],
+      "offset": {
+        "x": 0,
+        "y": 100
+      },
+      "triggers": {
+        "row1": {
+          "line": 5,
+          "word": "send",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "row2": {
+          "line": 5,
+          "word": "however",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "row3": {
+          "line": 5,
+          "word": "have",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "tick1": {
+          "line": 5,
+          "word": "pdf",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "tick2": {
+          "line": 5,
+          "word": "doc",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "tick3": {
+          "line": 5,
+          "word": "message",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "finish": {
+          "line": 5,
+          "word": "and",
+          "nth": 0,
+          "offset": -0.15
+        },
+        "card": {
+          "line": 5,
+          "word": "handle",
+          "nth": 0,
+          "offset": -0.09
+        }
+      },
+      "size": 54,
+      "finish": {
+        "label": "I handle the rest",
+        "size": 38
+      }
+    },
+    {
+      "id": "s7",
+      "type": "end-card",
+      "start": {
+        "line": 6,
+        "word": "send",
+        "nth": 0,
+        "offset": 0.1
+      },
+      "headline": "Send your brief",
+      "highlight": "brief",
+      "rows": [
+        {
+          "label": "Check my portfolio",
+          "icon": "grid"
+        },
+        {
+          "label": "Email",
+          "icon": "mail"
+        },
+        {
+          "label": "WhatsApp",
+          "icon": "chat"
+        }
+      ],
+      "closing": "See what the ad can look like.",
+      "beats": {},
+      "triggers": {
+        "row1": {
+          "line": 6,
+          "word": "check",
+          "nth": 0,
+          "offset": -0.08
+        },
+        "cursor": {
+          "line": 6,
+          "word": "check",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "tap": {
+          "line": 6,
+          "word": "portfolio",
+          "nth": 0,
+          "offset": 0.0
+        },
+        "row2": {
+          "line": 6,
+          "word": "email",
+          "nth": 0,
+          "offset": -0.08
+        },
+        "row3": {
+          "line": 6,
+          "word": "whatsapp",
+          "nth": 0,
+          "offset": -0.08
+        },
+        "brief": {
+          "line": 6,
+          "word": "see",
+          "nth": 0,
+          "offset": 0.0
+        }
+      }
+    }
+  ],
+  "duration_range": [
+    30,
+    52
+  ],
+  "_lines_help": "One entry per spoken line. `clip` is filled by `build.py brief-to-ad inbox`.",
+  "_intro_help": "intro.head holds hand-measured head positions (px on the 720x1280 sources) used for the glide from the centered line-1 clip to the low framing of the other clips. Set \"intro\": null if every clip has the same framing.",
+  "_scenes_help": "Each scene starts at a trigger (line, word|null=first word, nth, offset seconds). Inner triggers use the same shape. Example content below comes from the portfolio video: replace the texts and trigger words.",
+  "duration_note": "VSL, about 45 s on purpose (supplied range 15 to 60 s); not a 15-30 s Meta cut.",
+  "_notes": "v4 of brief-to-ad. From v3: end-card rows, cursor tap and closing line follow the spoken words (triggers), caption grouping bug fixed (a dropped 'then email'), glide starts right after 'idle', longer end hold.",
+  "app_zones": [
+    {
+      "name": "top bar",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 269,
+      "source": "Meta and Google ad guides"
+    },
+    {
+      "name": "bottom area",
+      "x": 0,
+      "y": 1248,
+      "w": 1080,
+      "h": 672,
+      "source": "Meta and Google ad guides"
+    },
+    {
+      "name": "like/comment/share column",
+      "x": 930,
+      "y": 840,
+      "w": 150,
+      "h": 600,
+      "source": "estimate"
+    }
+  ]
+}

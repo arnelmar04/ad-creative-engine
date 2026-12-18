@@ -1,0 +1,96 @@
+{
+ "text": " Your brief is sitting idle. It's waiting on an editor, a studio, and a shoot before anything moves.",
+ "words": [
+  {
+   "word": "Your",
+   "start": 0.52,
+   "end": 0.66
+  },
+  {
+   "word": "brief",
+   "start": 0.66,
+   "end": 1.04
+  },
+  {
+   "word": "is",
+   "start": 1.04,
+   "end": 1.34
+  },
+  {
+   "word": "sitting",
+   "start": 1.34,
+   "end": 1.58
+  },
+  {
+   "word": "idle.",
+   "start": 1.58,
+   "end": 2.44
+  },
+  {
+   "word": "It's",
+   "start": 3.04,
+   "end": 3.24
+  },
+  {
+   "word": "waiting",
+   "start": 3.24,
+   "end": 3.46
+  },
+  {
+   "word": "on",
+   "start": 3.46,
+   "end": 3.66
+  },
+  {
+   "word": "an",
+   "start": 3.66,
+   "end": 3.8
+  },
+  {
+   "word": "editor,",
+   "start": 3.8,
+   "end": 4.5
+  },
+  {
+   "word": "a",
+   "start": 4.5,
+   "end": 4.52
+  },
+  {
+   "word": "studio,",
+   "start": 4.52,
+   "end": 5.82
+  },
+  {
+   "word": "and",
+   "start": 5.82,
+   "end": 5.84
+  },
+  {
+   "word": "a",
+   "start": 5.84,
+   "end": 5.96
+  },
+  {
+   "word": "shoot",
+   "start": 5.96,
+   "end": 6.26
+  },
+  {
+   "word": "before",
+   "start": 6.26,
+   "end": 6.68
+  },
+  {
+   "word": "anything",
+   "start": 6.68,
+   "end": 7.14
+  },
+  {
+   "word": "moves.",
+   "start": 7.14,
+   "end": 7.62
+  }
+ ],
+ "duration": 8.042687488
+}
