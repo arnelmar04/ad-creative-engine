@@ -1,0 +1,13 @@
+AVATAR LOCKS: kids-pocket-microscope (put in EVERY Flow clip prompt; project file, not the shared style/avatar-locks.md)
+- LOOK: cinematic stylized 3D family-animation look, bright warm daylight, shallow depth of field, rich clean colors, big expressive eyes. Original animated characters only: no real-person likeness, no existing characters. No text, no logos and no brand names anywhere in the footage.
+- CAMERA: static, locked-off, 9:16 vertical. No zoom, no pan, no handheld.
+- REFERENCE LOCK: the start frame is the final approved image, used exactly as it is. Faces, outfits, kitchen, objects, lighting and framing do not change. Add nothing.
+- KITCHEN LOCK: the same sunny family kitchen in every clip: same layout, same window light, same table and counters, same colors.
+- DANA LOCK (hard rule): Dana is a parent in her early 30s, light-tan skin, freckles, hazel eyes, auburn messy bun, gold stud earrings, sage-green hoodie over a white tee. Same face, hair and outfit in every clip. Warm, friendly, quick but not hyper, with light humor. Relaxed shoulders, natural small gestures, hands relaxed. Never stiff, never salesy, never shouting.
+- JUNO LOCK (hard rule): Juno is a child of about 7, medium-brown skin, dark-brown eyes, curly black hair in two puffs, yellow raincoat, teal tee, denim shorts, red boots. Same face, hair and outfit in every clip. Juno never speaks: no dialogue, no lip movement. Reactions only: wide eyes, a gasp, a grin.
+- NOT REAL PEOPLE: Dana and Juno are original animated characters, never presented as real customers. No reviews, no stars, no testimonials, no "tested" or "approved" signs.
+- FOCUS LOCK: the camera focus stays on the main character. Face sharp, background softly blurred, no refocusing.
+- EYES (Dana, to camera): looks at the camera most of the time, back on the camera for the last words.
+- AUDIO (Dana, clip 1 only): clean, close voice, no room echo, no background noise, no music.
+- LIPS (Dana, clip 1 only): lip movement matches the spoken line exactly. Same start pose and same end pose; the mouth is closed and still for the last half second.
+- ENDINGS: Dana talking clips end with: She says: "<the exact line>". Voiceover-only clips (2 to 5) end with: No one speaks on camera. No dialogue, no lip movement. Natural ambient sound only.

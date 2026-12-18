@@ -113,5 +113,7 @@
     "C": "Most toys get forgotten by Friday. This one gives kids a reason to keep hunting for the next tiny thing."
   },
   "_scenes_note": "Empty on purpose: no scene types are built before the step 6 build prompt. Safe zone for scenes/text: x 120-920 (scene boxes start at x 120, max 800 wide), y 290-1440.",
-  "_intro_note": "intro.head values are copied from the portfolio template (another avatar): UNVERIFIED, must be re-measured from the real start images."
+  "_intro_note": "Glide applies to talking-head clip 1 only. intro.head values are copied from the portfolio template (another avatar) and are ignored: measure from the real start images after upload. split_after_word is not set yet.",
+  "_voiceover_note": "Clips 2-5 are voiceover only. Plan: separate voiceover track laid over clips 2-4 (one continuous track, starts 0.2 s into clip 2, about 0.5 s gaps, 23.0 s in 24 s), line 5 over clip 5 plus the end hold. Fallback: owner pre-mixes the voiceover onto clips 2-5 before upload.",
+  "_product_facts_fictional": "2.4-inch screen, up to 200x, 4 LED lights, photo and video to a 16 GB microSD card (included), USB-C rechargeable about 2 hours per charge, ages 6-12 (adult supervision suggested for 6-8), $29.99, free pouch and microSD card, free US shipping about 5-8 business days, 30-day money-back return, 1-year limited warranty. All fictional, owner-supplied, UNVERIFIED. Add nothing else."
 }
