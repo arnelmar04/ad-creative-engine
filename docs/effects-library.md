@@ -120,3 +120,12 @@ Verified: rendered in HyperFrames over a dummy avatar and checked frame by frame
 
 | `font.faces` | A font as several weight files (`faces: [{file, weight}]`) | built (Fredoka renders in captions, price card, ribbon and overlay, checked in stills) |
 | `end_card` (project) | End hold: slow ease-in-out push-in about a fixed anchor, plus a soft warm glow added only outside a product mask (zero inside it, measured) | built (stills checked, not yet rendered) |
+
+## Jump cut and punch-in (kids-pocket-microscope)
+
+| Name | What it is | Status |
+| --- | --- | --- |
+| `intro.glide: false` | Turns the intro glide off: no shrunken inset, the line stays full frame (the `head` numbers still feed the face zone) | built (stills and render checked) |
+| `trim.pause_cut.hard` | Every pause cut is a hard jump cut (0 cross-dissolve frames, video and audio) | built (stills and render checked) |
+| `trim.pause_cut.keep_pair` | `[before, after]` frames kept on each side of a pause cut (5 + 6 = 11 frames, 0.367 s of pause left) | built (stills and render checked) |
+| `intro.punch_in` | `{line, percent, anchor [x, y]}`: every segment after the first cut is scaled up and cropped back to 1080x1920 so the anchor pixel does not move; the face zone follows it | built (stills and render checked) |

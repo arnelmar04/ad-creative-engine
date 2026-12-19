@@ -1,13 +1,5 @@
 {
- "glide": {
-  "start": 4.3,
-  "end": 4.6,
-  "frames": 9,
-  "scale_end": 0.56,
-  "tx": 374.76,
-  "ty": 544.92,
-  "split": true
- },
+ "glide": null,
  "end_hold": 3.0,
  "speech_end": 37.8333,
  "total": 40.8333,
@@ -23,7 +15,7 @@
    "trim_in": 0.433,
    "trim_out": 7.533,
    "offset": 0.0,
-   "length": 6.3667,
+   "length": 6.6667,
    "diffs": [],
    "words": [
     {
@@ -107,22 +99,19 @@
      "t": 6.193
     }
    ],
-   "split_frames": 129,
    "groups": [
     [
      [
       0,
-      129
-     ]
-    ],
-    [
+      133
+     ],
      [
-      151,
+      146,
       213
      ]
     ]
    ],
-   "glide_ref": 129,
+   "glide_ref": null,
    "cuts": [
     {
      "src_start": 4.676,

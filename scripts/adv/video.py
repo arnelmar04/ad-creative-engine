@@ -80,11 +80,18 @@ def _fit(C, line_id):
     return f"crop={w}:{h}:{x}:{y},"
 
 
+def _xf(C):
+    """Cross-dissolve frames at a pause cut. trim.pause_cut.hard = true makes every cut a hard jump cut (0 frames)."""
+    pc = C["trim"]["pause_cut"]
+    return 0 if pc.get("hard") else pc["xfade_frames"]
+
+
 def plan_cuts(C, p, d, gwords, split_idx=None):
     """Pause cutting on the frame grid. Every silence longer than trim.pause_cut.min_s keeps `keep_frames` frames each side and the two sides cross-dissolve
     over `xfade_frames` (silence left = 2*keep - xfade frames). Clip edges keep lead_frames / tail_frames. Returns frame numbers relative to the trimmed start."""
     import math
-    pc = C["trim"]["pause_cut"]; fps = C["video"]["fps"]; K, X = pc["keep_frames"], pc["xfade_frames"]
+    pc = C["trim"]["pause_cut"]; fps = C["video"]["fps"]; K, X = pc["keep_frames"], _xf(C)
+    KA, KB = pc.get("keep_pair") or (K, K)   # optional asymmetric frames kept before / after each cut
     raw = leveled_silences(C, p, d, pc["noise_db"]); last_f = int(d * fps) - 1
     iv = []
     for a_, b_ in raw:   # a blip shorter than 60 ms between two silences does not break the pause
@@ -102,8 +109,8 @@ def plan_cuts(C, p, d, gwords, split_idx=None):
         if s_ < 0.03 or e_ > d - 0.1 or e_ - s_ <= pc["min_s"]:
             continue
         f0, f1 = math.ceil(s_ * fps), math.floor(e_ * fps)
-        if f1 - f0 > 2 * K and Fin < f0 + K and f1 - K < Fout:
-            cuts.append([f0, f1, s_, e_, K, K])
+        if f1 - f0 > KA + KB and Fin < f0 + KA and f1 - KB < Fout:
+            cuts.append([f0, f1, s_, e_, KA, KB])
     groups_at = None
     if split_idx is not None:   # the glide sits inside the cut that holds the pause after the split word
         w0, w1 = gwords[split_idx], gwords[split_idx + 1] if split_idx + 1 < len(gwords) else None
@@ -142,6 +149,8 @@ def glide_params(C):
     it = C.get("intro")
     if not it:
         return None
+    if it.get("glide") is False:   # intro.glide = false: no glide, no shrunken inset (the head numbers stay for the face zone)
+        return None
     h = it["head"]; s = it["scale_end"]; k = 1080 / 720   # head positions are measured on the 720x1280 sources, applied at 1080x1920
     return dict(seconds=it["seconds"], frames=it["frames"], scale_end=s,
                 tx=h["low_xc"] * k - s * h["centered_xc"] * k, ty=h["low_top"] * k - s * h["centered_top"] * k)
@@ -168,7 +177,7 @@ def timing(C):
                     raise SystemExit(f"intro.split_after_word {key!r} not found in the transcript of line {L['id']}")
             plan = plan_cuts(C, p, d, g["words"], si)
             tin = plan["Fin"] / fps; tout = (plan["Fout"] + 1) / fps
-            n = sum(_seq_len(gs, pcut["xfade_frames"]) for gs in plan["groups"])
+            n = sum(_seq_len(gs, _xf(C)) for gs in plan["groups"])
         else:
             tin = max(0.0, lead - lk); tout = min(d, trail + tk)
             n = round((tout - tin) * fps)
@@ -179,7 +188,7 @@ def timing(C):
         diffs = [(op, " ".join(a_tok[a1:a2]), " ".join(g_tok[b1:b2])) for op, a1, a2, b1, b2 in sm.get_opcodes() if op != "equal"]
         split_n, shift = None, None
         if plan:
-            X = pcut["xfade_frames"]
+            X = _xf(C)
             split_n = _seq_len(plan["groups"][0], X) if len(plan["groups"]) > 1 else None
             tmap = lambda t, _p=plan, _tin=tin: _map_time(_p["groups"], X, fps, G["frames"] if G else 0, (t - _tin) * fps)
         elif G and L["id"] == C["intro"]["line"] and C["intro"].get("split_after_word"):
@@ -308,7 +317,7 @@ def glide_frames(C, tm, work):
     return G
 
 
-def _vchain(src, segs, X, fps, tag, r0=0):
+def _vchain(src, segs, X, fps, tag, r0=0, punch=None):
     """Filter strings: cut `segs` (frames, minus r0) from the 30 fps stream [src] and cross-dissolve the joins over X frames. Returns (parts, label, frames)."""
     m = len(segs); parts = []
     if m == 1:
@@ -316,7 +325,11 @@ def _vchain(src, segs, X, fps, tag, r0=0):
         return [f"[{src}]trim=start_frame={a - r0}:end_frame={b - r0},setpts=PTS-STARTPTS[{tag}]"], tag, b - a
     parts.append(f"[{src}]split={m}" + "".join(f"[{tag}i{i}]" for i in range(m)))
     for i, (a, b) in enumerate(segs):
-        parts.append(f"[{tag}i{i}]trim=start_frame={a - r0}:end_frame={b - r0},setpts=PTS-STARTPTS[{tag}t{i}]")
+        pf = f",{punch}" if punch and i >= 1 else ""   # punch-in on every segment after the first cut
+        parts.append(f"[{tag}i{i}]trim=start_frame={a - r0}:end_frame={b - r0},setpts=PTS-STARTPTS{pf}[{tag}t{i}]")
+    if X == 0:   # hard jump cuts
+        parts.append("".join(f"[{tag}t{i}]" for i in range(m)) + f"concat=n={m}:v=1:a=0[{tag}]")
+        return parts, tag, sum(b - a for a, b in segs)
     cur, ln = f"{tag}t0", segs[0][1] - segs[0][0]
     for i in range(1, m):
         nxt = f"{tag}x{i}" if i < m - 1 else tag
@@ -325,9 +338,19 @@ def _vchain(src, segs, X, fps, tag, r0=0):
     return parts, tag, ln
 
 
+def _punch(C, line_id):
+    """intro.punch_in {line, percent, anchor [x, y]}: scale up by `percent` and crop back to 1080x1920 around the anchor (the anchor pixel does not move). Filter string or None."""
+    pi = (C.get("intro") or {}).get("punch_in")
+    if not pi or pi.get("line", C["intro"].get("line")) != line_id:
+        return None
+    z = 1 + pi["percent"] / 100.0; W2, H2 = round(1080 * z), round(1920 * z); ax, ay = pi["anchor"]
+    x = min(max(round(ax * W2 / 1080 - ax), 0), W2 - 1080); y = min(max(round(ay * H2 / 1920 - ay), 0), H2 - 1920)
+    return f"scale={W2}:{H2}:flags=lanczos,crop=1080:1920:{x}:{y},setsar=1"
+
+
 def _base_cut(C, tm):
-    P = C["paths"]; fps = C["video"]["fps"]; X = C["trim"]["pause_cut"]["xfade_frames"]; work = P["build"] / "work"
-    G, R = glide_split_frames(C, tm, work)
+    P = C["paths"]; fps = C["video"]["fps"]; X = _xf(C); work = P["build"] / "work"
+    G, R = glide_split_frames(C, tm, work) if tm.get("glide") else (None, None)
     inputs, parts, order, k = [], [], [], 0
     for it in tm["lines"]:
         last = it is tm["lines"][-1]; groups = it["groups"]
@@ -336,7 +359,7 @@ def _base_cut(C, tm):
         parts.append(f"[{k}:v]setpts=PTS-STARTPTS,{_fit(C, it['line'])}scale=1080:1920:flags=lanczos,fps={fps},setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.3[c{k}]")
         ck = k; k += 1
         outs = []
-        p0, l0, n0 = _vchain(f"c{ck}", groups[0], X, fps, f"l{ck}a")
+        p0, l0, n0 = _vchain(f"c{ck}", groups[0], X, fps, f"l{ck}a", punch=_punch(C, it["line"]))
         parts += p0; outs.append((l0, n0))
         if len(groups) > 1:
             gl = tm["glide"]; ref = it["glide_ref"]
@@ -507,7 +530,9 @@ def _achain(segs, X, fps, gain=None, total=None):
     for i, (a, b) in enumerate(segs):
         parts.append(f"[i{i}]atrim=start={a / fps:.6f}:end={b / fps:.6f},asetpts=PTS-STARTPTS[t{i}]")
     cur = "t0"
-    for i in range(1, m):
+    if X == 0 and m > 1:   # hard jump cuts (the cut sits inside a silence)
+        parts.append("".join(f"[t{i}]" for i in range(m)) + f"concat=n={m}:v=0:a=1[x{m - 1}]"); cur = f"x{m - 1}"
+    for i in range(1, m if X else 1):
         nxt = f"x{i}"
         parts.append(f"[{cur}][t{i}]acrossfade=d={X / fps:.6f}:c1=tri:c2=tri[{nxt}]"); cur = nxt
     if total:
@@ -518,7 +543,7 @@ def _achain(segs, X, fps, gain=None, total=None):
 
 
 def _voice_cut(C, tm):
-    P = C["paths"]; fps = C["video"]["fps"]; work = P["build"] / "work"; X = C["trim"]["pause_cut"]["xfade_frames"]; tgt = C["audio"]["target_lufs"]
+    P = C["paths"]; fps = C["video"]["fps"]; work = P["build"] / "work"; X = _xf(C); tgt = C["audio"]["target_lufs"]
     parts = []
     for it in tm["lines"]:
         last = it is tm["lines"][-1]; src = P["clips"] / it["file"]; groups = it["groups"]; raws = []

@@ -61,7 +61,12 @@
       "lead_frames": 2,
       "tail_frames": 3,
       "glide_pre_frames": 1,
-      "glide_post_frames": 1
+      "glide_post_frames": 1,
+      "hard": true,
+      "keep_pair": [
+        5,
+        6
+      ]
     }
   },
   "intro": {
@@ -83,6 +88,15 @@
       "centered_half_width": 155,
       "low_face_xc": 452,
       "low_half_width": 87
+    },
+    "glide": false,
+    "punch_in": {
+      "line": 1,
+      "percent": 7,
+      "anchor": [
+        541,
+        740
+      ]
     }
   },
   "end_hold_seconds": 3.0,
@@ -422,5 +436,6 @@
       "band": 16
     }
   },
-  "_overlay_note": "Overlay replaced: the old single line at y 1340-1400 covered the product's underside in the end hold. Now two lines 'Concept ad. / Fictional product.' at rect [676,1364,244,76], right edge 920, bottom 1440; the end-hold push-in anchor moved to the bottom right (920,1440) so the product drifts away from the pill. Gap to product/hand mask measured in the stills report. | Superseded: two-line pill [676,1364,244,76] replaced by a single line \"Concept ad. Fictional product.\" at y 575-635 between the price card and the lens (end hold only), because the pill could not keep a 20 px gap to the product."
+  "_overlay_note": "Overlay replaced: the old single line at y 1340-1400 covered the product's underside in the end hold. Now two lines 'Concept ad. / Fictional product.' at rect [676,1364,244,76], right edge 920, bottom 1440; the end-hold push-in anchor moved to the bottom right (920,1440) so the product drifts away from the pill. Gap to product/hand mask measured in the stills report. | Superseded: two-line pill [676,1364,244,76] replaced by a single line \"Concept ad. Fictional product.\" at y 575-635 between the price card and the lens (end hold only), because the pill could not keep a 20 px gap to the product.",
+  "_glide_note": "Glide and shrunken inset removed (intro.glide=false). Clip 1 stays full frame. The pause after 'salt' is a hard jump cut (trim.pause_cut.hard) leaving 11 frames (0.367 s) of pause (keep_pair 5+6); the part of clip 1 after the cut is punched in 7 percent around the face (intro.punch_in). Clip 1 to clip 2 is a hard cut."
 }
