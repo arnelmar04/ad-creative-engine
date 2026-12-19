@@ -97,8 +97,8 @@
   },
   "caption": {
     "y": 330,
-    "height": 65,
-    "size": 54,
+    "height": 60,
+    "size": 58,
     "max_words": 4,
     "font_weight": 900,
     "style": "outline",
@@ -110,7 +110,7 @@
       },
       {
         "line": 5,
-        "y": 1370
+        "y": 1380
       }
     ],
     "outline_color": "#3A2418",
@@ -243,20 +243,20 @@
       "items": [
         {
           "x": 790,
-          "y": 590,
-          "size": 44,
+          "y": 640,
+          "size": 88,
           "delay": 0.0
         },
         {
           "x": 880,
-          "y": 660,
-          "size": 32,
+          "y": 562,
+          "size": 64,
           "delay": 0.15
         },
         {
-          "x": 845,
-          "y": 525,
-          "size": 26,
+          "x": 900,
+          "y": 712,
+          "size": 52,
           "delay": 0.3
         }
       ]
@@ -277,21 +277,21 @@
       },
       "items": [
         {
-          "x": 150,
-          "y": 1130,
-          "size": 36,
+          "x": 272,
+          "y": 790,
+          "size": 88,
           "delay": 0.0
         },
         {
-          "x": 150,
-          "y": 1225,
-          "size": 26,
+          "x": 170,
+          "y": 800,
+          "size": 64,
           "delay": 0.15
         },
         {
-          "x": 140,
-          "y": 1030,
-          "size": 24,
+          "x": 330,
+          "y": 706,
+          "size": 52,
           "delay": 0.3
         }
       ]
@@ -334,7 +334,10 @@
         "price_outline": "#3A2418",
         "ribbon": "#FFC93C",
         "ribbon_text": "#3A2418"
-      }
+      },
+      "line_size": 54,
+      "price_size": 84,
+      "ribbon_w": 600
     },
     {
       "id": "s2",
@@ -344,12 +347,13 @@
       },
       "until_end": true,
       "rect": [
-        260,
-        1340,
-        560,
-        60
+        676,
+        1364,
+        244,
+        76
       ],
-      "text": "Concept ad. Fictional product."
+      "text": "Concept ad.<br>Fictional product.",
+      "size": 26
     }
   ],
   "duration_range": [
@@ -405,7 +409,7 @@
     "push_in": {
       "percent": 3,
       "anchor": [
-        540,
+        920,
         1440
       ]
     },
@@ -418,5 +422,5 @@
       "band": 16
     }
   },
-  "_overlay_alt": "NOT APPLIED, waiting for the owner: the overlay at y 1340-1400 covers the product's underside in the end hold (the underside reaches about y 1420). Alternative shown in stills/alt-overlay: scene s2 rect [704,1336,216,84], text 'Concept ad.<br>Fictional product.', size 26 (over the leaf and table, clear of the product)."
+  "_overlay_note": "Overlay replaced: the old single line at y 1340-1400 covered the product's underside in the end hold. Now two lines 'Concept ad. / Fictional product.' at rect [676,1364,244,76], right edge 920, bottom 1440; the end-hold push-in anchor moved to the bottom right (920,1440) so the product drifts away from the pill. Gap to product/hand mask measured in the stills report."
 }
