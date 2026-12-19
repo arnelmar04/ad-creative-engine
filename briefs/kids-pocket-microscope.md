@@ -79,3 +79,8 @@ Not chosen yet. Picked in step 5. No graphics designed or built before then.
 - **Sound files** (`.claude/skills/media-use/audio/assets/sfx/`: sparkle, ping, pop, click, chime, used for the 6 cues): the folder's `CREDITS.md` says all files come from Pixabay and are used under the Pixabay Content License (commercial use, modification, no attribution required). That is the folder's own statement; **not independently verified** (no source URLs per file). Treat as "rights stated by the bundled credits file, unverified" until the owner confirms.
 - **Font:** Fredoka, uploaded by the owner as `assets/kids-pocket-microscope/brand/Fredoka.ttf` with `OFL.txt` (SIL Open Font License). Not yet in the repo when this note was written; the build stops with a clear message until the file is there.
 - Likeness, voice and footage rights remain unchecked (AI-generated characters, owner-generated clips).
+
+## Voice-separation test (clip 4 only, not used in the video)
+- Tool: `audio-separator` 0.49.1 (installed in a sandbox venv, not in the repo). Model: `UVR-MDX-NET-Voc_FT.onnx` (UVR / MDX-Net, downloaded from the package's GitHub models release).
+- License: the package states MIT; it says UVR-trained models should be credited to UVR and its developers under the MIT license. **Unverified, from the package's own docs** (the model's own license was not independently checked).
+- Result: the source clips contain no music bed, and on clip 4 the model removed part of the voice (see review/clip4-before-720.mp4 and clip4-after-720.mp4). Nothing from it is used in the video.
