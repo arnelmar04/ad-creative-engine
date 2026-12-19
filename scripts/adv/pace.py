@@ -22,8 +22,12 @@ def speech_max(C, line_id=None):
     return float(C.get("speech_max_seconds", C.get("clip_seconds", 8)))
 
 
-def exact_words(C):
-    """Optional `words_exact` in project.json: every spoken line must have exactly this many words. None for old projects."""
+def exact_words(C, line_id=None):
+    """Optional `words_exact` in project.json: every spoken line must have exactly this many words. None for old projects.
+    Optional `words_exact_by_line` {"<line id>": n} for a line with its own count (e.g. 19 after a cut)."""
+    by = C.get("words_exact_by_line") or {}
+    if line_id is not None and str(line_id) in by:
+        return int(by[str(line_id)])
     v = C.get("words_exact")
     return int(v) if v else None
 
@@ -62,8 +66,9 @@ def check_lines(C):
     print(f"{'line':>4} {'words':>5} {'est s':>6}  status")
     for L in C["lines"]:
         n, est, ok, adv = judge(L["text"], wps, clip)
-        if ex:
-            ok = n == ex; adv = "" if ok else (f"add {ex - n} word(s) (must be exactly {ex})" if n < ex else f"cut {n - ex} word(s) (must be exactly {ex})")
+        ex_l = exact_words(C, L["id"])
+        if ex_l:
+            ok = n == ex_l; adv = "" if ok else (f"add {ex_l - n} word(s) (must be exactly {ex_l})" if n < ex_l else f"cut {n - ex_l} word(s) (must be exactly {ex_l})")
         sm = speech_max(C, L["id"])
         if ok and est > sm:
             ok, adv = False, f"about {est:.1f} s is over the {sm:g} s speech cap: cut {math.ceil((est - sm) * wps)} word(s)"

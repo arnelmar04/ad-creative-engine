@@ -24,11 +24,14 @@
     },
     {
       "id": 2,
-      "text": "Mom, look! There's a whole world inside this leaf! It's amazing! Whoa, that's incredible! What else can you find today?",
+      "text": "Mom, look! There's a whole world inside this leaf! It's amazing! That's incredible! What else can you find today?",
       "clip": "line-2.mp4",
       "speakers": [
         "Juno",
         "Dana"
+      ],
+      "cut_words": [
+        "Whoa,"
       ]
     },
     {
@@ -67,7 +70,15 @@
         5,
         6
       ]
-    }
+    },
+    "manual_cuts": [
+      {
+        "line": 2,
+        "start_frame": 138,
+        "end_frame": 157,
+        "audio_xfade_ms": 25
+      }
+    ]
   },
   "intro": {
     "type": "glide",
@@ -97,7 +108,17 @@
         541,
         740
       ]
-    }
+    },
+    "punch_ins": [
+      {
+        "line": 2,
+        "percent": 5,
+        "anchor": [
+          520,
+          1080
+        ]
+      }
+    ]
   },
   "end_hold_seconds": 3.0,
   "look": "D",
@@ -158,7 +179,27 @@
     },
     "cues": [
       {
-        "t": 20.0,
+        "t": 13.667,
+        "label": "clip 3 shine sweep (shing)",
+        "parts": [
+          {
+            "file": ".claude/skills/media-use/audio/assets/sfx/whoosh-short.mp3",
+            "dur": 0.6,
+            "fade_in_ms": 15,
+            "fade_out_ms": 200,
+            "gain_db": -3
+          },
+          {
+            "file": ".claude/skills/media-use/audio/assets/sfx/sparkle.mp3",
+            "offset": 0.12,
+            "dur": 0.5,
+            "fade_in_ms": 10,
+            "fade_out_ms": 200
+          }
+        ]
+      },
+      {
+        "t": 19.367,
         "label": "clip 3 shimmer",
         "parts": [
           {
@@ -170,7 +211,7 @@
         ]
       },
       {
-        "t": 27.15,
+        "t": 26.517,
         "label": "clip 4 cup clink",
         "parts": [
           {
@@ -182,7 +223,7 @@
         ]
       },
       {
-        "t": 33.56,
+        "t": 32.927,
         "label": "price pop",
         "parts": [
           {
@@ -193,7 +234,7 @@
         ]
       },
       {
-        "t": 34.82,
+        "t": 34.187,
         "label": "free shipping pop",
         "parts": [
           {
@@ -204,7 +245,7 @@
         ]
       },
       {
-        "t": 35.58,
+        "t": 34.947,
         "label": "30-day pop",
         "parts": [
           {
@@ -215,7 +256,7 @@
         ]
       },
       {
-        "t": 36.62,
+        "t": 35.987,
         "label": "button click + chime",
         "parts": [
           {
@@ -232,8 +273,39 @@
             "gain_db": -3
           }
         ]
+      },
+      {
+        "t": 37.7,
+        "label": "end hold shine sweep (shing)",
+        "parts": [
+          {
+            "file": ".claude/skills/media-use/audio/assets/sfx/whoosh-short.mp3",
+            "dur": 0.6,
+            "fade_in_ms": 15,
+            "fade_out_ms": 200,
+            "gain_db": -3
+          },
+          {
+            "file": ".claude/skills/media-use/audio/assets/sfx/sparkle.mp3",
+            "offset": 0.12,
+            "dur": 0.5,
+            "fade_in_ms": 10,
+            "fade_out_ms": 200
+          }
+        ]
       }
-    ]
+    ],
+    "music_bed": {
+      "file": "assets/kids-pocket-microscope/music/nastelbom-ukulele-454043.mp3",
+      "start_s": 0,
+      "base_under_voice_db": 18,
+      "duck_db": 4,
+      "fade_in_s": 1.0,
+      "fade_out_s": 2.0,
+      "target_lufs": -14,
+      "max_true_peak_db": -1
+    },
+    "_music_note": "music_bed builds a SECOND mix (mix-music.wav); audio.music stays none so the approved no-music mix is unchanged."
   },
   "logos": {
     "dir": "assets/kids-pocket-microscope/brand",
@@ -444,7 +516,257 @@
       "index": 17,
       "word": "so",
       "t": 5.8
+    },
+    {
+      "line": 2,
+      "index": 11,
+      "word": "That's",
+      "t": 10.87
     }
   ],
-  "_word_note": "Caption onset of 'so' (clip 1) set to 5.80 s: the soft 's' of the voice starts at about 5.80 s, Whisper said 5.953 s."
+  "_word_note": "Caption onset of 'so' (clip 1) set to 5.80 s: the soft 's' of the voice starts at about 5.80 s, Whisper said 5.953 s.",
+  "words_exact_by_line": {
+    "2": 19
+  },
+  "_whoa_note": "Dec 19: 'Whoa,' removed from Dana's line 2 by a non-destructive cut of the uploaded clip (the file is untouched): frames 138-156 of the 30 fps clip timeline (4.600 s to 5.233 s, 19 frames = 0.633 s) are dropped, hard video cut, 25 ms audio crossfade. Line 2 is now 19 words: owner-approved exception to the 20-word rule (a cut fix). Words in the uploaded clip that the cut removes on purpose are listed in lines[].cut_words so the transcript check expects them.",
+  "_cues_note": "Dec 19: cue times moved 0.633 s earlier (19 frames) after the 'Whoa' cut in clip 2; shine cues added.",
+  "shine": {
+    "color": "#FFF6EC",
+    "opacity": 0.4,
+    "width_pct": 12,
+    "angle_deg": 20,
+    "seconds": 0.6,
+    "sweeps": [
+      {
+        "id": "clip3",
+        "line": 3,
+        "start_s": 0.2,
+        "mask_s": 0.5,
+        "mask": {
+          "buttons": [
+            [
+              [
+                300,
+                1152
+              ],
+              [
+                34,
+                24
+              ],
+              -8
+            ],
+            [
+              [
+                400,
+                1186
+              ],
+              [
+                52,
+                36
+              ],
+              -8
+            ],
+            [
+              [
+                508,
+                1220
+              ],
+              [
+                34,
+                24
+              ],
+              -8
+            ]
+          ],
+          "seeds": [
+            [
+              250,
+              1120
+            ],
+            [
+              300,
+              1230
+            ],
+            [
+              780,
+              860
+            ]
+          ],
+          "screen_extra": [
+            [
+              430,
+              930
+            ],
+            [
+              395,
+              950
+            ]
+          ],
+          "ring_boxes": [
+            [
+              640,
+              800,
+              880,
+              1010
+            ]
+          ],
+          "exclude": []
+        }
+      },
+      {
+        "id": "end",
+        "at": "end_hold",
+        "start_s": 0.5,
+        "mask": {
+          "buttons": [
+            [
+              [
+                318,
+                1166
+              ],
+              [
+                32,
+                28
+              ],
+              -8
+            ],
+            [
+              [
+                429,
+                1192
+              ],
+              [
+                50,
+                38
+              ],
+              -8
+            ],
+            [
+              [
+                545,
+                1215
+              ],
+              [
+                34,
+                30
+              ],
+              -8
+            ]
+          ],
+          "seeds": [
+            [
+              250,
+              1110
+            ],
+            [
+              373,
+              1245
+            ],
+            [
+              720,
+              775
+            ]
+          ],
+          "ring_boxes": [
+            [
+              640,
+              740,
+              830,
+              880
+            ]
+          ],
+          "exclude": [
+            [
+              [
+                712,
+                828
+              ],
+              [
+                724,
+                820
+              ],
+              [
+                748,
+                820
+              ],
+              [
+                772,
+                842
+              ],
+              [
+                1080,
+                842
+              ],
+              [
+                1080,
+                1330
+              ],
+              [
+                725,
+                1330
+              ],
+              [
+                727,
+                1300
+              ],
+              [
+                750,
+                1250
+              ],
+              [
+                775,
+                1205
+              ],
+              [
+                795,
+                1160
+              ],
+              [
+                812,
+                1110
+              ],
+              [
+                822,
+                1060
+              ],
+              [
+                822,
+                1000
+              ],
+              [
+                805,
+                975
+              ],
+              [
+                782,
+                960
+              ],
+              [
+                758,
+                945
+              ],
+              [
+                738,
+                925
+              ],
+              [
+                721,
+                904
+              ],
+              [
+                710,
+                878
+              ],
+              [
+                708,
+                850
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "_shine_note": "Shine sweep (engine: scripts/adv/shine.py): clip 3 at 0.2-0.8 s of the clip (product at rest) and the end hold 0.5-1.1 s in. Mask = body, lens ring, rim and underside; screen, buttons, hand and thumb are excluded. Pixels outside the mask are untouched (checked in .build/<p>/work/shine/shine.json).",
+  "_cut2_note": "Clip 2 'Whoa,' cut: frames 138-156 (4.600-5.233 s source) removed, hard video cut with a 25 ms audio crossfade. The frame strip showed a small head/pose jump at the cut, so the part after the cut is punched in 5 percent between the two faces (intro.punch_ins)."
 }

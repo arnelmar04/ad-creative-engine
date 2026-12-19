@@ -1,0 +1,31 @@
+{
+ "file": "assets/kids-pocket-microscope/music/nastelbom-ukulele-454043.mp3",
+ "start_s": 0,
+ "lufs": -14.0,
+ "true_peak_dbtp": -1.6,
+ "loudness_trim_db": -0.3,
+ "base_under_voice_db": 18,
+ "duck_db": 4,
+ "points": [
+  {
+   "t": 8.0,
+   "voice_rms_db": -15.0,
+   "music_rms_db": -40.0,
+   "voice_minus_music_db": 25.0
+  },
+  {
+   "t": 20.0,
+   "voice_rms_db": -15.3,
+   "music_rms_db": -38.1,
+   "voice_minus_music_db": 22.8
+  },
+  {
+   "t": 31.0,
+   "voice_rms_db": -17.9,
+   "music_rms_db": -37.1,
+   "voice_minus_music_db": 19.1
+  }
+ ],
+ "music_under_speech_db": 22.0,
+ "max_duck_db": 4.0
+}

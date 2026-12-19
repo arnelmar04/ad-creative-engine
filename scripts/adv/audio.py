@@ -138,6 +138,69 @@ def measure(p):
     return float(sm.split("I:")[1].split("LUFS")[0]), float(sm.split("Peak:")[1].split("dBFS")[0])
 
 
+def _smooth(env_, atk, rel):
+    """One-pole attack/release follower on a 0..1 duck-amount envelope (sample rate 100 Hz)."""
+    o = np.zeros_like(env_); y = 0.0
+    for i, v in enumerate(env_):
+        k = atk if v > y else rel
+        y += (v - y) * k; o[i] = y
+    return o
+
+
+def music_bed(out, voice, sfx, mix, cues):
+    """Optional SECOND mix (audio.music_bed): music file trimmed to the video length, faded, ducked while the voice speaks and under the sound cues.
+    Writes mix-music.wav and music.json; the no-music mix-final.wav is never touched. New in the kids-pocket-microscope task; old projects have no music_bed."""
+    M = A["music_bed"]; n = len(mix); RATE = 100
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(M.get("start_s", 0)), "-i", str(ROOT / M["file"]), "-t", f"{n / SR + 0.5:.3f}", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    m = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+    if len(m) < n:
+        raise SystemExit("music_bed: file shorter than the video; add a loop plan")
+    m = m[:n]
+    fi, fo = int(M["fade_in_s"] * SR), int(M["fade_out_s"] * SR)
+    m[:fi] *= np.linspace(0, 1, fi) ** 1.5; m[-fo:] *= np.linspace(1, 0, fo) ** 1.5
+    hop = SR // RATE; nb = n // hop
+    vr = np.array([np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2) + 1e-12) for i in range(nb)])
+    sp = (20 * np.log10(vr) > 20 * np.log10(np.max(vr)) - 32).astype(float)       # speech present
+    sp = np.convolve(sp, np.ones(15), mode="same").clip(0, 1)                      # hold 150 ms either side
+    cu = np.zeros(nb)
+    for t, d in cues:
+        cu[int(t * RATE):int((t + d) * RATE) + 3] = 1
+    duck = _smooth(np.maximum(sp, cu), 0.25, 0.04)
+    g = np.interp(np.arange(n) / SR, np.arange(nb) / RATE, 10 ** (-M["duck_db"] * duck / 20))
+    # level: music RMS (undugged, trimmed) sits base_under_voice_db under the voice RMS while it speaks
+    act = np.repeat(sp[:nb], hop)[:n] > 0.5
+    vrms = np.sqrt(np.mean(voice[act] ** 2))
+    mrms = np.sqrt(np.mean(m[act] ** 2))
+    m = m * (vrms * 10 ** (-M["base_under_voice_db"] / 20) / mrms)
+    mus = m * g
+    full = voice + sfx + mus
+    # loudness trim to the target, then a gentle limiter only if the true peak needs it
+    lu0, _ = measure_arr(full)
+    full = full * 10 ** ((M["target_lufs"] - lu0) / 20)
+    lim = "none"
+    wp = out / "mix-music.wav"; write_wav(wp, full)
+    lu, tp = measure(wp)
+    if tp > M["max_true_peak_db"]:
+        raise SystemExit(f"music_bed: true peak {tp} dBTP over {M['max_true_peak_db']}; lower the level")
+    # voice-vs-music at three points (RMS dB of voice, music under it, over a 1 s window)
+    pts = []
+    for t in M.get("report_points", [8.0, 20.0, 31.0]):
+        a, b = int(t * SR), int((t + 1) * SR)
+        pts.append(dict(t=t, voice_rms_db=round(db(np.sqrt(np.mean(voice[a:b] ** 2))), 1), music_rms_db=round(db(np.sqrt(np.mean(mus[a:b] ** 2))), 1),
+                        voice_minus_music_db=round(db(np.sqrt(np.mean(voice[a:b] ** 2))) - db(np.sqrt(np.mean(mus[a:b] ** 2))), 1)))
+    meta = dict(file=M["file"], start_s=M.get("start_s", 0), lufs=lu, true_peak_dbtp=tp, loudness_trim_db=round(M["target_lufs"] - lu0, 2),
+                base_under_voice_db=M["base_under_voice_db"], duck_db=M["duck_db"], points=pts,
+                music_under_speech_db=round(db(vrms) - db(np.sqrt(np.mean((mus[act]) ** 2))), 1), max_duck_db=round(float(-20 * np.log10(g.min())), 2))
+    (C["paths"]["timing"] / "music.json").write_text(json.dumps(meta, indent=1) + "\n")
+    print("music_bed:", json.dumps({k: v for k, v in meta.items() if k != "points"}))
+
+
+def measure_arr(x):
+    tmp = C["paths"]["build"] / "audio" / "_tmp.wav"; write_wav(tmp, x)
+    r = measure(tmp); tmp.unlink(); return r
+
+
 def main():
     build = C["paths"]["build"]
     out = build / "audio"; out.mkdir(parents=True, exist_ok=True)
@@ -169,6 +232,8 @@ def main():
                           voice_peak_dbfs=round(db(vp), 1), delta_db=round(db(pk) - db(vp), 1), dip_ms=round(dipped / SR * 1000, 2)))
     mix = voice + sfx
     assert np.max(np.abs(mix)) < 1.0
+    if A.get("music_bed"):
+        music_bed(out, voice, sfx, mix, [(e["t"], len(file_sound(e["cue"])) / SR if e["kind"] == "file" else 0.3) for e in ev])
     write_wav(out / "mix-final.wav", mix)
     back = read_wav(out / "mix-final.wav")
     voice_err = float(np.max(np.abs(back - sfx - voice))) * 32768

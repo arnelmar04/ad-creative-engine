@@ -63,7 +63,7 @@ def new_project(name):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("project"); ap.add_argument("stages", nargs="*")
-    ap.add_argument("--final"); ap.add_argument("--stills"); ap.add_argument("--confirm", action="store_true")
+    ap.add_argument("--final"); ap.add_argument("--mix", default="mix-final.wav"); ap.add_argument("--reuse-silent", action="store_true"); ap.add_argument("--stills"); ap.add_argument("--confirm", action="store_true")
     ap.add_argument("--assign", action="append", default=[]); ap.add_argument("--ignore", action="append", default=[])
     ap.add_argument("--replace", action="append", type=int, default=[])
     a = ap.parse_args()
@@ -102,7 +102,7 @@ def main():
         elif st == "audio":
             sub("audio.py", a.project)
         elif st == "mux":
-            mux.run(C, a.final)
+            mux.run(C, a.final, a.mix, a.reuse_silent)
         elif st == "safezone":
             if not report.safezone(C):
                 raise SystemExit(1)

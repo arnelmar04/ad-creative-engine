@@ -129,3 +129,10 @@ Verified: rendered in HyperFrames over a dummy avatar and checked frame by frame
 | `trim.pause_cut.hard` | Every pause cut is a hard jump cut (0 cross-dissolve frames, video and audio) | built (stills and render checked) |
 | `trim.pause_cut.keep_pair` | `[before, after]` frames kept on each side of a pause cut (5 + 6 = 11 frames, 0.367 s of pause left) | built (stills and render checked) |
 | `intro.punch_in` | `{line, percent, anchor [x, y]}`: every segment after the first cut is scaled up and cropped back to 1080x1920 so the anchor pixel does not move; the face zone follows it | built (stills and render checked) |
+| `trim.manual_cuts` | `[{line, start_frame, end_frame, audio_xfade_ms}]`: removes a frame range from one line (hard video cut, ~25 ms audio crossfade); the uploaded clip is untouched | built (strip and audio checked) |
+| `lines[].cut_words` | Words removed by a manual cut, so the word check ignores them | built |
+| `words_exact_by_line` | `{line: n}` owner-approved word count for one line (e.g. 19) | built |
+| `word_time_overrides` | `[{line, index, word, t}]` caption onset of one word set on the output timeline | built |
+| `intro.punch_ins` | List form of `punch_in` for further lines (clip 2: 5 percent after the cut) | built (strip checked) |
+| `shine` | Soft diagonal band (`#FFF6EC`, 40 percent, 12 percent of product width, 20 deg, 0.6 s, ease-in-out) over a product-only mask; changes 0 pixels outside the mask; end-hold sweep follows the push-in (`scripts/adv/shine.py`) | built (stills checked) |
+| `audio.music_bed` | Second mix `mix-music.wav`: trimmed music, fades, duck ~4 dB under speech and cues, loudness trim; the no-music mix is untouched. `mux --mix mix-music.wav --final PATH` | built (mix measured, render pending) |

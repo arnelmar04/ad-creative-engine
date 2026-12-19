@@ -86,7 +86,7 @@ def _xf(C):
     return 0 if pc.get("hard") else pc["xfade_frames"]
 
 
-def plan_cuts(C, p, d, gwords, split_idx=None):
+def plan_cuts(C, p, d, gwords, split_idx=None, line_id=None):
     """Pause cutting on the frame grid. Every silence longer than trim.pause_cut.min_s keeps `keep_frames` frames each side and the two sides cross-dissolve
     over `xfade_frames` (silence left = 2*keep - xfade frames). Clip edges keep lead_frames / tail_frames. Returns frame numbers relative to the trimmed start."""
     import math
@@ -111,6 +111,10 @@ def plan_cuts(C, p, d, gwords, split_idx=None):
         f0, f1 = math.ceil(s_ * fps), math.floor(e_ * fps)
         if f1 - f0 > KA + KB and Fin < f0 + KA and f1 - KB < Fout:
             cuts.append([f0, f1, s_, e_, KA, KB])
+    for mc in C["trim"].get("manual_cuts", []):   # {"line": N, "start_frame": a, "end_frame": b, "audio_xfade_ms": 25}: remove frames [a, b) of the 30 fps clip timeline (hard video cut)
+        if mc["line"] == line_id:
+            cuts.append([mc["start_frame"], mc["end_frame"], mc["start_frame"] / fps, mc["end_frame"] / fps, 0, 0, mc.get("audio_xfade_ms", 25)])
+    cuts.sort(key=lambda c: c[0])
     groups_at = None
     if split_idx is not None:   # the glide sits inside the cut that holds the pause after the split word
         w0, w1 = gwords[split_idx], gwords[split_idx + 1] if split_idx + 1 < len(gwords) else None
@@ -121,14 +125,15 @@ def plan_cuts(C, p, d, gwords, split_idx=None):
         cuts[j][4] = pc.get("glide_pre_frames", K); cuts[j][5] = pc.get("glide_post_frames", K)   # the glide starts right after the last voiced sound
         groups_at = j
     segs, cur = [], Fin
-    for f0, f1, _, _, ka, kb in cuts:
+    for f0, f1, _, _, ka, kb, *_ in cuts:
         segs.append([cur, f0 + ka]); cur = f1 - kb
     segs.append([cur, Fout + 1])
     segs = [[a - Fin, b - Fin] for a, b in segs]
     groups = [segs]; glide_ref = None
     if groups_at is not None:
         groups = [segs[:groups_at + 1], segs[groups_at + 1:]]; glide_ref = segs[groups_at][1]
-    return dict(Fin=Fin, Fout=Fout, groups=groups, glide_ref=glide_ref, silences=[[round(a, 3), round(b, 3)] for a, b in iv],
+    afx = [(c[6] if len(c) > 6 else 0) for c in cuts]
+    return dict(Fin=Fin, Fout=Fout, groups=groups, glide_ref=glide_ref, **({"audio_xf_ms": afx} if any(afx) else {}), silences=[[round(a, 3), round(b, 3)] for a, b in iv],
                 cuts=[dict(src_start=round(c[2], 3), src_end=round(c[3], 3), f0=c[0] - Fin, f1=c[1] - Fin) for c in cuts])
 
 
@@ -175,7 +180,7 @@ def timing(C):
                 si = next((i for i, w in enumerate(g["words"]) if cfgmod.norm(w["word"]) == key), None)
                 if si is None:
                     raise SystemExit(f"intro.split_after_word {key!r} not found in the transcript of line {L['id']}")
-            plan = plan_cuts(C, p, d, g["words"], si)
+            plan = plan_cuts(C, p, d, g["words"], si, L["id"])
             tin = plan["Fin"] / fps; tout = (plan["Fout"] + 1) / fps
             n = sum(_seq_len(gs, _xf(C)) for gs in plan["groups"])
         else:
@@ -186,6 +191,9 @@ def timing(C):
             tout = tin + n / fps
         sm = difflib.SequenceMatcher(None, a_tok, g_tok)
         diffs = [(op, " ".join(a_tok[a1:a2]), " ".join(g_tok[b1:b2])) for op, a1, a2, b1, b2 in sm.get_opcodes() if op != "equal"]
+        cutw = [cfgmod.norm(w) for w in L.get("cut_words", [])]   # words in the uploaded clip that the cut removes on purpose (line["cut_words"])
+        if cutw:
+            diffs = [x for x in diffs if not (x[0] == "insert" and x[2].split() == cutw)]
         split_n, shift = None, None
         if plan:
             X = _xf(C)
@@ -214,7 +222,8 @@ def timing(C):
                               speech_start=round(lead, 3), speech_end=round(trail, 3), trim_in=round(tin, 3), trim_out=round(tout, 3),
                               offset=round(off, 4), length=round(n / fps, 4), diffs=diffs, words=words_,
                               **({"split_frames": split_n} if split_n else {}),
-                              **({"groups": plan["groups"], "glide_ref": plan["glide_ref"], "cuts": plan["cuts"], "silences": plan["silences"]} if plan else {})))
+                              **({"groups": plan["groups"], "glide_ref": plan["glide_ref"], "cuts": plan["cuts"], "silences": plan["silences"]} if plan else {}),
+                              **({"audio_xf_ms": plan["audio_xf_ms"]} if plan and plan.get("audio_xf_ms") else {})))
         off += n / fps
         if G and L["id"] == C["intro"]["line"]:
             off += G["seconds"]
@@ -347,8 +356,9 @@ def _vchain(src, segs, X, fps, tag, r0=0, punch=None):
 
 def _punch(C, line_id):
     """intro.punch_in {line, percent, anchor [x, y]}: scale up by `percent` and crop back to 1080x1920 around the anchor (the anchor pixel does not move). Filter string or None."""
-    pi = (C.get("intro") or {}).get("punch_in")
-    if not pi or pi.get("line", C["intro"].get("line")) != line_id:
+    it_ = C.get("intro") or {}
+    pi = next((q for q in [it_.get("punch_in")] + list(it_.get("punch_ins") or []) if q and q.get("line", it_.get("line")) == line_id), None)
+    if not pi:
         return None
     z = 1 + pi["percent"] / 100.0; W2, H2 = round(1080 * z), round(1920 * z); ax, ay = pi["anchor"]
     x = min(max(round(ax * W2 / 1080 - ax), 0), W2 - 1080); y = min(max(round(ay * H2 / 1920 - ay), 0), H2 - 1920)
@@ -389,13 +399,89 @@ def _base_cut(C, tm):
     print(f"base: {out.relative_to(P['root'])} {dur(out):.4f} s (expected {tm['total']})")
 
 
+def _shine_setup(C, tm, tmpf, n0, n_hold):
+    """Shine sweeps (project.json `shine`, see shine.py): clip sweeps are applied to the speech frames, end-hold sweeps to the held frame before the push-in
+    warp (so the mask and the band follow the push-in). Stills of every sweep (start, middle, end) go to .build/<p>/work/shine/."""
+    import cv2
+    from . import shine
+    P = C["paths"]; fps = C["video"]["fps"]; sh = C["shine"]; W, H = 1080, 1920; N = round(sh.get("seconds", 0.6) * fps)
+    wd = P["build"] / "work" / "shine"; wd.mkdir(parents=True, exist_ok=True)
+    rep = {}; clip = {}; end = {}; grabbed = {}
+    def grab(n):
+        if n not in grabbed:
+            r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(tmpf), "-vf", f"select=eq(n\\,{n})", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True, check=True).stdout
+            grabbed[n] = np.frombuffer(r, np.uint8).reshape(H, W, 3).copy()
+        return grabbed[n]
+    def save_mask(sid, bgr, m, extra):
+        ov = bgr.copy(); sel = m > 0
+        ov[sel] = (0.5 * ov[sel] + 0.5 * np.array([0, 200, 0])).astype(np.uint8)
+        for k_, col in (("screen", (255, 0, 0)), ("buttons", (0, 0, 255))):
+            cc, _ = cv2.findContours(extra[k_], cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE); cv2.drawContours(ov, cc, -1, col, 2)
+        cc, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE); cv2.drawContours(ov, cc, -1, (0, 255, 255), 2)
+        cv2.imwrite(str(wd / f"mask-{sid}.png"), ov)
+    for sw in sh["sweeps"]:
+        sid = sw["id"]
+        if sw.get("at") == "end_hold":
+            end[sid] = dict(sw=sw, start=round(sw["start_s"] * fps))
+            continue
+        it = next(x for x in tm["lines"] if x["line"] == sw["line"])
+        f0 = round((it["offset"] + sw["start_s"] - it["trim_in"]) * fps); fm = round((it["offset"] + sw.get("mask_s", sw["start_s"] + 0.3) - it["trim_in"]) * fps)
+        img = grab(fm); m, ex = shine.product_mask(img, sw["mask"]); save_mask(sid, img, m, ex)
+        # the product must rest through the sweep: compare the mask at the first and last sweep frame
+        m0, _ = shine.product_mask(grab(f0), sw["mask"]); m1, _ = shine.product_mask(grab(f0 + N - 1), sw["mask"])
+        iou = lambda a, b: float((a & b).sum()) / float((a | b).sum())
+        clip[sid] = dict(sweep=shine.Sweep(m, sh, N), f0=f0, mask=m)
+        rep[sid] = dict(kind="clip", line=sw["line"], frames=[f0, f0 + N - 1], t=[round(f0 / fps, 3), round((f0 + N) / fps, 3)], mask_frame=fm,
+                        mask_area=int(m.sum()), bbox=list(clip[sid]["sweep"].bbox), mask_iou_first_vs_mid=round(iou(m0, m), 4), mask_iou_last_vs_mid=round(iou(m1, m), 4), outside_mask_max_change=0)
+    frames = {}
+    for sid, c_ in clip.items():
+        for k in range(N):
+            frames[c_["f0"] + k] = (sid, k)
+    ef = {}
+    for sid, e_ in end.items():
+        for k in range(N):
+            ef[n0 + e_["start"] + k] = (sid, k)
+    keep_still = {}
+    def apply_clip(i, b):
+        sid, k = frames[i]; c_ = clip[sid]
+        img = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32)
+        out = np.clip(img.round() if False else c_["sweep"].apply(img, k) + 0.5, 0, 255).astype(np.uint8)
+        outside = np.abs(out.astype(np.int16) - img.astype(np.int16)).max(axis=2)[c_["mask"] == 0].max()
+        rep[sid]["outside_mask_max_change"] = max(rep[sid]["outside_mask_max_change"], int(outside))
+        if k in (0, 4, N // 2, 13, N - 1):
+            cv2.imwrite(str(wd / f"{sid}-{k:02d}.png"), out)
+            if k == 0:
+                cv2.imwrite(str(wd / f"{sid}-before-{N // 2:02d}.png"), np.frombuffer(b, np.uint8).reshape(H, W, 3))
+        return out.tobytes()
+    def setup_end(still):
+        for sid, e_ in end.items():
+            m, ex = shine.product_mask(still, e_["sw"]["mask"]); save_mask(sid, still, m, ex)
+            e_["sweep"] = shine.Sweep(m, sh, N); e_["mask"] = m
+            rep[sid] = dict(kind="end_hold", hold_frames=[e_["start"], e_["start"] + N - 1], hold_t=[round(e_["start"] / fps, 3), round((e_["start"] + N) / fps, 3)],
+                            mask_area=int(m.sum()), bbox=list(e_["sweep"].bbox), outside_mask_max_change=0)
+    def apply_end(i, fr):
+        sid, k = ef[n0 + i] if False else ef[n0 + i]
+        e_ = end[sid]; out = e_["sweep"].apply(fr, k)
+        outside = np.abs(np.clip(out, 0, 255).round() - np.clip(fr, 0, 255).round()).max(axis=2)[e_["mask"] == 0].max()
+        rep[sid]["outside_mask_max_change"] = max(rep[sid]["outside_mask_max_change"], int(outside))
+        return out
+    def save_end(i, fr):
+        sid, k = ef[n0 + i]
+        if k in (0, 4, N // 2, 13, N - 1):
+            cv2.imwrite(str(wd / f"{sid}-{k:02d}.png"), fr)
+    def report():
+        (wd / "shine.json").write_text(json.dumps(rep, indent=1))
+        return rep
+    return dict(clip_frames=set(frames), end_frames={i - n0 for i in ef}, apply_clip=apply_clip, setup_end=setup_end, apply_end=apply_end, save_end=save_end, report=report)
+
+
 def end_card(C, tm, out):
     """Optional end hold treatment (project.json end_card): a slow push-in and a soft warm glow around the product, both applied to the held last frame only.
     end_card {push_in: {percent: 3, anchor: [540, 1440]}, glow: {color: "#FFC9B0", opacity: 0.18, radius: 110, fade_s: 0.6, margin: 10, band: 16}}.
     The glow is added OUTSIDE a product mask (colour classes of the held frame, filled and grown by `margin` px) and is exactly zero inside it, so the product's pixels
     are not changed. The speech part of base.mp4 is copied frame for frame. Writes .build/<p>/work/end-card.json (measurements)."""
-    ec = C.get("end_card")
-    if not ec:
+    ec = C.get("end_card") or {}; sh = C.get("shine")
+    if not ec and not sh:
         return
     import cv2
     fps = C["video"]["fps"]; W, H = 1080, 1920
@@ -405,9 +491,12 @@ def end_card(C, tm, out):
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(tmpf), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "16",
                             "-preset", "medium", "-g", str(fps), "-pix_fmt", "yuv420p", "-r", str(fps), "-an", str(out)], stdin=subprocess.PIPE)
-    last = None
+    last = None; SH = _shine_setup(C, tm, tmpf, n0, n_hold) if sh else None
     for i in range(n0):
-        b = dec.stdout.read(fsz); enc.stdin.write(b); last = b
+        b = dec.stdout.read(fsz)
+        if SH and i in SH["clip_frames"]:
+            b = SH["apply_clip"](i, b)
+        enc.stdin.write(b); last = b
     dec.stdout.close(); dec.kill(); dec.wait()
     still = np.frombuffer(last, np.uint8).reshape(H, W, 3).copy()
     rep = {}
@@ -439,6 +528,8 @@ def end_card(C, tm, out):
     zmax = 1 + (pi or {}).get("percent", 0) / 100.0
     fade = int(round(float((gl or {}).get("fade_s", 0.6)) * fps))
     first = last_f = None; inside_max = 0
+    if SH:
+        SH["setup_end"](still)
     for i in range(n_hold):
         fr = still.astype(np.float32)
         if Wmap is not None:
@@ -449,13 +540,19 @@ def end_card(C, tm, out):
                 rep["max_pixel_change_inside_product_mask"] = int(np.abs(np.clip(fr, 0, 255).round().astype(np.int16) - still.astype(np.int16))[grown > 0].max())
                 rep["max_pixel_change_outside"] = int(np.abs(np.clip(fr, 0, 255).round().astype(np.int16) - still.astype(np.int16)).max())
                 rep["coral_mask_pixels_changed_inside_product"] = int(((np.abs(np.clip(fr, 0, 255).round().astype(np.int16) - still.astype(np.int16)).max(axis=2) > 0) & (mask > 0)).sum())
+        if SH and i in SH["end_frames"]:
+            fr = SH["apply_end"](i, fr)
         fr = np.clip(fr, 0, 255).round().astype(np.uint8)
         if pi:
             e = 0.5 - 0.5 * np.cos(np.pi * i / T); z = 1 + (zmax - 1) * e                         # slow ease in and out
             M = np.array([[z, 0, ax - z * ax], [0, z, ay - z * ay]], np.float32)
             fr = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+        if SH and i in SH["end_frames"]:
+            SH["save_end"](i, fr)
         enc.stdin.write(fr.tobytes())
     enc.stdin.close(); enc.wait(); tmpf.unlink()
+    if SH:
+        rep["shine"] = SH["report"]()
     rep.update(frames_copied=n0, hold_frames=n_hold, push_in=pi, glow=gl)
     (out.parent / "work").mkdir(exist_ok=True); (out.parent / "work" / "end-card.json").write_text(json.dumps(rep, indent=1))
     print("end card:", json.dumps({k: v for k, v in rep.items() if k not in ("glow", "push_in")}))
@@ -530,14 +627,25 @@ def level_filter(C, path):
     return f"volume={gain}dB,alimiter=limit={10 ** (ceil / 20):.5f}:attack=5:release=50:level=disabled"
 
 
-def _achain(segs, X, fps, gain=None, total=None):
+def _achain(segs, X, fps, gain=None, total=None, axf=None):
     """filter_complex string cutting `segs` (frames) from [0:a] (48 kHz) and cross-fading the joins over X frames."""
     m = len(segs); parts = [f"[0:a]aresample=48000,asplit={m}" + "".join(f"[i{i}]" for i in range(m)) if m > 1
                              else f"[0:a]aresample=48000[i0]"]
-    for i, (a, b) in enumerate(segs):
-        parts.append(f"[i{i}]atrim=start={a / fps:.6f}:end={b / fps:.6f},asetpts=PTS-STARTPTS[t{i}]")
+    xf = (axf or []) if X == 0 else []
+    for i, (a, b) in enumerate(segs):   # joins with audio_xf_ms: each side is extended by half the fade so the picture cut and the audio cut stay on the same frame
+        lo = max(0.0, a / fps - (xf[i - 1] / 2000.0 if i >= 1 and i - 1 < len(xf) else 0.0))
+        hi = b / fps + (xf[i] / 2000.0 if i < len(xf) else 0.0)
+        parts.append(f"[i{i}]atrim=start={lo:.6f}:end={hi:.6f},asetpts=PTS-STARTPTS[t{i}]")
     cur = "t0"
-    if X == 0 and m > 1:   # hard jump cuts (the cut sits inside a silence)
+    if any(xf) and m > 1:
+        for i in range(1, m):
+            nxt = f"x{i}"
+            if xf[i - 1]:
+                parts.append(f"[{cur}][t{i}]acrossfade=d={xf[i - 1] / 1000.0:.6f}:c1=tri:c2=tri[{nxt}]")
+            else:
+                parts.append(f"[{cur}][t{i}]concat=n=2:v=0:a=1[{nxt}]")
+            cur = nxt
+    elif X == 0 and m > 1:   # hard jump cuts (the cut sits inside a silence)
         parts.append("".join(f"[t{i}]" for i in range(m)) + f"concat=n={m}:v=0:a=1[x{m - 1}]"); cur = f"x{m - 1}"
     for i in range(1, m if X else 1):
         nxt = f"x{i}"
@@ -557,7 +665,7 @@ def _voice_cut(C, tm):
         for gi, segs in enumerate(groups):
             mx = max(b for a, b in segs); r = work / f"line{it['line']}_g{gi}_raw.wav"
             cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{it['trim_in']:.6f}", "-t", f"{(mx + 8) / fps:.6f}", "-i", str(src), "-vn", "-filter_complex",
-                       _achain(segs, X, fps), "-map", "[o]", "-ac", "2", "-ar", "48000", str(r)])
+                       _achain(segs, X, fps, axf=it.get("audio_xf_ms")), "-map", "[o]", "-ac", "2", "-ar", "48000", str(r)])
             raws.append(r)
         lst = work / f"line{it['line']}_raw_list.txt"; lst.write_text("".join(f"file '{r}'\n" for r in raws))
         joined = work / f"line{it['line']}_raw.wav"
@@ -567,7 +675,7 @@ def _voice_cut(C, tm):
             mx = max(b for a, b in segs); n = _seq_len(segs, X) + (round(tm["end_hold"] * fps) if last and gi == len(groups) - 1 else 0)
             o = work / f"line{it['line']}_g{gi}.wav"
             cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-ss", f"{it['trim_in']:.6f}", "-t", f"{(mx + 8) / fps:.6f}", "-i", str(src), "-vn", "-filter_complex",
-                       _achain(segs, X, fps, af, round(n / fps * 48000)), "-map", "[o]", "-ac", "2", "-ar", "48000", str(o)])
+                       _achain(segs, X, fps, af, round(n / fps * 48000), axf=it.get("audio_xf_ms")), "-map", "[o]", "-ac", "2", "-ar", "48000", str(o)])
             parts.append(o)
             if gi == 0 and len(groups) > 1:
                 s_ = work / "glide.wav"
