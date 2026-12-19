@@ -385,7 +385,38 @@
     }
   },
   "font": {
-    "file": "Fredoka.ttf",
-    "family": "Fredoka"
-  }
+    "family": "Fredoka",
+    "faces": [
+      {
+        "file": "Fredoka-Regular.ttf",
+        "weight": "100 499"
+      },
+      {
+        "file": "Fredoka-SemiBold.ttf",
+        "weight": "500 699"
+      },
+      {
+        "file": "Fredoka-Bold.ttf",
+        "weight": "700 900"
+      }
+    ]
+  },
+  "end_card": {
+    "push_in": {
+      "percent": 3,
+      "anchor": [
+        540,
+        1440
+      ]
+    },
+    "glow": {
+      "color": "#FFC9B0",
+      "opacity": 0.18,
+      "radius": 110,
+      "fade_s": 0.6,
+      "margin": 10,
+      "band": 16
+    }
+  },
+  "_overlay_alt": "NOT APPLIED, waiting for the owner: the overlay at y 1340-1400 covers the product's underside in the end hold (the underside reaches about y 1420). Alternative shown in stills/alt-overlay: scene s2 rect [704,1336,216,84], text 'Concept ad.<br>Fictional product.', size 26 (over the leaf and table, clear of the product)."
 }

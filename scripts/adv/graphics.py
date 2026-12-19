@@ -42,15 +42,16 @@ def logo_file(n):
 
 for n in C["logos"]["names"]:  # supplied files, byte-for-byte
     shutil.copyfile(C["paths"]["logos"] / logo_file(n), V3 / "assets" / "logos" / logo_file(n))
-FONT = C.get("font")   # {"file": "Fredoka.ttf", "family": "Fredoka"}: a font file from assets/<project>/brand/, used for every on-screen text (OFL file kept next to it)
+FONT = C.get("font")   # {"family": "Fredoka", "faces": [{"file": "Fredoka-Bold.ttf", "weight": "700 900"}, ...]} (or one "file"): font files from assets/<project>/brand/, used for every on-screen text
 FONT_CSS = ""
 if FONT:
-    _ff = C["paths"]["assets"] / "brand" / FONT["file"]
-    if not _ff.exists():
-        raise SystemExit(f"font file missing: {_ff.relative_to(ROOT)} (config font.file). Upload it, or remove the `font` key to use Inter.")
     (V3 / "assets" / "fonts").mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(_ff, V3 / "assets" / "fonts" / FONT["file"])
-    FONT_CSS = f"@font-face {{ font-family: '{FONT['family']}'; src: url('assets/fonts/{FONT['file']}'); font-weight: 100 900; font-style: normal; }}\n"
+    for _fc in (FONT.get("faces") or [dict(file=FONT["file"], weight="100 900")]):
+        _ff = C["paths"]["assets"] / "brand" / _fc["file"]
+        if not _ff.exists():
+            raise SystemExit(f"font file missing: {_ff.relative_to(ROOT)} (config font). Upload it, or remove the `font` key to use Inter.")
+        shutil.copyfile(_ff, V3 / "assets" / "fonts" / _fc["file"])
+        FONT_CSS += f"@font-face {{ font-family: '{FONT['family']}'; src: url('assets/fonts/{_fc['file']}'); font-weight: {_fc['weight']}; font-style: normal; }}\n"
 shutil.copyfile(ROOT / "scripts" / "adv" / "hyperframes.json", V3 / "hyperframes.json")
 _base_src = C["paths"]["build"] / "base.mp4"
 if _base_src.exists():

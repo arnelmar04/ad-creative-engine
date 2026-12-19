@@ -355,7 +355,80 @@ def _base_cut(C, tm):
     out = P["build"] / "base.mp4"
     cfgmod.sh(["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", ";".join(parts + [cat]), "-map", "[v]", "-c:v", "libx264", "-crf", "16",
                "-preset", "medium", "-g", str(fps), "-pix_fmt", "yuv420p", "-r", str(fps), "-an", str(out)])
+    end_card(C, tm, out)
     print(f"base: {out.relative_to(P['root'])} {dur(out):.4f} s (expected {tm['total']})")
+
+
+def end_card(C, tm, out):
+    """Optional end hold treatment (project.json end_card): a slow push-in and a soft warm glow around the product, both applied to the held last frame only.
+    end_card {push_in: {percent: 3, anchor: [540, 1440]}, glow: {color: "#FFC9B0", opacity: 0.18, radius: 110, fade_s: 0.6, margin: 10, band: 16}}.
+    The glow is added OUTSIDE a product mask (colour classes of the held frame, filled and grown by `margin` px) and is exactly zero inside it, so the product's pixels
+    are not changed. The speech part of base.mp4 is copied frame for frame. Writes .build/<p>/work/end-card.json (measurements)."""
+    ec = C.get("end_card")
+    if not ec:
+        return
+    import cv2
+    fps = C["video"]["fps"]; W, H = 1080, 1920
+    n_all = round(tm["total"] * fps); n_hold = round(tm["end_hold"] * fps); n0 = n_all - n_hold
+    tmpf = out.with_name("base-pre.mp4"); out.replace(tmpf)
+    fsz = W * H * 3
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(tmpf), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-crf", "16",
+                            "-preset", "medium", "-g", str(fps), "-pix_fmt", "yuv420p", "-r", str(fps), "-an", str(out)], stdin=subprocess.PIPE)
+    last = None
+    for i in range(n0):
+        b = dec.stdout.read(fsz); enc.stdin.write(b); last = b
+    dec.stdout.close(); dec.kill(); dec.wait()
+    still = np.frombuffer(last, np.uint8).reshape(H, W, 3).copy()
+    rep = {}
+    gl = ec.get("glow"); Wmap = None
+    if gl:
+        B, G_, R_ = [still[..., k].astype(int) for k in range(3)]
+        coral = (R_ > 200) & (G_ > 90) & (G_ < 150) & (B > 60) & (B < 130) & (R_ - G_ > 70)
+        offw = (R_ > 235) & (G_ > 225) & (B > 205)
+        screen = (G_ > R_ + 15) & (G_ > B + 15) & (G_ > 110)
+        dark = (R_ < 60) & (G_ < 60) & (B < 60)
+        roi = np.zeros((H, W), bool); roi[640:1360, :] = True
+        m = ((coral | offw | screen | dark) & roi).astype(np.uint8)
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+        cnt, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        keep = [c_ for c_ in cnt if cv2.contourArea(c_) > 1500]   # the body and the lens barrel are separate pieces: keep every real piece
+        mask = np.zeros((H, W), np.uint8); cv2.drawContours(mask, keep, -1, 1, thickness=-1)
+        mg = int(gl.get("margin", 10)); grown = cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * mg + 1, 2 * mg + 1)))
+        dist_out = cv2.distanceTransform((1 - grown).astype(np.uint8), cv2.DIST_L2, 5)          # px outside the grown mask
+        band = float(gl.get("band", 16)); rad = float(gl.get("radius", 110))
+        ramp = np.clip(dist_out / band, 0, 1); ramp = ramp * ramp * (3 - 2 * ramp)               # 0 at the product edge, smooth
+        Wmap = float(gl.get("opacity", 0.18)) * ramp * np.exp(-(dist_out / rad) ** 2)             # 0 inside, soft falloff outside
+        Wmap[grown > 0] = 0.0
+        col = gl.get("color", "#FFC9B0").lstrip("#"); tint = np.array([int(col[4:6], 16), int(col[2:4], 16), int(col[0:2], 16)], float)   # BGR
+        ys, xs = np.nonzero(mask)
+        rep["product_mask_bbox"] = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
+        rep["glow_peak_alpha"] = round(float(Wmap.max()), 4)
+    pi = ec.get("push_in"); T = max(1, n_hold - 1)
+    ax, ay = (pi or {}).get("anchor", [W / 2, H])
+    zmax = 1 + (pi or {}).get("percent", 0) / 100.0
+    fade = int(round(float((gl or {}).get("fade_s", 0.6)) * fps))
+    first = last_f = None; inside_max = 0
+    for i in range(n_hold):
+        fr = still.astype(np.float32)
+        if Wmap is not None:
+            a = min(1.0, i / max(1, fade)); a = a * a * (3 - 2 * a)
+            w = (Wmap * a)[..., None]
+            fr = fr * (1 - w) + tint * w
+            if i == n_hold - 1:
+                rep["max_pixel_change_inside_product_mask"] = int(np.abs(np.clip(fr, 0, 255).round().astype(np.int16) - still.astype(np.int16))[grown > 0].max())
+                rep["max_pixel_change_outside"] = int(np.abs(np.clip(fr, 0, 255).round().astype(np.int16) - still.astype(np.int16)).max())
+                rep["coral_mask_pixels_changed_inside_product"] = int(((np.abs(np.clip(fr, 0, 255).round().astype(np.int16) - still.astype(np.int16)).max(axis=2) > 0) & (mask > 0)).sum())
+        fr = np.clip(fr, 0, 255).round().astype(np.uint8)
+        if pi:
+            e = 0.5 - 0.5 * np.cos(np.pi * i / T); z = 1 + (zmax - 1) * e                         # slow ease in and out
+            M = np.array([[z, 0, ax - z * ax], [0, z, ay - z * ay]], np.float32)
+            fr = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+        enc.stdin.write(fr.tobytes())
+    enc.stdin.close(); enc.wait(); tmpf.unlink()
+    rep.update(frames_copied=n0, hold_frames=n_hold, push_in=pi, glow=gl)
+    (out.parent / "work").mkdir(exist_ok=True); (out.parent / "work" / "end-card.json").write_text(json.dumps(rep, indent=1))
+    print("end card:", json.dumps({k: v for k, v in rep.items() if k not in ("glow", "push_in")}))
 
 
 def base(C):
@@ -396,6 +469,7 @@ def base(C):
     out = P["build"] / "base.mp4"
     cfgmod.sh(["ffmpeg", "-v", "error", "-y"] + inputs + ["-filter_complex", ";".join(vparts + [cat]), "-map", "[v]", "-c:v", "libx264", "-crf", "16",
                "-preset", "medium", "-g", str(fps), "-pix_fmt", "yuv420p", "-r", str(fps), "-an", str(out)])
+    end_card(C, tm, out)
     print(f"base: {out.relative_to(P['root'])} {dur(out):.4f} s (expected {tm['total']})")
 
 

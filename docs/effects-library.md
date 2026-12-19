@@ -117,3 +117,6 @@ Verified: rendered in HyperFrames over a dummy avatar and checked frame by frame
 | `price-card` `toybox` | Off-white rounded card, soft shadow, coral price with a dark outline, one yellow swallow-tail ribbon holding both lines | built (stills checked) |
 | `sparkles` scene | Two or three tiny four-point stars, gentle twinkle, fade out; `"off": true` keeps a scene in the config but out of the build | built (stills checked, off until approved) |
 | `audio.cues` | Cues built from library sound files: part list with offset, start, dur, fades, gain; onset-aligned; level set by `sfx_under_voice_db` | built (measured) |
+
+| `font.faces` | A font as several weight files (`faces: [{file, weight}]`) | built (Fredoka renders in captions, price card, ribbon and overlay, checked in stills) |
+| `end_card` (project) | End hold: slow ease-in-out push-in about a fixed anchor, plus a soft warm glow added only outside a product mask (zero inside it, measured) | built (stills checked, not yet rendered) |
