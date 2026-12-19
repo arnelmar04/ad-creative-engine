@@ -147,6 +147,11 @@ def _smooth(env_, atk, rel):
     return o
 
 
+def band_rms2(x):
+    X = np.fft.rfft(x * np.hanning(len(x))); f = np.fft.rfftfreq(len(x), 1 / SR); sel = (f >= BAND[0]) & (f <= BAND[1])
+    return db(np.sqrt(np.sum(np.abs(X[sel]) ** 2)) / len(x) * 2 + 1e-12)
+
+
 def music_bed(out, voice, sfx, mix, cues):
     """Optional SECOND mix (audio.music_bed): music file trimmed to the video length, faded, ducked while the voice speaks and under the sound cues.
     Writes mix-music.wav and music.json; the no-music mix-final.wav is never touched. New in the kids-pocket-microscope task; old projects have no music_bed."""
@@ -159,6 +164,11 @@ def music_bed(out, voice, sfx, mix, cues):
     m = m[:n]
     fi, fo = int(M["fade_in_s"] * SR), int(M["fade_out_s"] * SR)
     m[:fi] *= np.linspace(0, 1, fi) ** 1.5; m[-fo:] *= np.linspace(1, 0, fo) ** 1.5
+    dip = float(M.get("dip_1_4k_db", 0))
+    if dip:
+        Xm = np.fft.rfft(m); fm = np.fft.rfftfreq(len(m), 1 / SR)
+        sh = np.clip((fm - 700) / 400, 0, 1) * np.clip((4800 - fm) / 800, 0, 1)      # smooth 1-4 kHz shelf, 0..1
+        m = np.fft.irfft(Xm * 10 ** (-dip * np.sin(sh * np.pi / 2) ** 2 / 20), len(m))
     hop = SR // RATE; nb = n // hop
     vr = np.array([np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2) + 1e-12) for i in range(nb)])
     sp = (20 * np.log10(vr) > 20 * np.log10(np.max(vr)) - 32).astype(float)       # speech present
@@ -174,6 +184,19 @@ def music_bed(out, voice, sfx, mix, cues):
     mrms = np.sqrt(np.mean(m[act] ** 2))
     m = m * (vrms * 10 ** (-M["base_under_voice_db"] / 20) / mrms)
     mus = m * g
+    need = float(M.get("min_voice_over_music_db", 10)); cap = float(M.get("speech_duck_max_db", 8))
+    for _ in range(3):
+        extra = np.zeros(nb)
+        for i in range(0, n - SR // 2, SR // 2):
+            if np.mean(act[i:i + SR // 2]) > 0.8:
+                short = need + 1.0 - (band_rms2(voice[i:i + SR // 2]) - band_rms2(mus[i:i + SR // 2]))
+                if short > 0:
+                    extra[i // hop - 10:(i + SR // 2) // hop + 10] = np.maximum(extra[max(0, i // hop - 10):(i + SR // 2) // hop + 10], short)
+        if not extra.any():
+            break
+        ddb = np.minimum(ddb + _smooth(extra, 0.3, 0.08), np.maximum(cap, M.get("cue_duck_db", cap)))
+        ddb = np.where(cu > 0, ddb, np.minimum(ddb, cap))
+        g = np.interp(np.arange(n) / SR, np.arange(nb) / RATE, 10 ** (-ddb / 20)); mus = m * g
     full = voice + sfx + mus
     # loudness trim to the target, then a gentle limiter only if the true peak needs it
     lu0, _ = measure_arr(full)
@@ -253,7 +276,7 @@ def main():
                           voice_peak_dbfs=round(db(vp), 1), delta_db=round(db(pk) - db(vp), 1), dip_ms=round(dipped / SR * 1000, 2)))
     mix = voice + sfx
     assert np.max(np.abs(mix)) < 1.0
-    if A.get("music_bed"):
+    if A.get("music_bed") and A["music_bed"].get("file"):
         music_bed(out, voice, sfx, mix, [(e["t"], len(file_sound(e["cue"])) / SR if e["kind"] == "file" else 0.3) for e in ev])
     write_wav(out / "mix-final.wav", mix)
     back = read_wav(out / "mix-final.wav")

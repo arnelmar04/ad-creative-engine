@@ -295,8 +295,8 @@
         ]
       }
     ],
-    "music_bed": {
-      "file": "assets/kids-pocket-microscope/music/nastelbom-ukulele-454043.mp3",
+    "_music_note": "Music is OFF. nastelbom-ukulele-454043.mp3 stays in the repo, unused (owner decision: vocal-like hits, no clean window). music_bed_off holds the settings; rename it to music_bed and set `file` to a new, checked track to build the second mix.",
+    "music_bed_off": {
       "start_s": 0,
       "base_under_voice_db": 20,
       "duck_db": 4,
@@ -304,9 +304,12 @@
       "fade_out_s": 3.0,
       "target_lufs": -14,
       "max_true_peak_db": -1,
-      "cue_duck_db": 12
-    },
-    "_music_note": "music_bed builds a SECOND mix (mix-music.wav); audio.music stays none so the approved no-music mix is unchanged."
+      "cue_duck_db": 12,
+      "dip_1_4k_db": 4,
+      "speech_duck_max_db": 8,
+      "min_voice_over_music_db": 10,
+      "file_unused": "assets/kids-pocket-microscope/music/nastelbom-ukulele-454043.mp3"
+    }
   },
   "logos": {
     "dir": "assets/kids-pocket-microscope/brand",
