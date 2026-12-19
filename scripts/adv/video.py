@@ -203,9 +203,16 @@ def timing(C):
             if not 0 < split_n < n:
                 raise SystemExit(f"intro split at {split_t:.2f} s falls outside the trimmed clip of line {L['id']}")
             shift = (tin + split_n / fps, G["seconds"])
+        words_ = align(L["text"], g["words"], off, tin, shift, tmap if plan else None)
+        for ov in C.get("word_time_overrides", []):   # [{"line": 1, "index": 17, "word": "so", "t": 5.80}]: caption onset of one word, seconds on the output timeline
+            if ov["line"] == L["id"]:
+                w_ = words_[ov["index"]]
+                if ov.get("word") and cfgmod.norm(ov["word"]) != cfgmod.norm(w_["w"]):
+                    raise SystemExit(f"word_time_overrides: line {L['id']} word {ov['index']} is {w_['w']!r}, not {ov['word']!r}")
+                w_["t"] = round(ov["t"], 3)
         out_lines.append(dict(line=L["id"], file=L["clip"], approved=L["text"], whisper=g["text"].strip(), clip_duration=round(d, 3),
                               speech_start=round(lead, 3), speech_end=round(trail, 3), trim_in=round(tin, 3), trim_out=round(tout, 3),
-                              offset=round(off, 4), length=round(n / fps, 4), diffs=diffs, words=align(L["text"], g["words"], off, tin, shift, tmap if plan else None),
+                              offset=round(off, 4), length=round(n / fps, 4), diffs=diffs, words=words_,
                               **({"split_frames": split_n} if split_n else {}),
                               **({"groups": plan["groups"], "glide_ref": plan["glide_ref"], "cuts": plan["cuts"], "silences": plan["silences"]} if plan else {})))
         off += n / fps
