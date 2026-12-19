@@ -110,7 +110,7 @@
       },
       {
         "line": 5,
-        "y": 1380
+        "y": 1400
       }
     ],
     "outline_color": "#3A2418",
@@ -347,13 +347,13 @@
       },
       "until_end": true,
       "rect": [
-        676,
-        1364,
-        244,
-        76
+        270,
+        575,
+        540,
+        60
       ],
-      "text": "Concept ad.<br>Fictional product.",
-      "size": 26
+      "text": "Concept ad. Fictional product.",
+      "size": 30
     }
   ],
   "duration_range": [
@@ -422,5 +422,5 @@
       "band": 16
     }
   },
-  "_overlay_note": "Overlay replaced: the old single line at y 1340-1400 covered the product's underside in the end hold. Now two lines 'Concept ad. / Fictional product.' at rect [676,1364,244,76], right edge 920, bottom 1440; the end-hold push-in anchor moved to the bottom right (920,1440) so the product drifts away from the pill. Gap to product/hand mask measured in the stills report."
+  "_overlay_note": "Overlay replaced: the old single line at y 1340-1400 covered the product's underside in the end hold. Now two lines 'Concept ad. / Fictional product.' at rect [676,1364,244,76], right edge 920, bottom 1440; the end-hold push-in anchor moved to the bottom right (920,1440) so the product drifts away from the pill. Gap to product/hand mask measured in the stills report. | Superseded: two-line pill [676,1364,244,76] replaced by a single line \"Concept ad. Fictional product.\" at y 575-635 between the price card and the lens (end hold only), because the pill could not keep a 20 px gap to the product."
 }
