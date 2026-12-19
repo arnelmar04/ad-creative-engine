@@ -106,3 +106,14 @@ Verified: rendered in HyperFrames over a dummy avatar and checked frame by frame
 | `caption.style: "outline"` | White bold text with a dark outline, no pill; `caption.highlight` sets the active-word colour | built (stills checked, not yet rendered) |
 | `crop` (per line) | `{"<line>": {zoom, anchor_x, anchor_y}}` crops the 720x1280 source before the 1080x1920 scale | built (stills checked, not yet rendered) |
 | `audio.limiter` | Plain gain to target LUFS plus a limiter at `ceiling_db`; prints per-clip gain reduction and flags a worst case over `max_gr_db` | built (measured, not yet heard) |
+
+## Kid-friendly look additions (kids-pocket-microscope)
+
+| Name | What it is | Status |
+| --- | --- | --- |
+| `font` (project) | `{"file", "family"}`: a font file from `assets/<project>/brand/` used for all on-screen text; stops with a clear message if the file is missing | built (tested with a stand-in font, not with Fredoka) |
+| `caption.pop` | Each caption word pops (scale 1 to 1.1 and back in 0.2 s) when spoken; `reveal` shows a word only when it is spoken | built (stills checked) |
+| `caption.outline_color / outline_px / shadow` | Outline colour, thickness and soft shadow of the outline caption style | built (stills checked) |
+| `price-card` `toybox` | Off-white rounded card, soft shadow, coral price with a dark outline, one yellow swallow-tail ribbon holding both lines | built (stills checked) |
+| `sparkles` scene | Two or three tiny four-point stars, gentle twinkle, fade out; `"off": true` keeps a scene in the config but out of the build | built (stills checked, off until approved) |
+| `audio.cues` | Cues built from library sound files: part list with offset, start, dur, fades, gain; onset-aligned; level set by `sfx_under_voice_db` | built (measured) |

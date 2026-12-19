@@ -96,6 +96,28 @@ def sfx_sound(kind, note):
     return s / (np.max(np.abs(s)) + 1e-12)   # peak-normalised to 1.0; scaled per event below
 
 
+def file_sound(cue):
+    """A cue built from library sound FILES (audio.cues): each part {file, offset, start, dur, fade_in_ms, fade_out_ms, gain_db}. The file is decoded locally with ffmpeg,
+    the silence before its first sound is skipped (so the cue time is the onset), it is trimmed to `dur`, faded, and the parts are layered at `offset` seconds.
+    Peak-normalised to 1.0; scaled per cue below. Nothing is downloaded or generated."""
+    n_tot = 0; layers = []
+    for p in cue["parts"]:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / p["file"]), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+        x = x[int(p.get("start", 0) * SR):]
+        on = int(np.argmax(np.abs(x) > 0.02 * (np.max(np.abs(x)) + 1e-12)))
+        x = x[on:][: int(p["dur"] * SR)].copy()
+        fi, fo = int(p.get("fade_in_ms", 2) / 1000 * SR), int(p.get("fade_out_ms", 50) / 1000 * SR)
+        if fi: x[:fi] *= np.linspace(0, 1, fi)
+        if fo: x[-fo:] *= np.linspace(1, 0, fo)
+        x *= 10 ** (p.get("gain_db", 0.0) / 20)
+        o = int(p.get("offset", 0.0) * SR); layers.append((o, x)); n_tot = max(n_tot, o + len(x))
+    y = np.zeros(n_tot)
+    for o, x in layers:
+        y[o:o + len(x)] += x
+    return y / (np.max(np.abs(y)) + 1e-12)
+
+
 def db(x):
     return 20 * np.log10(max(x, 1e-9))
 
@@ -125,9 +147,10 @@ def main():
     gl = tm.get("glide")
     ref = float(np.percentile(np.abs(voice[np.abs(voice) > 0.02]), 99.5))
     sfx = np.zeros(len(voice)); table = []
+    ev = list(ev) + [dict(t=c["t"], kind="file", note=None, label=c["label"], cue=c) for c in A.get("cues", [])]
     for e in ev:
         assert not (gl and gl["start"] - 0.01 <= e["t"] <= gl["end"] + 0.01), ("sound inside the glide", e)
-        s = sfx_sound(e["kind"], e["note"])
+        s = file_sound(e["cue"]) if e["kind"] == "file" else sfx_sound(e["kind"], e["note"])
         vp, src = voice_peak_around(voice, e["t"], ref)
         i = int(round(e["t"] * SR)); j = min(len(sfx), i + len(s))
         want = s[: j - i] * vp * 10 ** (-BELOW / 20)
@@ -151,7 +174,7 @@ def main():
     voice_err = float(np.max(np.abs(back - sfx - voice))) * 32768
     lufs, tp = measure(out / "mix-final.wav")
     X = np.abs(np.fft.rfft(sfx)) ** 2; f = np.fft.rfftfreq(len(sfx), 1 / SR)
-    meta = dict(below_voice_db=BELOW, voice_gain_db=0.0, limiter="none", music="none", voice_vs_mix_max_error_lsb=round(voice_err, 2),
+    meta = dict(below_voice_db=BELOW, voice_gain_db=0.0, limiter=("voice leveling limiter, no limiter on the mix" if A.get("limiter") else "none"), music="none", voice_vs_mix_max_error_lsb=round(voice_err, 2),
                 lufs=lufs, true_peak_dbtp=tp, sfx_count=len(table), sfx_energy_share_1_4khz=round(float(X[(f >= BAND[0]) & (f <= BAND[1])].sum() / X.sum()), 4),
                 effects_dipped=[t for t in table if t["dip_ms"] > 0], effects=table)
     (C["paths"]["timing"] / "levels.json").write_text(json.dumps(meta, indent=1) + "\n")

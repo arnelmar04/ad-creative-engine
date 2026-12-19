@@ -277,6 +277,26 @@
       ],
       "default": "D",
       "description": "A liquid glass, B smoked glass and champagne, C editorial type, D Dynamic Island capsules."
+    },
+    "font": {
+      "type": "object",
+      "description": "A font file from assets/<project>/brand/ used for all on-screen text: {file, family}.",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "family": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "family"
+      ]
+    },
+    "crop": {
+      "type": "object",
+      "description": "Per-line crop of the 720x1280 source: {\"<line>\": {zoom, anchor_x left|center|right, anchor_y top|center|bottom}}."
     }
   }
 }

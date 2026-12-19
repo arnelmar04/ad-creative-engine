@@ -73,3 +73,8 @@ Not chosen yet. Picked in step 5. No graphics designed or built before then.
 
 ## Deadline
 [PLACEHOLDER]
+
+## Sound and font rights (as of the kid-friendly look)
+- **Sound files** (`.claude/skills/media-use/audio/assets/sfx/`: sparkle, ping, pop, click, chime, used for the 6 cues): the folder's `CREDITS.md` says all files come from Pixabay and are used under the Pixabay Content License (commercial use, modification, no attribution required). That is the folder's own statement; **not independently verified** (no source URLs per file). Treat as "rights stated by the bundled credits file, unverified" until the owner confirms.
+- **Font:** Fredoka, uploaded by the owner as `assets/kids-pocket-microscope/brand/Fredoka.ttf` with `OFL.txt` (SIL Open Font License). Not yet in the repo when this note was written; the build stops with a clear message until the file is there.
+- Likeness, voice and footage rights remain unchecked (AI-generated characters, owner-generated clips).

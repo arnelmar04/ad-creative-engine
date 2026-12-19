@@ -42,6 +42,15 @@ def logo_file(n):
 
 for n in C["logos"]["names"]:  # supplied files, byte-for-byte
     shutil.copyfile(C["paths"]["logos"] / logo_file(n), V3 / "assets" / "logos" / logo_file(n))
+FONT = C.get("font")   # {"file": "Fredoka.ttf", "family": "Fredoka"}: a font file from assets/<project>/brand/, used for every on-screen text (OFL file kept next to it)
+FONT_CSS = ""
+if FONT:
+    _ff = C["paths"]["assets"] / "brand" / FONT["file"]
+    if not _ff.exists():
+        raise SystemExit(f"font file missing: {_ff.relative_to(ROOT)} (config font.file). Upload it, or remove the `font` key to use Inter.")
+    (V3 / "assets" / "fonts").mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(_ff, V3 / "assets" / "fonts" / FONT["file"])
+    FONT_CSS = f"@font-face {{ font-family: '{FONT['family']}'; src: url('assets/fonts/{FONT['file']}'); font-weight: 100 900; font-style: normal; }}\n"
 shutil.copyfile(ROOT / "scripts" / "adv" / "hyperframes.json", V3 / "hyperframes.json")
 _base_src = C["paths"]["build"] / "base.mp4"
 if _base_src.exists():
@@ -66,7 +75,7 @@ def trig(spec):
 
 
 # ------------------------------------------------------------------ scene windows (absolute seconds)
-SC = C["scenes"]
+SC = [_s for _s in C["scenes"] if not _s.get("off")]   # "off": true keeps a scene in the config but leaves it out of the build
 S = {}
 for k, sc in enumerate(SC):
     st = round(trig(sc["start"]), 3) if sc["start"].get("offset") else trig(sc["start"])
@@ -381,6 +390,8 @@ def scene(sid, dur, body, js, extra=""):
     body = body.replace("@@", sid)
     js = js.replace("@@", sid)
     css = COMMON_CSS + "\n" + extra
+    if FONT:
+        css = FONT_CSS + css.replace("'Inter', sans-serif", f"'{FONT['family']}', 'Inter', sans-serif")
     if LOOK != "D" and sid != "cap":
         css = looks.recolor(css, LOOK, AMBER) + "\n" + looks.CSS[LOOK]
         body, js = looks.recolor(body, LOOK, AMBER), looks.recolor(js, LOOK, AMBER)
@@ -588,7 +599,7 @@ def beats_text_overlay(sid, sc):
     B[sid] = {}
 
 
-BEATS = {"price-card": beats_price_card, "text-overlay": beats_text_overlay, "drag-drop-file": beats_drag_drop_file, "command-stats": beats_command_stats, "toggles": beats_toggles,
+BEATS = {"sparkles": beats_text_overlay, "price-card": beats_price_card, "text-overlay": beats_text_overlay, "drag-drop-file": beats_drag_drop_file, "command-stats": beats_command_stats, "toggles": beats_toggles,
          "command-timeline": beats_command_timeline, "toolkit": beats_toolkit, "end-card": beats_end_card,
          "idle-brief": beats_idle_brief, "brief-to-ad-reveal": beats_brief_to_ad_reveal,
          "handoff-wait": beats_handoff_wait, "brief-written": beats_brief_written,
@@ -1260,6 +1271,9 @@ def captions(total):
             gend = gs[gi + 1][0]["t"] if gi + 1 < len(gs) else line_end
             groups.append(dict(start=g[0]["t"], end=round(gend, 3), words=g, y=cap_y(ln, g[0]["t"])))
     OUTLINE = C["caption"].get("style") == "outline"   # white text, dark outline, no pill
+    OC, OPX = C["caption"].get("outline_color", "#0B0C10"), C["caption"].get("outline_px", 10)
+    SHADOW = C["caption"].get("shadow", "0 3px 12px rgba(0,0,0,0.5)")
+    POP = C["caption"].get("pop")   # {scale: 1.1, seconds: 0.2, reveal: true}: each word pops (bounce 1 -> scale -> 1); reveal: a word appears when it is spoken
     HL = C["caption"].get("highlight", "#FFD27A")
     extra = f"""
 .cg {{ position: absolute; left: {BOX["x0"]}px; width: {BOX["x1"] - BOX["x0"]}px; top: {CAP_TOP}px; height: {CAP_H}px; text-align: center; }}
@@ -1268,9 +1282,11 @@ def captions(total):
 """
     if OUTLINE:
         extra += f"""
-.cp {{ background: none; border-radius: 0; padding: 0; color: #FFFFFF; paint-order: stroke fill; -webkit-text-stroke: 10px #0B0C10;
-  text-shadow: 0 3px 12px rgba(0,0,0,0.5); font-family: 'Inter', sans-serif; }}
+.cp {{ background: none; border-radius: 0; padding: 0; color: #FFFFFF; paint-order: stroke fill; -webkit-text-stroke: {OPX}px {OC};
+  text-shadow: {SHADOW}; font-family: 'Inter', sans-serif; }}
 """
+    if POP:
+        extra += ".w { display: inline-block; transform-origin: 50% 60%; margin: 0 0.07em; }\n"
     html, js = [], []
     for gi, g in enumerate(groups):
         ws = "".join(f'<span class="w" id="cap-{gi}-{wi}">{w["w"]}</span> ' for wi, w in enumerate(g["words"])).rstrip()
@@ -1282,6 +1298,13 @@ def captions(total):
             t_on = w["t"]
             t_off = g["words"][wi + 1]["t"] if wi + 1 < len(g["words"]) else g["end"]
             js.append(f'      tl.fromTo("#cap-{gi}-{wi}", {{ color: "#FFFFFF" }}, {{ color: "{HL}", duration: 0.05 }}, {t_on});')
+            if POP:
+                ps, pd = POP.get("scale", 1.1), POP.get("seconds", 0.2)
+                if POP.get("reveal", True):
+                    js.append(f'      gsap.set("#cap-{gi}-{wi}", {{ opacity: 0 }});')
+                    js.append(f'      tl.set("#cap-{gi}-{wi}", {{ opacity: 1 }}, {t_on});')
+                js.append(f'      tl.fromTo("#cap-{gi}-{wi}", {{ scale: 1 }}, {{ scale: {ps}, duration: {pd / 2:.3f}, ease: "power2.out" }}, {t_on});')
+                js.append(f'      tl.to("#cap-{gi}-{wi}", {{ scale: 1, duration: {pd / 2:.3f}, ease: "power2.in" }}, {t_on + pd / 2:.3f});')
             js.append(f'      tl.to("#cap-{gi}-{wi}", {{ color: "#FFFFFF", duration: 0.05 }}, {max(t_on + 0.1, t_off - 0.02)});')
     CAPS["cap"] = []
     CAP_GROUPS[:] = [dict(id=f"cap-g{gi}", start=g["start"], end=max(g["start"] + 0.1, g["end"]), y=g["y"], text=" ".join(w["w"] for w in g["words"])) for gi, g in enumerate(groups)]
@@ -1560,8 +1583,29 @@ def scene_brief_to_ad_reveal(sid, sc):
 
 
 def scene_price_card(sid, sc):
-    """price-card: one plain card (price, then two short lines), each shown at its spoken word. No sound effects. Rect [x, y, w, h], default 120, 300, 800, 250; the price and the two lines are stacked and centred."""
+    """price-card: one plain card (price, then two short lines), each shown at its spoken word. No sound effects. Rect [x, y, w, h], default 120, 300, 800, 250; the price and the two lines are stacked and centred.
+    "toybox": true: an off-white rounded card with a soft shadow, the price in coral with a dark outline, and the two lines on one small yellow ribbon (swallow-tail ends).
+    Colours come from scenes[].colors {card, price, price_outline, ribbon, ribbon_text}; sizes: price_size, line_size, ribbon_w."""
     x, y, w, h = sc.get("rect", [120, 300, 800, 250])
+    if sc.get("toybox"):
+        k = dict(card="#FFF6EC", price="#FF7A59", price_outline="#3A2418", ribbon="#FFC93C", ribbon_text="#3A2418"); k.update(sc.get("colors", {}))
+        rw, ls = sc.get("ribbon_w", 520), sc.get("line_size", 36)
+        inner = ('<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%">'
+                 f'<div id="@@-price" style="font-size:{sc.get("price_size", 100)}px;font-weight:700;letter-spacing:-0.01em;line-height:1;color:{k["price"]};'
+                 f'paint-order:stroke fill;-webkit-text-stroke:{sc.get("price_stroke", 9)}px {k["price_outline"]};opacity:0">{sc["price"]}</div>'
+                 f'<div id="@@-rib" style="filter:drop-shadow(0 4px 6px rgba(58,36,24,0.28));opacity:0"><div style="width:{rw}px;padding:10px 0;background:{k["ribbon"]};color:{k["ribbon_text"]};'
+                 f'clip-path:polygon(0 0,100% 0,calc(100% - 22px) 50%,100% 100%,0 100%,22px 50%);display:flex;flex-direction:column;align-items:center;gap:2px;'
+                 f'font-size:{ls}px;font-weight:700;line-height:1.15;text-align:center">'
+                 f'<div id="@@-l1" style="opacity:0">{sc["line1"]}</div><div id="@@-l2" style="opacity:0">{sc["line2"]}</div></div></div></div>')
+        body = capsule(sid, "@@-card", x, y, w, h, inner, r=sc.get("radius", 56), float_=False,
+                       style=f"background:{k['card']};border:3px solid {k['ribbon']};box-shadow:0 18px 40px rgba(58,36,24,0.30);")
+        js = """      hide("@@-card");
+      grow(tl, "@@-card", 0);
+      tl.to("#@@-price", { opacity: 1, duration: 0.2 }, Math.max(B.price, 0.1));
+      tl.fromTo("#@@-rib", { scale: 0.85 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.7)" }, Math.max(B.l1, 0.1));
+      tl.to("#@@-l1", { opacity: 1, duration: 0.2 }, Math.max(B.l1, 0.1));
+      tl.to("#@@-l2", { opacity: 1, duration: 0.2 }, Math.max(B.l2, 0.1));"""
+        return scene(sid, dur_of(sid), body, js)
     inner = ('<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%">'
              f'<div id="@@-price" style="font-size:{sc.get("price_size", 96)}px;font-weight:900;letter-spacing:-0.02em;line-height:1;color:{AMBER};opacity:0">{sc["price"]}</div>'
              f'<div id="@@-l1" style="font-size:{sc.get("line_size", 40)}px;font-weight:700;letter-spacing:-0.01em;line-height:1.1;text-align:center;opacity:0">{sc["line1"]}</div>'
@@ -1575,6 +1619,30 @@ def scene_price_card(sid, sc):
     return scene(sid, dur_of(sid), body, js)
 
 
+def scene_sparkles(sid, sc):
+    """sparkles: two or three tiny four-point stars that scale in, twinkle gently (no flashing) and fade out. items: [{x, y, size, delay}] in output px (x, y = centre);
+    colours from scenes[].colors {a, b} (default product yellow and off-white). Nothing but the stars: no box, no sound."""
+    items = sc["items"]
+    pad = 40
+    x0 = min(i["x"] - i.get("size", 40) / 2 for i in items) - pad; y0 = min(i["y"] - i.get("size", 40) / 2 for i in items) - pad
+    x1 = max(i["x"] + i.get("size", 40) / 2 for i in items) + pad; y1 = max(i["y"] + i.get("size", 40) / 2 for i in items) + pad
+    cols = [sc.get("colors", {}).get("a", "#FFC93C"), sc.get("colors", {}).get("b", "#FFF6EC")]
+    star = ('<svg viewBox="-50 -50 100 100" width="{s}" height="{s}" style="position:absolute;left:{l}px;top:{t}px;overflow:visible">'
+            '<path d="M0 -48 C4 -14 14 -4 48 0 C14 4 4 14 0 48 C-4 14 -14 4 -48 0 C-14 -4 -4 -14 0 -48Z" fill="{c}" stroke="#3A2418" stroke-width="5" stroke-linejoin="round"/></svg>')
+    inner = "".join(f'<div id="@@-st{n}" style="position:absolute;left:0;top:0;opacity:0">' + star.format(s=i.get("size", 40), l=int(i["x"] - x0 - i.get("size", 40) / 2),
+                    t=int(i["y"] - y0 - i.get("size", 40) / 2), c=cols[n % 2]) + "</div>" for n, i in enumerate(items))
+    body = capsule(sid, "@@-c", int(x0), int(y0), int(x1 - x0), int(y1 - y0), f'<div style="position:relative;width:100%;height:100%">{inner}</div>',
+                   r=0, float_=False, style="background:none;border:none;box-shadow:none;")
+    js = 'gsap.set("#@@-c", { opacity: 1 });\n'
+    for n, i in enumerate(items):
+        d = i.get("delay", 0.0) + 0.1
+        js += (f'      gsap.set("#@@-st{n}", {{ transformOrigin: "{int(i["x"] - x0)}px {int(i["y"] - y0)}px" }});\n'
+               f'      tl.fromTo("#@@-st{n}", {{ opacity: 0, scale: 0.2, rotation: -20 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }}, {d});\n'
+               f'      tl.to("#@@-st{n}", {{ scale: 0.82, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 1 }}, {d + 0.35});\n'
+               f'      tl.to("#@@-st{n}", {{ opacity: 0, scale: 0.3, duration: 0.3, ease: "power2.in" }}, {d + 0.9});\n')
+    return scene(sid, dur_of(sid), body, js)
+
+
 def scene_text_overlay(sid, sc):
     """text-overlay: one short line of small text in a dark pill, faded in at the start of its window. Rect [x, y, w, h]; `size` is the font size in px."""
     x, y, w, h = sc.get("rect", [260, 1340, 560, 60])
@@ -1585,7 +1653,7 @@ def scene_text_overlay(sid, sc):
     return scene(sid, dur_of(sid), body, js)
 
 
-TYPES = {"price-card": scene_price_card, "text-overlay": scene_text_overlay, "drag-drop-file": scene_drag_drop_file, "command-stats": scene_command_stats, "toggles": scene_toggles,
+TYPES = {"sparkles": scene_sparkles, "price-card": scene_price_card, "text-overlay": scene_text_overlay, "drag-drop-file": scene_drag_drop_file, "command-stats": scene_command_stats, "toggles": scene_toggles,
          "command-timeline": scene_command_timeline, "toolkit": scene_toolkit, "end-card": scene_end_card,
          "idle-brief": scene_idle_brief, "brief-to-ad-reveal": scene_brief_to_ad_reveal,
          "handoff-wait": scene_handoff_wait, "brief-written": scene_brief_written,
