@@ -184,17 +184,17 @@
         "parts": [
           {
             "file": ".claude/skills/media-use/audio/assets/sfx/whoosh-short.mp3",
-            "dur": 0.6,
+            "dur": 0.45,
             "fade_in_ms": 15,
-            "fade_out_ms": 200,
+            "fade_out_ms": 150,
             "gain_db": -3
           },
           {
             "file": ".claude/skills/media-use/audio/assets/sfx/sparkle.mp3",
-            "offset": 0.12,
-            "dur": 0.5,
+            "offset": 0.1,
+            "dur": 0.35,
             "fade_in_ms": 10,
-            "fade_out_ms": 200
+            "fade_out_ms": 150
           }
         ]
       },
@@ -298,12 +298,13 @@
     "music_bed": {
       "file": "assets/kids-pocket-microscope/music/nastelbom-ukulele-454043.mp3",
       "start_s": 0,
-      "base_under_voice_db": 18,
+      "base_under_voice_db": 20,
       "duck_db": 4,
       "fade_in_s": 1.0,
       "fade_out_s": 3.0,
       "target_lufs": -14,
-      "max_true_peak_db": -1
+      "max_true_peak_db": -1,
+      "cue_duck_db": 12
     },
     "_music_note": "music_bed builds a SECOND mix (mix-music.wav); audio.music stays none so the approved no-music mix is unchanged."
   },

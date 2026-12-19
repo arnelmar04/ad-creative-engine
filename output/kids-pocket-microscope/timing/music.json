@@ -1,31 +1,118 @@
 {
+ "masking": {
+  "speech_windows": 65,
+  "voice_minus_music_band_db_min": -3.4,
+  "min_at_s": 17.5,
+  "windows_under_10db": [
+   17.0,
+   17.5,
+   27.0,
+   28.5
+  ],
+  "voice_minus_music_band_db_median": 25.0,
+  "voice_unchanged_by_music": "voice is added at gain 0 dB; music only sits under it",
+  "cue_audibility": [
+   {
+    "t": 13.67,
+    "cue_rms_db": -33.0,
+    "music_rms_db": -47.1,
+    "cue_minus_music_db": 14.1,
+    "voice_rms_db": -13.5,
+    "cue_minus_voice_db": -19.5,
+    "cue_peak_minus_voice_peak_db": -18.0
+   },
+   {
+    "t": 19.37,
+    "cue_rms_db": -37.4,
+    "music_rms_db": -47.6,
+    "cue_minus_music_db": 10.2,
+    "voice_rms_db": -15.1,
+    "cue_minus_voice_db": -22.2,
+    "cue_peak_minus_voice_peak_db": -19.2
+   },
+   {
+    "t": 26.52,
+    "cue_rms_db": -45.8,
+    "music_rms_db": -45.7,
+    "cue_minus_music_db": -0.1,
+    "voice_rms_db": -17.7,
+    "cue_minus_voice_db": -28.1,
+    "cue_peak_minus_voice_peak_db": -18.0
+   },
+   {
+    "t": 32.93,
+    "cue_rms_db": -40.2,
+    "music_rms_db": -45.2,
+    "cue_minus_music_db": 5.0,
+    "voice_rms_db": -14.7,
+    "cue_minus_voice_db": -25.5,
+    "cue_peak_minus_voice_peak_db": -18.0
+   },
+   {
+    "t": 34.19,
+    "cue_rms_db": -40.3,
+    "music_rms_db": -47.0,
+    "cue_minus_music_db": 6.8,
+    "voice_rms_db": -17.7,
+    "cue_minus_voice_db": -22.6,
+    "cue_peak_minus_voice_peak_db": -16.5
+   },
+   {
+    "t": 34.95,
+    "cue_rms_db": -40.8,
+    "music_rms_db": -45.5,
+    "cue_minus_music_db": 4.7,
+    "voice_rms_db": -14.7,
+    "cue_minus_voice_db": -26.1,
+    "cue_peak_minus_voice_peak_db": -18.0
+   },
+   {
+    "t": 35.99,
+    "cue_rms_db": -49.3,
+    "music_rms_db": -45.8,
+    "cue_minus_music_db": -3.5,
+    "voice_rms_db": -17.2,
+    "cue_minus_voice_db": -32.2,
+    "cue_peak_minus_voice_peak_db": -18.0
+   },
+   {
+    "t": 37.7,
+    "cue_rms_db": -36.1,
+    "music_rms_db": -50.0,
+    "cue_minus_music_db": 13.8,
+    "voice_rms_db": -180.0,
+    "cue_minus_voice_db": 143.9,
+    "cue_peak_minus_voice_peak_db": 156.9
+   }
+  ]
+ },
  "file": "assets/kids-pocket-microscope/music/nastelbom-ukulele-454043.mp3",
  "start_s": 0,
  "lufs": -14.0,
  "true_peak_dbtp": -1.6,
  "loudness_trim_db": -0.3,
- "base_under_voice_db": 18,
+ "base_under_voice_db": 20,
  "duck_db": 4,
  "points": [
   {
    "t": 8.0,
    "voice_rms_db": -15.0,
-   "music_rms_db": -40.0,
-   "voice_minus_music_db": 25.0
+   "music_rms_db": -42.0,
+   "voice_minus_music_db": 27.0
   },
   {
    "t": 20.0,
    "voice_rms_db": -15.3,
-   "music_rms_db": -38.1,
-   "voice_minus_music_db": 22.8
+   "music_rms_db": -46.0,
+   "voice_minus_music_db": 30.7
   },
   {
    "t": 31.0,
    "voice_rms_db": -17.9,
-   "music_rms_db": -37.1,
-   "voice_minus_music_db": 19.1
+   "music_rms_db": -39.1,
+   "voice_minus_music_db": 21.1
   }
  ],
- "music_under_speech_db": 22.0,
- "max_duck_db": 4.0
+ "music_under_speech_db": 24.8,
+ "max_duck_db": 12.0
 }

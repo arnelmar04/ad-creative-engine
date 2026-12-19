@@ -166,8 +166,8 @@ def music_bed(out, voice, sfx, mix, cues):
     cu = np.zeros(nb)
     for t, d in cues:
         cu[int(t * RATE):int((t + d) * RATE) + 3] = 1
-    duck = _smooth(np.maximum(sp, cu), 0.25, 0.04)
-    g = np.interp(np.arange(n) / SR, np.arange(nb) / RATE, 10 ** (-M["duck_db"] * duck / 20))
+    ddb = np.maximum(M["duck_db"] * _smooth(sp, 0.25, 0.04), M.get("cue_duck_db", M["duck_db"]) * _smooth(cu, 0.3, 0.06))
+    g = np.interp(np.arange(n) / SR, np.arange(nb) / RATE, 10 ** (-ddb / 20))
     # level: music RMS (undugged, trimmed) sits base_under_voice_db under the voice RMS while it speaks
     act = np.repeat(sp[:nb], hop)[:n] > 0.5
     vrms = np.sqrt(np.mean(voice[act] ** 2))
@@ -189,11 +189,32 @@ def music_bed(out, voice, sfx, mix, cues):
         a, b = int(t * SR), int((t + 1) * SR)
         pts.append(dict(t=t, voice_rms_db=round(db(np.sqrt(np.mean(voice[a:b] ** 2))), 1), music_rms_db=round(db(np.sqrt(np.mean(mus[a:b] ** 2))), 1),
                         voice_minus_music_db=round(db(np.sqrt(np.mean(voice[a:b] ** 2))) - db(np.sqrt(np.mean(mus[a:b] ** 2))), 1)))
-    meta = dict(file=M["file"], start_s=M.get("start_s", 0), lufs=lu, true_peak_dbtp=tp, loudness_trim_db=round(M["target_lufs"] - lu0, 2),
+    # speech-masking and cue-audibility checks (1-4 kHz band, the band that carries speech intelligibility and the cues)
+    def band_rms(x):
+        X = np.fft.rfft(x * np.hanning(len(x))); f = np.fft.rfftfreq(len(x), 1 / SR); sel = (f >= BAND[0]) & (f <= BAND[1])
+        return db(np.sqrt(np.sum(np.abs(X[sel]) ** 2)) / len(x) * 2 + 1e-12)
+    vb, mb, tt = [], [], []
+    for i in range(0, n - SR // 2, SR // 2):
+        if np.mean(act[i:i + SR // 2]) > 0.8:
+            vb.append(band_rms(voice[i:i + SR // 2])); mb.append(band_rms(mus[i:i + SR // 2])); tt.append(i / SR)
+    speech_margin = np.array(vb) - np.array(mb)
+    # cue audibility: cue band level against music + voice in its window; cue vs voice at the overlap
+    ca = []
+    for t, d in cues:
+        a, b = int(t * SR), min(n, int((t + d) * SR))
+        if b - a < 256 or np.max(np.abs(sfx[a:b])) < 1e-6:
+            continue
+        cb = db(np.sqrt(np.mean(sfx[a:b] ** 2))); ub = db(np.sqrt(np.mean(mus[a:b] ** 2))); vbnd = db(np.sqrt(np.mean(voice[a:b] ** 2)))
+        ca.append(dict(t=round(t, 2), cue_rms_db=round(cb, 1), music_rms_db=round(ub, 1), cue_minus_music_db=round(cb - ub, 1),
+                       voice_rms_db=round(vbnd, 1), cue_minus_voice_db=round(cb - vbnd, 1), cue_peak_minus_voice_peak_db=round(db(np.max(np.abs(sfx[a:b]))) - db(np.max(np.abs(voice[a:b]))), 1)))
+    masking = dict(speech_windows=len(vb), voice_minus_music_band_db_min=round(float(speech_margin.min()), 1), min_at_s=round(tt[int(np.argmin(speech_margin))], 1), windows_under_10db=[round(tt[i], 1) for i in np.where(speech_margin < 10)[0]], voice_minus_music_band_db_median=round(float(np.median(speech_margin)), 1),
+                   voice_unchanged_by_music="voice is added at gain 0 dB; music only sits under it", cue_audibility=ca)
+    meta = dict(masking=masking, file=M["file"], start_s=M.get("start_s", 0), lufs=lu, true_peak_dbtp=tp, loudness_trim_db=round(M["target_lufs"] - lu0, 2),
                 base_under_voice_db=M["base_under_voice_db"], duck_db=M["duck_db"], points=pts,
                 music_under_speech_db=round(db(vrms) - db(np.sqrt(np.mean((mus[act]) ** 2))), 1), max_duck_db=round(float(-20 * np.log10(g.min())), 2))
     (C["paths"]["timing"] / "music.json").write_text(json.dumps(meta, indent=1) + "\n")
-    print("music_bed:", json.dumps({k: v for k, v in meta.items() if k != "points"}))
+    print("music_bed:", json.dumps({k: v for k, v in meta.items() if k not in ("points", "masking")}))
+    print("masking:", json.dumps(meta["masking"]))
 
 
 def measure_arr(x):
