@@ -96,6 +96,28 @@ def sfx_sound(kind, note):
     return s / (np.max(np.abs(s)) + 1e-12)   # peak-normalised to 1.0; scaled per event below
 
 
+def file_sound(cue):
+    """A cue built from library sound FILES (audio.cues): each part {file, offset, start, dur, fade_in_ms, fade_out_ms, gain_db}. The file is decoded locally with ffmpeg,
+    the silence before its first sound is skipped (so the cue time is the onset), it is trimmed to `dur`, faded, and the parts are layered at `offset` seconds.
+    Peak-normalised to 1.0; scaled per cue below. Nothing is downloaded or generated."""
+    n_tot = 0; layers = []
+    for p in cue["parts"]:
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / p["file"]), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+        x = x[int(p.get("start", 0) * SR):]
+        on = int(np.argmax(np.abs(x) > 0.02 * (np.max(np.abs(x)) + 1e-12)))
+        x = x[on:][: int(p["dur"] * SR)].copy()
+        fi, fo = int(p.get("fade_in_ms", 2) / 1000 * SR), int(p.get("fade_out_ms", 50) / 1000 * SR)
+        if fi: x[:fi] *= np.linspace(0, 1, fi)
+        if fo: x[-fo:] *= np.linspace(1, 0, fo)
+        x *= 10 ** (p.get("gain_db", 0.0) / 20)
+        o = int(p.get("offset", 0.0) * SR); layers.append((o, x)); n_tot = max(n_tot, o + len(x))
+    y = np.zeros(n_tot)
+    for o, x in layers:
+        y[o:o + len(x)] += x
+    return y / (np.max(np.abs(y)) + 1e-12)
+
+
 def db(x):
     return 20 * np.log10(max(x, 1e-9))
 
@@ -116,6 +138,113 @@ def measure(p):
     return float(sm.split("I:")[1].split("LUFS")[0]), float(sm.split("Peak:")[1].split("dBFS")[0])
 
 
+def _smooth(env_, atk, rel):
+    """One-pole attack/release follower on a 0..1 duck-amount envelope (sample rate 100 Hz)."""
+    o = np.zeros_like(env_); y = 0.0
+    for i, v in enumerate(env_):
+        k = atk if v > y else rel
+        y += (v - y) * k; o[i] = y
+    return o
+
+
+def band_rms2(x):
+    X = np.fft.rfft(x * np.hanning(len(x))); f = np.fft.rfftfreq(len(x), 1 / SR); sel = (f >= BAND[0]) & (f <= BAND[1])
+    return db(np.sqrt(np.sum(np.abs(X[sel]) ** 2)) / len(x) * 2 + 1e-12)
+
+
+def music_bed(out, voice, sfx, mix, cues):
+    """Optional SECOND mix (audio.music_bed): music file trimmed to the video length, faded, ducked while the voice speaks and under the sound cues.
+    Writes mix-music.wav and music.json; the no-music mix-final.wav is never touched. New in the kids-pocket-microscope task; old projects have no music_bed."""
+    M = A["music_bed"]; n = len(mix); RATE = 100
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(M.get("start_s", 0)), "-i", str(ROOT / M["file"]), "-t", f"{n / SR + 0.5:.3f}", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         capture_output=True, check=True).stdout
+    m = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+    if len(m) < n:
+        raise SystemExit("music_bed: file shorter than the video; add a loop plan")
+    m = m[:n]
+    fi, fo = int(M["fade_in_s"] * SR), int(M["fade_out_s"] * SR)
+    m[:fi] *= np.linspace(0, 1, fi) ** 1.5; m[-fo:] *= np.linspace(1, 0, fo) ** 1.5
+    dip = float(M.get("dip_1_4k_db", 0))
+    if dip:
+        Xm = np.fft.rfft(m); fm = np.fft.rfftfreq(len(m), 1 / SR)
+        sh = np.clip((fm - 700) / 400, 0, 1) * np.clip((4800 - fm) / 800, 0, 1)      # smooth 1-4 kHz shelf, 0..1
+        m = np.fft.irfft(Xm * 10 ** (-dip * np.sin(sh * np.pi / 2) ** 2 / 20), len(m))
+    hop = SR // RATE; nb = n // hop
+    vr = np.array([np.sqrt(np.mean(voice[i * hop:(i + 1) * hop] ** 2) + 1e-12) for i in range(nb)])
+    sp = (20 * np.log10(vr) > 20 * np.log10(np.max(vr)) - 32).astype(float)       # speech present
+    sp = np.convolve(sp, np.ones(15), mode="same").clip(0, 1)                      # hold 150 ms either side
+    cu = np.zeros(nb)
+    for t, d in cues:
+        cu[int(t * RATE):int((t + d) * RATE) + 3] = 1
+    ddb = np.maximum(M["duck_db"] * _smooth(sp, 0.25, 0.04), M.get("cue_duck_db", M["duck_db"]) * _smooth(cu, 0.3, 0.06))
+    g = np.interp(np.arange(n) / SR, np.arange(nb) / RATE, 10 ** (-ddb / 20))
+    # level: music RMS (undugged, trimmed) sits base_under_voice_db under the voice RMS while it speaks
+    act = np.repeat(sp[:nb], hop)[:n] > 0.5
+    vrms = np.sqrt(np.mean(voice[act] ** 2))
+    mrms = np.sqrt(np.mean(m[act] ** 2))
+    m = m * (vrms * 10 ** (-M["base_under_voice_db"] / 20) / mrms)
+    mus = m * g
+    need = float(M.get("min_voice_over_music_db", 10)); cap = float(M.get("speech_duck_max_db", 8))
+    for _ in range(3):
+        extra = np.zeros(nb)
+        for i in range(0, n - SR // 2, SR // 2):
+            if np.mean(act[i:i + SR // 2]) > 0.8:
+                short = need + 1.0 - (band_rms2(voice[i:i + SR // 2]) - band_rms2(mus[i:i + SR // 2]))
+                if short > 0:
+                    extra[i // hop - 10:(i + SR // 2) // hop + 10] = np.maximum(extra[max(0, i // hop - 10):(i + SR // 2) // hop + 10], short)
+        if not extra.any():
+            break
+        ddb = np.minimum(ddb + _smooth(extra, 0.3, 0.08), np.maximum(cap, M.get("cue_duck_db", cap)))
+        ddb = np.where(cu > 0, ddb, np.minimum(ddb, cap))
+        g = np.interp(np.arange(n) / SR, np.arange(nb) / RATE, 10 ** (-ddb / 20)); mus = m * g
+    full = voice + sfx + mus
+    # loudness trim to the target, then a gentle limiter only if the true peak needs it
+    lu0, _ = measure_arr(full)
+    full = full * 10 ** ((M["target_lufs"] - lu0) / 20)
+    lim = "none"
+    wp = out / "mix-music.wav"; write_wav(wp, full)
+    lu, tp = measure(wp)
+    if tp > M["max_true_peak_db"]:
+        raise SystemExit(f"music_bed: true peak {tp} dBTP over {M['max_true_peak_db']}; lower the level")
+    # voice-vs-music at three points (RMS dB of voice, music under it, over a 1 s window)
+    pts = []
+    for t in M.get("report_points", [8.0, 20.0, 31.0]):
+        a, b = int(t * SR), int((t + 1) * SR)
+        pts.append(dict(t=t, voice_rms_db=round(db(np.sqrt(np.mean(voice[a:b] ** 2))), 1), music_rms_db=round(db(np.sqrt(np.mean(mus[a:b] ** 2))), 1),
+                        voice_minus_music_db=round(db(np.sqrt(np.mean(voice[a:b] ** 2))) - db(np.sqrt(np.mean(mus[a:b] ** 2))), 1)))
+    # speech-masking and cue-audibility checks (1-4 kHz band, the band that carries speech intelligibility and the cues)
+    def band_rms(x):
+        X = np.fft.rfft(x * np.hanning(len(x))); f = np.fft.rfftfreq(len(x), 1 / SR); sel = (f >= BAND[0]) & (f <= BAND[1])
+        return db(np.sqrt(np.sum(np.abs(X[sel]) ** 2)) / len(x) * 2 + 1e-12)
+    vb, mb, tt = [], [], []
+    for i in range(0, n - SR // 2, SR // 2):
+        if np.mean(act[i:i + SR // 2]) > 0.8:
+            vb.append(band_rms(voice[i:i + SR // 2])); mb.append(band_rms(mus[i:i + SR // 2])); tt.append(i / SR)
+    speech_margin = np.array(vb) - np.array(mb)
+    # cue audibility: cue band level against music + voice in its window; cue vs voice at the overlap
+    ca = []
+    for t, d in cues:
+        a, b = int(t * SR), min(n, int((t + d) * SR))
+        if b - a < 256 or np.max(np.abs(sfx[a:b])) < 1e-6:
+            continue
+        cb = db(np.sqrt(np.mean(sfx[a:b] ** 2))); ub = db(np.sqrt(np.mean(mus[a:b] ** 2))); vbnd = db(np.sqrt(np.mean(voice[a:b] ** 2)))
+        ca.append(dict(t=round(t, 2), cue_rms_db=round(cb, 1), music_rms_db=round(ub, 1), cue_minus_music_db=round(cb - ub, 1),
+                       voice_rms_db=round(vbnd, 1), cue_minus_voice_db=round(cb - vbnd, 1), cue_peak_minus_voice_peak_db=round(db(np.max(np.abs(sfx[a:b]))) - db(np.max(np.abs(voice[a:b]))), 1)))
+    masking = dict(speech_windows=len(vb), voice_minus_music_band_db_min=round(float(speech_margin.min()), 1), min_at_s=round(tt[int(np.argmin(speech_margin))], 1), windows_under_10db=[round(tt[i], 1) for i in np.where(speech_margin < 10)[0]], voice_minus_music_band_db_median=round(float(np.median(speech_margin)), 1),
+                   voice_unchanged_by_music="voice is added at gain 0 dB; music only sits under it", cue_audibility=ca)
+    meta = dict(masking=masking, file=M["file"], start_s=M.get("start_s", 0), lufs=lu, true_peak_dbtp=tp, loudness_trim_db=round(M["target_lufs"] - lu0, 2),
+                base_under_voice_db=M["base_under_voice_db"], duck_db=M["duck_db"], points=pts,
+                music_under_speech_db=round(db(vrms) - db(np.sqrt(np.mean((mus[act]) ** 2))), 1), max_duck_db=round(float(-20 * np.log10(g.min())), 2))
+    (C["paths"]["timing"] / "music.json").write_text(json.dumps(meta, indent=1) + "\n")
+    print("music_bed:", json.dumps({k: v for k, v in meta.items() if k not in ("points", "masking")}))
+    print("masking:", json.dumps(meta["masking"]))
+
+
+def measure_arr(x):
+    tmp = C["paths"]["build"] / "audio" / "_tmp.wav"; write_wav(tmp, x)
+    r = measure(tmp); tmp.unlink(); return r
+
+
 def main():
     build = C["paths"]["build"]
     out = build / "audio"; out.mkdir(parents=True, exist_ok=True)
@@ -125,9 +254,10 @@ def main():
     gl = tm.get("glide")
     ref = float(np.percentile(np.abs(voice[np.abs(voice) > 0.02]), 99.5))
     sfx = np.zeros(len(voice)); table = []
+    ev = list(ev) + [dict(t=c["t"], kind="file", note=None, label=c["label"], cue=c) for c in A.get("cues", [])]
     for e in ev:
         assert not (gl and gl["start"] - 0.01 <= e["t"] <= gl["end"] + 0.01), ("sound inside the glide", e)
-        s = sfx_sound(e["kind"], e["note"])
+        s = file_sound(e["cue"]) if e["kind"] == "file" else sfx_sound(e["kind"], e["note"])
         vp, src = voice_peak_around(voice, e["t"], ref)
         i = int(round(e["t"] * SR)); j = min(len(sfx), i + len(s))
         want = s[: j - i] * vp * 10 ** (-BELOW / 20)
@@ -146,12 +276,14 @@ def main():
                           voice_peak_dbfs=round(db(vp), 1), delta_db=round(db(pk) - db(vp), 1), dip_ms=round(dipped / SR * 1000, 2)))
     mix = voice + sfx
     assert np.max(np.abs(mix)) < 1.0
+    if A.get("music_bed") and A["music_bed"].get("file"):
+        music_bed(out, voice, sfx, mix, [(e["t"], len(file_sound(e["cue"])) / SR if e["kind"] == "file" else 0.3) for e in ev])
     write_wav(out / "mix-final.wav", mix)
     back = read_wav(out / "mix-final.wav")
     voice_err = float(np.max(np.abs(back - sfx - voice))) * 32768
     lufs, tp = measure(out / "mix-final.wav")
     X = np.abs(np.fft.rfft(sfx)) ** 2; f = np.fft.rfftfreq(len(sfx), 1 / SR)
-    meta = dict(below_voice_db=BELOW, voice_gain_db=0.0, limiter="none", music="none", voice_vs_mix_max_error_lsb=round(voice_err, 2),
+    meta = dict(below_voice_db=BELOW, voice_gain_db=0.0, limiter=("voice leveling limiter, no limiter on the mix" if A.get("limiter") else "none"), music="none", voice_vs_mix_max_error_lsb=round(voice_err, 2),
                 lufs=lufs, true_peak_dbtp=tp, sfx_count=len(table), sfx_energy_share_1_4khz=round(float(X[(f >= BAND[0]) & (f <= BAND[1])].sum() / X.sum()), 4),
                 effects_dipped=[t for t in table if t["dip_ms"] > 0], effects=table)
     (C["paths"]["timing"] / "levels.json").write_text(json.dumps(meta, indent=1) + "\n")

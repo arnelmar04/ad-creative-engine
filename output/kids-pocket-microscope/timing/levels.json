@@ -1,0 +1,86 @@
+{
+ "below_voice_db": 18.0,
+ "voice_gain_db": 0.0,
+ "limiter": "voice leveling limiter, no limiter on the mix",
+ "music": "none",
+ "voice_vs_mix_max_error_lsb": 1.82,
+ "lufs": -13.7,
+ "true_peak_dbtp": -1.5,
+ "sfx_count": 8,
+ "sfx_energy_share_1_4khz": 0.1568,
+ "effects_dipped": [],
+ "effects": [
+  {
+   "t": 13.67,
+   "kind": "file",
+   "label": "clip 3 shine sweep (shing)",
+   "sfx_peak_dbfs": -19.7,
+   "voice_peak_dbfs": -1.7,
+   "delta_db": -18.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 19.37,
+   "kind": "file",
+   "label": "clip 3 shimmer",
+   "sfx_peak_dbfs": -21.4,
+   "voice_peak_dbfs": -3.4,
+   "delta_db": -18.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 26.52,
+   "kind": "file",
+   "label": "clip 4 cup clink",
+   "sfx_peak_dbfs": -20.6,
+   "voice_peak_dbfs": -2.6,
+   "delta_db": -18.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 32.93,
+   "kind": "file",
+   "label": "price pop",
+   "sfx_peak_dbfs": -21.0,
+   "voice_peak_dbfs": -3.0,
+   "delta_db": -18.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 34.19,
+   "kind": "file",
+   "label": "free shipping pop",
+   "sfx_peak_dbfs": -21.1,
+   "voice_peak_dbfs": -3.1,
+   "delta_db": -18.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 34.95,
+   "kind": "file",
+   "label": "30-day pop",
+   "sfx_peak_dbfs": -21.6,
+   "voice_peak_dbfs": -3.6,
+   "delta_db": -18.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 35.99,
+   "kind": "file",
+   "label": "button click + chime",
+   "sfx_peak_dbfs": -21.5,
+   "voice_peak_dbfs": -3.5,
+   "delta_db": -18.0,
+   "dip_ms": 0.0
+  },
+  {
+   "t": 37.7,
+   "kind": "file",
+   "label": "end hold shine sweep (shing)",
+   "sfx_peak_dbfs": -23.1,
+   "voice_peak_dbfs": -5.1,
+   "delta_db": -18.0,
+   "dip_ms": 0.0
+  }
+ ]
+}

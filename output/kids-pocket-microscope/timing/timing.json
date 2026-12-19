@@ -1,0 +1,659 @@
+{
+ "glide": null,
+ "end_hold": 3.0,
+ "speech_end": 37.2,
+ "total": 40.2,
+ "lines": [
+  {
+   "line": 1,
+   "file": "line-1.mp4",
+   "approved": "Your kid just found a whole new world inside a single grain of table salt. And honestly, so did I.",
+   "whisper": "Your kid just found a whole new world inside a single grain of table salt. And honestly, so did I.",
+   "clip_duration": 8.043,
+   "speech_start": 0.509,
+   "speech_end": 7.379,
+   "trim_in": 0.433,
+   "trim_out": 7.533,
+   "offset": 0.0,
+   "length": 6.6667,
+   "diffs": [],
+   "words": [
+    {
+     "w": "Your",
+     "t": 0.087
+    },
+    {
+     "w": "kid",
+     "t": 0.187
+    },
+    {
+     "w": "just",
+     "t": 0.507
+    },
+    {
+     "w": "found",
+     "t": 0.727
+    },
+    {
+     "w": "a",
+     "t": 0.967
+    },
+    {
+     "w": "whole",
+     "t": 1.107
+    },
+    {
+     "w": "new",
+     "t": 1.367
+    },
+    {
+     "w": "world",
+     "t": 1.587
+    },
+    {
+     "w": "inside",
+     "t": 1.967
+    },
+    {
+     "w": "a",
+     "t": 2.307
+    },
+    {
+     "w": "single",
+     "t": 2.547
+    },
+    {
+     "w": "grain",
+     "t": 2.987
+    },
+    {
+     "w": "of",
+     "t": 3.327
+    },
+    {
+     "w": "table",
+     "t": 3.547
+    },
+    {
+     "w": "salt.",
+     "t": 3.847
+    },
+    {
+     "w": "And",
+     "t": 4.653
+    },
+    {
+     "w": "honestly,",
+     "t": 4.813
+    },
+    {
+     "w": "so",
+     "t": 5.8
+    },
+    {
+     "w": "did",
+     "t": 5.993
+    },
+    {
+     "w": "I.",
+     "t": 6.193
+    }
+   ],
+   "groups": [
+    [
+     [
+      0,
+      133
+     ],
+     [
+      146,
+      213
+     ]
+    ]
+   ],
+   "glide_ref": null,
+   "cuts": [
+    {
+     "src_start": 4.676,
+     "src_end": 5.522,
+     "f0": 128,
+     "f1": 152
+    }
+   ],
+   "silences": [
+    [
+     0.0,
+     0.514
+    ],
+    [
+     4.676,
+     5.522
+    ],
+    [
+     6.333,
+     6.664
+    ],
+    [
+     7.384,
+     8.043
+    ]
+   ]
+  },
+  {
+   "line": 2,
+   "file": "line-2.mp4",
+   "approved": "Mom, look! There's a whole world inside this leaf! It's amazing! That's incredible! What else can you find today?",
+   "whisper": "Mom, look! There's a whole world inside this leaf. It's amazing! Whoa, that's incredible! What else can you find today?",
+   "clip_duration": 8.043,
+   "speech_start": 0.512,
+   "speech_end": 7.799,
+   "trim_in": 0.433,
+   "trim_out": 7.967,
+   "offset": 6.6667,
+   "length": 6.9,
+   "diffs": [],
+   "words": [
+    {
+     "w": "Mom,",
+     "t": 6.793
+    },
+    {
+     "w": "look!",
+     "t": 7.253
+    },
+    {
+     "w": "There's",
+     "t": 7.673
+    },
+    {
+     "w": "a",
+     "t": 8.073
+    },
+    {
+     "w": "whole",
+     "t": 8.233
+    },
+    {
+     "w": "world",
+     "t": 8.433
+    },
+    {
+     "w": "inside",
+     "t": 8.793
+    },
+    {
+     "w": "this",
+     "t": 9.133
+    },
+    {
+     "w": "leaf!",
+     "t": 9.433
+    },
+    {
+     "w": "It's",
+     "t": 9.873
+    },
+    {
+     "w": "amazing!",
+     "t": 10.053
+    },
+    {
+     "w": "That's",
+     "t": 10.87
+    },
+    {
+     "w": "incredible!",
+     "t": 11.12
+    },
+    {
+     "w": "What",
+     "t": 12.18
+    },
+    {
+     "w": "else",
+     "t": 12.32
+    },
+    {
+     "w": "can",
+     "t": 12.5
+    },
+    {
+     "w": "you",
+     "t": 12.64
+    },
+    {
+     "w": "find",
+     "t": 12.74
+    },
+    {
+     "w": "today?",
+     "t": 12.98
+    }
+   ],
+   "groups": [
+    [
+     [
+      0,
+      125
+     ],
+     [
+      144,
+      226
+     ]
+    ]
+   ],
+   "glide_ref": null,
+   "cuts": [
+    {
+     "src_start": 4.6,
+     "src_end": 5.233,
+     "f0": 125,
+     "f1": 144
+    }
+   ],
+   "silences": [
+    [
+     0.0,
+     0.517
+    ],
+    [
+     1.382,
+     1.691
+    ],
+    [
+     3.541,
+     3.682
+    ],
+    [
+     4.486,
+     4.658
+    ],
+    [
+     6.255,
+     6.59
+    ],
+    [
+     7.8,
+     8.043
+    ]
+   ],
+   "audio_xf_ms": [
+    25
+   ]
+  },
+  {
+   "line": 3,
+   "file": "line-3.mp4",
+   "approved": "Meet TinyLab, the pocket microscope for curious kids. Point it at anything you find, and a whole hidden world appears.",
+   "whisper": "Meet TinyLab, the pocket microscope for curious kids. Point it at anything you find, and a whole hidden world appears.",
+   "clip_duration": 8.043,
+   "speech_start": 0.166,
+   "speech_end": 8.043,
+   "trim_in": 0.1,
+   "trim_out": 8.033,
+   "offset": 13.5667,
+   "length": 7.9333,
+   "diffs": [],
+   "words": [
+    {
+     "w": "Meet",
+     "t": 13.627
+    },
+    {
+     "w": "TinyLab,",
+     "t": 13.867
+    },
+    {
+     "w": "the",
+     "t": 14.747
+    },
+    {
+     "w": "pocket",
+     "t": 15.147
+    },
+    {
+     "w": "microscope",
+     "t": 15.487
+    },
+    {
+     "w": "for",
+     "t": 16.007
+    },
+    {
+     "w": "curious",
+     "t": 16.247
+    },
+    {
+     "w": "kids.",
+     "t": 16.707
+    },
+    {
+     "w": "Point",
+     "t": 17.867
+    },
+    {
+     "w": "it",
+     "t": 18.107
+    },
+    {
+     "w": "at",
+     "t": 18.227
+    },
+    {
+     "w": "anything",
+     "t": 18.347
+    },
+    {
+     "w": "you",
+     "t": 18.687
+    },
+    {
+     "w": "find,",
+     "t": 18.887
+    },
+    {
+     "w": "and",
+     "t": 19.607
+    },
+    {
+     "w": "a",
+     "t": 19.707
+    },
+    {
+     "w": "whole",
+     "t": 19.867
+    },
+    {
+     "w": "hidden",
+     "t": 20.087
+    },
+    {
+     "w": "world",
+     "t": 20.367
+    },
+    {
+     "w": "appears.",
+     "t": 20.687
+    }
+   ],
+   "groups": [
+    [
+     [
+      0,
+      238
+     ]
+    ]
+   ],
+   "glide_ref": null,
+   "cuts": [],
+   "silences": [
+    [
+     0.0,
+     0.173
+    ],
+    [
+     0.369,
+     0.489
+    ],
+    [
+     1.208,
+     1.617
+    ]
+   ]
+  },
+  {
+   "line": 4,
+   "file": "line-4.mp4",
+   "approved": "While they hunt for tiny wonders around the house, you finally get to enjoy a calm, quiet cup of coffee.",
+   "whisper": "While they hunt for tiny wonders around the house, you finally get to enjoy a calm, quiet cup of coffee.",
+   "clip_duration": 8.043,
+   "speech_start": 0.439,
+   "speech_end": 8.043,
+   "trim_in": 0.367,
+   "trim_out": 8.033,
+   "offset": 21.5,
+   "length": 7.6667,
+   "diffs": [],
+   "words": [
+    {
+     "w": "While",
+     "t": 21.573
+    },
+    {
+     "w": "they",
+     "t": 21.673
+    },
+    {
+     "w": "hunt",
+     "t": 21.873
+    },
+    {
+     "w": "for",
+     "t": 22.173
+    },
+    {
+     "w": "tiny",
+     "t": 22.333
+    },
+    {
+     "w": "wonders",
+     "t": 22.753
+    },
+    {
+     "w": "around",
+     "t": 23.173
+    },
+    {
+     "w": "the",
+     "t": 23.453
+    },
+    {
+     "w": "house,",
+     "t": 23.613
+    },
+    {
+     "w": "you",
+     "t": 24.573
+    },
+    {
+     "w": "finally",
+     "t": 24.653
+    },
+    {
+     "w": "get",
+     "t": 25.133
+    },
+    {
+     "w": "to",
+     "t": 25.413
+    },
+    {
+     "w": "enjoy",
+     "t": 25.573
+    },
+    {
+     "w": "a",
+     "t": 26.073
+    },
+    {
+     "w": "calm,",
+     "t": 26.613
+    },
+    {
+     "w": "quiet",
+     "t": 27.793
+    },
+    {
+     "w": "cup",
+     "t": 27.813
+    },
+    {
+     "w": "of",
+     "t": 28.133
+    },
+    {
+     "w": "coffee.",
+     "t": 28.273
+    }
+   ],
+   "groups": [
+    [
+     [
+      0,
+      230
+     ]
+    ]
+   ],
+   "glide_ref": null,
+   "cuts": [],
+   "silences": [
+    [
+     0.0,
+     0.444
+    ],
+    [
+     2.953,
+     3.431
+    ],
+    [
+     5.038,
+     5.286
+    ]
+   ]
+  },
+  {
+   "line": 5,
+   "file": "line-5.mp4",
+   "approved": "TinyLab. A small gift that opens up a big world. Twenty-nine ninety-nine, free shipping, 30-day returns. Tap the button below.",
+   "whisper": "TinyLab, a small gift that opens up a big world. $29.99, free shipping, 30-day returns. Tap the button below.",
+   "clip_duration": 8.043,
+   "speech_start": 0.0,
+   "speech_end": 8.043,
+   "trim_in": 0.0,
+   "trim_out": 8.033,
+   "offset": 29.1667,
+   "length": 8.0333,
+   "diffs": [
+    [
+     "replace",
+     "twentynine ninetynine",
+     "2999"
+    ]
+   ],
+   "words": [
+    {
+     "w": "TinyLab.",
+     "t": 29.187
+    },
+    {
+     "w": "A",
+     "t": 30.347
+    },
+    {
+     "w": "small",
+     "t": 30.427
+    },
+    {
+     "w": "gift",
+     "t": 30.807
+    },
+    {
+     "w": "that",
+     "t": 31.067
+    },
+    {
+     "w": "opens",
+     "t": 31.267
+    },
+    {
+     "w": "up",
+     "t": 31.547
+    },
+    {
+     "w": "a",
+     "t": 31.747
+    },
+    {
+     "w": "big",
+     "t": 31.847
+    },
+    {
+     "w": "world.",
+     "t": 32.147
+    },
+    {
+     "w": "Twenty-nine",
+     "t": 33.007
+    },
+    {
+     "w": "ninety-nine,",
+     "t": 33.657
+    },
+    {
+     "w": "free",
+     "t": 34.307
+    },
+    {
+     "w": "shipping,",
+     "t": 34.407
+    },
+    {
+     "w": "30-day",
+     "t": 35.027
+    },
+    {
+     "w": "returns.",
+     "t": 35.367
+    },
+    {
+     "w": "Tap",
+     "t": 36.207
+    },
+    {
+     "w": "the",
+     "t": 36.387
+    },
+    {
+     "w": "button",
+     "t": 36.507
+    },
+    {
+     "w": "below.",
+     "t": 36.707
+    }
+   ],
+   "groups": [
+    [
+     [
+      0,
+      241
+     ]
+    ]
+   ],
+   "glide_ref": null,
+   "cuts": [],
+   "silences": [
+    [
+     0.7,
+     1.218
+    ],
+    [
+     3.416,
+     3.813
+    ],
+    [
+     4.918,
+     5.062
+    ],
+    [
+     5.734,
+     5.858
+    ],
+    [
+     6.797,
+     7.028
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "text": " Mom, look! There's a whole world inside this leaf. It's amazing! Whoa, that's incredible! What else can you find today?",
+ "words": [
+  {
+   "word": "Mom,",
+   "start": 0.56,
+   "end": 1.02
+  },
+  {
+   "word": "look!",
+   "start": 1.02,
+   "end": 1.44
+  },
+  {
+   "word": "There's",
+   "start": 1.44,
+   "end": 1.84
+  },
+  {
+   "word": "a",
+   "start": 1.84,
+   "end": 2
+  },
+  {
+   "word": "whole",
+   "start": 2,
+   "end": 2.2
+  },
+  {
+   "word": "world",
+   "start": 2.2,
+   "end": 2.56
+  },
+  {
+   "word": "inside",
+   "start": 2.56,
+   "end": 2.9
+  },
+  {
+   "word": "this",
+   "start": 2.9,
+   "end": 3.2
+  },
+  {
+   "word": "leaf.",
+   "start": 3.2,
+   "end": 3.64
+  },
+  {
+   "word": "It's",
+   "start": 3.64,
+   "end": 3.82
+  },
+  {
+   "word": "amazing!",
+   "start": 3.82,
+   "end": 4.6
+  },
+  {
+   "word": "Whoa,",
+   "start": 4.74,
+   "end": 5.12
+  },
+  {
+   "word": "that's",
+   "start": 5.12,
+   "end": 5.52
+  },
+  {
+   "word": "incredible!",
+   "start": 5.52,
+   "end": 6.58
+  },
+  {
+   "word": "What",
+   "start": 6.58,
+   "end": 6.72
+  },
+  {
+   "word": "else",
+   "start": 6.72,
+   "end": 6.9
+  },
+  {
+   "word": "can",
+   "start": 6.9,
+   "end": 7.04
+  },
+  {
+   "word": "you",
+   "start": 7.04,
+   "end": 7.14
+  },
+  {
+   "word": "find",
+   "start": 7.14,
+   "end": 7.38
+  },
+  {
+   "word": "today?",
+   "start": 7.38,
+   "end": 7.64
+  }
+ ],
+ "duration": 8.042687488
+}

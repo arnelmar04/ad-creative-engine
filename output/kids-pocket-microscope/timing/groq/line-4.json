@@ -1,0 +1,106 @@
+{
+ "text": " While they hunt for tiny wonders around the house, you finally get to enjoy a calm, quiet cup of coffee.",
+ "words": [
+  {
+   "word": "While",
+   "start": 0.44,
+   "end": 0.54
+  },
+  {
+   "word": "they",
+   "start": 0.54,
+   "end": 0.74
+  },
+  {
+   "word": "hunt",
+   "start": 0.74,
+   "end": 1.04
+  },
+  {
+   "word": "for",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "word": "tiny",
+   "start": 1.2,
+   "end": 1.62
+  },
+  {
+   "word": "wonders",
+   "start": 1.62,
+   "end": 2.04
+  },
+  {
+   "word": "around",
+   "start": 2.04,
+   "end": 2.32
+  },
+  {
+   "word": "the",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "word": "house,",
+   "start": 2.48,
+   "end": 3.44
+  },
+  {
+   "word": "you",
+   "start": 3.44,
+   "end": 3.52
+  },
+  {
+   "word": "finally",
+   "start": 3.52,
+   "end": 4
+  },
+  {
+   "word": "get",
+   "start": 4,
+   "end": 4.28
+  },
+  {
+   "word": "to",
+   "start": 4.28,
+   "end": 4.44
+  },
+  {
+   "word": "enjoy",
+   "start": 4.44,
+   "end": 4.94
+  },
+  {
+   "word": "a",
+   "start": 4.94,
+   "end": 5.48
+  },
+  {
+   "word": "calm,",
+   "start": 5.48,
+   "end": 6.66
+  },
+  {
+   "word": "quiet",
+   "start": 6.66,
+   "end": 6.68
+  },
+  {
+   "word": "cup",
+   "start": 6.68,
+   "end": 7
+  },
+  {
+   "word": "of",
+   "start": 7,
+   "end": 7.14
+  },
+  {
+   "word": "coffee.",
+   "start": 7.14,
+   "end": 7.5
+  }
+ ],
+ "duration": 8.042687488
+}
