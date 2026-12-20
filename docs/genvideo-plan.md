@@ -1,6 +1,8 @@
 # genvideo plan: video clips from this repo on a rented per-second GPU
 
-Status: **PLAN ONLY.** Nothing here has been run. No account, no spend, no generation, no MCP call, no key was used or looked at. `inbox --confirm` stays held. PR #42 is not merged.
+Status: **PLAN APPROVED (with two additions, section 8). Still nothing has been run; waiting for the owner's setup.**
+
+Original status: **PLAN ONLY.** Nothing here has been run. No account, no spend, no generation, no MCP call, no key was used or looked at. `inbox --confirm` stays held. PR #42 is not merged.
 
 Confidence labels used below: **[sourced]** = from a web search result (third-party or vendor page, not read directly from the vendor's live page); **[assumed]** = my estimate, to be replaced by a measured number from the first test run; **[unverified]** = I could not confirm it.
 
@@ -64,11 +66,13 @@ If the container stays warm between the two shots, the second clip skips cold st
 
 **Modal L40S 48GB, distilled model, fp8-cast.** It is the cheapest that fits officially. A100 80GB is about the same cost per clip if it really is faster, and it is the fallback if L40S runs out of memory or is too slow. RunPod 4090 is **not recommended** because the model only fits there through unsupported conversions, and its price in the sources is inconsistent. The Wan 2.2 5B backup does fit a 24 GB 4090 and RunPod becomes sensible only for that backup.
 
-### Storage cost
+### Storage cost (owner's worst-case assumption)
 
-- Weights: roughly 70 to 100 GB in one Modal Volume, downloaded once from Hugging Face by the Modal container (the download runs inside Modal, not from this sandbox).
-- **Volume storage price: I did not find it in my sources [unverified].** Do not assume it is free. Read the Volumes line on your Modal pricing page and the usage page after the first download. If it were about $0.05 per GB-month it would be about $3.50 to $5 per month. The script will print the Volume size after each run so the real figure can be checked.
-- Keeping the weights is the point: re-downloading 70+ GB for every run costs minutes of billed GPU or CPU time.
+- Weights: roughly 70 to 100 GB in one Modal Volume (`genvideo-weights`), downloaded once from Hugging Face by the Modal container.
+- **Worst case used in every estimate: 100 GB x $0.10 per GB-month = $10.00 per month ($0.33 per day, about $0.014 per hour).** I could not find Modal's real Volume price in my sources [unverified]; this is the owner's assumption, not a quote. The script reads the real Volume size after each run and uses the real size if it is under 100 GB.
+- `plan` prints a storage line in every estimate: the monthly worst case, and the share charged to this run (worst case divided by 30 days, counted per day the Volume exists, so the first run shows $0.33 for the day). It is shown separately from the GPU total and also added to the "all-in" figure, so the number you say "go" to includes it.
+- The monthly storage cost counts against the $10 spend limit suggested in section 7. With the Volume alone at $10.00 a month in the worst case, **raise the suggested monthly limit to $20** (or delete the Volume between test sessions, see 8.1).
+- Keeping the weights avoids re-downloading 70+ GB per run.
 
 ## 3. Does `modal` install? Network hosts
 
@@ -118,7 +122,7 @@ Required per shot: project, shot id, model, start image path, prompt file, secon
 
 ### Flow
 
-1. `plan` (default, free, no network): validate the spec, check the image exists and is under 25 MB, read the prompt, compute frames (8n+1) and the generation size (multiple of 32), print the **cost estimate** (GPU + CPU + memory, cold start + load + generation, and the worst case at the timeout) and the caps. Then **stop**.
+1. `plan` (default, free, no network): validate the spec, check the image exists and is under 25 MB, read the prompt, compute frames (8n+1) and the generation size (multiple of 32), print the **cost estimate** (GPU + CPU + memory, cold start + load + generation, **Volume storage worst case**, and the worst case at the timeout) and the caps. Then **stop**.
 2. `run --go-token <value>`: runs only if the run's token matches the one printed by `plan` for exactly this spec. Typing "go" in the chat is your approval; I then pass the token. This makes it impossible to run a spec that changed after you approved the estimate.
 3. Upload start images and prompts to the job (as function arguments, small files).
 4. One Modal function per spec, one GPU container for all shots. Model weights live in a **Modal Volume** (`genvideo-weights`), mounted read-only on runs and written only by a separate one-time `fetch-weights` command, which also needs its own printed estimate and "go".
@@ -193,3 +197,39 @@ Total out of 12. Suggested bar: 9 or more and no 0 on points 1 and 2.
 9. **Approve this plan**, then the one-time weight download estimate ("go" #1), then the test run estimate ("go" #2).
 
 Nothing runs between those steps without your explicit "go".
+
+## 8. Additions approved by the owner
+
+### 8.1 Storage in every estimate, and a command to delete the weights Volume
+
+- Every `plan` output includes the Volume line from section 2 (worst case 100 GB x $0.10 = $10.00 per month) and an all-in total. A `fetch-weights` estimate also shows it, because that command creates the cost.
+- New command: `python3 scripts/genvideo.py delete-weights`. Safeguards:
+  1. Runs only when the owner says so; I never call it on my own, including after errors or at the end of a session.
+  2. First prints the Volume name, its size and files count (read-only listing), and what deleting means: the next run must download the weights again (estimate printed first, "go" needed).
+  3. Needs a typed confirmation token printed by that listing (same pattern as the run token). Wrong token or no token: nothing is deleted.
+  4. Deletes only the Volume named `genvideo-weights`, never any other volume, app or secret. The name is hard-coded.
+  5. After deleting, lists volumes again and prints "genvideo-weights: gone" or the error. It writes a line to the run log. It uses the same token handling as section 4(c).
+- It does not delete the run log, the inbox outputs or any repo file.
+
+### 8.2 Can LTX-2.5 take a supplied narrator audio track?
+
+Short answer: **probably yes through an audio-to-video (A2V) mode, but the sources conflict, so it must be tested before we rely on it.** I ran no model.
+
+What the sources say (web search, third-party and vendor docs, none read directly from the model repo):
+- **Says yes:** [Runware's LTX-2.5 Pro audio-driven guide](https://runware.ai/docs/models/lightricks-ltx-2-5-pro/guides/audio-driven) describes one reference photo plus your own voice track producing a lip-synced take. [LTX's API](https://ltx.io/blog/audio-in-ai-video-generation) is described as taking an audio file of at least 2 s (max 20 s on the fast 720p/1080p tier), with video length following the audio. A community project, [PortOS PR #11243](https://github.com/atomantic/PortOS/pull/11243), says it lip-syncs locally on LTX-2.5 using an audio slice as the audio-to-video input. An open-source description of the LTX-2 repository says its A2V pipeline passes the original waveform through to the output.
+- **Says no:** the [LTX blog on open-source lip sync](https://ltx.io/blog/open-source-lip-sync-models) says LTX-2.5 generates speech jointly with the picture and does **not** take an existing face plus a separate audio file to re-sync the mouth.
+- **Not resolved:** whether the open weights we would run on Modal include the A2V path, or whether it is a hosted-API feature only. I could not confirm this.
+
+What it would mean for this project:
+- **Best case:** we pass the approved Flow narrator audio (8 s or shorter, WAV, well under the 20 s limit) and the picture is generated to follow it. The voice stays exactly the approved one, and the "model invents its own voice" problem in section 0 goes away. The clip length follows the audio length.
+- **Narrator clips (3, 4, 5) have no faces and no lips**, so lip-sync accuracy is not the test. The question is only whether the model accepts the audio as input, keeps it unchanged in the output, and does not add music, tones or sound effects.
+- **Dialogue clips (1, 2)** would need real lip-sync, a harder test, and likeness/voice rights are unchecked. Not part of the first tests.
+- The audio file is the owner's existing Flow audio. It must be uploaded through the repo like the start frames. Nothing from ElevenLabs is used.
+
+Plan for it (only after the setup is done and a "go" is given):
+1. Add an optional spec field `audio_file` (WAV or MP3, 2 to 8 s, under 20 MB). If set, the script uses the A2V path, and `seconds` must equal the audio length (checked with ffprobe); otherwise it refuses.
+2. Add **Shot B (audio-led)** to the test set, only if the owner uploads a narrator audio file to `assets/genvideo-test/audio/narrator-3.wav`: same start frame as Shot A, with the clip 3 narrator audio. It runs in the same container as A, so the extra cost is generation time only (the estimate will show it).
+3. Add score-sheet point 7, pass/fail: **supplied audio kept unchanged** (same length, no added music or tones, level within 1 dB, checked with the same tone check used on the Flow clips).
+4. If the A2V path is not in the open weights, `plan` says so before any spend and Shot B is dropped; the picture-only result of Shots A and C remains the test.
+
+Open questions for the owner (no action needed yet): whether to include Shot B in the first test, and which narrator clip audio to upload for it.
