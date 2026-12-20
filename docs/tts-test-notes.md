@@ -34,3 +34,13 @@ Settings used (same seed 7, built-in voice, no reference clip):
 - Qwen3-TTS: speaker `ryan`, language English. The 0.6B model IGNORES `instruct` (the package code sets it to None for 0.6B), so its "expressive" file would be bit-identical to default and was not saved. The 1.7B model takes the instruction "Speak like a warm, excited friend talking to a phone camera: lively, expressive, smiling, with natural emphasis and energy." for the expressive version.
 - Chatterbox Multilingual V3 was not tested (not requested in the latest instruction).
 - The Perth watermark needed `setuptools<81` in the scratch venv (pkg_resources); weights license lines are from each model card's front matter (no separate LICENSE file in the snapshots).
+
+## Trial: clip 2 dialogue with Qwen3-TTS voices (not in the build)
+Picture: clip 2 as it is in the final build (final mp4, 6.667 to 13.567 s), unchanged; only the audio differs. Word times from a Groq transcript of that audio: Juno 0.12 to 3.82 s ("Mom, look! ... It's amazing!"), Dana 4.20 to 7.12 s ("That's incredible! ... today?").
+- A (cloned): Qwen3-TTS-12Hz-1.7B-Base (`license: apache-2.0`), English, seed 7, no instruction (Base has no instruct option). References (scratch only, not committed): Dana 6.9 s from clip 1 (0.45 to 7.35 s), Juno 4.05 s from clip 2 (0.5 to 4.55 s), both with their transcripts. The Juno reference contains the same sentence as the target line, so the clone may follow that performance closely (its length came out identical, 3.70 s).
+- B (designed): Qwen3-TTS-12Hz-1.7B-VoiceDesign (`license: apache-2.0`), English, seed 7, with the mother and daughter descriptions as given.
+- Placement: each line starts at its original word start. atempo needed / applied: A Juno 0.999 / 0.999; A Dana 1.036 / 1.036; B Juno 1.163 / **1.08 (capped, line ends 4.10 s instead of 3.82 s, 0.10 s before Dana starts, no overlap)**; B Dana 1.052 / 1.052.
+- Level: each line matched to the original speech RMS, then capped at a peak of 0.89 (the cloned and designed voices are peakier): A Juno -2.4 dB, A Dana 0.0, B Juno -2.1, B Dana -1.2 versus the original.
+- Speed (CPU, seconds per 10 s of audio): A about 56 to 57, B about 45 to 50. Transcripts of both versions match the script word for word (no "Whoa").
+- No Qwen3-TTS watermark mentioned in the model cards. Cloning real or fictional voices: rights not checked.
+- Scratch weights from earlier tests (Chatterbox, Kokoro, Qwen 0.6B and 1.7B CustomVoice) were deleted to free disk; Base and VoiceDesign (4.5 GB each) are in the scratchpad only.
