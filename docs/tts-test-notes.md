@@ -17,3 +17,20 @@ To continue, the environment's network policy needs `huggingface.co` allowed (th
 - Voices tested: af_heart (female), am_michael (male), af_bella (warm, friendly). Speed on 4-core CPU: about 2.1 to 2.5 s per 10 s of audio.
 - Note: the phonemizer pulls in espeak-ng (GPL); not reviewed for commercial use.
 - Weights stay outside the repo (scratchpad). Previews are in review/voices/ (not committed).
+
+## Update: Chatterbox Turbo, Chatterbox, Qwen3-TTS on CPU (4 cores, 15 GB RAM, no GPU)
+Hosts needed beyond huggingface.co (all approved by the owner, exact names): cas-server.xethub.hf.co, cas-bridge.xethub.hf.co, transfer.xethub.hf.co, us.aws.cdn.hf.co. Weights are in the scratchpad, not in the repo. Previews were loudness-normalised (loudnorm, -18 LUFS) so they play at similar volume.
+
+| Model | Version | Weights license (model card) | Commercial | Watermark | Download | Seconds per 10 s of audio |
+| --- | --- | --- | --- | --- | --- | --- |
+| Chatterbox Turbo (350M) | chatterbox-tts 0.1.7, ResembleAI/chatterbox-turbo | `license: mit` | yes | yes (Resemble PerTh, imperceptible, survives MP3) | 4.04 GB | about 16 to 22 (first line 35 incl. warm-up) |
+| Chatterbox (500M) | chatterbox-tts 0.1.7, ResembleAI/chatterbox | `license: mit` | yes | yes (PerTh) | 3.19 GB | about 34 to 46 |
+| Qwen3-TTS 0.6B CustomVoice | qwen-tts 0.1.1, Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice | `license: apache-2.0` | yes | not mentioned in the model card | 2.50 GB | about 35 to 40 |
+| Qwen3-TTS 1.7B CustomVoice | qwen-tts 0.1.1 | `license: apache-2.0` | yes | not mentioned in the model card | 4.52 GB | about 39 to 49 |
+
+Settings used (same seed 7, built-in voice, no reference clip):
+- Turbo default: temperature 0.8, top_p 0.95, top_k 1000, repetition_penalty 1.2. Turbo expressive: temperature 1.0, top_p 0.98, repetition_penalty 1.1. Turbo IGNORES exaggeration, cfg_weight and min_p (its own code says so); it has paralinguistic tags such as [laugh], [chuckle] that were NOT used because they change the line.
+- Chatterbox default: exaggeration 0.5, cfg_weight 0.5, temperature 0.8. Expressive: exaggeration 0.8, cfg_weight 0.3.
+- Qwen3-TTS: speaker `ryan`, language English. The 0.6B model IGNORES `instruct` (the package code sets it to None for 0.6B), so its "expressive" file would be bit-identical to default and was not saved. The 1.7B model takes the instruction "Speak like a warm, excited friend talking to a phone camera: lively, expressive, smiling, with natural emphasis and energy." for the expressive version.
+- Chatterbox Multilingual V3 was not tested (not requested in the latest instruction).
+- The Perth watermark needed `setuptools<81` in the scratch venv (pkg_resources); weights license lines are from each model card's front matter (no separate LICENSE file in the snapshots).
