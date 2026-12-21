@@ -37,3 +37,30 @@ Made with numpy in `sounds.py` (no samples, no downloads): pop = short falling s
 
 ## Fonts
 See `docs/creator-reel-fonts.md`.
+
+## Reference-reel numbers (update 2)
+Measurement only: only numbers were taken from the reference reels. No image, text, font or footage from them is in the repo; our own fonts and graphics stay. Every number is listed under `reference` in `style.json` next to the value used. This section replaces the older title/sticker/card/row/caption numbers above where they differ.
+
+| Item | Measured | Used in the kit |
+|---|---|---|
+| Title typing | 0.6 s with cursor | `test_timeline.title.type_start 0.3`, `type_dur 0.6` |
+| Title lines | second line is a separate paper strip, already on screen | `title.strips[1]`, `typed false`; strip 1 is blank at frame 0 (loop state) |
+| Title on screen | 3.3 s | 0.3 (typing starts) to 3.6 (exit ends) |
+| Title exit | hard pop-out, at most 0.1 s, no fade | `out_mode "pop"`, 0.1 s, scale 1 to 0, opacity held at 1 |
+| Title position / width | centre at 22% of height, 70% of width | centre y 422 (22.0%), strip width 756 (70.0%), `pad_y 22`, strips overlap 12 px |
+| Sticker | pops 0.27 s after title start, 0.15 s ease, on screen 1.8 s, slides out left, about 25% width, partly off the left edge | in at 0.57, pop 0.15 s, out 2.37; diameter 270 (25.0%); exit is a 0.1 s pop (see conflicts) |
+| Single card | pop 0.3 s, held 1.3 s, 62-66% width | pop 0.3 s, in 2.5, out 4.1 (fade-out 0.1), width 691 (64%) |
+| Row | labels y 27-32%, cards 33-66%, each 28% wide, small gaps, two-line torn labels | labels y 518-626, cards y 656-934, 256 wide, gap 30, two-line labels |
+| Captions | 1-3 words, 0.3 s per word, spoken words bright, upcoming dim | `caption.phrases` chunks of 1-3 words, `word_dur 0.3`, size 72 and 120 px box unchanged |
+
+### Where a measured number could not be used literally (margins were NOT changed)
+1. **Sticker partly off the left edge and sliding out left**: the left margin is 60 px, so the sticker stays fully inside (x 68 to 338). `sticker.exit "slide_left"` is built but not used, because it would cross the margin for about 5 frames. Used: 0.1 s pop-out.
+2. **Sticker 270 px and single card 691 px** cannot share the 880 px safe width, so they are in sequence (sticker leaves at 2.47, card arrives at 2.5), never together.
+3. **Single card 64% wide in portrait** would be about 1200 px tall. Used a landscape 691x330 card at y 610-940, above the face placeholder (y 960).
+4. **Row cards 28% wide (302 px) and y 33-66%**: three of them (907 px) are wider than the 880 px safe width, and y up to 1267 would overlap the face placeholder (y 960-1340). Used 256x278 cards (13.3% x 14.5%) at y 656-934 so the pop-forward growth still clears the labels and the face box.
+5. **Two-line labels at 44 px** need about 108 px but 27-32% is 96 px. Used y 518-626 (27.0% to 32.6%).
+6. **"Title total on screen 3.3 s"** is read as typing start to exit end. The blank paper strip is on screen from frame 0 for the loop.
+7. Two sizes were tightened so margin checks pass with the idle sway: title strip padding 26 to 22 px, row cards 260 to 256 px wide.
+
+### Counting
+The two title strips are one counted item (`unit "title"`); overlap tests are skipped inside one unit only. Captions and the sticker are still not counted as before; the card row is still shown alone.

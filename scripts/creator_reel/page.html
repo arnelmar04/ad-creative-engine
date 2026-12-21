@@ -37,18 +37,22 @@ async function init(cfg){
   // STYLE TEST marker (meta)
   d=document.createElement('div');d.className='abs';d.id='watermark';d.style.cssText=`left:0;width:1080px;top:${Z.watermark.y}px;height:${Z.watermark.h}px;text-align:center;font:800 44px/${Z.watermark.h}px ${sans};letter-spacing:.12em;color:#E8C547`;
   d.textContent='STYLE TEST';document.body.appendChild(d);EL.watermark={el:d,kind:'meta',fs:44,margin:false,static_ok:true};
-  // title
-  const T=cfg.title;const meas=document.createElement('span');meas.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font:800 ${T.font_size}px ${serif}`;meas.textContent=T.text;document.body.appendChild(meas);
-  const tw=meas.getBoundingClientRect().width;meas.remove();
-  if(tw>T.max_width)throw new Error('title text is '+tw.toFixed(0)+' px wide, max '+T.max_width);
-  const pw=Math.round(tw+2*T.pad_x),ph=Math.round(T.font_size*1.25+2*T.pad_y);
-  const tp=paper('title',pw,ph,T.rip,T.paper,T.shadow);
-  tp.wrap.style.left=(cfg.center_x-pw/2)+'px';tp.wrap.style.top=(Z.title.y+(Z.title.h-ph)/2-30)+'px';
-  const txt=document.createElement('div');txt.className='abs';txt.style.cssText=`left:${T.pad_x}px;top:${T.pad_y}px;white-space:nowrap;font:800 ${T.font_size}px/${T.font_size*1.25}px ${serif};color:${T.ink}`;
-  const kw=T.text.indexOf(T.key_word);const chars=[...T.text].map((ch,i)=>{const s=document.createElement('span');s.textContent=ch;if(kw>=0&&i>=kw&&i<kw+T.key_word.length)s.style.color=T.key_color;s.style.visibility='hidden';txt.appendChild(s);return s});
-  const cur=document.createElement('span');cur.style.cssText=`position:absolute;top:${T.pad_y+T.font_size*0.14}px;width:5px;height:${T.font_size*0.98}px;background:${T.cursor_color};visibility:hidden`;
-  tp.paper.appendChild(txt);tp.wrap.appendChild(cur);
-  EL.title={el:tp.wrap,kind:'title',fs:T.font_size,margin:true,chars,cur,txt,pad_x:T.pad_x,baseTop:parseFloat(tp.wrap.style.top),baseLeft:parseFloat(tp.wrap.style.left)};
+  // title: separate paper strips (strip 1 typed, strip 2 already on screen), one counted unit
+  const T=cfg.title,strips=T.strips,sh=Math.round(T.font_size*1.25+2*T.pad_y),pw=T.width,step=sh-T.strip_overlap,totalH=sh+(strips.length-1)*step;
+  const top0=T.centre_y-totalH/2,Cx=cfg.center_x,Cy=T.centre_y;window.TS=[];
+  strips.forEach((st,si)=>{
+    const meas=document.createElement('span');meas.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font:800 ${T.font_size}px ${serif}`;meas.textContent=st.text;document.body.appendChild(meas);
+    const tw=meas.getBoundingClientRect().width;meas.remove();
+    if(tw>pw-2*T.pad_x)throw new Error('title strip text is '+tw.toFixed(0)+' px wide, max '+(pw-2*T.pad_x));
+    const tp=paper('title'+si,pw,sh,{...T.rip,seed:T.rip.seed+si},T.paper,T.shadow);
+    const left=Cx-pw/2,top=top0+si*step;tp.wrap.style.left=left+'px';tp.wrap.style.top=top+'px';tp.wrap.style.transformOrigin='0 0';
+    const txtLeft=Math.round((pw-tw)/2);
+    const txt=document.createElement('div');txt.className='abs';txt.style.cssText=`left:${txtLeft}px;top:${T.pad_y}px;white-space:nowrap;font:800 ${T.font_size}px/${T.font_size*1.25}px ${serif};color:${T.ink}`;
+    const kw=st.text.indexOf(st.key_word);const chars=[...st.text].map((ch,i)=>{const sp=document.createElement('span');sp.textContent=ch;if(kw>=0&&i>=kw&&i<kw+st.key_word.length)sp.style.color=T.key_color;if(st.typed)sp.style.visibility='hidden';txt.appendChild(sp);return sp});
+    tp.paper.appendChild(txt);let cur=null;
+    if(st.typed){cur=document.createElement('span');cur.style.cssText=`position:absolute;top:${T.pad_y+T.font_size*0.14}px;width:5px;height:${T.font_size*0.98}px;background:${T.cursor_color};visibility:hidden`;tp.wrap.appendChild(cur)}
+    const E={el:tp.wrap,kind:'title',unit:'title',fs:T.font_size,margin:true,chars,cur,txtLeft,typed:st.typed,tilt:st.tilt_deg,hw:pw/2,hh:sh/2,px:Cx-left,py:Cy-top};
+    EL['title'+si]=E;window.TS.push(E)});
   // sticker
   const S=cfg.sticker;d=document.createElement('div');d.className='abs';d.id='sticker';
   d.style.cssText=`left:${Z.sticker.cx-S.diameter/2}px;top:${Z.sticker.cy-S.diameter/2}px;width:${S.diameter}px;height:${S.diameter}px;border-radius:50%;background:${S.fill};box-shadow:0 12px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center`;
@@ -63,10 +67,10 @@ async function init(cfg){
   const R=Z.row_cards,span=3*R.w+2*R.gap,x0=cfg.center_x-span/2;
   for(let i=0;i<3;i++){const x=x0+i*(R.w+R.gap);
     EL['card'+i]={el:card('card'+i,x,R.y,R.w,R.h,K.texts[i]),kind:'card',group:'row',fs:K.text_size,margin:true,idx:i};
-    const L=cfg.label;const lm=document.createElement('span');lm.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font:800 ${L.font_size}px ${serif}`;lm.textContent=L.texts[i];document.body.appendChild(lm);const lw=lm.getBoundingClientRect().width;lm.remove();
-    const lwid=Math.min(R.w,Math.round(lw+2*L.pad_x+16)),lh=Z.row_labels.h;
-    const lp=paper('label'+i,lwid,lh-12,L.rip,L.paper,'0 8px 14px rgba(0,0,0,.35)');lp.wrap.style.left=(x+(R.w-lwid)/2)+'px';lp.wrap.style.top=(Z.row_labels.y+6)+'px';
-    const lt=document.createElement('div');lt.className='abs';lt.style.cssText=`left:0;top:0;width:${lwid}px;height:${lh-12}px;display:flex;align-items:center;justify-content:center;font:800 ${L.font_size}px/1 ${serif};color:${L.ink}`;lt.textContent=L.texts[i];lp.paper.appendChild(lt);
+    const L=cfg.label;const lm=document.createElement('span');lm.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font:800 ${L.font_size}px ${serif}`;lm.innerHTML=L.texts[i].join('<br>');document.body.appendChild(lm);const lw=lm.getBoundingClientRect().width;lm.remove();
+    const lwid=Math.min(R.w,Math.round(lw+2*L.pad_x+16)),lh=Z.row_labels.h+12;
+    const lp=paper('label'+i,lwid,lh-12,L.rip,L.paper,'0 8px 14px rgba(0,0,0,.35)');lp.wrap.style.left=(x+(R.w-lwid)/2)+'px';lp.wrap.style.top=(Z.row_labels.y-6)+'px';
+    const lt=document.createElement('div');lt.className='abs';lt.style.cssText=`left:0;top:0;width:${lwid}px;height:${lh-12}px;display:flex;align-items:center;justify-content:center;font:800 ${L.font_size}px/${L.line_height} ${serif};color:${L.ink};text-align:center`;lt.innerHTML=L.texts[i].join('<br>');lp.paper.appendChild(lt);
     EL['label'+i]={el:lp.wrap,kind:'label',group:'row',fs:L.font_size,margin:true,idx:i}}
   // caption (one fixed box; words laid out per phrase, current word bright)
   const P=cfg.caption,CP=Z.caption;
@@ -88,27 +92,29 @@ function idleAt(win,t,seed){ if(!win)return {r:0,y:0}; const I=CFG.idle; const e
 function popPresence(t,seg,fromScale){ // returns {op,sc}
   let op=1,sc=1;
   if(t<seg.in)return{op:0,sc:fromScale};
-  if(seg.pop_dur>0){const u=(t-seg.in)/seg.pop_dur;op=clamp(u/0.45);sc=fromScale+(1-fromScale)*outBack(u,1.0)}
-  if(seg.out!=null&&t>=seg.out){const u=clamp((t-seg.out)/seg.out_dur);const e=u*u*(3-2*u);op*=1-e;sc*=1-0.1*e}
+  if(seg.pop_dur>0){const u=(t-seg.in)/seg.pop_dur;op=clamp(u/0.45);sc=fromScale+(1-fromScale)*outBack(u,seg.os||1.0)}
+  if(seg.out!=null&&t>=seg.out){const u=clamp((t-seg.out)/seg.out_dur);if(seg.out_mode==='pop'){if(u>=1)op=0;sc*=1-u}else{const e=u*u*(3-2*u);op*=1-e;sc*=1-0.1*e}}
   return{op,sc}}
 function typedCount(t,N,T){return t<T.type_start?0:Math.min(N,Math.floor((t-T.type_start)/(T.type_dur/N))+1)}
 function apply(el,op,tr){el.style.opacity=op;el.style.visibility=op>0.001?'visible':'hidden';el.style.transform=tr}
 function render(t){
   const Z=CFG.zones,TL=CFG.test_timeline,I=CFG.idle,out={};
-  // title
-  {const E=EL.title,T=CFG.title;let best={op:0,sc:1},segi=-1;TL.title.segments.forEach((s,i)=>{const p=popPresence(t,s,0.9);if(p.op>best.op||(segi<0&&p.op>=best.op&&t>=s.in)){best=p;segi=i}});
-    const id=(segi===0)?idleAt(TL.title.idle,t,0.3):{r:0,y:0};
-    apply(E.el,best.op,`translate(0px,${id.y.toFixed(3)}px) rotate(${(T.tilt_deg+id.r).toFixed(4)}deg) scale(${best.sc.toFixed(5)})`);
-    const N=E.chars.length,cnt=segi===0?typedCount(t,N,TL.title):0;E.chars.forEach((c,i)=>c.style.visibility=i<cnt?'visible':'hidden');
-    const showCur=segi===0&&t>=TL.title.type_start-0.1&&t<TL.title.type_start+TL.title.type_dur+0.5&&(cnt<N||Math.floor((t-TL.title.type_start)*2.5)%2===0);
-    E.cur.style.visibility=showCur?'visible':'hidden';
-    if(showCur){const last=cnt>0?E.chars[cnt-1].getBoundingClientRect():null;const wr=E.el.getBoundingClientRect();
-      // cursor sits right after the last typed letter, measured in the (unrotated) paper frame
-      let x=E.pad_x;if(cnt>0){let s=0;for(let i=0;i<cnt;i++)s+=E.chars[i].offsetWidth;x=E.pad_x+s+2}E.cur.style.left=x+'px'}
-    out.title={sig:[cnt,showCur?1:0,segi]}}
+  // title (strips share one scale origin and one idle sway)
+  {const T=CFG.title;let best={op:0,sc:1},segi=-1;TL.title.segments.forEach((sg,i)=>{const p=popPresence(t,sg,0.9);if(p.op>best.op||(segi<0&&p.op>=best.op&&t>=sg.in)){best=p;segi=i}});
+    const id=(segi===0)?idleAt(TL.title.idle,t,0.3):{r:0,y:0};let sig=[segi];
+    window.TS.forEach((E,si)=>{
+      E.el.style.opacity=best.op;E.el.style.visibility=best.op>0.001?'visible':'hidden';
+      E.el.style.transform=`translate(0px,${id.y.toFixed(3)}px) translate(${E.px}px,${E.py}px) scale(${best.sc.toFixed(5)}) translate(${-E.px}px,${-E.py}px) translate(${E.hw}px,${E.hh}px) rotate(${(E.tilt+id.r).toFixed(4)}deg) translate(${-E.hw}px,${-E.hh}px)`;
+      if(E.typed){const N=E.chars.length,cnt=segi===0?typedCount(t,N,TL.title):0;E.chars.forEach((c,i)=>c.style.visibility=i<cnt?'visible':'hidden');
+        const showCur=segi===0&&t>=TL.title.type_start-0.1&&t<TL.title.type_start+TL.title.type_dur+0.5&&(cnt<N||Math.floor((t-TL.title.type_start)*2.5)%2===0);
+        E.cur.style.visibility=showCur?'visible':'hidden';
+        if(showCur){let x=E.txtLeft;if(cnt>0){let w=0;for(let i=0;i<cnt;i++)w+=E.chars[i].offsetWidth;x=E.txtLeft+w+2}E.cur.style.left=x+'px'}
+        sig.push(cnt,showCur?1:0)}
+      out['title'+si]={sig:E.typed?sig:[segi]}})}
   // sticker
-  {const E=EL.sticker,S=TL.sticker,p=popPresence(t,{in:S.in,pop_dur:S.pop_dur,out:S.out,out_dur:S.out_dur},0.5),id=idleAt(S.idle,t,1.1);
-    apply(E.el,p.op,`translate(0px,${id.y.toFixed(3)}px) rotate(${(CFG.sticker.tilt_deg+id.r).toFixed(4)}deg) scale(${p.sc.toFixed(5)})`);out.sticker={sig:[]}}
+  {const E=EL.sticker,S=TL.sticker,SC=CFG.sticker,slide=SC.exit==='slide_left',p=popPresence(t,{in:S.in,pop_dur:S.pop_dur,out:slide?null:S.out,out_dur:S.out_dur,os:SC.overshoot},0.5),id=idleAt(S.idle,t,1.1);
+    let tx=0,op=p.op;if(slide&&t>=S.out){const u=clamp((t-S.out)/SC.slide_exit_dur),e=u*u*(3-2*u);tx=-(Z.sticker.cx+SC.diameter/2-SC.off_edge_px)*e;if(u>=1)op=0}
+    apply(E.el,op,`translate(${tx.toFixed(3)}px,${id.y.toFixed(3)}px) rotate(${(SC.tilt_deg+id.r).toFixed(4)}deg) scale(${p.sc.toFixed(5)})`);out.sticker={sig:[]}}
   // single card
   {const E=EL.card_single,S=TL.card_single,K=CFG.card,p=popPresence(t,{in:S.in,pop_dur:K.pop_in.dur,out:S.out,out_dur:S.out_dur},K.pop_in.from_scale),id=idleAt(S.idle,t,2.3);
     apply(E.el,p.op,`translate(0px,${id.y.toFixed(3)}px) rotate(${id.r.toFixed(4)}deg) scale(${p.sc.toFixed(5)})`);out.card_single={sig:[]}}
@@ -128,7 +134,7 @@ function render(t){
   {const E=EL.caption,P=CFG.caption;let phrase=null,wi=-1;for(const ph of P.phrases){const end=ph.start+ph.words.length*ph.word_dur;if(t>=ph.start&&t<end){phrase=ph;wi=Math.floor((t-ph.start)/ph.word_dur)}}
     if(!phrase){E.el.style.display='none';E.el.dataset.key='';out.caption={sig:[-1]}}
     else{const key=P.phrases.indexOf(phrase);if(E.el.dataset.key!==String(key)){E.el.innerHTML=phrase.words.map(w=>`<span>${w}</span>`).join('');E.el.dataset.key=String(key)}
-      E.el.style.display='flex';[...E.el.children].forEach((s,i)=>s.style.color=i===wi?P.color_current:P.color_dim);out.caption={sig:[key,wi]}}}
+      E.el.style.display='flex';[...E.el.children].forEach((s,i)=>s.style.color=i<=wi?P.color_current:P.color_dim);out.caption={sig:[key,wi]}}}
   return out}
 // ---------- measurement ----------
 function measure(t){
@@ -139,6 +145,6 @@ function measure(t){
       else if(E.kind==='sticker'){const b=E.el.getBoundingClientRect(),m=new DOMMatrix(cs.transform),sc=Math.hypot(m.a,m.b),h=CFG.sticker.diameter*sc/2,cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;r=[cx-h,cy-h,cx+h,cy+h]}
       else{const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right,b.bottom]}}
     if(r||E.kind==='fixed'||E.kind==='meta'){if(!r){const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right,b.bottom]}
-      res[k]={kind:E.kind,group:E.group||null,fs:E.fs,margin:E.margin,op:+op.toFixed(4),rect:r.map(v=>+v.toFixed(2)),sig:(sig[k]||{sig:[]}).sig}}}
+      res[k]={kind:E.kind,group:E.group||null,unit:E.unit||k,fs:E.fs,margin:E.margin,op:+op.toFixed(4),rect:r.map(v=>+v.toFixed(2)),sig:(sig[k]||{sig:[]}).sig}}}
   return res}
 </script></body></html>

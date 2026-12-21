@@ -31,9 +31,10 @@ def layout(frames):
         for i in range(len(ks)):
             for j in range(i + 1, len(ks)):
                 a, b = vis[ks[i]]["rect"], vis[ks[j]]["rect"]
+                if vis[ks[i]].get("unit") == vis[ks[j]].get("unit") and vis[ks[i]].get("unit") is not None and vis[ks[i]]["kind"] == "title": continue
                 if min(a[2], b[2]) - max(a[0], b[0]) > 0.5 and min(a[3], b[3]) - max(a[1], b[1]) > 0.5:
                     fails.append(f"t={t:.2f} {ks[i]} overlaps {ks[j]}")
-        counted = [k for k, v in vis.items() if v["kind"] in COUNTED]
+        counted = list({v["unit"]: k for k, v in vis.items() if v["kind"] in COUNTED}.values())
         row = [k for k in counted if vis[k]["group"] == "row"]; other = [k for k in counted if k not in row]
         if row and other: fails.append(f"t={t:.2f} row visible together with {other}")
         elif not row and len(counted) > CFG["rules"]["max_counted_items"]: fails.append(f"t={t:.2f} {len(counted)} counted items: {counted}")

@@ -7,8 +7,8 @@
   1920
  ],
  "fps": 30,
- "render_seconds_frames": 10.7,
- "total_seconds_all_steps": 15.1,
+ "render_seconds_frames": 9.8,
+ "total_seconds_all_steps": 13.5,
  "sounds": {
   "pop": {
    "duration_ms": 180,
@@ -33,12 +33,12 @@
   }
  },
  "mix": {
-  "events": 28,
+  "events": 36,
   "duration_s": 6,
-  "mix_lufs_integrated": -35.2,
-  "mix_true_peak_dbtp": -19.6,
-  "mix_sample_peak_dbfs": -19.63,
-  "mix_rms_dbfs": -40.51
+  "mix_lufs_integrated": -35.0,
+  "mix_true_peak_dbtp": -19.1,
+  "mix_sample_peak_dbfs": -19.11,
+  "mix_rms_dbfs": -40.45
  },
  "layout_check": {
   "ok": true,
@@ -51,17 +51,18 @@
    "sticker": 40,
    "caption": 72,
    "card": 40,
-   "label": 46
+   "label": 44
   },
   "min_rest_box_height_px": {
    "face": 380,
    "watermark": 70,
-   "title": 179.9,
+   "title0": 60.1,
+   "title1": 56.6,
    "caption": 72,
-   "sticker": 180,
-   "card-single": 399.0,
-   "card-row": 438.9,
-   "label-row": 77.9
+   "sticker": 267.2,
+   "card-single": 330,
+   "card-row": 278,
+   "label-row": 110.1
   },
   "margins_px": {
    "top": 250,
@@ -81,18 +82,19 @@
   "eps_px": 0.1,
   "eps_opacity": 0.005,
   "longest_static_per_element_s": {
-   "title": 0.2,
+   "title0": 0.2,
+   "title1": 0.533,
    "sticker": 0.2,
-   "caption": 0.567,
-   "card_single": 0.167,
-   "card0": 0.233,
-   "label0": 0.267,
-   "card1": 0.267,
-   "label1": 0.233,
+   "caption": 0.3,
+   "card_single": 0.133,
+   "card0": 0.133,
+   "label0": 0.2,
+   "card1": 0.133,
+   "label1": 0.133,
    "card2": 0.067,
-   "label2": 0.233
+   "label2": 0.133
   },
-  "longest_static_any_element_s": 0.567,
+  "longest_static_any_element_s": 0.533,
   "longest_frames_with_nothing_moving_s": 0.167,
   "note": "fixed face placeholder and STYLE TEST marker excluded; they are not style elements"
  },
@@ -107,9 +109,9 @@
  "loop_decoded_mp4": {
   "first": "/home/user/ad-creative-engine/.build/creator-reel-sample/mp4-first.png",
   "last": "/home/user/ad-creative-engine/.build/creator-reel-sample/mp4-last.png",
-  "max_abs_diff": 8,
-  "mean_abs_diff": 0.007417856224279836,
-  "differing_pixels": 13099,
+  "max_abs_diff": 10,
+  "mean_abs_diff": 0.02419753086419753,
+  "differing_pixels": 42239,
   "identical": false
  }
 }

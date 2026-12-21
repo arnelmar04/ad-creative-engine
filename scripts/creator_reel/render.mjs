@@ -40,7 +40,7 @@ if (mode === "stills") {
   ff.stdin.end(); await new Promise((r) => ff.on("close", r));
   fs.writeFileSync(path.join(outdir, "layout.json"), JSON.stringify(layout));
   // sound events come from the same timeline
-  const ev = [], T = cfg.title, Ttl = TL.title, Nch = [...T.text].length;
+  const ev = [], T = cfg.title.strips[0], Ttl = TL.title, Nch = [...T.text].length;
   for (let k = 0; k < Nch; k++) if (T.text[k] !== " ") ev.push({ t: +(Ttl.type_start + k * Ttl.type_dur / Nch).toFixed(4), kind: "tick", label: "title letter " + (k + 1) });
   ev.push({ t: TL.sticker.in, kind: "pop", label: "sticker pop" });
   ev.push({ t: TL.card_single.in, kind: "pop", label: "single card pop" });

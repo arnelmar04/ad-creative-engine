@@ -26,9 +26,9 @@ for n, k in (("first", 0), ("last", 179)):
 loop_mp4 = json.loads(run("python3", HERE / "check.py", "loop", W / "mp4-first.png", W / "mp4-last.png").stdout)
 # still sheet
 cfg = json.loads((P / "style.json").read_text())
-tiles = [("title typing 1 (t 0.45)", .45), ("title typing 2 (t 0.80)", .80), ("title typing 3 (t 1.15)", 1.15), ("loop state: blank title (t 0.0)", 0.0),
-         ("title + sticker + single card (t 2.0)", 2.0), ("three cards, card 1 popped forward (t 4.2)", 4.2), ("three cards, card 2 popped forward (t 4.75)", 4.75), ("caption, current word 1 (t 0.75)", .75),
-         ("caption, current word 2 (t 1.35)", 1.35), ("caption, current word 3 (t 1.95)", 1.95), ("zones only, nothing shown (t 3.55)", 3.55), ("last frame = first frame (t 5.97)", 5.9667)]
+tiles = [("title typing 1 (t 0.55)", .55), ("title typing 2 (t 0.80)", .80), ("title + sticker pop (t 0.75)", .75), ("loop state: blank strip + line 2 (t 0.0)", 0.0),
+         ("title, sticker, 1.8 s on screen (t 2.0)", 2.0), ("single card held (t 3.2)", 3.2), ("title pop-out (t 3.55)", 3.55), ("three cards + labels (t 4.4)", 4.4),
+         ("row, card 2 popped forward (t 5.1)", 5.1), ("caption: 1 bright, 2 dim (t 0.7)", .7), ("caption: 2 bright, 1 dim (t 1.0)", 1.0), ("last frame = first frame (t 5.97)", 5.9667)]
 run("node", HERE / "render.mjs", "stills", W / "stills", ",".join(str(t) for _, t in tiles), "guides")
 TW, TH, LH = 360, 640, 44
 sheet = Image.new("RGB", (TW * 4, (TH + LH) * 3), (20, 20, 22)); d = ImageDraw.Draw(sheet)
