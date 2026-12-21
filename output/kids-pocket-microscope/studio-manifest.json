@@ -1,0 +1,1813 @@
+{
+  "studio_manifest": 1,
+  "engine": {
+    "commit": "751e78c",
+    "date": "2026-12-21T05:05:14+00:00"
+  },
+  "looks": [
+    {
+      "id": "A",
+      "built": true
+    },
+    {
+      "id": "B",
+      "built": true
+    },
+    {
+      "id": "C",
+      "built": true
+    },
+    {
+      "id": "D",
+      "built": true
+    }
+  ],
+  "capabilities": {
+    "caption_line_override": true,
+    "scene_offset_scale": true,
+    "face_check": true,
+    "marked_stills": true,
+    "url_guard": true,
+    "scene_nonuniform_scale": true,
+    "face_track": true,
+    "scene_free_resize": true
+  },
+  "effects": [
+    {
+      "name": "glass-widgets",
+      "status": "built"
+    },
+    {
+      "name": "spotlight",
+      "status": "described"
+    },
+    {
+      "name": "todo",
+      "status": "partial"
+    },
+    {
+      "name": "apple-toggles",
+      "status": "built"
+    },
+    {
+      "name": "match-cut",
+      "status": "partial"
+    },
+    {
+      "name": "timeline",
+      "status": "built"
+    },
+    {
+      "name": "typewriter",
+      "status": "built"
+    },
+    {
+      "name": "thumbnails",
+      "status": "described"
+    },
+    {
+      "name": "text-behind",
+      "status": "described"
+    },
+    {
+      "name": "news-headline",
+      "status": "described"
+    },
+    {
+      "name": "drag-drop-file",
+      "status": "built"
+    },
+    {
+      "name": "slash-menu",
+      "status": "built"
+    },
+    {
+      "name": "typed-command",
+      "status": "built"
+    },
+    {
+      "name": "tap-cta",
+      "status": "built"
+    }
+  ],
+  "scene_types": [
+    {
+      "id": "sparkles",
+      "looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "status": "partial",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "rect": null,
+      "hides_avatar": null,
+      "resize": "fit",
+      "limits": null,
+      "free_looks": [],
+      "rect_from": "no project has a scene of this type"
+    },
+    {
+      "id": "price-card",
+      "looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "status": "partial",
+      "options": [
+        {
+          "name": "toybox",
+          "looks": [
+            "A",
+            "B",
+            "D"
+          ]
+        },
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 120,
+        "y": 300,
+        "w": 800,
+        "h": 250
+      },
+      "hides_avatar": false,
+      "resize": "fit",
+      "limits": {
+        "min_w": 480,
+        "min_h": 150,
+        "max_w": 1080,
+        "max_h": 375,
+        "note": "fixed size: not part of the free layout"
+      },
+      "free_looks": [],
+      "rect_from": "kids-pocket-microscope:s1 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "text-overlay",
+      "looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "status": "partial",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 270,
+        "y": 575,
+        "w": 540,
+        "h": 60
+      },
+      "hides_avatar": false,
+      "resize": "fit",
+      "limits": {
+        "min_w": 324,
+        "min_h": 36,
+        "max_w": 810,
+        "max_h": 90,
+        "note": "fixed size: not part of the free layout"
+      },
+      "free_looks": [],
+      "rect_from": "kids-pocket-microscope:s2 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "drag-drop-file",
+      "looks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "built",
+      "options": [
+        {
+          "name": "single_file",
+          "looks": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 320,
+        "w": 824,
+        "h": 634
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 577,
+        "min_h": 381,
+        "max_w": 1080,
+        "max_h": 951,
+        "from": "ai-ad-portfolio:s1 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "ai-ad-portfolio:s1 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "command-stats",
+      "looks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "built",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 400,
+        "w": 824,
+        "h": 548
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 660,
+        "min_h": 439,
+        "max_w": 1080,
+        "max_h": 822,
+        "from": "ai-ad-portfolio:s2 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "ai-ad-portfolio:s2 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "toggles",
+      "looks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "built",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 300,
+        "w": 824,
+        "h": 644
+      },
+      "hides_avatar": false,
+      "resize": "fit",
+      "limits": {
+        "min_w": 824,
+        "min_h": 644,
+        "max_w": 824,
+        "max_h": 644,
+        "note": "fixed size: not part of the free layout"
+      },
+      "free_looks": [],
+      "rect_from": "ai-ad-portfolio:s3 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "command-timeline",
+      "looks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "built",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 320,
+        "w": 824,
+        "h": 624
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 577,
+        "min_h": 375,
+        "max_w": 1080,
+        "max_h": 936,
+        "from": "ai-ad-portfolio:s4 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "ai-ad-portfolio:s4 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "toolkit",
+      "looks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "built",
+      "options": [
+        {
+          "name": "together",
+          "looks": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "name": "no_pill",
+          "looks": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 300,
+        "w": 824,
+        "h": 660
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 742,
+        "min_h": 462,
+        "max_w": 1080,
+        "max_h": 990,
+        "from": "ai-ad-portfolio:s5 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "ai-ad-portfolio:s5 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "end-card",
+      "looks": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "status": "built",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 310,
+        "w": 824,
+        "h": 650
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 577,
+        "min_h": 585,
+        "max_w": 1080,
+        "max_h": 975,
+        "from": "ai-ad-portfolio:s6 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "ai-ad-portfolio:s6 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "idle-brief",
+      "looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "status": "partial",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 320,
+        "w": 824,
+        "h": 470
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 495,
+        "min_h": 282,
+        "max_w": 1080,
+        "max_h": 705,
+        "from": "brief-to-ad:s1 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "brief-to-ad:s1 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "brief-to-ad-reveal",
+      "looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "status": "partial",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 310,
+        "w": 824,
+        "h": 640
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 495,
+        "min_h": 320,
+        "max_w": 1080,
+        "max_h": 960,
+        "from": "brief-to-ad:s3 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "brief-to-ad:s3 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "handoff-wait",
+      "looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "status": "partial",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 806,
+        "w": 824,
+        "h": 180
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 660,
+        "min_h": 144,
+        "max_w": 1080,
+        "max_h": 270,
+        "from": "brief-to-ad:s6 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "brief-to-ad:s6 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "brief-written",
+      "looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "status": "partial",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 340,
+        "w": 824,
+        "h": 450
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 660,
+        "min_h": 360,
+        "max_w": 1080,
+        "max_h": 675,
+        "from": "brief-to-ad:s7 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "brief-to-ad:s7 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "straight-through",
+      "looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "status": "partial",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 310,
+        "w": 824,
+        "h": 304
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 660,
+        "min_h": 244,
+        "max_w": 1080,
+        "max_h": 456,
+        "from": "brief-to-ad-v2:s4 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "brief-to-ad-v2:s4 (resting capsules, no offset or scale)"
+    },
+    {
+      "id": "send-any",
+      "looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "status": "partial",
+      "options": [
+        {
+          "name": "end",
+          "looks": [
+            "A",
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "rect": {
+        "x": 64,
+        "y": 340,
+        "w": 824,
+        "h": 400
+      },
+      "hides_avatar": false,
+      "resize": "free",
+      "limits": {
+        "min_w": 660,
+        "min_h": 360,
+        "max_w": 1080,
+        "max_h": 600,
+        "from": "brief-to-ad-v2:s5 (limits follow the scene's own default size and variant)"
+      },
+      "free_looks": [
+        "A",
+        "B",
+        "D"
+      ],
+      "rect_from": "brief-to-ad-v2:s5 (resting capsules, no offset or scale)"
+    }
+  ],
+  "formats": [
+    {
+      "id": "talking",
+      "status": "built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "ugc",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "dr",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "vsl",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "product",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "brand",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "explainer",
+      "status": "partial",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "hospitality",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "testimonial",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "cutdowns",
+      "status": "partial",
+      "aspects": [
+        "9:16"
+      ]
+    },
+    {
+      "id": "motion",
+      "status": "not_built",
+      "aspects": [
+        "9:16"
+      ]
+    }
+  ],
+  "project": {
+    "name": "kids-pocket-microscope",
+    "look": "D",
+    "glide": {
+      "line": 1,
+      "split_after_word": "salt",
+      "seconds": 0.3
+    },
+    "safe_zone": {
+      "x0": 120,
+      "x1": 920,
+      "y0": 290,
+      "y1": 1440
+    },
+    "app_zones": [],
+    "caption": {
+      "y": 1360,
+      "height": 60,
+      "overrides": []
+    },
+    "face_zone": {
+      "centered_top": 262,
+      "centered_xc": 361,
+      "low_top": 510,
+      "low_xc": 452,
+      "centered_chin": 720,
+      "low_chin": 775,
+      "centered_face_xc": 361,
+      "centered_half_width": 155,
+      "low_face_xc": 452,
+      "low_half_width": 87
+    },
+    "face_track": [
+      {
+        "line": 1,
+        "file": "line-1.mp4",
+        "duration": 8.0,
+        "samples": [
+          {
+            "t": 0.0,
+            "xc": 542.2,
+            "half_w": 233.2,
+            "top": 610.5,
+            "chin": 1077.0
+          },
+          {
+            "t": 0.25,
+            "xc": 543.0,
+            "half_w": 238.5,
+            "top": 604.5,
+            "chin": 1081.5
+          },
+          {
+            "t": 0.5,
+            "xc": 540.0,
+            "half_w": 241.5,
+            "top": 591.0,
+            "chin": 1074.0
+          },
+          {
+            "t": 0.75,
+            "xc": 549.8,
+            "half_w": 242.2,
+            "top": 589.5,
+            "chin": 1074.0
+          },
+          {
+            "t": 1.0,
+            "xc": 537.8,
+            "half_w": 240.8,
+            "top": 592.5,
+            "chin": 1074.0
+          },
+          {
+            "t": 1.25,
+            "xc": 543.0,
+            "half_w": 258.0,
+            "top": 592.5,
+            "chin": 1108.5
+          },
+          {
+            "t": 1.5,
+            "xc": 559.5,
+            "half_w": 247.5,
+            "top": 591.0,
+            "chin": 1086.0
+          },
+          {
+            "t": 1.75,
+            "xc": 551.2,
+            "half_w": 252.8,
+            "top": 597.0,
+            "chin": 1102.5
+          },
+          {
+            "t": 2.0,
+            "xc": 545.2,
+            "half_w": 245.2,
+            "top": 600.0,
+            "chin": 1090.5
+          },
+          {
+            "t": 2.25,
+            "xc": 544.5,
+            "half_w": 252.0,
+            "top": 603.0,
+            "chin": 1107.0
+          },
+          {
+            "t": 2.5,
+            "xc": 545.2,
+            "half_w": 243.8,
+            "top": 610.5,
+            "chin": 1098.0
+          },
+          {
+            "t": 2.75,
+            "xc": 543.0,
+            "half_w": 253.5,
+            "top": 589.5,
+            "chin": 1096.5
+          },
+          {
+            "t": 3.0,
+            "xc": 543.8,
+            "half_w": 248.2,
+            "top": 592.5,
+            "chin": 1089.0
+          },
+          {
+            "t": 3.25,
+            "xc": 543.8,
+            "half_w": 251.2,
+            "top": 598.5,
+            "chin": 1101.0
+          },
+          {
+            "t": 3.5,
+            "xc": 546.0,
+            "half_w": 252.0,
+            "top": 595.5,
+            "chin": 1099.5
+          },
+          {
+            "t": 3.75,
+            "xc": 543.0,
+            "half_w": 249.0,
+            "top": 594.0,
+            "chin": 1092.0
+          },
+          {
+            "t": 4.0,
+            "xc": 538.5,
+            "half_w": 259.5,
+            "top": 598.5,
+            "chin": 1117.5
+          },
+          {
+            "t": 4.25,
+            "xc": 540.8,
+            "half_w": 237.8,
+            "top": 615.0,
+            "chin": 1090.5
+          },
+          {
+            "t": 4.5,
+            "xc": 375.8,
+            "half_w": 264.8,
+            "top": 604.5,
+            "chin": 1134.0
+          },
+          {
+            "t": 4.75,
+            "xc": 375.8,
+            "half_w": 287.2,
+            "top": 582.0,
+            "chin": 1156.5
+          },
+          {
+            "t": 5.0,
+            "xc": 541.5,
+            "half_w": 231.0,
+            "top": 615.0,
+            "chin": 1077.0
+          },
+          {
+            "t": 5.25,
+            "xc": 534.8,
+            "half_w": 230.2,
+            "top": 615.0,
+            "chin": 1075.5
+          },
+          {
+            "t": 5.5,
+            "xc": 510.8,
+            "half_w": 233.2,
+            "top": 604.5,
+            "chin": 1071.0
+          },
+          {
+            "t": 5.75,
+            "xc": 519.8,
+            "half_w": 216.8,
+            "top": 625.5,
+            "chin": 1059.0
+          },
+          {
+            "t": 6.0,
+            "xc": 515.2,
+            "half_w": 228.8,
+            "top": 619.5,
+            "chin": 1077.0
+          },
+          {
+            "t": 6.25,
+            "xc": 523.5,
+            "half_w": 240.0,
+            "top": 604.5,
+            "chin": 1084.5
+          },
+          {
+            "t": 6.5,
+            "xc": 522.0,
+            "half_w": 229.5,
+            "top": 610.5,
+            "chin": 1069.5
+          },
+          {
+            "t": 6.75,
+            "xc": 363.0,
+            "half_w": 253.5,
+            "top": 631.5,
+            "chin": 1138.5
+          },
+          {
+            "t": 7.0,
+            "xc": 528.0,
+            "half_w": 252.0,
+            "top": 598.5,
+            "chin": 1102.5
+          },
+          {
+            "t": 7.25,
+            "xc": 367.5,
+            "half_w": 256.5,
+            "top": 610.5,
+            "chin": 1123.5
+          },
+          {
+            "t": 7.5,
+            "xc": 534.0,
+            "half_w": 223.5,
+            "top": 616.5,
+            "chin": 1063.5
+          },
+          {
+            "t": 7.75,
+            "xc": 372.8,
+            "half_w": 260.2,
+            "top": 610.5,
+            "chin": 1131.0
+          },
+          {
+            "t": 7.958,
+            "xc": 541.5,
+            "half_w": 232.5,
+            "top": 613.5,
+            "chin": 1078.5
+          }
+        ],
+        "missed": []
+      },
+      {
+        "line": 2,
+        "file": "line-2.mp4",
+        "duration": 8.0,
+        "samples": [
+          {
+            "t": 0.0,
+            "xc": 675.0,
+            "half_w": 130.5,
+            "top": 951.0,
+            "chin": 1212.0
+          },
+          {
+            "t": 0.25,
+            "xc": 672.8,
+            "half_w": 126.8,
+            "top": 957.0,
+            "chin": 1210.5
+          },
+          {
+            "t": 0.5,
+            "xc": 674.2,
+            "half_w": 128.2,
+            "top": 958.5,
+            "chin": 1215.0
+          },
+          {
+            "t": 0.75,
+            "xc": 677.2,
+            "half_w": 126.8,
+            "top": 960.0,
+            "chin": 1213.5
+          },
+          {
+            "t": 1.0,
+            "xc": 672.0,
+            "half_w": 126.0,
+            "top": 960.0,
+            "chin": 1212.0
+          },
+          {
+            "t": 1.25,
+            "xc": 675.8,
+            "half_w": 126.8,
+            "top": 957.0,
+            "chin": 1210.5
+          },
+          {
+            "t": 1.5,
+            "xc": 677.2,
+            "half_w": 125.2,
+            "top": 958.5,
+            "chin": 1209.0
+          },
+          {
+            "t": 1.75,
+            "xc": 411.0,
+            "half_w": 121.5,
+            "top": 351.0,
+            "chin": 594.0
+          },
+          {
+            "t": 2.0,
+            "xc": 671.2,
+            "half_w": 123.8,
+            "top": 942.0,
+            "chin": 1189.5
+          },
+          {
+            "t": 2.25,
+            "xc": 690.0,
+            "half_w": 118.5,
+            "top": 931.5,
+            "chin": 1168.5
+          },
+          {
+            "t": 2.5,
+            "xc": 409.5,
+            "half_w": 123.0,
+            "top": 349.5,
+            "chin": 595.5
+          },
+          {
+            "t": 2.75,
+            "xc": 678.0,
+            "half_w": 126.0,
+            "top": 925.5,
+            "chin": 1177.5
+          },
+          {
+            "t": 3.0,
+            "xc": 683.2,
+            "half_w": 123.8,
+            "top": 922.5,
+            "chin": 1170.0
+          },
+          {
+            "t": 3.25,
+            "xc": 683.2,
+            "half_w": 128.2,
+            "top": 921.0,
+            "chin": 1177.5
+          },
+          {
+            "t": 3.5,
+            "xc": 689.2,
+            "half_w": 128.2,
+            "top": 919.5,
+            "chin": 1176.0
+          },
+          {
+            "t": 3.75,
+            "xc": 681.8,
+            "half_w": 128.2,
+            "top": 916.5,
+            "chin": 1173.0
+          },
+          {
+            "t": 4.0,
+            "xc": 681.0,
+            "half_w": 124.5,
+            "top": 922.5,
+            "chin": 1171.5
+          },
+          {
+            "t": 4.25,
+            "xc": 690.0,
+            "half_w": 123.0,
+            "top": 930.0,
+            "chin": 1176.0
+          },
+          {
+            "t": 4.5,
+            "xc": 681.8,
+            "half_w": 126.8,
+            "top": 936.0,
+            "chin": 1189.5
+          },
+          {
+            "t": 4.75,
+            "xc": 682.5,
+            "half_w": 135.0,
+            "top": 939.0,
+            "chin": 1209.0
+          },
+          {
+            "t": 5.0,
+            "xc": 409.5,
+            "half_w": 123.0,
+            "top": 351.0,
+            "chin": 597.0
+          },
+          {
+            "t": 5.25,
+            "xc": 683.2,
+            "half_w": 125.2,
+            "top": 948.0,
+            "chin": 1198.5
+          },
+          {
+            "t": 5.5,
+            "xc": 408.8,
+            "half_w": 126.8,
+            "top": 348.0,
+            "chin": 601.5
+          },
+          {
+            "t": 5.75,
+            "xc": 671.2,
+            "half_w": 126.8,
+            "top": 963.0,
+            "chin": 1216.5
+          },
+          {
+            "t": 6.0,
+            "xc": 678.0,
+            "half_w": 120.0,
+            "top": 967.5,
+            "chin": 1207.5
+          },
+          {
+            "t": 6.25,
+            "xc": 669.0,
+            "half_w": 123.0,
+            "top": 946.5,
+            "chin": 1192.5
+          },
+          {
+            "t": 6.5,
+            "xc": 657.0,
+            "half_w": 133.5,
+            "top": 937.5,
+            "chin": 1204.5
+          },
+          {
+            "t": 6.75,
+            "xc": 411.0,
+            "half_w": 120.0,
+            "top": 351.0,
+            "chin": 591.0
+          },
+          {
+            "t": 7.0,
+            "xc": 672.8,
+            "half_w": 125.2,
+            "top": 934.5,
+            "chin": 1185.0
+          },
+          {
+            "t": 7.25,
+            "xc": 666.8,
+            "half_w": 117.8,
+            "top": 943.5,
+            "chin": 1179.0
+          },
+          {
+            "t": 7.5,
+            "xc": 663.8,
+            "half_w": 132.8,
+            "top": 930.0,
+            "chin": 1195.5
+          },
+          {
+            "t": 7.75,
+            "xc": 672.8,
+            "half_w": 128.2,
+            "top": 934.5,
+            "chin": 1191.0
+          },
+          {
+            "t": 7.958,
+            "xc": 409.5,
+            "half_w": 120.0,
+            "top": 349.5,
+            "chin": 589.5
+          }
+        ],
+        "missed": []
+      },
+      {
+        "line": 3,
+        "file": "line-3.mp4",
+        "duration": 8.0,
+        "samples": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "missed": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          2.75,
+          3.0,
+          3.25,
+          3.5,
+          3.75,
+          4.0,
+          4.25,
+          4.5,
+          4.75,
+          5.0,
+          5.25,
+          5.5,
+          5.75,
+          6.0,
+          6.25,
+          6.5,
+          6.75,
+          7.0,
+          7.25,
+          7.5,
+          7.75,
+          7.958
+        ]
+      },
+      {
+        "line": 4,
+        "file": "line-4.mp4",
+        "duration": 8.0,
+        "samples": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "t": 1.25,
+            "xc": 849.0,
+            "half_w": 70.0,
+            "top": 1344.0,
+            "chin": 1484.0
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "t": 3.75,
+            "xc": 653.0,
+            "half_w": 152.0,
+            "top": 75.0,
+            "chin": 379.0
+          },
+          {
+            "t": 4.0,
+            "xc": 401.0,
+            "half_w": 135.0,
+            "top": 87.0,
+            "chin": 357.0
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "t": 6.5,
+            "xc": 419.5,
+            "half_w": 191.5,
+            "top": 260.0,
+            "chin": 643.0
+          },
+          null,
+          null,
+          null,
+          null,
+          {
+            "t": 7.75,
+            "xc": 1009.0,
+            "half_w": 67.0,
+            "top": 666.0,
+            "chin": 800.0
+          },
+          null
+        ],
+        "missed": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          2.75,
+          3.0,
+          3.25,
+          3.5,
+          4.25,
+          4.5,
+          4.75,
+          5.0,
+          5.25,
+          5.5,
+          5.75,
+          6.0,
+          6.25,
+          6.75,
+          7.0,
+          7.25,
+          7.5,
+          7.958
+        ]
+      },
+      {
+        "line": 5,
+        "file": "line-5.mp4",
+        "duration": 8.0,
+        "samples": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "missed": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          2.75,
+          3.0,
+          3.25,
+          3.5,
+          3.75,
+          4.0,
+          4.25,
+          4.5,
+          4.75,
+          5.0,
+          5.25,
+          5.5,
+          5.75,
+          6.0,
+          6.25,
+          6.5,
+          6.75,
+          7.0,
+          7.25,
+          7.5,
+          7.75,
+          7.958
+        ]
+      }
+    ],
+    "face_track_info": {
+      "units": "px at 1080x1920 (clip pixels x 1080 / clip width); intro.head / face_zone numbers in this manifest are source px on the 720x1280 clips (x1.5 = these)",
+      "every_seconds": 0.25,
+      "plus": "first and last frame",
+      "detector": "OpenCV Haar cascades (bundled with opencv-python-headless)",
+      "box": "xc = centre x, half_w = half the face width, top = top of the Haar box (brow), chin = bottom of the box; null = no face found, never guessed",
+      "missed": {
+        "3": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          2.75,
+          3.0,
+          3.25,
+          3.5,
+          3.75,
+          4.0,
+          4.25,
+          4.5,
+          4.75,
+          5.0,
+          5.25,
+          5.5,
+          5.75,
+          6.0,
+          6.25,
+          6.5,
+          6.75,
+          7.0,
+          7.25,
+          7.5,
+          7.75,
+          7.958
+        ],
+        "4": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          2.75,
+          3.0,
+          3.25,
+          3.5,
+          4.25,
+          4.5,
+          4.75,
+          5.0,
+          5.25,
+          5.5,
+          5.75,
+          6.0,
+          6.25,
+          6.75,
+          7.0,
+          7.25,
+          7.5,
+          7.958
+        ],
+        "5": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          2.75,
+          3.0,
+          3.25,
+          3.5,
+          3.75,
+          4.0,
+          4.25,
+          4.5,
+          4.75,
+          5.0,
+          5.25,
+          5.5,
+          5.75,
+          6.0,
+          6.25,
+          6.5,
+          6.75,
+          7.0,
+          7.25,
+          7.5,
+          7.75,
+          7.958
+        ]
+      }
+    },
+    "clip_checks": [
+      {
+        "line": 1,
+        "against": "centered",
+        "measured": {
+          "xc": 540.8,
+          "half_w": 245.2,
+          "chin": 1090.5
+        },
+        "config": {
+          "xc": 541.5,
+          "half_w": 232.5,
+          "chin": 1080.0
+        },
+        "status": "ok"
+      },
+      {
+        "line": 2,
+        "against": "low",
+        "measured": {
+          "xc": 674.2,
+          "half_w": 126.0,
+          "chin": 1189.5
+        },
+        "config": {
+          "xc": 678.0,
+          "half_w": 130.5,
+          "chin": 1162.5
+        },
+        "status": "ok"
+      },
+      {
+        "line": 3,
+        "status": "no measurement"
+      },
+      {
+        "line": 4,
+        "against": "low",
+        "measured": {
+          "xc": 653.0,
+          "half_w": 135.0,
+          "chin": 643.0
+        },
+        "config": {
+          "xc": 678.0,
+          "half_w": 130.5,
+          "chin": 1162.5
+        },
+        "status": "differs"
+      },
+      {
+        "line": 5,
+        "status": "no measurement"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "sp3",
+        "line": 3,
+        "type": "sparkles",
+        "trigger": "word 'hidden'"
+      },
+      {
+        "id": "sp5",
+        "line": 5,
+        "type": "sparkles",
+        "trigger": "word 'returns' +0.36s"
+      },
+      {
+        "id": "s1",
+        "line": 5,
+        "type": "price-card",
+        "trigger": "word 'twentynine'",
+        "rect": {
+          "x": 120,
+          "y": 300,
+          "w": 800,
+          "h": 250
+        },
+        "placed": {
+          "x": 120,
+          "y": 300,
+          "w": 800,
+          "h": 250
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1,
+        "scale_x": 1,
+        "scale_y": 1,
+        "requested": {
+          "x": 120,
+          "y": 300,
+          "w": 800,
+          "h": 250
+        },
+        "fitted": false,
+        "clamped": false,
+        "free": false,
+        "limits": {
+          "min_w": 480,
+          "min_h": 150,
+          "max_w": 1080,
+          "max_h": 375
+        },
+        "font_scale": 1,
+        "hides_avatar": false
+      },
+      {
+        "id": "s2",
+        "line": null,
+        "type": "text-overlay",
+        "trigger": "start of the end hold",
+        "rect": {
+          "x": 270,
+          "y": 575,
+          "w": 540,
+          "h": 60
+        },
+        "placed": {
+          "x": 270,
+          "y": 575,
+          "w": 540,
+          "h": 60
+        },
+        "offset": {
+          "x": 0,
+          "y": 0
+        },
+        "scale": 1,
+        "scale_x": 1,
+        "scale_y": 1,
+        "requested": {
+          "x": 270,
+          "y": 575,
+          "w": 540,
+          "h": 60
+        },
+        "fitted": false,
+        "clamped": false,
+        "free": false,
+        "limits": {
+          "min_w": 324,
+          "min_h": 36,
+          "max_w": 810,
+          "max_h": 90
+        },
+        "font_scale": 1,
+        "hides_avatar": false
+      }
+    ]
+  }
+}

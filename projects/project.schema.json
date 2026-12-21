@@ -53,6 +53,18 @@
       "default": 2.5,
       "description": "Words per second the clips are written for. A line is on target at 80% to 100% of clip_seconds."
     },
+    "speech_max_by_line": {
+      "type": "object",
+      "description": "Optional. Per-line speech limit in seconds, keyed by line id, overriding speech_max_seconds."
+    },
+    "words_exact": {
+      "type": "integer",
+      "description": "Optional. Every spoken line must have exactly this many words."
+    },
+    "speech_max_seconds": {
+      "type": "number",
+      "description": "Optional. Longest speech allowed in one clip (seconds). Defaults to clip_seconds."
+    },
     "clip_seconds": {
       "type": "number",
       "exclusiveMinimum": 0,
@@ -265,6 +277,26 @@
       ],
       "default": "D",
       "description": "A liquid glass, B smoked glass and champagne, C editorial type, D Dynamic Island capsules."
+    },
+    "font": {
+      "type": "object",
+      "description": "A font file from assets/<project>/brand/ used for all on-screen text: {file, family}.",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "family": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "family"
+      ]
+    },
+    "crop": {
+      "type": "object",
+      "description": "Per-line crop of the 720x1280 source: {\"<line>\": {zoom, anchor_x left|center|right, anchor_y top|center|bottom}}."
     }
   }
 }

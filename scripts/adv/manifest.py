@@ -80,6 +80,8 @@ def _options(src, tid, fn, type_looks):
 
 
 def _trigger(start):
+    if start.get("at") == "end_hold":
+        return "start of the end hold"
     w = start.get("word")
     t = f"word '{w}'" if w else "line start"
     if start.get("nth"):
@@ -190,7 +192,7 @@ def build(project=None):
                         "caption": {"y": c["caption"]["y"], "height": c["caption"]["height"], "overrides": c["caption"].get("overrides", [])},
                         "face_zone": ({k: v for k, v in it["head"].items() if k != "source_height"} if it and "centered_chin" in it.get("head", {}) else None),
                         "face_track": ft, "face_track_info": ft_info, "clip_checks": ft_checks,
-                        "scenes": [dict({"id": s["id"], "line": s["start"]["line"], "type": s["type"], "trigger": _trigger(s["start"])},
+                        "scenes": [dict({"id": s["id"], "line": s["start"].get("line"), "type": s["type"], "trigger": _trigger(s["start"])},
                                         **({"rect": _xywh(proj_rects[s["id"]]["default"]), "placed": _xywh(proj_rects[s["id"]]["final"]),
                                             "offset": proj_rects[s["id"]]["offset"], "scale": proj_rects[s["id"]]["scale"],
                                             "scale_x": proj_rects[s["id"]]["scale_x"], "scale_y": proj_rects[s["id"]]["scale_y"],

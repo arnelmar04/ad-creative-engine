@@ -40,7 +40,20 @@ def box_at(C, tm, t):
         return None
     h = C["intro"]["head"]; g = tm.get("glide"); fps = C["video"]["fps"]; m = C.get("face_margin", 0)
     cen, low = _box(h, "centered"), _box(h, "low")
-    if not g:
+    it = C["intro"]
+    if not g and it.get("glide") is False:
+        # no glide: the line `intro.line` keeps the centered framing; after the first pause cut it is punched in around intro.punch_in.anchor
+        l1 = next(x for x in tm["lines"] if x["line"] == it["line"]); nxt = [x for x in tm["lines"] if x["line"] > l1["line"]]
+        nxt_off = nxt[0]["offset"] if nxt else tm["total"]
+        pi = it.get("punch_in"); cut_t = l1["offset"] + (sum(y - x for x, y in l1["groups"][0][:1]) / fps if l1.get("groups") else l1["length"])
+        if t >= nxt_off - 1e-9:
+            b = low
+        elif pi and t >= cut_t - 1e-9:
+            z = 1 + pi["percent"] / 100.0; ax, ay = pi["anchor"]
+            b = [ax + (cen[0] - ax) * z, ay + (cen[1] - ay) * z, ax + (cen[2] - ax) * z, ay + (cen[3] - ay) * z]
+        else:
+            b = cen
+    elif not g:
         b = low
     else:
         gs, ge, N = g["start"], g["end"], g["frames"]

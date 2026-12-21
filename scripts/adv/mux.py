@@ -8,11 +8,13 @@ from . import cfgmod
 CLI = cfgmod.ROOT / ".claude/skills/hyperframes/scripts/plugin-cli.mjs"
 
 
-def run(C, final=None):
-    P = C["paths"]; g = P["graphics"]; mix = P["build"] / "audio" / "mix-final.wav"
+def run(C, final=None, mix_name="mix-final.wav", reuse_silent=False):
+    P = C["paths"]; g = P["graphics"]; mix = P["build"] / "audio" / mix_name
     for need in (g / "index.html", g / "assets" / "base.mp4", mix):
         if not need.exists():
             raise SystemExit(f"mux: missing {need.relative_to(P['root'])}. Run the earlier stages first (timing, graphics, audio).")
+    if reuse_silent and (P["build"] / "silent.mp4").exists():
+        return _mux(C, final, mix)
     r = subprocess.run(["node", str(CLI), "check", "--json", "--no-cache"], cwd=g, capture_output=True, text=True)
     try:
         j = json.loads(r.stdout[r.stdout.index("{"):])
@@ -29,6 +31,11 @@ def run(C, final=None):
     (P["build"] / "render.log").write_text(r.stdout + r.stderr)
     if r.returncode or not silent.exists():
         raise SystemExit("mux: render failed, see " + str(P["build"] / "render.log") + "\n" + (r.stdout + r.stderr)[-600:])
+    return _mux(C, final, mix)
+
+
+def _mux(C, final, mix):
+    P = C["paths"]; silent = P["build"] / "silent.mp4"
     out = Path(final) if final else P["final"]
     out.parent.mkdir(parents=True, exist_ok=True)
     cfgmod.sh(["ffmpeg", "-v", "error", "-y", "-i", str(silent), "-i", str(mix), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow",

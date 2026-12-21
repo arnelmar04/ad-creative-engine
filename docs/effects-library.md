@@ -96,3 +96,44 @@ Verified: rendered in HyperFrames over a dummy avatar and checked frame by frame
 ## Music
 
 **No music is baked into the video.** The owner adds music in their own editor. If a track is uploaded it is stored in `assets/<project>/music/` and left alone. (The old music direction, an A-D-E-D progression at 96 BPM, was dropped in v3.)
+
+## Direct-response additions (kids-pocket-microscope)
+
+| Name | What it is | Status |
+| --- | --- | --- |
+| `price-card` scene | One dark card (price, then two short lines), each shown at its spoken word, no sound effects; `until_end` keeps it to the last frame | built (stills checked, not yet rendered) |
+| `text-overlay` scene | One small line of text in a dark pill; `start: {"at": "end_hold"}` shows it only during the end hold | built (stills checked, not yet rendered) |
+| `caption.style: "outline"` | White bold text with a dark outline, no pill; `caption.highlight` sets the active-word colour | built (stills checked, not yet rendered) |
+| `crop` (per line) | `{"<line>": {zoom, anchor_x, anchor_y}}` crops the 720x1280 source before the 1080x1920 scale | built (stills checked, not yet rendered) |
+| `audio.limiter` | Plain gain to target LUFS plus a limiter at `ceiling_db`; prints per-clip gain reduction and flags a worst case over `max_gr_db` | built (measured, not yet heard) |
+| `audio.line_compress` | Optional per-line compressor, `{"<line id>": "<ffmpeg filter>"}`, applied before the gain and the limiter so a quiet line can reach equal loudness within the limiter stop limit. Absent key = unchanged behaviour (byte check on 5 older projects: identical). Used on line 4 of kids-pocket-microscope (2:1, threshold -18 dB) | built (measured, rendered, not yet heard) |
+
+## Kid-friendly look additions (kids-pocket-microscope)
+
+| Name | What it is | Status |
+| --- | --- | --- |
+| `font` (project) | `{"file", "family"}`: a font file from `assets/<project>/brand/` used for all on-screen text; stops with a clear message if the file is missing | built (tested with a stand-in font, not with Fredoka) |
+| `caption.pop` | Each caption word pops (scale 1 to 1.1 and back in 0.2 s) when spoken; `reveal` shows a word only when it is spoken | built (stills checked) |
+| `caption.outline_color / outline_px / shadow` | Outline colour, thickness and soft shadow of the outline caption style | built (stills checked) |
+| `price-card` `toybox` | Off-white rounded card, soft shadow, coral price with a dark outline, one yellow swallow-tail ribbon holding both lines | built (stills checked) |
+| `sparkles` scene | Two or three tiny four-point stars, gentle twinkle, fade out; `"off": true` keeps a scene in the config but out of the build | built (stills checked, off until approved) |
+| `audio.cues` | Cues built from library sound files: part list with offset, start, dur, fades, gain; onset-aligned; level set by `sfx_under_voice_db` | built (measured) |
+
+| `font.faces` | A font as several weight files (`faces: [{file, weight}]`) | built (Fredoka renders in captions, price card, ribbon and overlay, checked in stills) |
+| `end_card` (project) | End hold: slow ease-in-out push-in about a fixed anchor, plus a soft warm glow added only outside a product mask (zero inside it, measured) | built (stills checked, not yet rendered) |
+
+## Jump cut and punch-in (kids-pocket-microscope)
+
+| Name | What it is | Status |
+| --- | --- | --- |
+| `intro.glide: false` | Turns the intro glide off: no shrunken inset, the line stays full frame (the `head` numbers still feed the face zone) | built (stills and render checked) |
+| `trim.pause_cut.hard` | Every pause cut is a hard jump cut (0 cross-dissolve frames, video and audio) | built (stills and render checked) |
+| `trim.pause_cut.keep_pair` | `[before, after]` frames kept on each side of a pause cut (5 + 6 = 11 frames, 0.367 s of pause left) | built (stills and render checked) |
+| `intro.punch_in` | `{line, percent, anchor [x, y]}`: every segment after the first cut is scaled up and cropped back to 1080x1920 so the anchor pixel does not move; the face zone follows it | built (stills and render checked) |
+| `trim.manual_cuts` | `[{line, start_frame, end_frame, audio_xfade_ms}]`: removes a frame range from one line (hard video cut, ~25 ms audio crossfade); the uploaded clip is untouched | built (strip and audio checked) |
+| `lines[].cut_words` | Words removed by a manual cut, so the word check ignores them | built |
+| `words_exact_by_line` | `{line: n}` owner-approved word count for one line (e.g. 19) | built |
+| `word_time_overrides` | `[{line, index, word, t}]` caption onset of one word set on the output timeline | built |
+| `intro.punch_ins` | List form of `punch_in` for further lines (clip 2: 5 percent after the cut) | built (strip checked) |
+| `shine` | Soft diagonal band (`#FFF6EC`, 40 percent, 12 percent of product width, 20 deg, 0.6 s, ease-in-out) over a product-only mask; changes 0 pixels outside the mask; end-hold sweep follows the push-in (`scripts/adv/shine.py`) | built (stills checked) |
+| `audio.music_bed` | Second mix `mix-music.wav`: trimmed music, fades, duck ~4 dB under speech and cues, loudness trim; the no-music mix is untouched. `mux --mix mix-music.wav --final PATH` | built (mix measured, render pending) |

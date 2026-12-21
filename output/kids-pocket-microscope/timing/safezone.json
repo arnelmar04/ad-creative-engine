@@ -1,0 +1,35 @@
+{
+ "box": {
+  "x0": 120,
+  "x1": 920,
+  "y0": 290,
+  "y1": 1440
+ },
+ "one_box": false,
+ "rows": [
+  {
+   "scene": "s1",
+   "id": "s1-card",
+   "x0": 120,
+   "y0": 296,
+   "x1": 920,
+   "y1": 553.8,
+   "inside": true
+  },
+  {
+   "scene": "s2",
+   "id": "s2-t",
+   "x0": 270,
+   "y0": 575,
+   "x1": 810,
+   "y1": 635,
+   "inside": true
+  }
+ ],
+ "caption_outside_box": [],
+ "face": {
+  "available": true,
+  "overlaps": {}
+ },
+ "graphic_over_caption": {}
+}
