@@ -1,0 +1,115 @@
+{
+ "video": "projects/creator-reel-sample/review/phase0-test-6s.mp4",
+ "video_duration_s": 6.0,
+ "frames": 180,
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "render_seconds_frames": 10.7,
+ "total_seconds_all_steps": 15.1,
+ "sounds": {
+  "pop": {
+   "duration_ms": 180,
+   "sample_peak_dbfs": -20.0,
+   "true_peak_dbtp": -20.0,
+   "rms_dbfs_whole_file": -33.04,
+   "rms_dbfs_first_50ms": -27.78
+  },
+  "click": {
+   "duration_ms": 60,
+   "sample_peak_dbfs": -23.0,
+   "true_peak_dbtp": -22.9,
+   "rms_dbfs_whole_file": -41.54,
+   "rms_dbfs_first_50ms": -40.75
+  },
+  "tick": {
+   "duration_ms": 45,
+   "sample_peak_dbfs": -26.0,
+   "true_peak_dbtp": -25.9,
+   "rms_dbfs_whole_file": -43.41,
+   "rms_dbfs_first_50ms": -43.41
+  }
+ },
+ "mix": {
+  "events": 28,
+  "duration_s": 6,
+  "mix_lufs_integrated": -35.2,
+  "mix_true_peak_dbtp": -19.6,
+  "mix_sample_peak_dbfs": -19.63,
+  "mix_rms_dbfs": -40.51
+ },
+ "layout_check": {
+  "ok": true,
+  "failures": [],
+  "failure_frames": 0,
+  "min_text_px_by_kind": {
+   "fixed": 40,
+   "meta": 44,
+   "title": 88,
+   "sticker": 40,
+   "caption": 72,
+   "card": 40,
+   "label": 46
+  },
+  "min_rest_box_height_px": {
+   "face": 380,
+   "watermark": 70,
+   "title": 179.9,
+   "caption": 72,
+   "sticker": 180,
+   "card-single": 399.0,
+   "card-row": 438.9,
+   "label-row": 77.9
+  },
+  "margins_px": {
+   "top": 250,
+   "bottom": 440,
+   "left": 60,
+   "right": 140,
+   "captions_end_y": 1480
+  },
+  "box": [
+   60,
+   250,
+   940,
+   1480
+  ]
+ },
+ "static": {
+  "eps_px": 0.1,
+  "eps_opacity": 0.005,
+  "longest_static_per_element_s": {
+   "title": 0.2,
+   "sticker": 0.2,
+   "caption": 0.567,
+   "card_single": 0.167,
+   "card0": 0.233,
+   "label0": 0.267,
+   "card1": 0.267,
+   "label1": 0.233,
+   "card2": 0.067,
+   "label2": 0.233
+  },
+  "longest_static_any_element_s": 0.567,
+  "longest_frames_with_nothing_moving_s": 0.167,
+  "note": "fixed face placeholder and STYLE TEST marker excluded; they are not style elements"
+ },
+ "loop_lossless_png": {
+  "first": "/home/user/ad-creative-engine/.build/creator-reel-sample/frame-first.png",
+  "last": "/home/user/ad-creative-engine/.build/creator-reel-sample/frame-last.png",
+  "max_abs_diff": 0,
+  "mean_abs_diff": 0.0,
+  "differing_pixels": 0,
+  "identical": true
+ },
+ "loop_decoded_mp4": {
+  "first": "/home/user/ad-creative-engine/.build/creator-reel-sample/mp4-first.png",
+  "last": "/home/user/ad-creative-engine/.build/creator-reel-sample/mp4-last.png",
+  "max_abs_diff": 8,
+  "mean_abs_diff": 0.007417856224279836,
+  "differing_pixels": 13099,
+  "identical": false
+ }
+}

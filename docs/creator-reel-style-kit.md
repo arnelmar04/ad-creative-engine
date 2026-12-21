@@ -1,0 +1,39 @@
+# creator-reel-sample: Phase 0 style kit
+
+Reusable style kit for a calm scrapbook talking-head reel (1080x1920, 30 fps, 9:16, Instagram Reels). Everything is made in code. Nothing here comes from a reference creator: own fonts (OFL), own shapes, own sounds. Phase 0 only: plain test boxes and placeholders, no avatar footage, no real UI, no logos.
+
+Files: `projects/creator-reel-sample/style.json` (all text, sizes, zones, timings, sound levels), `fonts/` (fonts and their licences), `sounds/` (pop, click, tick), `review/` (test sheet, 6 s test video, report.json). Code: `scripts/creator_reel/` (`render.mjs` + `page.html` renderer, `sounds.py`, `check.py`, `phase0.py`). Rebuild everything in the foreground (about 15 s): `python3 scripts/creator_reel/phase0.py`. No shared engine file was touched; every path in this PR is new, so older projects are byte-identical (`git diff origin/main --stat` lists only added files).
+
+## Reels safe zones (px, canvas 1080x1920)
+Top 250, bottom 440, left 60, right 140 (icon column). Safe box x 60 to 940, y 250 to 1480; captions end at y 1480. Content is centred on x = 500, the centre of the safe box. `check.py layout` fails if any element crosses the box (rotated and scaled boxes are measured as drawn), if two elements overlap, if more than 2 counted items show at once (titles, labels, cards; captions and the sticker do not count; the three-card row is the one exception and shows alone), or if any text is under its minimum.
+
+## Elements and config keys
+| Element | What it is | Config keys | Size |
+| --- | --- | --- | --- |
+| Title | bold serif (Playfair Display 800) on ripped white paper, tilted -2 deg, typed letter by letter with a cursor, key word blue | `title.text, key_word, font_size, max_width, tilt_deg, paper, ink, key_color, rip{step,amp,seed}`; timing `test_timeline.title` (`type_start, type_dur, segments, idle`) | 88 px text; paper 630 x 184 px; zone y 262 to 498 |
+| Logo sticker | round white sticker at the left edge, pops in; PLACEHOLDER circle marked "LOGO" (real logos come from Arnel, unmodified) | `sticker.diameter, text, tilt_deg`, `zones.sticker`; `test_timeline.sticker` | 180 px circle, 40 px text; centre x 160, y 620 |
+| Caption | bold white sans (Montserrat 800), current word bright, the others dim, one fixed box | `caption.font_size, color_current, color_dim, phrases[{words,start,word_dur}]`, `zones.caption` | 72 px text; box 880 x 120 at y 1360 to 1480 |
+| Card | phone-frame test card, pops in (scale 0.8 to 1 with a soft overshoot, 0.28 s) | `card.radius, bezel, pop_in{from_scale,dur,overshoot}`, `zones.card_single`; `test_timeline.card_single` | 234 x 400; text 40 px |
+| Pop-forward | scale 1.15, soft shadow, thin cyan glow, 5.5 deg 3D tilt (rotateY, perspective 1200) | `card.forward{scale,tilt_deg,tilt_dirs,rise,fall,shadow,glow,glow_px,glow_blur}` | rise 0.2 s, fall 0.15 s |
+| Three-card row | three phone cards across the upper half, torn-paper label above each | `zones.row_cards{y,w,h,gap}`, `zones.row_labels`, `label.texts, tilts, font_size`; `test_timeline.row` | cards 232 x 440 at y 394 (x 90 to 910); labels 46 px text, 78 px paper |
+| Idle sway | tiny float and tilt so nothing stays still | `idle{rot_deg 0.35, y_px 3, rot_hz, y_hz, ramp}` | |
+| Face placeholder | dashed box, never footage | `zones.face` | 380 x 380 at x 310, y 960 |
+| STYLE TEST marker | test only, sits in the top margin | `zones.watermark` | 44 px text |
+
+Zones (named set spots): `title` (60,262,880x236), `sticker` (centre 160,620; 180), `card_single` (383,530,234x400), `row_labels` (y 262, 88 high), `row_cards` (y 394), `face` (310,960,380x380), `caption` (60,1360,880x120). Minimum sizes enforced from config: captions 64, titles 84, labels 44, anything 40.
+
+## Measured numbers (phase0 run)
+Reference reels R1/R2 were not in the repo inbox, so the approximations were used: title typed in 0.8 s and on screen about 3.5 s (0.0 to 3.5 s with its exit), sticker pops 0.2 s after the title starts typing (0.5 s) and stays 2 s, card pop 0.28 s, caption word advance 0.55 to 0.6 s.
+- Smallest text (px): caption 72, title 88, label 46, sticker text 40, card text 40, face placeholder text 40, marker 44. Smallest rest box heights: title 179.9, caption 72, sticker 180, single card 399, row card 438.9, row label 77.9.
+- Sounds (48 kHz, designed so the pop peaks at -20 dBFS, about 18 dB under speech at -14 LUFS whose peaks sit near -2 dBFS): pop 180 ms peak -20.0 dBTP, RMS -33.0 dBFS; click 60 ms peak -22.9 dBTP, RMS -41.5; typing tick 45 ms peak -25.9 dBTP, RMS -43.4. Mix of 28 events over 6 s: -35.2 LUFS integrated, -19.6 dBTP. No LUFS is reported for single sounds.
+- Longest time any element stays static: 0.57 s (a caption between word changes); 0.17 s with nothing at all moving. Limit 2 s. Idle sway keeps held elements moving (threshold 0.1 px per frame). The face placeholder and STYLE TEST marker are excluded.
+- Loop: the first and last frame come from the same state (blank title paper, nothing else). Lossless frames: max difference 0, 0 differing pixels. After the h264 encode of the review mp4: mean 0.007, max 8 levels.
+
+## Loop
+`test_timeline.title.segments`: the blank paper is on screen at frame 0, types, leaves at 3.2 s, and pops back blank at 5.72 s. All idle sway is zero at both ends. `check.py loop` compares the two frames.
+
+## Sounds
+Made with numpy in `sounds.py` (no samples, no downloads): pop = short falling sine, click = band-passed noise ping, tick = noise tick with a low thump. Levels from `sounds.*.gain_db` in config. Event times come from the same timeline (`events.json`): ticks on title letters and caption words, pops on pop-ins, a click on each pop-forward.
+
+## Fonts
+See `docs/creator-reel-fonts.md`.

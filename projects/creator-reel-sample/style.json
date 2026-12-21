@@ -1,0 +1,304 @@
+{
+  "_readme": "Phase 0 style kit for the scrapbook talking-head reel. Everything the renderer draws comes from this file: text, sizes, zones, timings, sound levels. Test content only (plain boxes, placeholder circles); nothing here goes in the final reel.",
+  "name": "creator-reel-sample",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "background": "#2E3034"
+  },
+  "safe": {
+    "top": 250,
+    "bottom": 440,
+    "left": 60,
+    "right": 140,
+    "captions_end_y": 1480
+  },
+  "fonts": {
+    "serif": {
+      "family": "Playfair Display",
+      "file": "fonts/playfair-display-latin-800-normal.woff2",
+      "weight": 800,
+      "licence": "fonts/PlayfairDisplay-OFL.txt"
+    },
+    "sans": {
+      "family": "Montserrat",
+      "file": "fonts/montserrat-latin-800-normal.woff2",
+      "weight": 800,
+      "licence": "fonts/Montserrat-OFL.txt"
+    }
+  },
+  "min_sizes": {
+    "caption": 64,
+    "title": 84,
+    "label": 44,
+    "anything": 40
+  },
+  "center_x": 500,
+  "zones": {
+    "title": {
+      "x": 60,
+      "y": 262,
+      "w": 880,
+      "h": 236,
+      "note": "ripped-paper title, up to 2 lines at 88 px"
+    },
+    "sticker": {
+      "cx": 160,
+      "cy": 620,
+      "d": 180,
+      "note": "left edge, under the title zone"
+    },
+    "card_single": {
+      "x": 383,
+      "y": 530,
+      "w": 234,
+      "h": 400
+    },
+    "row_labels": {
+      "y": 262,
+      "h": 88
+    },
+    "row_cards": {
+      "y": 394,
+      "w": 232,
+      "h": 440,
+      "gap": 62,
+      "note": "three phone cards, span x 90 to 910; room for the 1.15 pop-forward"
+    },
+    "face": {
+      "x": 310,
+      "y": 960,
+      "w": 380,
+      "h": 380,
+      "note": "placeholder box only, never footage"
+    },
+    "caption": {
+      "x": 60,
+      "y": 1360,
+      "w": 880,
+      "h": 120,
+      "note": "one fixed box for the whole video, ends at y 1480"
+    },
+    "watermark": {
+      "y": 140,
+      "h": 70,
+      "note": "STYLE TEST marker, inside the top margin, test only"
+    }
+  },
+  "rules": {
+    "max_counted_items": 2,
+    "counted_kinds": [
+      "title",
+      "label",
+      "card"
+    ],
+    "exception": "row",
+    "not_counted": [
+      "caption",
+      "sticker"
+    ]
+  },
+  "title": {
+    "text": "Test title here",
+    "key_word": "title",
+    "font_size": 88,
+    "max_width": 840,
+    "pad_x": 34,
+    "pad_y": 26,
+    "tilt_deg": -2.0,
+    "paper": "#FBF9F4",
+    "ink": "#16181D",
+    "key_color": "#1D4ED8",
+    "cursor_color": "#1D4ED8",
+    "rip": {
+      "step": 15,
+      "amp": 7,
+      "seed": 11
+    },
+    "shadow": "0 14px 26px rgba(0,0,0,0.38)"
+  },
+  "sticker": {
+    "diameter": 180,
+    "fill": "#FFFFFF",
+    "ring": "#9AA0A8",
+    "text": "LOGO",
+    "sub": "placeholder",
+    "text_size": 40,
+    "ink": "#3A3D44",
+    "tilt_deg": -4
+  },
+  "label": {
+    "font_size": 46,
+    "pad_x": 14,
+    "pad_y": 12,
+    "paper": "#FBF9F4",
+    "ink": "#16181D",
+    "texts": [
+      "TEST 1",
+      "TEST 2",
+      "TEST 3"
+    ],
+    "tilts": [
+      -1.6,
+      1.2,
+      -0.9
+    ],
+    "rip": {
+      "step": 12,
+      "amp": 5,
+      "seed": 5
+    }
+  },
+  "card": {
+    "radius": 40,
+    "bezel": "#101114",
+    "bezel_px": 12,
+    "screen": "#C9CDD3",
+    "screen_ink": "#2B2E34",
+    "text_size": 40,
+    "texts": [
+      "SCREEN A",
+      "SCREEN B",
+      "SCREEN C"
+    ],
+    "single_text": "SCREEN",
+    "pop_in": {
+      "from_scale": 0.8,
+      "dur": 0.28,
+      "overshoot": 1.0
+    },
+    "forward": {
+      "scale": 1.15,
+      "tilt_deg": 5.5,
+      "tilt_dirs": [
+        1,
+        -1,
+        1
+      ],
+      "rise": 0.2,
+      "fall": 0.15,
+      "perspective": 1200,
+      "shadow": "0 30px 60px rgba(0,0,0,0.55)",
+      "glow": "#22D3EE",
+      "glow_px": 2,
+      "glow_blur": 26
+    }
+  },
+  "caption": {
+    "font_size": 72,
+    "color_current": "#FFFFFF",
+    "color_dim": "rgba(255,255,255,0.42)",
+    "shadow": "0 3px 14px rgba(0,0,0,0.55)",
+    "gap_px": 22,
+    "phrases": [
+      {
+        "words": [
+          "Soft",
+          "pops",
+          "only"
+        ],
+        "start": 0.6,
+        "word_dur": 0.6
+      },
+      {
+        "words": [
+          "Plain",
+          "test",
+          "words"
+        ],
+        "start": 3.6,
+        "word_dur": 0.55
+      }
+    ]
+  },
+  "idle": {
+    "rot_deg": 0.35,
+    "y_px": 3.0,
+    "rot_hz": 0.42,
+    "y_hz": 0.37,
+    "ramp": 0.4
+  },
+  "test_timeline": {
+    "duration": 6.0,
+    "title": {
+      "segments": [
+        {
+          "in": 0.0,
+          "pop_dur": 0.0,
+          "out": 3.2,
+          "out_dur": 0.3
+        },
+        {
+          "in": 5.72,
+          "pop_dur": 0.22,
+          "out": null
+        }
+      ],
+      "type_start": 0.3,
+      "type_dur": 0.8,
+      "idle": [
+        0.5,
+        3.2
+      ]
+    },
+    "sticker": {
+      "in": 0.5,
+      "pop_dur": 0.3,
+      "out": 2.5,
+      "out_dur": 0.25,
+      "idle": [
+        0.9,
+        2.5
+      ]
+    },
+    "card_single": {
+      "in": 1.2,
+      "out": 3.2,
+      "out_dur": 0.25,
+      "idle": [
+        1.6,
+        3.2
+      ]
+    },
+    "row": {
+      "in": 3.6,
+      "stagger": 0.08,
+      "out": 5.5,
+      "out_dur": 0.2,
+      "forward": [
+        [
+          4.0,
+          4.5
+        ],
+        [
+          4.5,
+          5.0
+        ],
+        [
+          5.0,
+          5.5
+        ]
+      ],
+      "idle": [
+        4.0,
+        5.3
+      ]
+    }
+  },
+  "sounds": {
+    "sample_rate": 48000,
+    "design_peak_dbfs": -20.0,
+    "note": "speech at -14 LUFS peaks near -2 dBFS; sounds are designed about 18 dB under that",
+    "pop": {
+      "gain_db": 0.0
+    },
+    "click": {
+      "gain_db": -3.0
+    },
+    "tick": {
+      "gain_db": -6.0
+    },
+    "caption_tick_db": -4.0
+  }
+}
