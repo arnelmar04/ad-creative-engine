@@ -1,14 +1,14 @@
 {
- "total": 40.2,
+ "total": 40.167,
  "events": [],
  "windows": {
   "s1": [
-   33.007,
-   40.2
+   32.473,
+   40.167
   ],
   "s2": [
-   37.2,
-   40.2
+   36.667,
+   40.167
   ]
  },
  "beats": {
@@ -125,245 +125,245 @@
    "id": "cap-g0",
    "start": 0.087,
    "end": 0.967,
-   "y": 1180,
+   "y": 1360,
    "text": "Your kid just found"
   },
   {
    "id": "cap-g1",
    "start": 0.967,
    "end": 1.967,
-   "y": 1180,
+   "y": 1360,
    "text": "a whole new world"
   },
   {
    "id": "cap-g2",
    "start": 1.967,
    "end": 3.327,
-   "y": 1180,
+   "y": 1360,
    "text": "inside a single grain"
   },
   {
    "id": "cap-g3",
    "start": 3.327,
    "end": 4.653,
-   "y": 1180,
+   "y": 1360,
    "text": "of table salt."
   },
   {
    "id": "cap-g4",
    "start": 4.653,
    "end": 5.8,
-   "y": 1180,
+   "y": 1360,
    "text": "And honestly,"
   },
   {
    "id": "cap-g5",
    "start": 5.8,
    "end": 6.617,
-   "y": 1180,
+   "y": 1360,
    "text": "so did I."
   },
   {
    "id": "cap-g6",
    "start": 6.793,
    "end": 7.253,
-   "y": 330,
+   "y": 1360,
    "text": "Mom,"
   },
   {
    "id": "cap-g7",
    "start": 7.253,
    "end": 7.673,
-   "y": 330,
+   "y": 1360,
    "text": "look!"
   },
   {
    "id": "cap-g8",
    "start": 7.673,
    "end": 8.793,
-   "y": 330,
+   "y": 1360,
    "text": "There's a whole world"
   },
   {
    "id": "cap-g9",
    "start": 8.793,
    "end": 9.873,
-   "y": 330,
+   "y": 1360,
    "text": "inside this leaf!"
   },
   {
    "id": "cap-g10",
    "start": 9.873,
    "end": 10.87,
-   "y": 330,
+   "y": 1360,
    "text": "It's amazing!"
   },
   {
    "id": "cap-g11",
    "start": 10.87,
    "end": 12.18,
-   "y": 330,
+   "y": 1360,
    "text": "That's incredible!"
   },
   {
    "id": "cap-g12",
    "start": 12.18,
    "end": 12.74,
-   "y": 330,
+   "y": 1360,
    "text": "What else can you"
   },
   {
    "id": "cap-g13",
    "start": 12.74,
    "end": 13.517,
-   "y": 330,
+   "y": 1360,
    "text": "find today?"
   },
   {
    "id": "cap-g14",
-   "start": 13.627,
-   "end": 14.747,
-   "y": 330,
+   "start": 13.567,
+   "end": 14.68,
+   "y": 1360,
    "text": "Meet TinyLab,"
   },
   {
    "id": "cap-g15",
-   "start": 14.747,
-   "end": 16.247,
-   "y": 330,
+   "start": 14.68,
+   "end": 16.18,
+   "y": 1360,
    "text": "the pocket microscope for"
   },
   {
    "id": "cap-g16",
-   "start": 16.247,
-   "end": 17.867,
-   "y": 330,
+   "start": 16.18,
+   "end": 17.8,
+   "y": 1360,
    "text": "curious kids."
   },
   {
    "id": "cap-g17",
-   "start": 17.867,
-   "end": 18.687,
-   "y": 330,
+   "start": 17.8,
+   "end": 18.62,
+   "y": 1360,
    "text": "Point it at anything"
   },
   {
    "id": "cap-g18",
-   "start": 18.687,
-   "end": 19.607,
-   "y": 330,
+   "start": 18.62,
+   "end": 19.54,
+   "y": 1360,
    "text": "you find,"
   },
   {
    "id": "cap-g19",
-   "start": 19.607,
-   "end": 20.367,
-   "y": 330,
+   "start": 19.54,
+   "end": 20.3,
+   "y": 1360,
    "text": "and a whole hidden"
   },
   {
    "id": "cap-g20",
-   "start": 20.367,
-   "end": 21.45,
-   "y": 330,
+   "start": 20.3,
+   "end": 21.217,
+   "y": 1360,
    "text": "world appears."
   },
   {
    "id": "cap-g21",
-   "start": 21.573,
-   "end": 22.333,
-   "y": 330,
+   "start": 21.373,
+   "end": 22.133,
+   "y": 1360,
    "text": "While they hunt for"
   },
   {
    "id": "cap-g22",
-   "start": 22.333,
-   "end": 23.613,
-   "y": 330,
+   "start": 22.133,
+   "end": 23.413,
+   "y": 1360,
    "text": "tiny wonders around the"
   },
   {
    "id": "cap-g23",
-   "start": 23.613,
-   "end": 24.573,
-   "y": 330,
+   "start": 23.413,
+   "end": 24.373,
+   "y": 1360,
    "text": "house,"
   },
   {
    "id": "cap-g24",
-   "start": 24.573,
-   "end": 25.573,
-   "y": 330,
+   "start": 24.373,
+   "end": 25.373,
+   "y": 1360,
    "text": "you finally get to"
   },
   {
    "id": "cap-g25",
-   "start": 25.573,
-   "end": 27.793,
-   "y": 330,
+   "start": 25.373,
+   "end": 27.074,
+   "y": 1360,
    "text": "enjoy a calm,"
   },
   {
    "id": "cap-g26",
-   "start": 27.793,
-   "end": 29.117,
-   "y": 330,
+   "start": 27.074,
+   "end": 28.583,
+   "y": 1360,
    "text": "quiet cup of coffee."
   },
   {
    "id": "cap-g27",
-   "start": 29.187,
-   "end": 30.347,
-   "y": 1400,
+   "start": 28.653,
+   "end": 29.813,
+   "y": 1360,
    "text": "TinyLab."
   },
   {
    "id": "cap-g28",
-   "start": 30.347,
-   "end": 31.267,
-   "y": 1400,
+   "start": 29.813,
+   "end": 30.733,
+   "y": 1360,
    "text": "A small gift that"
   },
   {
    "id": "cap-g29",
-   "start": 31.267,
-   "end": 32.147,
-   "y": 1400,
+   "start": 30.733,
+   "end": 31.613,
+   "y": 1360,
    "text": "opens up a big"
   },
   {
    "id": "cap-g30",
-   "start": 32.147,
-   "end": 33.007,
-   "y": 1400,
+   "start": 31.613,
+   "end": 32.473,
+   "y": 1360,
    "text": "world."
   },
   {
    "id": "cap-g31",
-   "start": 33.007,
-   "end": 34.307,
-   "y": 1400,
+   "start": 32.473,
+   "end": 33.773,
+   "y": 1360,
    "text": "Twenty-nine ninety-nine,"
   },
   {
    "id": "cap-g32",
-   "start": 34.307,
-   "end": 35.027,
-   "y": 1400,
+   "start": 33.773,
+   "end": 34.493,
+   "y": 1360,
    "text": "free shipping,"
   },
   {
    "id": "cap-g33",
-   "start": 35.027,
-   "end": 36.207,
-   "y": 1400,
+   "start": 34.493,
+   "end": 35.673,
+   "y": 1360,
    "text": "30-day returns."
   },
   {
    "id": "cap-g34",
-   "start": 36.207,
-   "end": 37.15,
-   "y": 1400,
+   "start": 35.673,
+   "end": 36.617,
+   "y": 1360,
    "text": "Tap the button below."
   }
  ]

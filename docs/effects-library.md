@@ -106,6 +106,7 @@ Verified: rendered in HyperFrames over a dummy avatar and checked frame by frame
 | `caption.style: "outline"` | White bold text with a dark outline, no pill; `caption.highlight` sets the active-word colour | built (stills checked, not yet rendered) |
 | `crop` (per line) | `{"<line>": {zoom, anchor_x, anchor_y}}` crops the 720x1280 source before the 1080x1920 scale | built (stills checked, not yet rendered) |
 | `audio.limiter` | Plain gain to target LUFS plus a limiter at `ceiling_db`; prints per-clip gain reduction and flags a worst case over `max_gr_db` | built (measured, not yet heard) |
+| `audio.line_compress` | Optional per-line compressor, `{"<line id>": "<ffmpeg filter>"}`, applied before the gain and the limiter so a quiet line can reach equal loudness within the limiter stop limit. Absent key = unchanged behaviour (byte check on 5 older projects: identical). Used on line 4 of kids-pocket-microscope (2:1, threshold -18 dB) | built (measured, rendered, not yet heard) |
 
 ## Kid-friendly look additions (kids-pocket-microscope)
 

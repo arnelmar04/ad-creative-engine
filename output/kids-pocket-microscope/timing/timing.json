@@ -1,8 +1,8 @@
 {
  "glide": null,
- "end_hold": 3.0,
- "speech_end": 37.2,
- "total": 40.2,
+ "end_hold": 3.5,
+ "speech_end": 36.6666,
+ "total": 40.1666,
  "lines": [
   {
    "line": 1,
@@ -287,100 +287,100 @@
    "approved": "Meet TinyLab, the pocket microscope for curious kids. Point it at anything you find, and a whole hidden world appears.",
    "whisper": "Meet TinyLab, the pocket microscope for curious kids. Point it at anything you find, and a whole hidden world appears.",
    "clip_duration": 8.043,
-   "speech_start": 0.166,
-   "speech_end": 8.043,
-   "trim_in": 0.1,
-   "trim_out": 8.033,
+   "speech_start": 0.238,
+   "speech_end": 7.72,
+   "trim_in": 0.167,
+   "trim_out": 7.867,
    "offset": 13.5667,
-   "length": 7.9333,
+   "length": 7.7,
    "diffs": [],
    "words": [
     {
      "w": "Meet",
-     "t": 13.627
+     "t": 13.567
     },
     {
      "w": "TinyLab,",
-     "t": 13.867
+     "t": 13.8
     },
     {
      "w": "the",
-     "t": 14.747
+     "t": 14.68
     },
     {
      "w": "pocket",
-     "t": 15.147
+     "t": 15.08
     },
     {
      "w": "microscope",
-     "t": 15.487
+     "t": 15.42
     },
     {
      "w": "for",
-     "t": 16.007
+     "t": 15.94
     },
     {
      "w": "curious",
-     "t": 16.247
+     "t": 16.18
     },
     {
      "w": "kids.",
-     "t": 16.707
+     "t": 16.64
     },
     {
      "w": "Point",
-     "t": 17.867
+     "t": 17.8
     },
     {
      "w": "it",
-     "t": 18.107
+     "t": 18.04
     },
     {
      "w": "at",
-     "t": 18.227
+     "t": 18.16
     },
     {
      "w": "anything",
-     "t": 18.347
+     "t": 18.28
     },
     {
      "w": "you",
-     "t": 18.687
+     "t": 18.62
     },
     {
      "w": "find,",
-     "t": 18.887
+     "t": 18.82
     },
     {
      "w": "and",
-     "t": 19.607
+     "t": 19.54
     },
     {
      "w": "a",
-     "t": 19.707
+     "t": 19.64
     },
     {
      "w": "whole",
-     "t": 19.867
+     "t": 19.8
     },
     {
      "w": "hidden",
-     "t": 20.087
+     "t": 20.02
     },
     {
      "w": "world",
-     "t": 20.367
+     "t": 20.3
     },
     {
      "w": "appears.",
-     "t": 20.687
+     "t": 20.62
     }
    ],
    "groups": [
     [
      [
       0,
-      238
+      231
      ]
     ]
    ],
@@ -389,15 +389,27 @@
    "silences": [
     [
      0.0,
-     0.173
+     0.243
     ],
     [
-     0.369,
-     0.489
+     0.442,
+     0.561
     ],
     [
-     1.208,
-     1.617
+     1.268,
+     1.549
+    ],
+    [
+     3.718,
+     4.282
+    ],
+    [
+     5.688,
+     6.037
+    ],
+    [
+     7.727,
+     8.043
     ]
    ]
   },
@@ -407,100 +419,100 @@
    "approved": "While they hunt for tiny wonders around the house, you finally get to enjoy a calm, quiet cup of coffee.",
    "whisper": "While they hunt for tiny wonders around the house, you finally get to enjoy a calm, quiet cup of coffee.",
    "clip_duration": 8.043,
-   "speech_start": 0.439,
-   "speech_end": 8.043,
-   "trim_in": 0.367,
-   "trim_out": 8.033,
-   "offset": 21.5,
-   "length": 7.6667,
+   "speech_start": 0.41,
+   "speech_end": 7.538,
+   "trim_in": 0.333,
+   "trim_out": 7.7,
+   "offset": 21.2667,
+   "length": 7.3667,
    "diffs": [],
    "words": [
     {
      "w": "While",
-     "t": 21.573
+     "t": 21.373
     },
     {
      "w": "they",
-     "t": 21.673
+     "t": 21.473
     },
     {
      "w": "hunt",
-     "t": 21.873
+     "t": 21.673
     },
     {
      "w": "for",
-     "t": 22.173
+     "t": 21.973
     },
     {
      "w": "tiny",
-     "t": 22.333
+     "t": 22.133
     },
     {
      "w": "wonders",
-     "t": 22.753
+     "t": 22.553
     },
     {
      "w": "around",
-     "t": 23.173
+     "t": 22.973
     },
     {
      "w": "the",
-     "t": 23.453
+     "t": 23.253
     },
     {
      "w": "house,",
-     "t": 23.613
+     "t": 23.413
     },
     {
      "w": "you",
-     "t": 24.573
+     "t": 24.373
     },
     {
      "w": "finally",
-     "t": 24.653
+     "t": 24.453
     },
     {
      "w": "get",
-     "t": 25.133
+     "t": 24.933
     },
     {
      "w": "to",
-     "t": 25.413
+     "t": 25.213
     },
     {
      "w": "enjoy",
-     "t": 25.573
+     "t": 25.373
     },
     {
      "w": "a",
-     "t": 26.073
+     "t": 25.873
     },
     {
      "w": "calm,",
-     "t": 26.613
+     "t": 26.293
     },
     {
      "w": "quiet",
-     "t": 27.793
+     "t": 27.074
     },
     {
      "w": "cup",
-     "t": 27.813
+     "t": 27.613
     },
     {
      "w": "of",
-     "t": 28.133
+     "t": 27.933
     },
     {
      "w": "coffee.",
-     "t": 28.273
+     "t": 28.073
     }
    ],
    "groups": [
     [
      [
       0,
-      230
+      221
      ]
     ]
    ],
@@ -509,15 +521,23 @@
    "silences": [
     [
      0.0,
-     0.444
+     0.413
     ],
     [
-     2.953,
-     3.431
+     2.962,
+     3.473
     ],
     [
-     5.038,
-     5.286
+     5.898,
+     6.12
+    ],
+    [
+     6.572,
+     6.685
+    ],
+    [
+     7.55,
+     8.043
     ]
    ]
   },
@@ -531,7 +551,7 @@
    "speech_end": 8.043,
    "trim_in": 0.0,
    "trim_out": 8.033,
-   "offset": 29.1667,
+   "offset": 28.6333,
    "length": 8.0333,
    "diffs": [
     [
@@ -543,83 +563,83 @@
    "words": [
     {
      "w": "TinyLab.",
-     "t": 29.187
+     "t": 28.653
     },
     {
      "w": "A",
-     "t": 30.347
+     "t": 29.813
     },
     {
      "w": "small",
-     "t": 30.427
+     "t": 29.893
     },
     {
      "w": "gift",
-     "t": 30.807
+     "t": 30.273
     },
     {
      "w": "that",
-     "t": 31.067
+     "t": 30.533
     },
     {
      "w": "opens",
-     "t": 31.267
+     "t": 30.733
     },
     {
      "w": "up",
-     "t": 31.547
+     "t": 31.013
     },
     {
      "w": "a",
-     "t": 31.747
+     "t": 31.213
     },
     {
      "w": "big",
-     "t": 31.847
+     "t": 31.313
     },
     {
      "w": "world.",
-     "t": 32.147
+     "t": 31.613
     },
     {
      "w": "Twenty-nine",
-     "t": 33.007
+     "t": 32.473
     },
     {
      "w": "ninety-nine,",
-     "t": 33.657
+     "t": 33.123
     },
     {
      "w": "free",
-     "t": 34.307
+     "t": 33.773
     },
     {
      "w": "shipping,",
-     "t": 34.407
+     "t": 33.873
     },
     {
      "w": "30-day",
-     "t": 35.027
+     "t": 34.493
     },
     {
      "w": "returns.",
-     "t": 35.367
+     "t": 34.833
     },
     {
      "w": "Tap",
-     "t": 36.207
+     "t": 35.673
     },
     {
      "w": "the",
-     "t": 36.387
+     "t": 35.853
     },
     {
      "w": "button",
-     "t": 36.507
+     "t": 35.973
     },
     {
      "w": "below.",
-     "t": 36.707
+     "t": 36.173
     }
    ],
    "groups": [

@@ -120,7 +120,7 @@
       }
     ]
   },
-  "end_hold_seconds": 3.0,
+  "end_hold_seconds": 3.5,
   "look": "D",
   "colors": {
     "capsule": "#05060A",
@@ -131,23 +131,14 @@
     "text": "#FFFFFF"
   },
   "caption": {
-    "y": 330,
+    "y": 1360,
     "height": 60,
     "size": 58,
     "max_words": 4,
     "font_weight": 900,
     "style": "outline",
     "highlight": "#FFC93C",
-    "overrides": [
-      {
-        "line": 1,
-        "y": 1180
-      },
-      {
-        "line": 5,
-        "y": 1400
-      }
-    ],
+    "overrides": [],
     "outline_color": "#3A2418",
     "outline_px": 12,
     "shadow": "0 4px 10px rgba(58,36,24,0.45)",
@@ -179,7 +170,7 @@
     },
     "cues": [
       {
-        "t": 13.667,
+        "t": 13.6,
         "label": "clip 3 shine sweep (shing)",
         "parts": [
           {
@@ -199,7 +190,7 @@
         ]
       },
       {
-        "t": 19.367,
+        "t": 18.95,
         "label": "clip 3 shimmer",
         "parts": [
           {
@@ -211,7 +202,7 @@
         ]
       },
       {
-        "t": 26.517,
+        "t": 22.883,
         "label": "clip 4 cup clink",
         "parts": [
           {
@@ -223,7 +214,7 @@
         ]
       },
       {
-        "t": 32.927,
+        "t": 32.394,
         "label": "price pop",
         "parts": [
           {
@@ -234,7 +225,7 @@
         ]
       },
       {
-        "t": 34.187,
+        "t": 33.654,
         "label": "free shipping pop",
         "parts": [
           {
@@ -245,7 +236,7 @@
         ]
       },
       {
-        "t": 34.947,
+        "t": 34.414,
         "label": "30-day pop",
         "parts": [
           {
@@ -256,7 +247,7 @@
         ]
       },
       {
-        "t": 35.987,
+        "t": 35.454,
         "label": "button click + chime",
         "parts": [
           {
@@ -275,7 +266,7 @@
         ]
       },
       {
-        "t": 37.7,
+        "t": 37.167,
         "label": "end hold shine sweep (shing)",
         "parts": [
           {
@@ -309,7 +300,11 @@
       "speech_duck_max_db": 8,
       "min_voice_over_music_db": 10,
       "file_unused": "assets/kids-pocket-microscope/music/nastelbom-ukulele-454043.mp3"
-    }
+    },
+    "line_compress": {
+      "4": "acompressor=threshold=-18dB:ratio=2:attack=5:release=80:makeup=1"
+    },
+    "_line_compress_note": "v3: clip 4 (quiet, -24 LUFS, peaks -7.8 dBFS) gets a gentle 2:1 compressor (threshold -18 dB) before the gain so the limiter gain reduction stays under the 3 dB stop limit at equal loudness. Other lines unchanged."
   },
   "logos": {
     "dir": "assets/kids-pocket-microscope/brand",
@@ -471,13 +466,7 @@
     "5": 8.05,
     "1": 7.6
   },
-  "crop": {
-    "4": {
-      "zoom": 1.1,
-      "anchor_x": "left",
-      "anchor_y": "center"
-    }
-  },
+  "crop": {},
   "font": {
     "family": "Fredoka",
     "faces": [
@@ -526,14 +515,26 @@
       "index": 11,
       "word": "That's",
       "t": 10.87
+    },
+    {
+      "line": 4,
+      "index": 15,
+      "word": "calm",
+      "t": 26.293
+    },
+    {
+      "line": 4,
+      "index": 16,
+      "word": "quiet",
+      "t": 27.074
     }
   ],
-  "_word_note": "Caption onset of 'so' (clip 1) set to 5.80 s: the soft 's' of the voice starts at about 5.80 s, Whisper said 5.953 s.",
+  "_word_note": "Caption onset of 'so' (clip 1) set to 5.80 s: the soft 's' of the voice starts at about 5.80 s, Whisper said 5.953 s. | v2: clip 4 'calm' and 'quiet' set from the voice energy (calm burst at clip 5.36 s, quiet at 6.14 s after the 0.2 s gap); Whisper gave 'quiet' a 0.02 s slot at 6.66 s, 0.5 s late.",
   "words_exact_by_line": {
     "2": 19
   },
   "_whoa_note": "Dec 19: 'Whoa,' removed from Dana's line 2 by a non-destructive cut of the uploaded clip (the file is untouched): frames 138-156 of the 30 fps clip timeline (4.600 s to 5.233 s, 19 frames = 0.633 s) are dropped, hard video cut, 25 ms audio crossfade. Line 2 is now 19 words: owner-approved exception to the 20-word rule (a cut fix). Words in the uploaded clip that the cut removes on purpose are listed in lines[].cut_words so the transcript check expects them.",
-  "_cues_note": "Dec 19: cue times moved 0.633 s earlier (19 frames) after the 'Whoa' cut in clip 2; shine cues added.",
+  "_cues_note": "Dec 19: cue times moved 0.633 s earlier (19 frames) after the 'Whoa' cut in clip 2; shine cues added. | v2 (new clips 3 and 4): cue times moved to the new timeline: shing at the clip 3 sweep start (13.600); shimmer when the first micro-world cells show on the screen (clip 3 t 5.55 s); clink when the mug leaves the table (clip 4 t 1.95 s); line 5 cues moved 0.533 s earlier with line 5.",
   "shine": {
     "color": "#FFF6EC",
     "opacity": 0.4,
@@ -772,5 +773,7 @@
     ]
   },
   "_shine_note": "Shine sweep (engine: scripts/adv/shine.py): clip 3 at 0.2-0.8 s of the clip (product at rest) and the end hold 0.5-1.1 s in. Mask = body, lens ring, rim and underside; screen, buttons, hand and thumb are excluded. Pixels outside the mask are untouched (checked in .build/<p>/work/shine/shine.json).",
-  "_cut2_note": "Clip 2 'Whoa,' cut: frames 138-156 (4.600-5.233 s source) removed, hard video cut with a 25 ms audio crossfade. The frame strip showed a small head/pose jump at the cut, so the part after the cut is punched in 5 percent between the two faces (intro.punch_ins)."
+  "_cut2_note": "Clip 2 'Whoa,' cut: frames 138-156 (4.600-5.233 s source) removed, hard video cut with a 25 ms audio crossfade. The frame strip showed a small head/pose jump at the cut, so the part after the cut is punched in 5 percent between the two faces (intro.punch_ins).",
+  "_crop_note": "Clip 4 uses the pre-cropped review file (585x1040 at x=55,y=240 of the 720x1280 source, scaled to 1080x1920) so the woman's head at the top-right edge is out of frame. The old engine crop {4: zoom 1.1, left/center} is removed because the new clip has no such crop.",
+  "_caption_note": "v4: ONE caption height for the whole video, top y=1360 px (70.8% of 1920; text box 1360-1420, outline and shadow to about 1436), below the lowest face (Juno's chin at most about 1320 in clip 2, 34 px clear) and above the product screens (clip 2 about 1470) and the 1440 safe line. Replaces y=330 (clips 2-4), 1180 (clip 1) and 1400 (clip 5)."
 }

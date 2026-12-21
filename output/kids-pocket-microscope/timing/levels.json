@@ -4,41 +4,51 @@
  "limiter": "voice leveling limiter, no limiter on the mix",
  "music": "none",
  "voice_vs_mix_max_error_lsb": 1.82,
- "lufs": -13.7,
- "true_peak_dbtp": -1.5,
+ "lufs": -13.8,
+ "true_peak_dbtp": -1.4,
  "sfx_count": 8,
- "sfx_energy_share_1_4khz": 0.1568,
- "effects_dipped": [],
- "effects": [
+ "sfx_energy_share_1_4khz": 0.1613,
+ "effects_dipped": [
   {
-   "t": 13.67,
+   "t": 13.6,
    "kind": "file",
    "label": "clip 3 shine sweep (shing)",
-   "sfx_peak_dbfs": -19.7,
-   "voice_peak_dbfs": -1.7,
+   "sfx_peak_dbfs": -19.5,
+   "voice_peak_dbfs": -1.5,
    "delta_db": -18.0,
-   "dip_ms": 0.0
+   "dip_ms": 0.06
+  }
+ ],
+ "effects": [
+  {
+   "t": 13.6,
+   "kind": "file",
+   "label": "clip 3 shine sweep (shing)",
+   "sfx_peak_dbfs": -19.5,
+   "voice_peak_dbfs": -1.5,
+   "delta_db": -18.0,
+   "dip_ms": 0.06
   },
   {
-   "t": 19.37,
+   "t": 18.95,
    "kind": "file",
    "label": "clip 3 shimmer",
-   "sfx_peak_dbfs": -21.4,
-   "voice_peak_dbfs": -3.4,
+   "sfx_peak_dbfs": -19.5,
+   "voice_peak_dbfs": -1.5,
    "delta_db": -18.0,
    "dip_ms": 0.0
   },
   {
-   "t": 26.52,
+   "t": 22.88,
    "kind": "file",
    "label": "clip 4 cup clink",
-   "sfx_peak_dbfs": -20.6,
-   "voice_peak_dbfs": -2.6,
+   "sfx_peak_dbfs": -19.5,
+   "voice_peak_dbfs": -1.5,
    "delta_db": -18.0,
    "dip_ms": 0.0
   },
   {
-   "t": 32.93,
+   "t": 32.39,
    "kind": "file",
    "label": "price pop",
    "sfx_peak_dbfs": -21.0,
@@ -47,7 +57,7 @@
    "dip_ms": 0.0
   },
   {
-   "t": 34.19,
+   "t": 33.65,
    "kind": "file",
    "label": "free shipping pop",
    "sfx_peak_dbfs": -21.1,
@@ -56,7 +66,7 @@
    "dip_ms": 0.0
   },
   {
-   "t": 34.95,
+   "t": 34.41,
    "kind": "file",
    "label": "30-day pop",
    "sfx_peak_dbfs": -21.6,
@@ -65,7 +75,7 @@
    "dip_ms": 0.0
   },
   {
-   "t": 35.99,
+   "t": 35.45,
    "kind": "file",
    "label": "button click + chime",
    "sfx_peak_dbfs": -21.5,
@@ -74,7 +84,7 @@
    "dip_ms": 0.0
   },
   {
-   "t": 37.7,
+   "t": 37.17,
    "kind": "file",
    "label": "end hold shine sweep (shing)",
    "sfx_peak_dbfs": -23.1,
