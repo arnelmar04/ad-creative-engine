@@ -57,7 +57,7 @@ async function init(cfg){
   const S=cfg.sticker;d=document.createElement('div');d.className='abs';d.id='sticker';
   d.style.cssText=`left:${Z.sticker.cx-S.diameter/2}px;top:${Z.sticker.cy-S.diameter/2}px;width:${S.diameter}px;height:${S.diameter}px;border-radius:50%;background:${S.fill};box-shadow:0 12px 24px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center`;
   d.innerHTML=`<div style="position:absolute;inset:10px;border:4px dashed ${S.ring};border-radius:50%"></div><div style="font:800 ${S.text_size}px/1 ${sans};color:${S.ink}">${S.text}</div>`;
-  document.body.appendChild(d);EL.sticker={el:d,kind:'sticker',fs:S.text_size,margin:true};
+  document.body.appendChild(d);EL.sticker={el:d,kind:'sticker',fs:S.text_size,margin:true,bleed_left:!!S.bleed_left};
   // cards
   const K=cfg.card;
   function card(id,x,y,w,h,text){const c=document.createElement('div');c.className='abs';c.id=id;c.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${K.radius}px;background:${K.bezel};padding:${K.bezel_px}px`;
@@ -92,7 +92,7 @@ function idleAt(win,t,seed){ if(!win)return {r:0,y:0}; const I=CFG.idle; const e
 function popPresence(t,seg,fromScale){ // returns {op,sc}
   let op=1,sc=1;
   if(t<seg.in)return{op:0,sc:fromScale};
-  if(seg.pop_dur>0){const u=(t-seg.in)/seg.pop_dur;op=clamp(u/0.45);sc=fromScale+(1-fromScale)*outBack(u,seg.os||1.0)}
+  if(seg.pop_dur>0){const u=(t-seg.in)/seg.pop_dur;op=clamp(u/0.45);sc=fromScale+(1-fromScale)*outBack(u,(seg.os??1.0))}
   if(seg.out!=null&&t>=seg.out){const u=clamp((t-seg.out)/seg.out_dur);if(seg.out_mode==='pop'){if(u>=1)op=0;sc*=1-u}else{const e=u*u*(3-2*u);op*=1-e;sc*=1-0.1*e}}
   return{op,sc}}
 function typedCount(t,N,T){return t<T.type_start?0:Math.min(N,Math.floor((t-T.type_start)/(T.type_dur/N))+1)}
@@ -121,12 +121,12 @@ function render(t){
   // three-card row
   const R=TL.row,K=CFG.card,Fw=K.forward;
   for(let i=0;i<3;i++){
-    const seg={in:R.in+i*R.stagger,pop_dur:K.pop_in.dur,out:R.out,out_dur:R.out_dur};const p=popPresence(t,seg,K.pop_in.from_scale),id=idleAt(R.idle,t,3.1+i);
+    const seg={in:R.in+i*R.stagger,pop_dur:K.pop_in.dur,out:R.out,out_dur:R.out_dur};seg.os=0;const p=popPresence(t,seg,K.pop_in.from_scale),id=idleAt(R.idle,t,3.1+i);
     const w=R.forward[i];const f=sstep(w[0],w[0]+Fw.rise,t)*(1-sstep(w[1]-Fw.fall,w[1],t));
     const E=EL['card'+i];const sc=p.sc*(1+(Fw.scale-1)*f);
     E.el.style.zIndex=f>0.001?5:1;
     E.el.style.boxShadow=f>0.001?`${Fw.shadow.replace(/rgba\(0,0,0,0.55\)/,'rgba(0,0,0,'+(0.55*f).toFixed(3)+')')}, 0 0 0 ${Fw.glow_px}px rgba(34,211,238,${(0.9*f).toFixed(3)}), 0 0 ${Fw.glow_blur}px rgba(34,211,238,${(0.6*f).toFixed(3)})`:'none';
-    apply(E.el,p.op,`perspective(${Fw.perspective}px) translate(0px,${id.y.toFixed(3)}px) rotateY(${(Fw.tilt_deg*Fw.tilt_dirs[i]*f).toFixed(4)}deg) rotate(${id.r.toFixed(4)}deg) scale(${sc.toFixed(5)})`);
+    apply(E.el,p.op,`perspective(${Fw.perspective}px) translate(0px,${(id.y-Fw.lift_px*f).toFixed(3)}px) rotateY(${(Fw.tilt_deg*Fw.tilt_dirs[i]*f).toFixed(4)}deg) scale(${sc.toFixed(5)})`);
     const L=EL['label'+i],seg2={in:R.in+i*R.stagger+0.04,pop_dur:0.26,out:R.out,out_dur:R.out_dur},pl=popPresence(t,seg2,0.85),idl=idleAt(R.idle,t,4.1+i);
     apply(L.el,pl.op,`translate(0px,${idl.y.toFixed(3)}px) rotate(${(CFG.label.tilts[i]+idl.r).toFixed(4)}deg) scale(${pl.sc.toFixed(5)})`);
     out['card'+i]={sig:[Math.round(f*1000)]};out['label'+i]={sig:[]}}
@@ -145,6 +145,6 @@ function measure(t){
       else if(E.kind==='sticker'){const b=E.el.getBoundingClientRect(),m=new DOMMatrix(cs.transform),sc=Math.hypot(m.a,m.b),h=CFG.sticker.diameter*sc/2,cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;r=[cx-h,cy-h,cx+h,cy+h]}
       else{const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right,b.bottom]}}
     if(r||E.kind==='fixed'||E.kind==='meta'){if(!r){const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right,b.bottom]}
-      res[k]={kind:E.kind,group:E.group||null,unit:E.unit||k,fs:E.fs,margin:E.margin,op:+op.toFixed(4),rect:r.map(v=>+v.toFixed(2)),sig:(sig[k]||{sig:[]}).sig}}}
+      res[k]={kind:E.kind,group:E.group||null,unit:E.unit||k,fs:E.fs,margin:E.margin,bleed_left:!!E.bleed_left,op:+op.toFixed(4),rect:r.map(v=>+v.toFixed(2)),sig:(sig[k]||{sig:[]}).sig}}}
   return res}
 </script></body></html>

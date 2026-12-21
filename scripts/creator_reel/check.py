@@ -18,7 +18,8 @@ def layout(frames):
         vis = {k: v for k, v in els.items() if v["op"] >= 0.02 or v["kind"] in ("fixed", "meta")}
         for k, v in vis.items():
             x0, y0, x1, y1 = v["rect"]
-            if v["margin"] and (x0 < BOX[0] - 0.5 or y0 < BOX[1] - 0.5 or x1 > BOX[2] + 0.5 or y1 > BOX[3] + 0.5):
+            lim_l = -1e9 if v.get("bleed_left") else BOX[0] - 0.5
+            if v["margin"] and (x0 < lim_l or y0 < BOX[1] - 0.5 or x1 > BOX[2] + 0.5 or y1 > BOX[3] + 0.5):
                 fails.append(f"t={t:.2f} {k} crosses the margins: rect {v['rect']} box {list(BOX)}")
             need = MIN.get(v["kind"] if v["kind"] in MIN else "anything", MIN["anything"])
             if v["fs"] < max(need, MIN["anything"]):
@@ -32,6 +33,7 @@ def layout(frames):
             for j in range(i + 1, len(ks)):
                 a, b = vis[ks[i]]["rect"], vis[ks[j]]["rect"]
                 if vis[ks[i]].get("unit") == vis[ks[j]].get("unit") and vis[ks[i]].get("unit") is not None and vis[ks[i]]["kind"] == "title": continue
+                if {vis[ks[i]]["kind"], vis[ks[j]]["kind"]} == {"fixed", "card"}: continue  # cards may cover the face placeholder
                 if min(a[2], b[2]) - max(a[0], b[0]) > 0.5 and min(a[3], b[3]) - max(a[1], b[1]) > 0.5:
                     fails.append(f"t={t:.2f} {ks[i]} overlaps {ks[j]}")
         counted = list({v["unit"]: k for k, v in vis.items() if v["kind"] in COUNTED}.values())

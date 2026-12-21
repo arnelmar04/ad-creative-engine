@@ -64,3 +64,8 @@ Measurement only: only numbers were taken from the reference reels. No image, te
 
 ### Counting
 The two title strips are one counted item (`unit "title"`); overlap tests are skipped inside one unit only. Captions and the sticker are still not counted as before; the card row is still shown alone.
+
+## Layout fixes (update 3)
+- **Row**: phone-shaped portrait cards 280 x 600 px, gap 20, y 656-1256, span x 60-940 (exactly the safe width). Labels unchanged (two-line torn paper, y 518-626). Pop-forward is now a 20 px lift with glow and shadow (no scale, no tilt, no rotation, no pop-in overshoot): with the cards exactly on the margins, any growth or rotation would cross them.
+- **Face placeholder**: 380 x 224 at y 636-860. Requested y 290-860, but the title strips fill y 253-592 and the row labels reach y 630, and only cards may overlap the face box, so the top is held at 636. The layout check lets cards overlap the face placeholder and nothing else.
+- **Sticker**: centre x 110, diameter 270, so x -25 to 245. It is the only element allowed past the left margin (`sticker.bleed_left`); top, right and bottom margins still apply to it. Exit is `slide_left`, 0.1 s, fully off screen.

@@ -44,10 +44,10 @@
       "note": "two stacked paper strips, centre y 422 (22%), 756 px wide (70%)"
     },
     "sticker": {
-      "cx": 203,
+      "cx": 110,
       "cy": 745,
       "d": 270,
-      "note": "25% of the width; kept fully inside the left margin"
+      "note": "25% of the width; bleeds off the left edge (x -25 to 245), the only element allowed to"
     },
     "card_single": {
       "x": 155,
@@ -62,17 +62,17 @@
     },
     "row_cards": {
       "y": 656,
-      "w": 256,
-      "h": 278,
-      "gap": 30,
-      "note": "span x 86 to 914"
+      "w": 280,
+      "h": 600,
+      "gap": 20,
+      "note": "phone-shaped portrait cards, span x 60 to 940 = the safe width"
     },
     "face": {
       "x": 310,
-      "y": 960,
+      "y": 636,
       "w": 380,
-      "h": 380,
-      "note": "placeholder box only, never footage"
+      "h": 224,
+      "note": "placeholder box only, never footage; requested y 290-860, top held at 636 because the title strips fill y 253-592 and the row labels reach y 630, and only cards may overlap the face box"
     },
     "caption": {
       "x": 60,
@@ -141,10 +141,11 @@
     "text_size": 40,
     "ink": "#3A3D44",
     "tilt_deg": -4,
-    "exit": "pop",
+    "exit": "slide_left",
     "off_edge_px": 0,
-    "slide_exit_dur": 0.25,
-    "overshoot": 0.3
+    "slide_exit_dur": 0.1,
+    "overshoot": 0.3,
+    "bleed_left": true
   },
   "label": {
     "font_size": 44,
@@ -197,8 +198,8 @@
       "overshoot": 1.0
     },
     "forward": {
-      "scale": 1.15,
-      "tilt_deg": 5.5,
+      "scale": 1.0,
+      "tilt_deg": 0,
       "tilt_dirs": [
         1,
         -1,
@@ -210,7 +211,8 @@
       "shadow": "0 30px 60px rgba(0,0,0,0.55)",
       "glow": "#22D3EE",
       "glow_px": 2,
-      "glow_blur": 26
+      "glow_blur": 26,
+      "lift_px": 20
     }
   },
   "caption": {
