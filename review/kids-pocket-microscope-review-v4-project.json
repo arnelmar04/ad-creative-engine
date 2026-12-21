@@ -1,0 +1,779 @@
+{
+ "_readme": "Copy of the ai-ad-portfolio config with the content blanked. `python3 scripts/build.py <new-name> new` copies this folder to projects/<new-name>/, sets name, brief and final, and creates assets/<new-name>/ and inbox/<new-name>/. Then fill: lines (the approved script, one clip per line; clip stays empty until `inbox` fills it), end_hold_seconds, intro (null if there is no centered-to-low glide), scenes (type + trigger words that must appear in the line text), logos. Keys starting with _ are ignored. New keys: format and strategy (ids from style/formats.json and style/strategies.json), mode (lead|partial|full), reference {links, notes}, speaking_pace_wps (words per second, default 2.5), clip_seconds (default 8), video (the output size; older configs called it format). See projects/project.schema.json. Only the six scene types exist: drag-drop-file, command-stats, toggles, command-timeline, toolkit, end-card. look is A, B, C or D (D default); audio.music is always none.",
+ "name": "kids-pocket-microscope",
+ "brief": "briefs/kids-pocket-microscope.md",
+ "format": "dr",
+ "strategy": "hook-story-offer",
+ "mode": "full",
+ "reference": {
+  "links": [],
+  "notes": "Animated 3D family-style concept ad (fictional product). No reference files supplied; sound not heard, no links opened. UNVERIFIED."
+ },
+ "speaking_pace_wps": 2.63,
+ "clip_seconds": 8.04,
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "lines": [
+  {
+   "id": 1,
+   "text": "Your kid just found a whole new world inside a single grain of table salt. And honestly, so did I.",
+   "clip": "line-1.mp4"
+  },
+  {
+   "id": 2,
+   "text": "Mom, look! There's a whole world inside this leaf! It's amazing! That's incredible! What else can you find today?",
+   "clip": "line-2.mp4",
+   "speakers": [
+    "Juno",
+    "Dana"
+   ],
+   "cut_words": [
+    "Whoa,"
+   ]
+  },
+  {
+   "id": 3,
+   "text": "Meet TinyLab, the pocket microscope for curious kids. Point it at anything you find, and a whole hidden world appears.",
+   "clip": "line-3.mp4",
+   "voiceover": true
+  },
+  {
+   "id": 4,
+   "text": "While they hunt for tiny wonders around the house, you finally get to enjoy a calm, quiet cup of coffee.",
+   "clip": "line-4.mp4",
+   "voiceover": true
+  },
+  {
+   "id": 5,
+   "text": "TinyLab. A small gift that opens up a big world. Twenty-nine ninety-nine, free shipping, 30-day returns. Tap the button below.",
+   "clip": "line-5.mp4",
+   "voiceover": true
+  }
+ ],
+ "trim": {
+  "lead_keep": 0.05,
+  "tail_keep": 0.1,
+  "pause_cut": {
+   "noise_db": -35,
+   "min_s": 0.6,
+   "keep_frames": 4,
+   "xfade_frames": 3,
+   "lead_frames": 2,
+   "tail_frames": 3,
+   "glide_pre_frames": 1,
+   "glide_post_frames": 1,
+   "hard": true,
+   "keep_pair": [
+    5,
+    6
+   ]
+  },
+  "manual_cuts": [
+   {
+    "line": 2,
+    "start_frame": 138,
+    "end_frame": 157,
+    "audio_xfade_ms": 25
+   }
+  ]
+ },
+ "intro": {
+  "type": "glide",
+  "line": 1,
+  "split_after_word": "salt",
+  "seconds": 0.3,
+  "frames": 9,
+  "scale_end": 0.56,
+  "head": {
+   "source_height": 1280,
+   "centered_top": 262,
+   "centered_xc": 361,
+   "low_top": 510,
+   "low_xc": 452,
+   "centered_chin": 720,
+   "low_chin": 775,
+   "centered_face_xc": 361,
+   "centered_half_width": 155,
+   "low_face_xc": 452,
+   "low_half_width": 87
+  },
+  "glide": false,
+  "punch_in": {
+   "line": 1,
+   "percent": 7,
+   "anchor": [
+    541,
+    740
+   ]
+  },
+  "punch_ins": [
+   {
+    "line": 2,
+    "percent": 5,
+    "anchor": [
+     520,
+     1080
+    ]
+   }
+  ]
+ },
+ "end_hold_seconds": 3.5,
+ "look": "D",
+ "colors": {
+  "capsule": "#05060A",
+  "border": "rgba(255,255,255,.09)",
+  "accent": "#FF7A59",
+  "caption_bg": "#101114",
+  "caption_highlight": "#FFC93C",
+  "text": "#FFFFFF"
+ },
+ "caption": {
+  "y": 1360,
+  "height": 60,
+  "size": 58,
+  "max_words": 4,
+  "font_weight": 900,
+  "style": "outline",
+  "highlight": "#FFC93C",
+  "overrides": [],
+  "outline_color": "#3A2418",
+  "outline_px": 12,
+  "shadow": "0 4px 10px rgba(58,36,24,0.45)",
+  "pop": {
+   "scale": 1.1,
+   "seconds": 0.2,
+   "reveal": true
+  }
+ },
+ "safe_zone": {
+  "x0": 120,
+  "x1": 920,
+  "y0": 290,
+  "y1": 1440
+ },
+ "audio": {
+  "music": "none",
+  "sfx_under_voice_db": 18,
+  "sfx_band_hz": [
+   1000,
+   4000
+  ],
+  "peak_cap": 0.86,
+  "target_lufs": -14,
+  "max_true_peak_db": -1,
+  "limiter": {
+   "ceiling_db": -1.5,
+   "max_gr_db": 3
+  },
+  "cues": [
+   {
+    "t": 13.6,
+    "label": "clip 3 shine sweep (shing)",
+    "parts": [
+     {
+      "file": ".claude/skills/media-use/audio/assets/sfx/whoosh-short.mp3",
+      "dur": 0.45,
+      "fade_in_ms": 15,
+      "fade_out_ms": 150,
+      "gain_db": -3
+     },
+     {
+      "file": ".claude/skills/media-use/audio/assets/sfx/sparkle.mp3",
+      "offset": 0.1,
+      "dur": 0.35,
+      "fade_in_ms": 10,
+      "fade_out_ms": 150
+     }
+    ]
+   },
+   {
+    "t": 18.95,
+    "label": "clip 3 shimmer",
+    "parts": [
+     {
+      "file": ".claude/skills/media-use/audio/assets/sfx/sparkle.mp3",
+      "dur": 1.3,
+      "fade_in_ms": 20,
+      "fade_out_ms": 450
+     }
+    ]
+   },
+   {
+    "t": 22.883,
+    "label": "clip 4 cup clink",
+    "parts": [
+     {
+      "file": ".claude/skills/media-use/audio/assets/sfx/ping.mp3",
+      "dur": 0.4,
+      "fade_in_ms": 2,
+      "fade_out_ms": 60
+     }
+    ]
+   },
+   {
+    "t": 32.394,
+    "label": "price pop",
+    "parts": [
+     {
+      "file": ".claude/skills/media-use/audio/assets/sfx/pop.mp3",
+      "dur": 0.3,
+      "fade_out_ms": 80
+     }
+    ]
+   },
+   {
+    "t": 33.654,
+    "label": "free shipping pop",
+    "parts": [
+     {
+      "file": ".claude/skills/media-use/audio/assets/sfx/pop.mp3",
+      "dur": 0.3,
+      "fade_out_ms": 80
+     }
+    ]
+   },
+   {
+    "t": 34.414,
+    "label": "30-day pop",
+    "parts": [
+     {
+      "file": ".claude/skills/media-use/audio/assets/sfx/pop.mp3",
+      "dur": 0.3,
+      "fade_out_ms": 80
+     }
+    ]
+   },
+   {
+    "t": 35.454,
+    "label": "button click + chime",
+    "parts": [
+     {
+      "file": ".claude/skills/media-use/audio/assets/sfx/click.mp3",
+      "dur": 0.22,
+      "fade_out_ms": 60
+     },
+     {
+      "file": ".claude/skills/media-use/audio/assets/sfx/chime.mp3",
+      "offset": 0.11,
+      "dur": 1.1,
+      "fade_in_ms": 5,
+      "fade_out_ms": 500,
+      "gain_db": -3
+     }
+    ]
+   },
+   {
+    "t": 37.167,
+    "label": "end hold shine sweep (shing)",
+    "parts": [
+     {
+      "file": ".claude/skills/media-use/audio/assets/sfx/whoosh-short.mp3",
+      "dur": 0.6,
+      "fade_in_ms": 15,
+      "fade_out_ms": 200,
+      "gain_db": -3
+     },
+     {
+      "file": ".claude/skills/media-use/audio/assets/sfx/sparkle.mp3",
+      "offset": 0.12,
+      "dur": 0.5,
+      "fade_in_ms": 10,
+      "fade_out_ms": 200
+     }
+    ]
+   }
+  ],
+  "_music_note": "Music is OFF. nastelbom-ukulele-454043.mp3 stays in the repo, unused (owner decision: vocal-like hits, no clean window). music_bed_off holds the settings; rename it to music_bed and set `file` to a new, checked track to build the second mix.",
+  "music_bed_off": {
+   "start_s": 0,
+   "base_under_voice_db": 20,
+   "duck_db": 4,
+   "fade_in_s": 1.0,
+   "fade_out_s": 3.0,
+   "target_lufs": -14,
+   "max_true_peak_db": -1,
+   "cue_duck_db": 12,
+   "dip_1_4k_db": 4,
+   "speech_duck_max_db": 8,
+   "min_voice_over_music_db": 10,
+   "file_unused": "assets/kids-pocket-microscope/music/nastelbom-ukulele-454043.mp3"
+  },
+  "line_compress": {
+   "4": "acompressor=threshold=-18dB:ratio=2:attack=5:release=80:makeup=1"
+  },
+  "_line_compress_note": "v3: clip 4 (quiet, -24 LUFS, peaks -7.8 dBFS) gets a gentle 2:1 compressor (threshold -18 dB) before the gain so the limiter gain reduction stays under the 3 dB stop limit at equal loudness. Other lines unchanged."
+ },
+ "logos": {
+  "dir": "assets/kids-pocket-microscope/brand",
+  "names": []
+ },
+ "final": "output/kids-pocket-microscope/final/kids-pocket-microscope.mp4",
+ "scenes": [
+  {
+   "id": "sp3",
+   "type": "sparkles",
+   "off": true,
+   "start": {
+    "line": 3,
+    "word": "hidden"
+   },
+   "end": {
+    "line": 3,
+    "word": "appears",
+    "offset": 0.7
+   },
+   "items": [
+    {
+     "x": 790,
+     "y": 640,
+     "size": 88,
+     "delay": 0.0
+    },
+    {
+     "x": 880,
+     "y": 562,
+     "size": 64,
+     "delay": 0.15
+    },
+    {
+     "x": 900,
+     "y": 712,
+     "size": 52,
+     "delay": 0.3
+    }
+   ]
+  },
+  {
+   "id": "sp5",
+   "type": "sparkles",
+   "off": true,
+   "start": {
+    "line": 5,
+    "word": "returns",
+    "offset": 0.36
+   },
+   "end": {
+    "line": 5,
+    "word": "returns",
+    "offset": 1.66
+   },
+   "items": [
+    {
+     "x": 272,
+     "y": 790,
+     "size": 88,
+     "delay": 0.0
+    },
+    {
+     "x": 170,
+     "y": 800,
+     "size": 64,
+     "delay": 0.15
+    },
+    {
+     "x": 330,
+     "y": 706,
+     "size": 52,
+     "delay": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "type": "price-card",
+   "start": {
+    "line": 5,
+    "word": "twentynine"
+   },
+   "until_end": true,
+   "rect": [
+    120,
+    300,
+    800,
+    250
+   ],
+   "price": "$29.99",
+   "line1": "Free shipping",
+   "line2": "30-day returns",
+   "triggers": {
+    "price": {
+     "line": 5,
+     "word": "twentynine"
+    },
+    "l1": {
+     "line": 5,
+     "word": "free"
+    },
+    "l2": {
+     "line": 5,
+     "word": "30day"
+    }
+   },
+   "toybox": true,
+   "colors": {
+    "card": "#FFF6EC",
+    "price": "#FF7A59",
+    "price_outline": "#3A2418",
+    "ribbon": "#FFC93C",
+    "ribbon_text": "#3A2418"
+   },
+   "line_size": 54,
+   "price_size": 84,
+   "ribbon_w": 600
+  },
+  {
+   "id": "s2",
+   "type": "text-overlay",
+   "start": {
+    "at": "end_hold"
+   },
+   "until_end": true,
+   "rect": [
+    270,
+    575,
+    540,
+    60
+   ],
+   "text": "Concept ad. Fictional product.",
+   "size": 30
+  }
+ ],
+ "duration_range": [
+  40,
+  50
+ ],
+ "_lines_help": "One entry per spoken line. `clip` is filled by `build.py kids-pocket-microscope inbox`.",
+ "_intro_help": "intro.head holds hand-measured head positions (px on the 720x1280 sources) used for the glide from the centered line-1 clip to the low framing of the other clips. Set \"intro\": null if every clip has the same framing.",
+ "_scenes_help": "Each scene starts at a trigger (line, word|null=first word, nth, offset seconds). Inner triggers use the same shape. Example content below comes from the portfolio video: replace the texts and trigger words.",
+ "_hook_swaps": {
+  "A": "Bored again? Winter break is long. Here's a phone-free gift that turns your backyard, bugs and breakfast into an adventure.",
+  "C": "Most toys get forgotten by Friday. This one gives kids a reason to keep hunting for the next tiny thing."
+ },
+ "_scenes_note": "Empty on purpose: no scene types are built before the step 6 build prompt. Safe zone for scenes/text: x 120-920 (scene boxes start at x 120, max 800 wide), y 290-1440.",
+ "_intro_note": "Glide applies to talking-head clip 1 only. intro.head values are copied from the portfolio template (another avatar) and are ignored: measure from the real start images after upload. split_after_word is not set yet.",
+ "_product_facts_fictional": "2.4-inch screen, up to 200x, 4 LED lights, photo and video to a 16 GB microSD card (included), USB-C rechargeable about 2 hours per charge, ages 6-12 (adult supervision suggested for 6-8), $29.99, free pouch and microSD card, free US shipping about 5-8 business days, 30-day money-back return, 1-year limited warranty. All fictional, owner-supplied, UNVERIFIED. Add nothing else.",
+ "_lead_hook": "B",
+ "speech_max_seconds": 7.4,
+ "_pace_note": "Every spoken clip is exactly 20 words (words_exact). Pace 2.63 wps = measured on the 5 approved clips. Speech limit 7.4 s per clip except clips 2 to 5 (7.8, 7.9, 7.7, 8.04), accepted by the owner. Line 3 wording was changed on purpose by the owner (Dec 19). Clips 1 and 2 are on-camera speech; clips 3-5 are narrator voiceover over B-roll with no faces; each clip carries its own audio, no voiceover-first sync.",
+ "words_exact": 20,
+ "speech_max_by_line": {
+  "2": 7.8,
+  "3": 7.9,
+  "4": 7.7,
+  "5": 8.05,
+  "1": 7.6
+ },
+ "crop": {},
+ "font": {
+  "family": "Fredoka",
+  "faces": [
+   {
+    "file": "Fredoka-Regular.ttf",
+    "weight": "100 499"
+   },
+   {
+    "file": "Fredoka-SemiBold.ttf",
+    "weight": "500 699"
+   },
+   {
+    "file": "Fredoka-Bold.ttf",
+    "weight": "700 900"
+   }
+  ]
+ },
+ "end_card": {
+  "push_in": {
+   "percent": 3,
+   "anchor": [
+    920,
+    1440
+   ]
+  },
+  "glow": {
+   "color": "#FFC9B0",
+   "opacity": 0.18,
+   "radius": 110,
+   "fade_s": 0.6,
+   "margin": 10,
+   "band": 16
+  }
+ },
+ "_overlay_note": "Overlay replaced: the old single line at y 1340-1400 covered the product's underside in the end hold. Now two lines 'Concept ad. / Fictional product.' at rect [676,1364,244,76], right edge 920, bottom 1440; the end-hold push-in anchor moved to the bottom right (920,1440) so the product drifts away from the pill. Gap to product/hand mask measured in the stills report. | Superseded: two-line pill [676,1364,244,76] replaced by a single line \"Concept ad. Fictional product.\" at y 575-635 between the price card and the lens (end hold only), because the pill could not keep a 20 px gap to the product.",
+ "_glide_note": "Glide and shrunken inset removed (intro.glide=false). Clip 1 stays full frame. The pause after 'salt' is a hard jump cut (trim.pause_cut.hard) leaving 11 frames (0.367 s) of pause (keep_pair 5+6); the part of clip 1 after the cut is punched in 7 percent around the face (intro.punch_in). Clip 1 to clip 2 is a hard cut.",
+ "word_time_overrides": [
+  {
+   "line": 1,
+   "index": 17,
+   "word": "so",
+   "t": 5.8
+  },
+  {
+   "line": 2,
+   "index": 11,
+   "word": "That's",
+   "t": 10.87
+  },
+  {
+   "line": 4,
+   "index": 15,
+   "word": "calm",
+   "t": 26.293
+  },
+  {
+   "line": 4,
+   "index": 16,
+   "word": "quiet",
+   "t": 27.074
+  }
+ ],
+ "_word_note": "Caption onset of 'so' (clip 1) set to 5.80 s: the soft 's' of the voice starts at about 5.80 s, Whisper said 5.953 s. | v2: clip 4 'calm' and 'quiet' set from the voice energy (calm burst at clip 5.36 s, quiet at 6.14 s after the 0.2 s gap); Whisper gave 'quiet' a 0.02 s slot at 6.66 s, 0.5 s late.",
+ "words_exact_by_line": {
+  "2": 19
+ },
+ "_whoa_note": "Dec 19: 'Whoa,' removed from Dana's line 2 by a non-destructive cut of the uploaded clip (the file is untouched): frames 138-156 of the 30 fps clip timeline (4.600 s to 5.233 s, 19 frames = 0.633 s) are dropped, hard video cut, 25 ms audio crossfade. Line 2 is now 19 words: owner-approved exception to the 20-word rule (a cut fix). Words in the uploaded clip that the cut removes on purpose are listed in lines[].cut_words so the transcript check expects them.",
+ "_cues_note": "Dec 19: cue times moved 0.633 s earlier (19 frames) after the 'Whoa' cut in clip 2; shine cues added. | v2 (new clips 3 and 4): cue times moved to the new timeline: shing at the clip 3 sweep start (13.600); shimmer when the first micro-world cells show on the screen (clip 3 t 5.55 s); clink when the mug leaves the table (clip 4 t 1.95 s); line 5 cues moved 0.533 s earlier with line 5.",
+ "shine": {
+  "color": "#FFF6EC",
+  "opacity": 0.4,
+  "width_pct": 12,
+  "angle_deg": 20,
+  "seconds": 0.6,
+  "sweeps": [
+   {
+    "id": "clip3",
+    "line": 3,
+    "start_s": 0.2,
+    "mask_s": 0.5,
+    "mask": {
+     "buttons": [
+      [
+       [
+        300,
+        1152
+       ],
+       [
+        34,
+        24
+       ],
+       -8
+      ],
+      [
+       [
+        400,
+        1186
+       ],
+       [
+        52,
+        36
+       ],
+       -8
+      ],
+      [
+       [
+        508,
+        1220
+       ],
+       [
+        34,
+        24
+       ],
+       -8
+      ]
+     ],
+     "seeds": [
+      [
+       250,
+       1120
+      ],
+      [
+       300,
+       1230
+      ],
+      [
+       780,
+       860
+      ]
+     ],
+     "screen_extra": [
+      [
+       430,
+       930
+      ],
+      [
+       395,
+       950
+      ]
+     ],
+     "ring_boxes": [
+      [
+       640,
+       800,
+       880,
+       1010
+      ]
+     ],
+     "exclude": []
+    }
+   },
+   {
+    "id": "end",
+    "at": "end_hold",
+    "start_s": 0.5,
+    "mask": {
+     "buttons": [
+      [
+       [
+        318,
+        1166
+       ],
+       [
+        32,
+        28
+       ],
+       -8
+      ],
+      [
+       [
+        429,
+        1192
+       ],
+       [
+        50,
+        38
+       ],
+       -8
+      ],
+      [
+       [
+        545,
+        1215
+       ],
+       [
+        34,
+        30
+       ],
+       -8
+      ]
+     ],
+     "seeds": [
+      [
+       250,
+       1110
+      ],
+      [
+       373,
+       1245
+      ],
+      [
+       720,
+       775
+      ]
+     ],
+     "ring_boxes": [
+      [
+       640,
+       740,
+       830,
+       880
+      ]
+     ],
+     "exclude": [
+      [
+       [
+        712,
+        828
+       ],
+       [
+        724,
+        820
+       ],
+       [
+        748,
+        820
+       ],
+       [
+        772,
+        842
+       ],
+       [
+        1080,
+        842
+       ],
+       [
+        1080,
+        1330
+       ],
+       [
+        725,
+        1330
+       ],
+       [
+        727,
+        1300
+       ],
+       [
+        750,
+        1250
+       ],
+       [
+        775,
+        1205
+       ],
+       [
+        795,
+        1160
+       ],
+       [
+        812,
+        1110
+       ],
+       [
+        822,
+        1060
+       ],
+       [
+        822,
+        1000
+       ],
+       [
+        805,
+        975
+       ],
+       [
+        782,
+        960
+       ],
+       [
+        758,
+        945
+       ],
+       [
+        738,
+        925
+       ],
+       [
+        721,
+        904
+       ],
+       [
+        710,
+        878
+       ],
+       [
+        708,
+        850
+       ]
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "_shine_note": "Shine sweep (engine: scripts/adv/shine.py): clip 3 at 0.2-0.8 s of the clip (product at rest) and the end hold 0.5-1.1 s in. Mask = body, lens ring, rim and underside; screen, buttons, hand and thumb are excluded. Pixels outside the mask are untouched (checked in .build/<p>/work/shine/shine.json).",
+ "_cut2_note": "Clip 2 'Whoa,' cut: frames 138-156 (4.600-5.233 s source) removed, hard video cut with a 25 ms audio crossfade. The frame strip showed a small head/pose jump at the cut, so the part after the cut is punched in 5 percent between the two faces (intro.punch_ins).",
+ "_crop_note": "Clip 4 uses the pre-cropped review file (585x1040 at x=55,y=240 of the 720x1280 source, scaled to 1080x1920) so the woman's head at the top-right edge is out of frame. The old engine crop {4: zoom 1.1, left/center} is removed because the new clip has no such crop.",
+ "_caption_note": "v4: ONE caption height for the whole video, top y=1360 px (70.8% of 1920; text box 1360-1420, outline and shadow to about 1436), below the lowest face (Juno's chin at most about 1320 in clip 2, 34 px clear) and above the product screens (clip 2 about 1470) and the 1440 safe line. Replaces y=330 (clips 2-4), 1180 (clip 1) and 1400 (clip 5)."
+}
