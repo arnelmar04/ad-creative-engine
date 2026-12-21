@@ -286,25 +286,28 @@
         ]
       }
     ],
-    "_music_note": "Music is OFF. nastelbom-ukulele-454043.mp3 stays in the repo, unused (owner decision: vocal-like hits, no clean window). music_bed_off holds the settings; rename it to music_bed and set `file` to a new, checked track to build the second mix.",
-    "music_bed_off": {
+    "_music_note": "Music version (separate file, final/kids-pocket-microscope-music.mp4). Bed = nastelbom-ukulele-edit.mp3: cuts of nastelbom-ukulele-454043.mp3 (src 9.05-30.05 s + 36.05-57.05 s, bar-line join, 80 ms crossfade) with the 'Hey!' hits removed. Licence UNVERIFIED: Arnel must check the track's own page (title, artist, URL, license) before use. The no-music file stays the main file.",
+    "line_compress": {
+      "4": "acompressor=threshold=-18dB:ratio=2:attack=5:release=80:makeup=1"
+    },
+    "_line_compress_note": "v3: clip 4 (quiet, -24 LUFS, peaks -7.8 dBFS) gets a gentle 2:1 compressor (threshold -18 dB) before the gain so the limiter gain reduction stays under the 3 dB stop limit at equal loudness. Other lines unchanged.",
+    "music_bed": {
       "start_s": 0,
       "base_under_voice_db": 20,
       "duck_db": 4,
       "fade_in_s": 1.0,
-      "fade_out_s": 3.0,
-      "target_lufs": -14,
+      "fade_out_s": 3.5,
+      "target_lufs": -13.8,
       "max_true_peak_db": -1,
-      "cue_duck_db": 12,
+      "cue_duck_db": 20,
       "dip_1_4k_db": 4,
-      "speech_duck_max_db": 8,
+      "speech_duck_max_db": 18,
       "min_voice_over_music_db": 10,
-      "file_unused": "assets/kids-pocket-microscope/music/nastelbom-ukulele-454043.mp3"
-    },
-    "line_compress": {
-      "4": "acompressor=threshold=-18dB:ratio=2:attack=5:release=80:makeup=1"
-    },
-    "_line_compress_note": "v3: clip 4 (quiet, -24 LUFS, peaks -7.8 dBFS) gets a gentle 2:1 compressor (threshold -18 dB) before the gain so the limiter gain reduction stays under the 3 dB stop limit at equal loudness. Other lines unchanged."
+      "file": "assets/kids-pocket-microscope/music/nastelbom-ukulele-edit.mp3",
+      "masking_min_speech_frac": 0.05,
+      "weak_band_db": -50,
+      "weak_band_whole_db": 15
+    }
   },
   "logos": {
     "dir": "assets/kids-pocket-microscope/brand",
