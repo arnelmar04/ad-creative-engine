@@ -180,16 +180,23 @@ def music_bed(out, voice, sfx, mix, cues):
     g = np.interp(np.arange(n) / SR, np.arange(nb) / RATE, 10 ** (-ddb / 20))
     # level: music RMS (undugged, trimmed) sits base_under_voice_db under the voice RMS while it speaks
     act = np.repeat(sp[:nb], hop)[:n] > 0.5
+    act = np.pad(act, (0, n - len(act)))                                           # n is not a multiple of hop: pad the tail with False
     vrms = np.sqrt(np.mean(voice[act] ** 2))
     mrms = np.sqrt(np.mean(m[act] ** 2))
     m = m * (vrms * 10 ** (-M["base_under_voice_db"] / 20) / mrms)
     mus = m * g
     need = float(M.get("min_voice_over_music_db", 10)); cap = float(M.get("speech_duck_max_db", 8))
+    # optional (defaults keep the old behaviour): windows with less speech than masking_min_speech_frac are skipped (default 0.8); where the voice has almost
+    # no 1-4 kHz energy (band level under weak_band_db) the whole voice must sit weak_band_whole_db above the whole music instead
+    frac = float(M.get("masking_min_speech_frac", 0.8)); weak_db = M.get("weak_band_db"); whole_need = float(M.get("weak_band_whole_db", 15))
     for _ in range(3):
         extra = np.zeros(nb)
         for i in range(0, n - SR // 2, SR // 2):
-            if np.mean(act[i:i + SR // 2]) > 0.8:
-                short = need + 1.0 - (band_rms2(voice[i:i + SR // 2]) - band_rms2(mus[i:i + SR // 2]))
+            if np.mean(act[i:i + SR // 2]) > frac:
+                vb_ = band_rms2(voice[i:i + SR // 2])
+                short = need + 1.0 - (vb_ - band_rms2(mus[i:i + SR // 2]))
+                if weak_db is not None and vb_ < weak_db:
+                    short = max(short, whole_need + 1.0 - (db(np.sqrt(np.mean(voice[i:i + SR // 2] ** 2))) - db(np.sqrt(np.mean(mus[i:i + SR // 2] ** 2) + 1e-20))))
                 if short > 0:
                     extra[i // hop - 10:(i + SR // 2) // hop + 10] = np.maximum(extra[max(0, i // hop - 10):(i + SR // 2) // hop + 10], short)
         if not extra.any():
