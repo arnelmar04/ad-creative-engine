@@ -1,0 +1,27 @@
+diff --git a/scripts/adv/video.py b/scripts/adv/video.py
+index 6135aa0..f061276 100644
+--- a/scripts/adv/video.py
++++ b/scripts/adv/video.py
+@@ -617,14 +617,19 @@ def level_filter(C, path):
+     tgt = C["audio"]["target_lufs"]; lim = C["audio"].get("limiter")
+     if not lim:
+         return loudnorm_filter(path, tgt)
+-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", f"loudnorm=I={tgt}:print_format=json", "-vn", "-f", "null", "-"],
++    # optional audio.line_compress {"<line id>": "<ffmpeg filter>"}: a gentle compressor on one line before the gain (absent = unchanged behaviour)
++    lc = C["audio"].get("line_compress") or {}
++    m_ = re.match(r"line[_-]?(\d+)", Path(path).name)
++    comp = lc.get(m_.group(1)) if m_ else None
++    pre = f"{comp}," if comp else ""
++    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", f"{pre}loudnorm=I={tgt}:print_format=json", "-vn", "-f", "null", "-"],
+                        capture_output=True, text=True).stderr
+     gain = round(tgt - float(json.loads(r[r.rindex("{"):])["input_i"]), 2)
+-    v = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", f"aformat=sample_fmts=fltp,volume={gain}dB:precision=float,astats=measure_perchannel=none:measure_overall=Peak_level", "-vn", "-f", "null", "-"],
++    v = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", f"{pre}aformat=sample_fmts=fltp,volume={gain}dB:precision=float,astats=measure_perchannel=none:measure_overall=Peak_level", "-vn", "-f", "null", "-"],
+                        capture_output=True, text=True).stderr
+     peak = float(re.findall(r"Peak level dB: (-?[\d.]+)", v)[-1]); ceil = lim.get("ceiling_db", -1.5)
+     GR_LOG.append((Path(path).name, gain, round(max(0.0, peak - ceil), 2)))
+-    return f"volume={gain}dB,alimiter=limit={10 ** (ceil / 20):.5f}:attack=5:release=50:level=disabled"
++    return f"{pre}volume={gain}dB,alimiter=limit={10 ** (ceil / 20):.5f}:attack=5:release=50:level=disabled"
+ 
+ 
+ def _achain(segs, X, fps, gain=None, total=None, axf=None):
