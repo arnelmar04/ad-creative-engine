@@ -27,7 +27,7 @@ def layout(frames):
         person = [v["rect"] for v in vis.values() if v["kind"] == "person"]
         for k, v in vis.items():
             x0, y0, x1, y1 = v["rect"]
-            lim_l = -1e9 if v.get("bleed_left") else BOX[0] - 0.5      # only the sticker may bleed off the left edge
+            lim_l = -1e9 if (v.get("bleed_left") and v.get("phase") == "out") else BOX[0] - 0.5      # only the sticker, and only while it slides out, may leave past the left edge
             if v["margin"] and (x0 < lim_l or y0 < BOX[1] - 0.5 or x1 > BOX[2] + 0.5 or y1 > BOX[3] + 0.5):
                 cnt["margin"] += 1; fails.append(f"t={t:.2f} {k} crosses the margins: rect {v['rect']} box {list(BOX)}")
             need = MIN.get(v["kind"] if v["kind"] in MIN else "anything", MIN["anything"])

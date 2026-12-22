@@ -45,10 +45,10 @@
       "note": "two stacked paper strips, centre y 434, 756 px wide; slides up 40 px while fading in"
     },
     "sticker": {
-      "cx": 110,
-      "cy": 1130,
-      "d": 270,
-      "note": "rest spot, bleeds off the left edge (x -25 to 245); pops out from behind the head"
+      "cx": 295,
+      "cy": 900,
+      "d": 370,
+      "note": "rest spot x 110-480, fully inside the left margin (x 65 or more); the head ellipse hides its right 70 px at y 900; behind the person layer"
     },
     "card_single": {
       "x": 157,
@@ -153,7 +153,7 @@
     "shadow": "0 14px 26px rgba(0,0,0,0.38)"
   },
   "sticker": {
-    "diameter": 270,
+    "diameter": 370,
     "fill": "#FFFFFF",
     "ring": "#9AA0A8",
     "text": "LOGO",
@@ -165,7 +165,10 @@
     "off_edge_px": 0,
     "slide_exit_dur": 0.1,
     "overshoot": 0.3,
-    "bleed_left": true
+    "bleed_left": true,
+    "logo_offset_x": -35.1,
+    "logo_note": "logo/text is centred in the visible part of the circle: visible x 110 to 409.8, centre 259.9, so -35.1 px from the circle centre (formula: head ellipse left edge at the sticker centre height)",
+    "bleed_only_while": "out"
   },
   "label": {
     "font_size": 44,

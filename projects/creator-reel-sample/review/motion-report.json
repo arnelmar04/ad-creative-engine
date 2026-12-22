@@ -7,8 +7,8 @@
   1920
  ],
  "fps": 30,
- "render_seconds_frames": 13.5,
- "total_seconds_all_steps": 19.2,
+ "render_seconds_frames": 13.3,
+ "total_seconds_all_steps": 18.8,
  "sounds": {
   "pop": {
    "duration_ms": 180,
@@ -66,7 +66,7 @@
    "title0": 121.2,
    "title1": 113.9,
    "caption": 72,
-   "sticker": 204.6,
+   "sticker": 280.4,
    "card-single": 330.0,
    "card-row": 600.0,
    "label-row": 30.1
@@ -121,13 +121,13 @@
     "sticker",
     "in",
     0.6,
-    325.3
+    221.5
    ],
    [
     "sticker",
     "out",
     2.5,
-    72.6
+    142.2
    ],
    [
     "card_single",
@@ -247,8 +247,8 @@
   "first": "/home/user/ad-creative-engine/.build/creator-reel-sample/mp4-first.png",
   "last": "/home/user/ad-creative-engine/.build/creator-reel-sample/mp4-last.png",
   "max_abs_diff": 6,
-  "mean_abs_diff": 0.057097479423868315,
-  "differing_pixels": 104463,
+  "mean_abs_diff": 0.05397826646090535,
+  "differing_pixels": 99314,
   "identical": false
  }
 }
