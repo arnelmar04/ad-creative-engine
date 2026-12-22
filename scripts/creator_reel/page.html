@@ -31,11 +31,18 @@ async function init(cfg){
   for(const k of Object.keys(F)){const ff=new FontFace(F[k].family,'url('+F[k].url+')',{weight:String(F[k].weight)});await ff.load();document.fonts.add(ff)}
   await document.fonts.ready;
   const serif="'"+F.serif.family+"',serif",sans="'"+F.sans.family+"',sans-serif",Z=cfg.zones;
-  // face placeholder (fixed, test only)
-  let d=document.createElement('div');d.className='abs';d.id='face';d.style.cssText=`left:${Z.face.x}px;top:${Z.face.y}px;width:${Z.face.w}px;height:${Z.face.h}px;border:4px dashed #8B9099;border-radius:26px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 40px/1.2 ${sans};color:#B6BBC3`;
-  d.innerHTML='FACE<br>placeholder';document.body.appendChild(d);EL.face={el:d,kind:'fixed',fs:40,margin:true,static_ok:true};
+  // background video placeholder (full frame, bottom layer)
+  let d=document.createElement('div');d.className='abs';d.id='bg';d.style.cssText=`left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#2B2F38,#17191E);z-index:0`;
+  d.innerHTML=`<div style="position:absolute;left:0;width:1080px;top:${Z.bg.label_y}px;text-align:center;font:800 40px/1.2 ${sans};color:#6F7580">BACKGROUND VIDEO placeholder</div>`;
+  document.body.appendChild(d);EL.bg={el:d,kind:'bg',fs:40,margin:false,static_ok:true};
+  // person placeholder (top layer under captions): head + body, opaque so graphics behind it are hidden
+  const PH=Z.person_head,PB=Z.person_body;
+  d=document.createElement('div');d.className='abs';d.id='person_head';d.style.cssText=`left:${PH.x}px;top:${PH.y}px;width:${PH.w}px;height:${PH.h}px;border-radius:50%;background:#6B7078;z-index:20`;
+  document.body.appendChild(d);EL.person_head={el:d,kind:'person',unit:'person',fs:40,margin:false,static_ok:true};
+  d=document.createElement('div');d.className='abs';d.id='person_body';d.style.cssText=`left:${PB.x}px;top:${PB.y}px;width:${PB.w}px;height:${PB.h}px;border-radius:200px 200px 0 0;background:#565B64;z-index:20;display:flex;flex-direction:column;align-items:center;padding-top:50px;text-align:center;font:800 40px/1.25 ${sans};color:#B6BBC3`;
+  d.innerHTML='PERSON placeholder<br>cutout goes here';document.body.appendChild(d);EL.person_body={el:d,kind:'person',unit:'person',fs:40,margin:false,static_ok:true};
   // STYLE TEST marker (meta)
-  d=document.createElement('div');d.className='abs';d.id='watermark';d.style.cssText=`left:0;width:1080px;top:${Z.watermark.y}px;height:${Z.watermark.h}px;text-align:center;font:800 44px/${Z.watermark.h}px ${sans};letter-spacing:.12em;color:#E8C547`;
+  d=document.createElement('div');d.className='abs';d.id='watermark';d.style.zIndex=35;d.style.cssText=`z-index:35;left:0;width:1080px;top:${Z.watermark.y}px;height:${Z.watermark.h}px;text-align:center;font:800 44px/${Z.watermark.h}px ${sans};letter-spacing:.12em;color:#E8C547`;
   d.textContent='STYLE TEST';document.body.appendChild(d);EL.watermark={el:d,kind:'meta',fs:44,margin:false,static_ok:true};
   // title: separate paper strips (strip 1 typed, strip 2 already on screen), one counted unit
   const T=cfg.title,strips=T.strips,sh=Math.round(T.font_size*1.25+2*T.pad_y),pw=T.width,step=sh-T.strip_overlap,totalH=sh+(strips.length-1)*step;
@@ -74,64 +81,73 @@ async function init(cfg){
     EL['label'+i]={el:lp.wrap,kind:'label',group:'row',fs:L.font_size,margin:true,idx:i}}
   // caption (one fixed box; words laid out per phrase, current word bright)
   const P=cfg.caption,CP=Z.caption;
-  d=document.createElement('div');d.className='abs';d.id='caption';d.style.cssText=`left:${CP.x}px;top:${CP.y}px;width:${CP.w}px;height:${CP.h}px;display:flex;align-items:center;justify-content:center;gap:${P.gap_px}px;font:800 ${P.font_size}px/1 ${sans};text-shadow:${P.shadow};white-space:nowrap`;
+  d=document.createElement('div');d.className='abs';d.id='caption';d.style.cssText=`z-index:30;left:${CP.x}px;top:${CP.y}px;width:${CP.w}px;height:${CP.h}px;display:flex;align-items:center;justify-content:center;gap:${P.gap_px}px;font:800 ${P.font_size}px/1 ${sans};text-shadow:${P.shadow};white-space:nowrap`;
   document.body.appendChild(d);EL.caption={el:d,kind:'caption',fs:P.font_size,margin:true,box:true};
   const gd=document.createElement('div');gd.id='guides';document.body.appendChild(gd);EL.__guides=gd;
   window.__ready=true;
 }
-function setGuides(on){const g=EL.__guides;g.innerHTML='';if(!on)return;const S=CFG.safe,C=CFG.canvas,Z=CFG.zones;
+function setGuides(on){const g=EL.__guides;g.innerHTML='';if(!on)return;const S=CFG.safe,C=CFG.canvas,Z=CFG.zones;g.style.cssText='position:absolute;left:0;top:0;z-index:40';
   const add=(x,y,w,h,label,col)=>{const e=document.createElement('div');e.className='guide';e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;${col?'border-color:'+col+';color:'+col:''}`;e.innerHTML=label?`<span style="position:absolute;left:6px;top:4px">${label}</span>`:'';g.appendChild(e)};
   add(S.left,S.top,C.width-S.left-S.right,S.captions_end_y-S.top,'SAFE BOX','rgba(120,255,160,.9)');
-  add(Z.title.x,Z.title.y,Z.title.w,Z.title.h,'title zone','rgba(255,255,255,.35)');
-  add(Z.sticker.cx-Z.sticker.d/2,Z.sticker.cy-Z.sticker.d/2,Z.sticker.d,Z.sticker.d,'sticker','rgba(255,255,255,.35)');
-  add(Z.card_single.x,Z.card_single.y,Z.card_single.w,Z.card_single.h,'card','rgba(255,255,255,.35)');
   add(Z.caption.x,Z.caption.y,Z.caption.w,Z.caption.h,'caption','rgba(255,255,255,.35)');}
 // ---------- time functions (pure functions of t) ----------
+function ease(name,u){u=clamp(u);const e=CFG.easing[name];if(!e)throw new Error('unknown easing '+name);
+  switch(e.type){case 'linear':return u;case 'cubic_out':return 1-Math.pow(1-u,3);case 'cubic_in':return u*u*u;case 'smooth':return u*u*(3-2*u);
+    case 'back_out':{const c3=e.s+1;return 1+c3*Math.pow(u-1,3)+e.s*Math.pow(u-1,2)}}
+  throw new Error('bad easing type '+e.type)}
 function idleAt(win,t,seed){ if(!win)return {r:0,y:0}; const I=CFG.idle; const env=sstep(win[0],win[0]+I.ramp,t)*(1-sstep(win[1]-I.ramp,win[1],t)); if(env<=0)return{r:0,y:0};
   return {r:env*I.rot_deg*Math.sin(2*Math.PI*I.rot_hz*(t-win[0])+seed),y:env*I.y_px*Math.sin(2*Math.PI*I.y_hz*(t-win[0])+seed*1.7)}}
-function popPresence(t,seg,fromScale){ // returns {op,sc}
-  let op=1,sc=1;
-  if(t<seg.in)return{op:0,sc:fromScale};
-  if(seg.pop_dur>0){const u=(t-seg.in)/seg.pop_dur;op=clamp(u/0.45);sc=fromScale+(1-fromScale)*outBack(u,(seg.os??1.0))}
-  if(seg.out!=null&&t>=seg.out){const u=clamp((t-seg.out)/seg.out_dur);if(seg.out_mode==='pop'){if(u>=1)op=0;sc*=1-u}else{const e=u*u*(3-2*u);op*=1-e;sc*=1-0.1*e}}
-  return{op,sc}}
+// phase of a graphic: pre, in, hold, out, gone
+function ph(t,inT,inD,outT,outD){const uin=clamp((t-inT)/inD),uout=outT==null?0:clamp((t-outT)/outD);
+  let phase='hold';if(t<inT)phase='pre';else if(t<inT+inD)phase='in';else if(outT!=null&&t>=outT)phase=(t<outT+outD)?'out':'gone';return{phase,uin,uout}}
 function typedCount(t,N,T){return t<T.type_start?0:Math.min(N,Math.floor((t-T.type_start)/(T.type_dur/N))+1)}
 function apply(el,op,tr){el.style.opacity=op;el.style.visibility=op>0.001?'visible':'hidden';el.style.transform=tr}
+const PHN={pre:0,in:1,hold:2,out:3,gone:4};
+// rise-from-behind-the-person card motion shared by single card and row cards
+function riseCard(p,M){let op=0,ty=0;if(p.phase==='pre'||p.phase==='gone')return{op:0,ty:0};
+  const e=ease(M.in_ease,p.uin);ty=M.rise_px*(1-e);op=clamp(p.uin/M.fade_in);
+  if(p.uout>0){ty+=M.rise_px*ease(M.out_ease,p.uout);op*=1-clamp((p.uout-M.out_fade[0])/(M.out_fade[1]-M.out_fade[0]))}
+  return{op,ty}}
 function render(t){
-  const Z=CFG.zones,TL=CFG.test_timeline,I=CFG.idle,out={};
-  // title (strips share one scale origin and one idle sway)
-  {const T=CFG.title;let best={op:0,sc:1},segi=-1;TL.title.segments.forEach((sg,i)=>{const p=popPresence(t,sg,0.9);if(p.op>best.op||(segi<0&&p.op>=best.op&&t>=sg.in)){best=p;segi=i}});
-    const id=(segi===0)?idleAt(TL.title.idle,t,0.3):{r:0,y:0};let sig=[segi];
+  const Z=CFG.zones,TL=CFG.test_timeline,MO=CFG.motion,out={};
+  // title: slides up 40 px and fades in over 0.3 s, hard pop-out 0.1 s
+  {const M=MO.title,S=TL.title,p=ph(t,S.in,M.in_dur,S.out,M.out_dur);let op=0,sc=1,dy=0;
+    if(p.phase!=='pre'&&p.phase!=='gone'){const e=ease(M.in_ease,p.uin);op=e;dy=M.slide_px*(1-e);if(p.uout>0){op=1;sc=1-ease(M.out_ease,p.uout)}}
+    const id=p.phase==='hold'?idleAt(S.idle,t,0.3):{r:0,y:0};const vis=op>0.001;
     window.TS.forEach((E,si)=>{
-      E.el.style.opacity=best.op;E.el.style.visibility=best.op>0.001?'visible':'hidden';
-      E.el.style.transform=`translate(0px,${id.y.toFixed(3)}px) translate(${E.px}px,${E.py}px) scale(${best.sc.toFixed(5)}) translate(${-E.px}px,${-E.py}px) translate(${E.hw}px,${E.hh}px) rotate(${(E.tilt+id.r).toFixed(4)}deg) translate(${-E.hw}px,${-E.hh}px)`;
-      if(E.typed){const N=E.chars.length,cnt=segi===0?typedCount(t,N,TL.title):0;E.chars.forEach((c,i)=>c.style.visibility=i<cnt?'visible':'hidden');
-        const showCur=segi===0&&t>=TL.title.type_start-0.1&&t<TL.title.type_start+TL.title.type_dur+0.5&&(cnt<N||Math.floor((t-TL.title.type_start)*2.5)%2===0);
+      E.el.style.opacity=op;E.el.style.visibility=vis?'visible':'hidden';
+      E.el.style.transform=`translate(0px,${(id.y+dy).toFixed(3)}px) translate(${E.px}px,${E.py}px) scale(${sc.toFixed(5)}) translate(${-E.px}px,${-E.py}px) translate(${E.hw}px,${E.hh}px) rotate(${(E.tilt+id.r).toFixed(4)}deg) translate(${-E.hw}px,${-E.hh}px)`;
+      let sig=[PHN[p.phase]];
+      if(E.typed){const N=E.chars.length,cnt=typedCount(t,N,S);E.chars.forEach((c,i)=>c.style.visibility=i<cnt?'visible':'hidden');
+        const showCur=vis&&p.uout===0&&t>=S.type_start-0.1&&t<S.type_start+S.type_dur+0.5&&(cnt<N||Math.floor((t-S.type_start)*2.5)%2===0);
         E.cur.style.visibility=showCur?'visible':'hidden';
         if(showCur){let x=E.txtLeft;if(cnt>0){let w=0;for(let i=0;i<cnt;i++)w+=E.chars[i].offsetWidth;x=E.txtLeft+w+2}E.cur.style.left=x+'px'}
-        sig.push(cnt,showCur?1:0)}
-      out['title'+si]={sig:E.typed?sig:[segi]}})}
-  // sticker
-  {const E=EL.sticker,S=TL.sticker,SC=CFG.sticker,slide=SC.exit==='slide_left',p=popPresence(t,{in:S.in,pop_dur:S.pop_dur,out:slide?null:S.out,out_dur:S.out_dur,os:SC.overshoot},0.5),id=idleAt(S.idle,t,1.1);
-    let tx=0,op=p.op;if(slide&&t>=S.out){const u=clamp((t-S.out)/SC.slide_exit_dur),e=u*u*(3-2*u);tx=-(Z.sticker.cx+SC.diameter/2-SC.off_edge_px)*e;if(u>=1)op=0}
-    apply(E.el,op,`translate(${tx.toFixed(3)}px,${id.y.toFixed(3)}px) rotate(${(SC.tilt_deg+id.r).toFixed(4)}deg) scale(${p.sc.toFixed(5)})`);out.sticker={sig:[]}}
-  // single card
-  {const E=EL.card_single,S=TL.card_single,K=CFG.card,p=popPresence(t,{in:S.in,pop_dur:K.pop_in.dur,out:S.out,out_dur:S.out_dur},K.pop_in.from_scale),id=idleAt(S.idle,t,2.3);
-    apply(E.el,p.op,`translate(0px,${id.y.toFixed(3)}px) rotate(${id.r.toFixed(4)}deg) scale(${p.sc.toFixed(5)})`);out.card_single={sig:[]}}
-  // three-card row
-  const R=TL.row,K=CFG.card,Fw=K.forward;
+        sig=[PHN[p.phase],cnt,showCur?1:0]}
+      out['title'+si]={sig,phase:p.phase}})}
+  // sticker: pops out from behind the head with a small overshoot, then slides off the left edge
+  {const E=EL.sticker,M=MO.sticker,S=TL.sticker,SC=CFG.sticker,p=ph(t,S.in,M.in_dur,S.out,M.out_dur);let op=0,sc=1,tx=0,ty=0;
+    if(p.phase!=='pre'&&p.phase!=='gone'){const e=ease(M.in_ease,p.uin);sc=M.from_scale+(1-M.from_scale)*e;tx=(M.origin.x-Z.sticker.cx)*(1-e);ty=(M.origin.y-Z.sticker.cy)*(1-e);op=clamp(p.uin/M.fade_in);
+      if(p.uout>0){tx+=-(Z.sticker.cx+SC.diameter/2)*ease(M.out_ease,p.uout)}}
+    const id=p.phase==='hold'?idleAt(S.idle,t,1.1):{r:0,y:0};
+    apply(E.el,op,`translate(${tx.toFixed(3)}px,${(ty+id.y).toFixed(3)}px) rotate(${(SC.tilt_deg+id.r).toFixed(4)}deg) scale(${sc.toFixed(5)})`);out.sticker={sig:[PHN[p.phase]],phase:p.phase}}
+  // single card: rises from behind the person, drifts 2% while held, sinks back behind the person
+  {const E=EL.card_single,M=MO.card,S=TL.card_single,p=ph(t,S.in,M.in_dur,S.out,M.out_dur),r=riseCard(p,M);
+    const hu=clamp((t-(S.in+M.in_dur))/(S.out-(S.in+M.in_dur)));const sc=1+M.drift_scale*hu;
+    apply(E.el,r.op,`translate(0px,${r.ty.toFixed(3)}px) scale(${sc.toFixed(5)})`);out.card_single={sig:[PHN[p.phase]],phase:p.phase}}
+  // three-card row, staggered; named card gets a glow and a lift
+  const R=TL.row,K=CFG.card,Fw=K.forward,MR=MO.row;
   for(let i=0;i<3;i++){
-    const seg={in:R.in+i*R.stagger,pop_dur:K.pop_in.dur,out:R.out,out_dur:R.out_dur};seg.os=0;const p=popPresence(t,seg,K.pop_in.from_scale),id=idleAt(R.idle,t,3.1+i);
+    const inT=R.in+i*MR.stagger,outT=R.out+i*MR.out_stagger,p=ph(t,inT,MR.in_dur,outT,MR.out_dur),r=riseCard(p,MR),id=p.phase==='hold'?idleAt(R.idle,t,3.1+i):{r:0,y:0};
     const w=R.forward[i];const f=sstep(w[0],w[0]+Fw.rise,t)*(1-sstep(w[1]-Fw.fall,w[1],t));
-    const E=EL['card'+i];const sc=p.sc*(1+(Fw.scale-1)*f);
-    E.el.style.zIndex=f>0.001?5:1;
+    const E=EL['card'+i];E.el.style.zIndex=f>0.001?6:5;
     E.el.style.boxShadow=f>0.001?`${Fw.shadow.replace(/rgba\(0,0,0,0.55\)/,'rgba(0,0,0,'+(0.55*f).toFixed(3)+')')}, 0 0 0 ${Fw.glow_px}px rgba(34,211,238,${(0.9*f).toFixed(3)}), 0 0 ${Fw.glow_blur}px rgba(34,211,238,${(0.6*f).toFixed(3)})`:'none';
-    apply(E.el,p.op,`perspective(${Fw.perspective}px) translate(0px,${(id.y-Fw.lift_px*f).toFixed(3)}px) rotateY(${(Fw.tilt_deg*Fw.tilt_dirs[i]*f).toFixed(4)}deg) scale(${sc.toFixed(5)})`);
-    const L=EL['label'+i],seg2={in:R.in+i*R.stagger+0.04,pop_dur:0.26,out:R.out,out_dur:R.out_dur},pl=popPresence(t,seg2,0.85),idl=idleAt(R.idle,t,4.1+i);
-    apply(L.el,pl.op,`translate(0px,${idl.y.toFixed(3)}px) rotate(${(CFG.label.tilts[i]+idl.r).toFixed(4)}deg) scale(${pl.sc.toFixed(5)})`);
-    out['card'+i]={sig:[Math.round(f*1000)]};out['label'+i]={sig:[]}}
-  // captions
-  {const E=EL.caption,P=CFG.caption;let phrase=null,wi=-1;for(const ph of P.phrases){const end=ph.start+ph.words.length*ph.word_dur;if(t>=ph.start&&t<end){phrase=ph;wi=Math.floor((t-ph.start)/ph.word_dur)}}
+    apply(E.el,r.op,`translate(0px,${(r.ty+id.y-Fw.lift_px*f).toFixed(3)}px)`);
+    const L=EL['label'+i],pl=ph(t,inT+MR.label_delay,MR.label_in_dur,outT,MR.label_out_dur),idl=pl.phase==='hold'?idleAt(R.idle,t,4.1+i):{r:0,y:0};let lop=0,lsc=1;
+    if(pl.phase!=='pre'&&pl.phase!=='gone'){const e=ease(MR.in_ease,pl.uin);lsc=MR.label_from_scale+(1-MR.label_from_scale)*e;lop=clamp(pl.uin/0.3);if(pl.uout>0){lop=1;lsc*=1-ease(MR.label_out_ease,pl.uout)}}
+    apply(L.el,lop,`translate(0px,${idl.y.toFixed(3)}px) rotate(${(CFG.label.tilts[i]+idl.r).toFixed(4)}deg) scale(${lsc.toFixed(5)})`);
+    out['card'+i]={sig:[PHN[p.phase],Math.round(f*1000)],phase:p.phase};out['label'+i]={sig:[PHN[pl.phase]],phase:pl.phase}}
+  // captions: spoken words bright, upcoming words dim
+  {const E=EL.caption,P=CFG.caption;let phrase=null,wi=-1;for(const ph0 of P.phrases){const end=ph0.start+ph0.words.length*ph0.word_dur;if(t>=ph0.start&&t<end){phrase=ph0;wi=Math.floor((t-ph0.start)/ph0.word_dur)}}
     if(!phrase){E.el.style.display='none';E.el.dataset.key='';out.caption={sig:[-1]}}
     else{const key=P.phrases.indexOf(phrase);if(E.el.dataset.key!==String(key)){E.el.innerHTML=phrase.words.map(w=>`<span>${w}</span>`).join('');E.el.dataset.key=String(key)}
       E.el.style.display='flex';[...E.el.children].forEach((s,i)=>s.style.color=i<=wi?P.color_current:P.color_dim);out.caption={sig:[key,wi]}}}
@@ -144,7 +160,7 @@ function measure(t){
       if(E.kind==='caption'){const kids=[...E.el.children];if(kids.length){const rs=kids.map(c=>c.getBoundingClientRect());r=[Math.min(...rs.map(a=>a.left)),Math.min(...rs.map(a=>a.top)),Math.max(...rs.map(a=>a.right)),Math.max(...rs.map(a=>a.bottom))]}}
       else if(E.kind==='sticker'){const b=E.el.getBoundingClientRect(),m=new DOMMatrix(cs.transform),sc=Math.hypot(m.a,m.b),h=CFG.sticker.diameter*sc/2,cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;r=[cx-h,cy-h,cx+h,cy+h]}
       else{const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right,b.bottom]}}
-    if(r||E.kind==='fixed'||E.kind==='meta'){if(!r){const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right,b.bottom]}
-      res[k]={kind:E.kind,group:E.group||null,unit:E.unit||k,fs:E.fs,margin:E.margin,bleed_left:!!E.bleed_left,op:+op.toFixed(4),rect:r.map(v=>+v.toFixed(2)),sig:(sig[k]||{sig:[]}).sig}}}
+    if(r||E.kind==='person'||E.kind==='bg'||E.kind==='meta'){if(!r){const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right,b.bottom]}
+      res[k]={kind:E.kind,group:E.group||null,unit:E.unit||k,fs:E.fs,margin:E.margin,bleed_left:!!E.bleed_left,op:+op.toFixed(4),rect:r.map(v=>+v.toFixed(2)),sig:(sig[k]||{sig:[]}).sig,phase:(sig[k]||{}).phase||null}}}
   return res}
 </script></body></html>

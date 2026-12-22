@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Automatic checks for the creator-reel style kit. Fails (exit 1) if any element crosses the Reels margins, two elements overlap,
 more than 2 counted items are on screen (except the three-card row), or any text is below its minimum size.
-usage: check.py layout <layout.json>     | check.py static <layout.json> | check.py loop <frame-first.png> <frame-last.png>"""
+usage: check.py layout <layout.json> | check.py motion <layout.json>     | check.py static <layout.json> | check.py loop <frame-first.png> <frame-last.png>"""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -11,37 +11,85 @@ W, H, FPS = CFG["canvas"]["width"], CFG["canvas"]["height"], CFG["canvas"]["fps"
 S = CFG["safe"]; BOX = (S["left"], S["top"], W - S["right"], S["captions_end_y"])
 MIN = CFG["min_sizes"]; COUNTED = set(CFG["rules"]["counted_kinds"])
 
+ALWAYS = ("person", "bg", "meta")
+BEHIND = set(CFG["rules"]["behind_layers"])          # layers the person cutout may cover: card, sticker (captions sit on top of the person)
+FRAC = CFG["rules"]["card_visible_fraction"]
+
+def inter(a, b, tol=0.5):
+    return min(a[2], b[2]) - max(a[0], b[0]) > tol and min(a[3], b[3]) - max(a[1], b[1]) > tol
+
 def layout(frames):
     fails, minh, minfs = [], {}, {}
+    cnt = dict(margin=0, overlap=0, counted=0, min_text=0, card_top_hidden=0, label_hidden=0)
     for fr in frames:
         els = fr["els"]; t = fr["t"]
-        vis = {k: v for k, v in els.items() if v["op"] >= 0.02 or v["kind"] in ("fixed", "meta")}
+        vis = {k: v for k, v in els.items() if v["op"] >= 0.02 or v["kind"] in ALWAYS}
+        person = [v["rect"] for v in vis.values() if v["kind"] == "person"]
         for k, v in vis.items():
             x0, y0, x1, y1 = v["rect"]
-            lim_l = -1e9 if v.get("bleed_left") else BOX[0] - 0.5
+            lim_l = -1e9 if v.get("bleed_left") else BOX[0] - 0.5      # only the sticker may bleed off the left edge
             if v["margin"] and (x0 < lim_l or y0 < BOX[1] - 0.5 or x1 > BOX[2] + 0.5 or y1 > BOX[3] + 0.5):
-                fails.append(f"t={t:.2f} {k} crosses the margins: rect {v['rect']} box {list(BOX)}")
+                cnt["margin"] += 1; fails.append(f"t={t:.2f} {k} crosses the margins: rect {v['rect']} box {list(BOX)}")
             need = MIN.get(v["kind"] if v["kind"] in MIN else "anything", MIN["anything"])
             if v["fs"] < max(need, MIN["anything"]):
-                fails.append(f"t={t:.2f} {k} text {v['fs']} px below minimum {need}")
+                cnt["min_text"] += 1; fails.append(f"t={t:.2f} {k} text {v['fs']} px below minimum {need}")
             minfs[v["kind"]] = min(minfs.get(v["kind"], 1e9), v["fs"])
-            if v["op"] >= 0.99:
+            if v["op"] >= 0.99 and v["kind"] not in ALWAYS:
                 h = y1 - y0; key = k if v["kind"] not in ("card", "label") else v["kind"] + ("-row" if v["group"] else "-single")
                 minh[key] = min(minh.get(key, 1e9), round(h, 1))
+            # cards: while held, the top two thirds must be clear of the person
+            if v["kind"] == "card" and v.get("phase") == "hold":
+                band = [x0, y0, x1, y0 + FRAC * (y1 - y0)]
+                if any(inter(band, p) for p in person):
+                    cnt["card_top_hidden"] += 1; fails.append(f"t={t:.2f} {k} top two thirds covered by the person")
         ks = list(vis)
         for i in range(len(ks)):
             for j in range(i + 1, len(ks)):
-                a, b = vis[ks[i]]["rect"], vis[ks[j]]["rect"]
-                if vis[ks[i]].get("unit") == vis[ks[j]].get("unit") and vis[ks[i]].get("unit") is not None and vis[ks[i]]["kind"] == "title": continue
-                if {vis[ks[i]]["kind"], vis[ks[j]]["kind"]} == {"fixed", "card"}: continue  # cards may cover the face placeholder
-                if min(a[2], b[2]) - max(a[0], b[0]) > 0.5 and min(a[3], b[3]) - max(a[1], b[1]) > 0.5:
-                    fails.append(f"t={t:.2f} {ks[i]} overlaps {ks[j]}")
+                A, B = vis[ks[i]], vis[ks[j]]
+                kinds = {A["kind"], B["kind"]}
+                if "bg" in kinds or "meta" in kinds: continue
+                if A["kind"] == B["kind"] and A["kind"] in ("title", "person") and A["unit"] == B["unit"]: continue
+                if "person" in kinds and (kinds - {"person"}) <= (BEHIND | {"caption"}): continue   # person may cover cards and stickers; captions sit on top
+                if inter(A["rect"], B["rect"]):
+                    if "person" in kinds and "label" in kinds: cnt["label_hidden"] += 1
+                    cnt["overlap"] += 1; fails.append(f"t={t:.2f} {ks[i]} overlaps {ks[j]}")
         counted = list({v["unit"]: k for k, v in vis.items() if v["kind"] in COUNTED}.values())
         row = [k for k in counted if vis[k]["group"] == "row"]; other = [k for k in counted if k not in row]
-        if row and other: fails.append(f"t={t:.2f} row visible together with {other}")
-        elif not row and len(counted) > CFG["rules"]["max_counted_items"]: fails.append(f"t={t:.2f} {len(counted)} counted items: {counted}")
+        if row and other: cnt["counted"] += 1; fails.append(f"t={t:.2f} row visible together with {other}")
+        elif not row and len(counted) > CFG["rules"]["max_counted_items"]: cnt["counted"] += 1; fails.append(f"t={t:.2f} {len(counted)} counted items: {counted}")
     uniq = list(dict.fromkeys(fails))
-    return dict(ok=not fails, failures=uniq[:40], failure_frames=len(fails), min_text_px_by_kind=minfs, min_rest_box_height_px=minh, margins_px=S, box=list(BOX))
+    return dict(ok=not fails, failures=uniq[:40], failure_frames=len(fails), violation_frames=cnt, min_text_px_by_kind=minfs, min_rest_box_height_px=minh, margins_px=S, box=list(BOX))
+
+def motion(frames):
+    """Every graphic must move when it appears and when it disappears (rect change of at least min_move_px within a few frames)."""
+    need, win = CFG["rules"]["min_move_px"], CFG["rules"]["move_window_frames"]
+    units = {}
+    for k, v in frames[len(frames) // 2]["els"].items(): pass
+    keys = {}
+    for fr in frames:
+        for k, v in fr["els"].items():
+            if v["kind"] in ALWAYS or v["kind"] == "caption": continue
+            keys.setdefault(v["unit"], k)                   # title strips are one graphic
+    fails, events = [], []
+    for unit, k in keys.items():
+        seq = [(fr["t"], fr["els"].get(k)) for fr in frames]
+        on = [bool(e and e["op"] >= 0.02) for _, e in seq]
+        for i in range(len(seq)):
+            prev = on[i - 1] if i else False
+            if on[i] and not prev:
+                j = i
+                while j + 1 < len(seq) and on[j + 1] and j - i < win: j += 1
+                d = max(abs(a - b) for a, b in zip(seq[i][1]["rect"], seq[j][1]["rect"]))
+                events.append((unit, "in", seq[i][0], round(d, 1)))
+                if d < need: fails.append(f"{unit} appears at t={seq[i][0]:.2f} with only {d:.1f} px of movement")
+            if prev and not on[i]:
+                j = i - 1
+                while j - 1 >= 0 and on[j - 1] and i - 1 - j < win: j -= 1
+                d = max(abs(a - b) for a, b in zip(seq[i - 1][1]["rect"], seq[j][1]["rect"]))
+                events.append((unit, "out", seq[i][0], round(d, 1)))
+                if d < need: fails.append(f"{unit} disappears at t={seq[i][0]:.2f} with only {d:.1f} px of movement")
+    return dict(ok=not fails, failures=fails, graphics_checked=len(keys), graphics=sorted(keys), appear_disappear_events_checked=len(events),
+                min_move_px_required=need, smallest_move_px=min(e[3] for e in events) if events else None, events=[list(e) for e in events])
 
 def static(frames, eps_px=0.1, eps_op=0.005):
     runs, longest = {}, {}
@@ -50,7 +98,7 @@ def static(frames, eps_px=0.1, eps_op=0.005):
     for fr in frames:
         mv_frame = False
         for k, v in fr["els"].items():
-            if v["kind"] in ("fixed", "meta") or v["op"] < 0.02: continue
+            if v["kind"] in ALWAYS or v["op"] < 0.02: continue
             p = prev and prev["els"].get(k)
             moved = (not p) or p["op"] < 0.02 or max(abs(a - b) for a, b in zip(v["rect"], p["rect"])) >= eps_px or abs(v["op"] - p["op"]) >= eps_op or v["sig"] != p["sig"]
             if moved: runs[k] = 0; mv_frame = True
@@ -66,7 +114,7 @@ def static(frames, eps_px=0.1, eps_op=0.005):
         cur = 0 if m else cur + 1; best = max(best, cur)
     per = {k: round(n / FPS, 3) for k, n in longest.items()}
     return dict(eps_px=eps_px, eps_opacity=eps_op, longest_static_per_element_s=per, longest_static_any_element_s=max(per.values()),
-                longest_frames_with_nothing_moving_s=round(best / FPS, 3), note="fixed face placeholder and STYLE TEST marker excluded; they are not style elements")
+                longest_frames_with_nothing_moving_s=round(best / FPS, 3), note="background, person placeholder and STYLE TEST marker excluded; they are fixed layers, not style elements")
 
 def loop(a, b):
     from PIL import Image
@@ -77,5 +125,5 @@ if __name__ == "__main__":
     m = sys.argv[1]
     if m == "loop": r = loop(sys.argv[2], sys.argv[3])
     else:
-        fr = json.loads(Path(sys.argv[2]).read_text()); r = layout(fr) if m == "layout" else static(fr)
+        fr = json.loads(Path(sys.argv[2]).read_text()); r = layout(fr) if m == "layout" else motion(fr) if m == "motion" else static(fr)
     print(json.dumps(r, indent=1)); sys.exit(0 if r.get("ok", r.get("identical", True)) else 1)

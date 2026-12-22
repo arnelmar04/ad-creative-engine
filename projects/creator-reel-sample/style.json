@@ -8,11 +8,12 @@
     "background": "#2E3034"
   },
   "safe": {
-    "top": 250,
+    "top": 270,
     "bottom": 440,
-    "left": 60,
+    "left": 65,
     "right": 140,
-    "captions_end_y": 1480
+    "captions_end_y": 1480,
+    "note": "left may be 60 to 65; 65 is used"
   },
   "fonts": {
     "serif": {
@@ -34,57 +35,68 @@
     "label": 44,
     "anything": 40
   },
-  "center_x": 500,
+  "center_x": 502.5,
   "zones": {
     "title": {
-      "x": 60,
-      "y": 250,
-      "w": 880,
-      "h": 345,
-      "note": "two stacked paper strips, centre y 422 (22%), 756 px wide (70%)"
+      "x": 65,
+      "y": 270,
+      "w": 875,
+      "h": 330,
+      "note": "two stacked paper strips, centre y 434, 756 px wide; slides up 40 px while fading in"
     },
     "sticker": {
       "cx": 110,
-      "cy": 745,
+      "cy": 1130,
       "d": 270,
-      "note": "25% of the width; bleeds off the left edge (x -25 to 245), the only element allowed to"
+      "note": "rest spot, bleeds off the left edge (x -25 to 245); pops out from behind the head"
     },
     "card_single": {
-      "x": 155,
-      "y": 610,
+      "x": 157,
+      "y": 625,
       "w": 691,
       "h": 330,
-      "note": "64% of the width; a portrait phone card at this width would be about 1200 px tall"
+      "note": "rises from behind the person; the head hides its bottom edge"
     },
     "row_labels": {
-      "y": 518,
+      "y": 300,
       "h": 108
     },
     "row_cards": {
-      "y": 656,
-      "w": 280,
+      "y": 450,
+      "w": 278,
       "h": 600,
       "gap": 20,
-      "note": "phone-shaped portrait cards, span x 60 to 940 = the safe width"
-    },
-    "face": {
-      "x": 310,
-      "y": 636,
-      "w": 380,
-      "h": 224,
-      "note": "placeholder box only, never footage; requested y 290-860, top held at 636 because the title strips fill y 253-592 and the row labels reach y 630, and only cards may overlap the face box"
+      "note": "span 874 from x 65.5; the top two thirds (y 450-850) stay above the head (y 860)"
     },
     "caption": {
       "x": 60,
       "y": 1360,
       "w": 880,
       "h": 120,
-      "note": "one fixed box for the whole video, ends at y 1480"
+      "note": "one fixed box for the whole video, ends at y 1480; captions sit on top of the person"
     },
     "watermark": {
       "y": 140,
       "h": 70,
       "note": "STYLE TEST marker, inside the top margin, test only"
+    },
+    "person_head": {
+      "x": 360,
+      "y": 860,
+      "w": 280,
+      "h": 340,
+      "note": "PLACEHOLDER person shape; the real cutout replaces it"
+    },
+    "person_body": {
+      "x": 130,
+      "y": 1160,
+      "w": 740,
+      "h": 760,
+      "note": "PLACEHOLDER person shape, runs to the bottom of the frame"
+    },
+    "bg": {
+      "label_y": 216,
+      "note": "PLACEHOLDER for the background video, full frame"
     }
   },
   "rules": {
@@ -98,7 +110,15 @@
     "not_counted": [
       "caption",
       "sticker"
-    ]
+    ],
+    "behind_layers": [
+      "card",
+      "sticker"
+    ],
+    "person_may_cover": "card, sticker (and captions sit on top of the person)",
+    "card_visible_fraction": 0.6667,
+    "min_move_px": 8,
+    "move_window_frames": 6
   },
   "title": {
     "strips": [
@@ -117,9 +137,9 @@
     ],
     "font_size": 88,
     "width": 756,
-    "centre_y": 422,
+    "centre_y": 434,
     "pad_x": 34,
-    "pad_y": 22,
+    "pad_y": 18,
     "strip_overlap": 12,
     "paper": "#FBF9F4",
     "ink": "#16181D",
@@ -284,20 +304,8 @@
   "test_timeline": {
     "duration": 6.0,
     "title": {
-      "segments": [
-        {
-          "in": 0.0,
-          "pop_dur": 0.0,
-          "out": 3.5,
-          "out_dur": 0.1,
-          "out_mode": "pop"
-        },
-        {
-          "in": 5.72,
-          "pop_dur": 0.16,
-          "out": null
-        }
-      ],
+      "in": 0.0,
+      "out": 3.5,
       "type_start": 0.3,
       "type_dur": 0.6,
       "idle": [
@@ -307,47 +315,42 @@
     },
     "sticker": {
       "in": 0.57,
-      "pop_dur": 0.15,
-      "out": 2.37,
-      "out_dur": 0.1,
+      "out": 2.4,
       "idle": [
-        0.9,
+        0.95,
         2.3
       ]
     },
     "card_single": {
       "in": 2.5,
-      "out": 4.1,
-      "out_dur": 0.1,
-      "idle": [
-        2.9,
-        4.0
-      ]
+      "out": 3.9
     },
     "row": {
-      "in": 4.25,
-      "stagger": 0.06,
-      "out": 5.6,
-      "out_dur": 0.1,
+      "in": 4.15,
+      "out": 5.55,
       "forward": [
         [
-          4.65,
-          4.95
+          4.75,
+          5.0
         ],
         [
-          4.95,
+          5.0,
           5.25
         ],
         [
           5.25,
-          5.55
+          5.5
         ]
       ],
       "idle": [
-        4.7,
+        4.75,
         5.5
       ]
-    }
+    },
+    "scene_changes": [
+      2.5,
+      4.15
+    ]
   },
   "sounds": {
     "sample_rate": 48000,
@@ -411,6 +414,85 @@
       "s_per_word": 0.3,
       "spoken": "bright",
       "upcoming": "dim"
+    }
+  },
+  "easing": {
+    "_note": "every motion in motion{} and test_timeline names one of these curves",
+    "out_soft": {
+      "type": "cubic_out"
+    },
+    "in_soft": {
+      "type": "cubic_in"
+    },
+    "in_out": {
+      "type": "smooth"
+    },
+    "overshoot_small": {
+      "type": "back_out",
+      "s": 0.9
+    },
+    "linear": {
+      "type": "linear"
+    }
+  },
+  "motion": {
+    "_note": "IN, HOLD, OUT for every graphic. Times of each segment are in test_timeline.",
+    "title": {
+      "in_dur": 0.3,
+      "slide_px": 40,
+      "in_ease": "out_soft",
+      "out_dur": 0.1,
+      "out_ease": "in_soft",
+      "out_style": "hard pop (scale to 0, opacity held)"
+    },
+    "sticker": {
+      "in_dur": 0.3,
+      "in_ease": "overshoot_small",
+      "from_scale": 0.35,
+      "origin": {
+        "x": 500,
+        "y": 1030
+      },
+      "fade_in": 0.2,
+      "out_dur": 0.1,
+      "out_ease": "in_soft",
+      "out_style": "slide off the left edge"
+    },
+    "card": {
+      "in_dur": 0.3,
+      "in_ease": "overshoot_small",
+      "rise_px": 300,
+      "fade_in": 0.25,
+      "drift_scale": 0.02,
+      "out_dur": 0.25,
+      "out_ease": "in_soft",
+      "out_fade": [
+        0.4,
+        0.8
+      ],
+      "out_style": "sinks back behind the person"
+    },
+    "row": {
+      "stagger": 0.12,
+      "out_stagger": 0.08,
+      "in_dur": 0.3,
+      "in_ease": "overshoot_small",
+      "rise_px": 300,
+      "fade_in": 0.25,
+      "out_dur": 0.2,
+      "out_ease": "in_soft",
+      "out_fade": [
+        0.4,
+        0.8
+      ],
+      "label_delay": 0.04,
+      "label_in_dur": 0.26,
+      "label_from_scale": 0.85,
+      "label_out_dur": 0.1,
+      "label_out_ease": "in_soft"
+    },
+    "scene_change": {
+      "tick": "tick sound on the beat where the old graphic's OUT ends or starts and the new graphic's IN starts"
     }
   }
 }

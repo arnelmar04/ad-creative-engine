@@ -42,11 +42,11 @@ if (mode === "stills") {
   // sound events come from the same timeline
   const ev = [], T = cfg.title.strips[0], Ttl = TL.title, Nch = [...T.text].length;
   for (let k = 0; k < Nch; k++) if (T.text[k] !== " ") ev.push({ t: +(Ttl.type_start + k * Ttl.type_dur / Nch).toFixed(4), kind: "tick", label: "title letter " + (k + 1) });
-  ev.push({ t: TL.sticker.in, kind: "pop", label: "sticker pop" });
-  ev.push({ t: TL.card_single.in, kind: "pop", label: "single card pop" });
-  for (let i = 0; i < 3; i++) ev.push({ t: +(TL.row.in + i * TL.row.stagger).toFixed(4), kind: "pop", label: "row card " + (i + 1) + " pop" });
-  TL.row.forward.forEach((w, i) => ev.push({ t: w[0], kind: "click", label: "pop-forward " + (i + 1) }));
-  ev.push({ t: Ttl.segments[1].in, kind: "pop", label: "title returns", db: -3 });
+  ev.push({ t: TL.sticker.in, kind: "pop", label: "sticker pops out from behind the head" });
+  ev.push({ t: TL.card_single.in, kind: "pop", label: "single card rises" });
+  for (let i = 0; i < 3; i++) ev.push({ t: +(TL.row.in + i * cfg.motion.row.stagger).toFixed(4), kind: "pop", label: "row card " + (i + 1) + " rises" });
+  TL.scene_changes.forEach((s, i) => ev.push({ t: s, kind: "tick", label: "scene change " + (i + 1), db: 0 }));
+  TL.row.forward.forEach((w, i) => ev.push({ t: w[0], kind: "click", label: "named card " + (i + 1) + " lifts" }));
   for (const ph of cfg.caption.phrases) ph.words.forEach((w, i) => ev.push({ t: +(ph.start + i * ph.word_dur).toFixed(4), kind: "tick", label: "caption word " + w, db: cfg.sounds.caption_tick_db }));
   ev.sort((a, b) => a.t - b.t);
   fs.writeFileSync(path.join(outdir, "events.json"), JSON.stringify({ duration: TL.duration, events: ev }, null, 1));

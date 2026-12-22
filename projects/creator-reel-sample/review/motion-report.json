@@ -1,0 +1,254 @@
+{
+ "video": "projects/creator-reel-sample/review/motion-test-6s.mp4",
+ "video_duration_s": 6.0,
+ "frames": 180,
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "render_seconds_frames": 13.5,
+ "total_seconds_all_steps": 19.2,
+ "sounds": {
+  "pop": {
+   "duration_ms": 180,
+   "sample_peak_dbfs": -20.0,
+   "true_peak_dbtp": -20.0,
+   "rms_dbfs_whole_file": -33.04,
+   "rms_dbfs_first_50ms": -27.78
+  },
+  "click": {
+   "duration_ms": 60,
+   "sample_peak_dbfs": -23.0,
+   "true_peak_dbtp": -22.9,
+   "rms_dbfs_whole_file": -41.54,
+   "rms_dbfs_first_50ms": -40.75
+  },
+  "tick": {
+   "duration_ms": 45,
+   "sample_peak_dbfs": -26.0,
+   "true_peak_dbtp": -25.9,
+   "rms_dbfs_whole_file": -43.41,
+   "rms_dbfs_first_50ms": -43.41
+  }
+ },
+ "mix": {
+  "events": 37,
+  "duration_s": 6,
+  "mix_lufs_integrated": -35.0,
+  "mix_true_peak_dbtp": -19.5,
+  "mix_sample_peak_dbfs": -19.47,
+  "mix_rms_dbfs": -40.8
+ },
+ "layout_check": {
+  "ok": true,
+  "failures": [],
+  "failure_frames": 0,
+  "violation_frames": {
+   "margin": 0,
+   "overlap": 0,
+   "counted": 0,
+   "min_text": 0,
+   "card_top_hidden": 0,
+   "label_hidden": 0
+  },
+  "min_text_px_by_kind": {
+   "bg": 40,
+   "person": 40,
+   "meta": 44,
+   "title": 88,
+   "sticker": 40,
+   "caption": 72,
+   "card": 40,
+   "label": 44
+  },
+  "min_rest_box_height_px": {
+   "title0": 121.2,
+   "title1": 113.9,
+   "caption": 72,
+   "sticker": 204.6,
+   "card-single": 330.0,
+   "card-row": 600.0,
+   "label-row": 30.1
+  },
+  "margins_px": {
+   "top": 270,
+   "bottom": 440,
+   "left": 65,
+   "right": 140,
+   "captions_end_y": 1480,
+   "note": "left may be 60 to 65; 65 is used"
+  },
+  "box": [
+   65,
+   270,
+   940,
+   1480
+  ]
+ },
+ "motion_check": {
+  "ok": true,
+  "failures": [],
+  "graphics_checked": 9,
+  "graphics": [
+   "card0",
+   "card1",
+   "card2",
+   "card_single",
+   "label0",
+   "label1",
+   "label2",
+   "sticker",
+   "title"
+  ],
+  "appear_disappear_events_checked": 18,
+  "min_move_px_required": 8,
+  "smallest_move_px": 8.5,
+  "events": [
+   [
+    "title",
+    "in",
+    0.0333,
+    27.7
+   ],
+   [
+    "title",
+    "out",
+    3.6,
+    112.7
+   ],
+   [
+    "sticker",
+    "in",
+    0.6,
+    325.3
+   ],
+   [
+    "sticker",
+    "out",
+    2.5,
+    72.6
+   ],
+   [
+    "card_single",
+    "in",
+    2.5333,
+    194.1
+   ],
+   [
+    "card_single",
+    "out",
+    4.1,
+    89.0
+   ],
+   [
+    "card0",
+    "in",
+    4.1667,
+    248.0
+   ],
+   [
+    "card0",
+    "out",
+    5.7333,
+    126.6
+   ],
+   [
+    "label0",
+    "in",
+    4.2,
+    10.7
+   ],
+   [
+    "label0",
+    "out",
+    5.6667,
+    46.9
+   ],
+   [
+    "card1",
+    "in",
+    4.3,
+    204.3
+   ],
+   [
+    "card1",
+    "out",
+    5.8,
+    95.7
+   ],
+   [
+    "label1",
+    "in",
+    4.3333,
+    8.5
+   ],
+   [
+    "label1",
+    "out",
+    5.7333,
+    27.7
+   ],
+   [
+    "card2",
+    "in",
+    4.4,
+    271.5
+   ],
+   [
+    "card2",
+    "out",
+    5.9,
+    144.2
+   ],
+   [
+    "label2",
+    "in",
+    4.4333,
+    14.5
+   ],
+   [
+    "label2",
+    "out",
+    5.8333,
+    72.4
+   ]
+  ]
+ },
+ "static": {
+  "eps_px": 0.1,
+  "eps_opacity": 0.005,
+  "longest_static_per_element_s": {
+   "title0": 0.2,
+   "title1": 0.233,
+   "sticker": 0.1,
+   "caption": 0.3,
+   "card_single": 0.0,
+   "card0": 0.267,
+   "label0": 0.3,
+   "card1": 0.2,
+   "label1": 0.2,
+   "card2": 0.2,
+   "label2": 0.233
+  },
+  "longest_static_any_element_s": 0.3,
+  "longest_frames_with_nothing_moving_s": 0.1,
+  "note": "background, person placeholder and STYLE TEST marker excluded; they are fixed layers, not style elements"
+ },
+ "loop_lossless_png": {
+  "first": "/home/user/ad-creative-engine/.build/creator-reel-sample/frame-first.png",
+  "last": "/home/user/ad-creative-engine/.build/creator-reel-sample/frame-last.png",
+  "max_abs_diff": 0,
+  "mean_abs_diff": 0.0,
+  "differing_pixels": 0,
+  "identical": true
+ },
+ "loop_decoded_mp4": {
+  "first": "/home/user/ad-creative-engine/.build/creator-reel-sample/mp4-first.png",
+  "last": "/home/user/ad-creative-engine/.build/creator-reel-sample/mp4-last.png",
+  "max_abs_diff": 6,
+  "mean_abs_diff": 0.057097479423868315,
+  "differing_pixels": 104463,
+  "identical": false
+ }
+}
