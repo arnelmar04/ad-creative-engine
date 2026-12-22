@@ -43,7 +43,7 @@ async function initS(cfg,serif,sans){
   mkLabel('lab_row6',LB.scene6.lines,null,LB.scene6.cx,LB.scene6.y,LB.scene6.tilt,serif,'row');
   for(let i=0;i<3;i++)mkLabel('lab_agent'+i,LB['agent'+i].lines,LB['agent'+i].x,null,LB['agent'+i].y,LB['agent'+i].tilt,serif,'row');
   // reel card (his own reel, muted)
-  {const R=Z.reel_card,cd=cardEl('reel',R.cx-R.w/2,R.top,R.w,R.h,true);EL.reel={el:cd.c,kind:'card',unit:'reel',fs:CFG.card.text_size,margin:true,cv:cd.cv,last:-1}}
+  {const R=Z.reel_card,cd=cardEl('reel',R.cx-R.w/2,R.top,R.w,R.h,true);EL.reel={el:cd.c,kind:'card',unit:'reel',fs:CFG.card.text_size,margin:true,cv:cd.cv,last:-1,keys:cfg.reel_keys,big:true,cur:{w:R.w,h:R.h,s0:0,s1:1}}}
   // result card with the real numbers
   {const R=Z.result_card,Rs=cfg.result,cd=cardEl('result',R.cx-R.w/2,R.top,R.w,R.h,false);cd.c.style.background='#14171C';
     const rows=Rs.rows.map(([a,b],i)=>`<div style="position:absolute;left:44px;right:44px;top:${28+i*((R.h-56)/Rs.rows.length)}px;height:${(R.h-56)/Rs.rows.length}px;display:flex;align-items:center;justify-content:space-between;font:800 ${Rs.font_size}px/1 ${sans};color:#F2F4F7;${i?'border-top:2px solid rgba(255,255,255,.14)':''}"><span>${a}</span><span style="color:#7EE2A8">${b}</span></div>`).join('');
@@ -72,9 +72,9 @@ function drawSlice(E,fr,fi,s0,s1,w,h){
   const W=Math.max(2,Math.round(w)),H=Math.max(2,Math.round(h)),key=fi+'|'+W+'|'+H+'|'+s0.toFixed(4)+'|'+s1.toFixed(4);if(E.key===key)return;E.key=key;
   if(E.cv.width!==W)E.cv.width=W;if(E.cv.height!==H)E.cv.height=H;
   const im=fr[fi],cx=E.cv.getContext('2d');cx.drawImage(im,0,s0*im.naturalHeight,im.naturalWidth,(s1-s0)*im.naturalHeight,0,0,W,H)}
-function riseSimple(E,S,M,t,frames,seed){ // card that rises from behind the person, holds (idle sway), sinks back
+function riseSimple(E,S,M,t,frames,seed,drift){ // card that rises from behind the person, holds (idle sway), sinks back
   const p=ph(t,S.in,M.in_dur,S.out,M.out_dur),r=riseCard(p,M),id=p.phase==='hold'?idleAt([S.in+M.in_dur,S.out],t,seed||2.1):{r:0,y:0};
-  apply(E.el,r.op,`translate(0px,${(r.ty+id.y).toFixed(3)}px) rotate(${id.r.toFixed(4)}deg)`);let fi=-1;
+  const hu=drift?clamp((t-(S.in+M.in_dur))/(S.out-(S.in+M.in_dur))):0,dsc=1+(drift||0)*hu;apply(E.el,r.op,`translate(0px,${(r.ty+id.y).toFixed(3)}px) rotate(${id.r.toFixed(4)}deg) scale(${dsc.toFixed(5)})`);let fi=-1;
   if(frames){fi=Math.max(0,Math.min(frames.length-1,Math.floor(Math.max(0,t-S.in)*CFG.media.frame_fps)));drawFrame(E,frames,fi)}return{sig:[PHN[p.phase],fi],phase:p.phase}}
 function renderS(t){
   const out=render(t),S=CFG.stl,MO=CFG.motion,Z=CFG.zones;
@@ -86,7 +86,7 @@ function renderS(t){
     const id=p.phase==='hold'?idleAt([P.in+0.5,P.out-0.1],t,1.3):{r:0,y:0};apply(EL.pill.el,op,`translate(0px,${(dy+id.y).toFixed(3)}px) rotate(${(-1.2+id.r).toFixed(4)}deg) scale(${sc.toFixed(5)})`);
     out.pill={sig:[PHN[p.phase]],phase:p.phase};out.pillsub=animLabel(EL.pillsub,P.in+0.15,P.out,t,[P.in+0.6,P.out-0.1],2.2)}
   // reel (scene 1), plan (scene 2a), result (scene 2b)
-  out.reel=riseSimple(EL.reel,S.reel||{in:9999,out:10000},MO.card,t,CLIPFR['reel-playing']);
+  out.reel=riseSimple(EL.reel,S.reel||{in:9999,out:10000},MO.card,t,CLIPFR['reel-playing'],2.1,MO.card.drift_scale);
   out.plan=riseSimple(EL.plan,S.plan||{in:9999,out:10000},MO.card,t,CLIPFR['plan-file']);
   {const Pl=S.plan;out.lab_plan=Pl?animLabel(EL.lab_plan,Pl.label.in,Pl.label.out,t,[Pl.label.in+0.4,Pl.label.out-0.1],3.3):animLabel(EL.lab_plan,9999,10000,t)}
   out.result=riseSimple(EL.result,S.result||{in:9999,out:10000},MO.card,t,null);
