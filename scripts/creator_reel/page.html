@@ -200,8 +200,9 @@ function measure(t){
       if(E.keys&&E.cur&&op>0.02){const c=E.cur,st=4;let n=0,tot=0;const quads=[];
         for(const kb of E.keys){const lx0=kb[0]*c.w,lx1=kb[2]*c.w,ly0=(kb[1]-c.s0)/(c.s1-c.s0)*c.h,ly1=(kb[3]-c.s0)/(c.s1-c.s0)*c.h;
           quads.push([[lx0,ly0],[lx1,ly0],[lx1,ly1],[lx0,ly1]].map(p=>toScreen(E,p[0],p[1])));
-          for(let y=ly0;y<ly1;y+=st)for(let x=lx0;x<lx1;x+=st){const p=toScreen(E,x+st/2,y+st/2);tot++;if(covered(p[0],p[1]))n++}}
-        res[k].key_cov_px=n*st*st;res[k].key_px=tot*st*st;window.__quads[k]=quads}
+          let kn=0,kt=0;for(let y=ly0;y<ly1;y+=st)for(let x=lx0;x<lx1;x+=st){const p=toScreen(E,x+st/2,y+st/2);tot++;kt++;if(covered(p[0],p[1])){n++;kn++}}
+          (res[k].key_by=res[k].key_by||{})[kb[4]||'key']=[kn*st*st,kt*st*st]}
+        res[k].key_cov_px=n*st*st;res[k].key_px=tot*st*st;window.__quads[k]=quads.map((q,i)=>({name:E.keys[i][4]||'key',q}))}
       if(E.big!==undefined)res[k].big=!!E.big;
       if(k==='meme'&&op>0.02){let n=0,tot=0;const step=4,Mz=CFG.zones.meme,f=Mz.w/800;for(const tb of Mz.text_boxes)for(let sy=tb.y0;sy<=tb.y1;sy+=step)for(let sx=tb.x0;sx<=tb.x1;sx+=step){const p=toScreen(E,sx*f,sy*f);tot++;if(covered(p[0],p[1]))n++}res[k].text_cov_px=Math.round(n*step*step*f*f);res[k].text_px=Math.round(tot*step*step*f*f)}}}
   // face: front-layer graphics (anything not behind the person) overlapping the real face ellipse

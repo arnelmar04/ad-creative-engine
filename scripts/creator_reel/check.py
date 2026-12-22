@@ -68,6 +68,9 @@ def layout(frames):
             if "key_cov_px" in v and v["op"] >= 0.5:
                 nums["key_px"][k] = v["key_px"]
                 nums["key_covered_px_max_any_frame"][k] = max(nums["key_covered_px_max_any_frame"].get(k, 0), v["key_cov_px"])
+                for nm, (cv_, tv_) in v.get("key_by", {}).items():
+                    if v.get("big") and v.get("phase") == "hold":
+                        d_ = nums.setdefault("key_covered_px_by_row_at_hold", {}).setdefault(k, {}); d_[nm] = max(d_.get(nm, 0), cv_)
                 if v.get("big") and v.get("phase") == "hold":
                     nums["key_covered_px_max_at_hold"][k] = max(nums["key_covered_px_max_at_hold"].get(k, 0), v["key_cov_px"])
                     if v["key_cov_px"] > 0: cnt["key_hidden"] += 1; fails.append(f"t={t:.2f} {k}: {v['key_cov_px']} px of the key content are behind the head")
