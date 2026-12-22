@@ -14,6 +14,9 @@ CLIPS = [
  ("agent2-searching", "ScreenRecording_12-22-2026_4-46-38PM_1.MOV", 3.5, 6.7,  f"crop=1170:{2532-STATUS}:0:{STATUS}"),
  ("agent3-results",   "ScreenRecording_12-22-2026_4-49-38PM_1.MOV", 0.0, None, f"crop=1170:{2532-STATUS}:0:{STATUS}"),
  ("plan-file",        "ScreenRecording_12-22-2026_5-02-50PM_1.MP4", 5.5, 10.0, f"crop=1170:{2532-STATUS}:0:{STATUS}"),
+ ("repo-commits",     "repo-commits.mp4", 2.0, 6.0, f"crop=1170:{2532-STATUS}:0:{STATUS}"),
+ ("repo-diff",        "repo-diff.mp4",    2.0, 6.0, f"crop=1170:{2532-STATUS}:0:{STATUS}"),
+ ("repo-render",      "repo-render.mp4",  1.0, 5.0, f"crop=1170:{2532-STATUS}:0:{STATUS}"),
  ("reel-playing",     "ScreenRecording_12-22-2026_5-05-00PM_1.MOV", 3.0, 7.0,  "crop=1170:2402:0:130"),
 ]
 def run(*a): 

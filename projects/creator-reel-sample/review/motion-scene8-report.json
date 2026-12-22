@@ -1,0 +1,283 @@
+{
+ "video": "projects/creator-reel-sample/review/motion-scene8-6s.mp4",
+ "duration_s": 6.5,
+ "render_seconds_frames": 34.1,
+ "mix": {
+  "events": 7,
+  "duration_s": 6.5,
+  "mix_lufs_integrated": -35.6,
+  "mix_true_peak_dbtp": -19.8,
+  "mix_sample_peak_dbfs": -19.85,
+  "mix_rms_dbfs": -43.64
+ },
+ "layout": {
+  "ok": true,
+  "failures": [],
+  "failure_frames": 0,
+  "violation_frames": {
+   "margin": 0,
+   "overlap": 0,
+   "counted": 0,
+   "min_text": 0,
+   "card_top_hidden": 0,
+   "label_hidden": 0,
+   "together": 0,
+   "c_hidden": 0,
+   "meme_text_hidden": 0,
+   "title_reel": 0,
+   "key_hidden": 0,
+   "face_covered": 0
+  },
+  "numbers": {
+   "c_min_d_at_rest": 9.0,
+   "c_covered_samples_at_rest": 0,
+   "meme_text_covered_px_at_rest": 0,
+   "meme_text_px": 0,
+   "frames_title_with_logo_or_meme": 0,
+   "claude_visible_right_edge_max": 0.0,
+   "claude_visible_right_edge_x_at_rest": 0.0,
+   "face_covered_px_max": 0,
+   "key_covered_px_max_at_hold": {
+    "card0": 0,
+    "card1": 0,
+    "card2": 0
+   },
+   "key_covered_px_max_any_frame": {
+    "card0": 0,
+    "card1": 0,
+    "card2": 128
+   },
+   "key_px": {
+    "card0": 101840,
+    "card1": 29120,
+    "card2": 72896
+   },
+   "title_reel_frames": 0,
+   "big_card_overlaps_allowed": 170,
+   "key_covered_px_by_row_at_hold": {
+    "card0": {
+     "first three commits with Verified": 0
+    },
+    "card1": {
+     "red and green changed lines": 0
+    },
+    "card2": {
+     "PR title": 0,
+     "Scene 1 reel card line": 0,
+     "8 files changed": 0
+    }
+   }
+  },
+  "min_text_px_by_kind": {
+   "bg": 40,
+   "person": 40,
+   "meta": 44,
+   "card": 40,
+   "label": 44
+  },
+  "min_rest_box_height_px": {
+   "card-row": 571.0,
+   "label-row": 0
+  },
+  "margins_px": {
+   "top": 270,
+   "bottom": 440,
+   "left": 65,
+   "right": 140,
+   "captions_end_y": 1480,
+   "note": "left may be 60 to 65; 65 is used"
+  },
+  "box": [
+   65,
+   270,
+   940,
+   1480
+  ]
+ },
+ "motion": {
+  "ok": true,
+  "failures": [],
+  "graphics_checked": 9,
+  "graphics": [
+   "card0",
+   "card1",
+   "card2",
+   "lab8_agent0",
+   "lab8_agent1",
+   "lab8_agent2",
+   "lab8_row0",
+   "lab8_row1",
+   "lab8_row2"
+  ],
+  "appear_disappear_events_checked": 18,
+  "min_move_px_required": 8,
+  "smallest_move_px": 14.0,
+  "events": [
+   [
+    "card0",
+    "in",
+    0.2333,
+    194.1
+   ],
+   [
+    "card0",
+    "out",
+    5.3667,
+    88.9
+   ],
+   [
+    "lab8_row0",
+    "in",
+    0.3,
+    14.0
+   ],
+   [
+    "lab8_row0",
+    "out",
+    0.8667,
+    61.6
+   ],
+   [
+    "card1",
+    "in",
+    0.3333,
+    259.6
+   ],
+   [
+    "card1",
+    "out",
+    5.4667,
+    135.2
+   ],
+   [
+    "lab8_row1",
+    "in",
+    0.4333,
+    16.8
+   ],
+   [
+    "lab8_row1",
+    "out",
+    0.8667,
+    93.0
+   ],
+   [
+    "card2",
+    "in",
+    0.4667,
+    214.8
+   ],
+   [
+    "card2",
+    "out",
+    5.5333,
+    102.9
+   ],
+   [
+    "lab8_row2",
+    "in",
+    0.5333,
+    21.3
+   ],
+   [
+    "lab8_row2",
+    "out",
+    0.8667,
+    82.3
+   ],
+   [
+    "lab8_agent0",
+    "in",
+    1.2333,
+    19.8
+   ],
+   [
+    "lab8_agent0",
+    "out",
+    2.3333,
+    98.5
+   ],
+   [
+    "lab8_agent1",
+    "in",
+    2.5333,
+    19.8
+   ],
+   [
+    "lab8_agent1",
+    "out",
+    3.6,
+    45.1
+   ],
+   [
+    "lab8_agent2",
+    "in",
+    3.8333,
+    19.7
+   ],
+   [
+    "lab8_agent2",
+    "out",
+    4.9,
+    40.8
+   ]
+  ]
+ },
+ "static": {
+  "eps_px": 0.1,
+  "eps_opacity": 0.005,
+  "longest_static_per_element_s": {
+   "card0": 0.133,
+   "lab8_row0": 0.067,
+   "card1": 0.067,
+   "lab8_row1": 0.0,
+   "card2": 0.367,
+   "lab8_row2": 0.0,
+   "lab8_agent0": 0.233,
+   "lab8_agent1": 0.167,
+   "lab8_agent2": 0.2
+  },
+  "longest_static_any_element_s": 0.367,
+  "longest_frames_with_nothing_moving_s": 0.967,
+  "note": "background, person placeholder and STYLE TEST marker excluded; they are fixed layers, not style elements"
+ },
+ "loop_lossless_png": {
+  "first": "/home/user/ad-creative-engine/.build/creator-reel-sample/scene8/frame-first.png",
+  "last": "/home/user/ad-creative-engine/.build/creator-reel-sample/scene8/frame-last.png",
+  "max_abs_diff": 0,
+  "mean_abs_diff": 0.0,
+  "differing_pixels": 0,
+  "identical": true
+ },
+ "loop_decoded_mp4": {
+  "first": "/home/user/ad-creative-engine/.build/creator-reel-sample/s8-mp4-first.png",
+  "last": "/home/user/ad-creative-engine/.build/creator-reel-sample/s8-mp4-last.png",
+  "max_abs_diff": 8,
+  "mean_abs_diff": 0.05234471450617284,
+  "differing_pixels": 95651,
+  "identical": false
+ },
+ "text_sizes": {
+  "repo-commits": {
+   "final_width_px": 375,
+   "median_line_px": 14.3,
+   "smallest_line_px": 4.5,
+   "p10_line_px": 7.1,
+   "lines_measured": 205
+  },
+  "repo-diff": {
+   "final_width_px": 375,
+   "median_line_px": 10.7,
+   "smallest_line_px": 2.7,
+   "p10_line_px": 8.9,
+   "lines_measured": 257
+  },
+  "repo-render": {
+   "final_width_px": 375,
+   "median_line_px": 15.2,
+   "smallest_line_px": 4.5,
+   "p10_line_px": 8.9,
+   "lines_measured": 85
+  }
+ }
+}

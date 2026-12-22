@@ -4636,6 +4636,44 @@
     34.0,
     38.5
    ]
+  },
+  "scene8": {
+   "duration": 6.5,
+   "agents_key": "agents8",
+   "labels8": true,
+   "titles": {},
+   "row": {
+    "in": 0.2,
+    "out": 5.2,
+    "label_window": [
+     0.25,
+     0.75
+    ],
+    "idle": [
+     0.6,
+     5.1
+    ],
+    "shuffles": [
+     {
+      "agent": 0,
+      "grow": 0.9,
+      "shrink": 2.2
+     },
+     {
+      "agent": 1,
+      "grow": 2.2,
+      "shrink": 3.5
+     },
+     {
+      "agent": 2,
+      "grow": 3.5,
+      "shrink": 4.8
+     }
+    ]
+   },
+   "scene_changes": [
+    0.2
+   ]
   }
  },
  "test_timeline": {
@@ -4700,5 +4738,119 @@
    0.35,
    "Step 2 / Claude Code card"
   ]
- ]
+ ],
+ "agents8": [
+  {
+   "clip": "repo-commits",
+   "tilt_deg": -4,
+   "key_t": 0.6,
+   "keys": [
+    [
+     0.02,
+     0.02,
+     0.98,
+     0.68,
+     "first three commits with Verified"
+    ]
+   ]
+  },
+  {
+   "clip": "repo-diff",
+   "tilt_deg": 0,
+   "key_t": 1.5,
+   "keys": [
+    [
+     0.0,
+     0.24,
+     1.0,
+     0.42,
+     "red and green changed lines"
+    ]
+   ]
+  },
+  {
+   "clip": "repo-render",
+   "tilt_deg": 4,
+   "key_t": 0.82,
+   "keys": [
+    [
+     0.02,
+     0.04,
+     0.98,
+     0.28,
+     "PR title"
+    ],
+    [
+     0.02,
+     0.33,
+     0.98,
+     0.52,
+     "Scene 1 reel card line"
+    ],
+    [
+     0.02,
+     0.715,
+     0.98,
+     0.75,
+     "8 files changed",
+     {
+      "tA": 0.0,
+      "tB": 1.0,
+      "y0B": 0.62,
+      "y1B": 0.655
+     }
+    ]
+   ]
+  }
+ ],
+ "labels8": {
+  "row": [
+   "My repo",
+   "Change a line",
+   "The new cut"
+  ],
+  "row_pos": [
+   {
+    "cx": 204.5,
+    "y": 275,
+    "tilt": -1.6
+   },
+   {
+    "cx": 502.5,
+    "y": 362,
+    "tilt": 1.2
+   },
+   {
+    "right": 934,
+    "y": 275,
+    "tilt": -0.9
+   }
+  ],
+  "agent": [
+   {
+    "lines": [
+     "My repo"
+    ],
+    "x": 76,
+    "y": 300,
+    "tilt": -1.6
+   },
+   {
+    "lines": [
+     "Change a line"
+    ],
+    "x": 76,
+    "y": 300,
+    "tilt": 1.2
+   },
+   {
+    "lines": [
+     "The new cut"
+    ],
+    "x": 76,
+    "y": 300,
+    "tilt": -0.9
+   }
+  ]
+ }
 }

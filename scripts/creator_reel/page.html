@@ -198,7 +198,7 @@ function measure(t){
       res[k]={kind:E.kind,group:E.group||null,unit:E.unit||k,fs:E.fs,margin:E.margin,bleed_left:!!E.bleed_left,op:+op.toFixed(4),rect:r.map(v=>+v.toFixed(2)),sig:(sig[k]||{sig:[]}).sig,phase:(sig[k]||{}).phase||null};
       if(E.item&&E.item.c_box&&op>0.02){const c=E.item.c_box;let n=0,tot=0,mind=9;for(let sy=c.y0;sy<=c.y1;sy+=3)for(let sx=c.x0;sx<=c.x1;sx+=3){const p=toScreen(E,sx*E.sc,sy*E.sc),q=personD(p[0],p[1]);tot++;if(q.d<=1||q.body)n++;mind=Math.min(mind,q.d)}res[k].c_cov=n;res[k].c_samples=tot;res[k].c_min_d=+mind.toFixed(3)}
       if(E.keys&&E.cur&&op>0.02){const c=E.cur,st=4;let n=0,tot=0;const quads=[];
-        for(const kb of E.keys){const lx0=kb[0]*c.w,lx1=kb[2]*c.w,ly0=(kb[1]-c.s0)/(c.s1-c.s0)*c.h,ly1=(kb[3]-c.s0)/(c.s1-c.s0)*c.h;
+        for(const kb of E.keys){let ky0=kb[1],ky1=kb[3];if(kb[5]){const u=clamp((E.clipT-kb[5].tA)/(kb[5].tB-kb[5].tA));ky0=kb[1]+(kb[5].y0B-kb[1])*u;ky1=kb[3]+(kb[5].y1B-kb[3])*u}const lx0=kb[0]*c.w,lx1=kb[2]*c.w,ly0=(ky0-c.s0)/(c.s1-c.s0)*c.h,ly1=(ky1-c.s0)/(c.s1-c.s0)*c.h;
           quads.push([[lx0,ly0],[lx1,ly0],[lx1,ly1],[lx0,ly1]].map(p=>toScreen(E,p[0],p[1])));
           let kn=0,kt=0;for(let y=ly0;y<ly1;y+=st)for(let x=lx0;x<lx1;x+=st){const p=toScreen(E,x+st/2,y+st/2);tot++;kt++;if(covered(p[0],p[1])){n++;kn++}}
           (res[k].key_by=res[k].key_by||{})[kb[4]||'key']=[kn*st*st,kt*st*st]}
