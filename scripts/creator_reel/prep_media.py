@@ -14,7 +14,7 @@ CLIPS = [
  ("agent2-searching", "ScreenRecording_12-22-2026_4-46-38PM_1.MOV", 3.5, 6.7,  f"crop=1170:{2532-STATUS}:0:{STATUS}"),
  ("agent3-results",   "ScreenRecording_12-22-2026_4-49-38PM_1.MOV", 0.0, None, f"crop=1170:{2532-STATUS}:0:{STATUS}"),
  ("plan-file",        "ScreenRecording_12-22-2026_5-02-50PM_1.MP4", 5.5, 10.0, f"crop=1170:{2532-STATUS}:0:{STATUS}"),
- ("reel-playing",     "ScreenRecording_12-22-2026_5-05-00PM_1.MOV", 3.0, 4.0,  "crop=1170:1820:0:486"),
+ ("reel-playing",     "ScreenRecording_12-22-2026_5-05-00PM_1.MOV", 3.0, 7.0,  "crop=1170:1820:0:486"),
 ]
 def run(*a): 
     r = subprocess.run([str(x) for x in a], capture_output=True, text=True)
@@ -33,6 +33,6 @@ for name, f, ss, to, crop in CLIPS:
     wh = run("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", OUT / f"{name}.mp4").stdout.strip()
     fd = FR / name; fd.mkdir(exist_ok=True)
     for old in fd.glob("*.jpg"): old.unlink()
-    run("ffmpeg", "-v", "error", "-y", "-i", OUT / f"{name}.mp4", "-frames:v", "70", "-vf", "scale=300:-2", "-q:v", "3", fd / "%04d.jpg")
+    run("ffmpeg", "-v", "error", "-y", "-i", OUT / f"{name}.mp4", "-frames:v", "200", "-vf", "scale=420:-2", "-q:v", "3", fd / "%04d.jpg")
     info[name] = dict(seconds=round(d, 3), size=wh, audio=False, frames_extracted=len(list(fd.glob("*.jpg"))))
     print(name, info[name])

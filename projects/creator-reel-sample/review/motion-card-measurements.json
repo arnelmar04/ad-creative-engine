@@ -1,0 +1,234 @@
+{
+ "plan_card_head_cover": {
+  "per_time_s": {
+   "t0.5": {
+    "text_lines_in_frame": 23,
+    "text_lines_touched_by_head": 3,
+    "card_area_covered_pct": 10.2,
+    "lines": [
+     {
+      "frame_y": [
+       651,
+       692
+      ],
+      "covered_text_px_final": 428,
+      "text_px_final": 1663
+     },
+     {
+      "frame_y": [
+       721,
+       759
+      ],
+      "covered_text_px_final": 176,
+      "text_px_final": 1156
+     },
+     {
+      "frame_y": [
+       795,
+       816
+      ],
+      "covered_text_px_final": 245,
+      "text_px_final": 262
+     }
+    ]
+   },
+   "t1.5": {
+    "text_lines_in_frame": 22,
+    "text_lines_touched_by_head": 3,
+    "card_area_covered_pct": 10.2,
+    "lines": [
+     {
+      "frame_y": [
+       648,
+       689
+      ],
+      "covered_text_px_final": 307,
+      "text_px_final": 1851
+     },
+     {
+      "frame_y": [
+       721,
+       759
+      ],
+      "covered_text_px_final": 174,
+      "text_px_final": 1156
+     },
+     {
+      "frame_y": [
+       795,
+       816
+      ],
+      "covered_text_px_final": 244,
+      "text_px_final": 260
+     }
+    ]
+   },
+   "t2.5": {
+    "text_lines_in_frame": 22,
+    "text_lines_touched_by_head": 3,
+    "card_area_covered_pct": 10.2,
+    "lines": [
+     {
+      "frame_y": [
+       648,
+       701
+      ],
+      "covered_text_px_final": 429,
+      "text_px_final": 1658
+     },
+     {
+      "frame_y": [
+       721,
+       759
+      ],
+      "covered_text_px_final": 170,
+      "text_px_final": 1153
+     },
+     {
+      "frame_y": [
+       795,
+       816
+      ],
+      "covered_text_px_final": 245,
+      "text_px_final": 263
+     }
+    ]
+   },
+   "t3.5": {
+    "text_lines_in_frame": 23,
+    "text_lines_touched_by_head": 4,
+    "card_area_covered_pct": 10.2,
+    "lines": [
+     {
+      "frame_y": [
+       661,
+       680
+      ],
+      "covered_text_px_final": 235,
+      "text_px_final": 942
+     },
+     {
+      "frame_y": [
+       687,
+       701
+      ],
+      "covered_text_px_final": 193,
+      "text_px_final": 657
+     },
+     {
+      "frame_y": [
+       721,
+       759
+      ],
+      "covered_text_px_final": 170,
+      "text_px_final": 1153
+     },
+     {
+      "frame_y": [
+       795,
+       816
+      ],
+      "covered_text_px_final": 245,
+      "text_px_final": 263
+     }
+    ]
+   },
+   "t4.4": {
+    "text_lines_in_frame": 22,
+    "text_lines_touched_by_head": 4,
+    "card_area_covered_pct": 10.2,
+    "lines": [
+     {
+      "frame_y": [
+       661,
+       680
+      ],
+      "covered_text_px_final": 235,
+      "text_px_final": 942
+     },
+     {
+      "frame_y": [
+       687,
+       701
+      ],
+      "covered_text_px_final": 193,
+      "text_px_final": 657
+     },
+     {
+      "frame_y": [
+       721,
+       759
+      ],
+      "covered_text_px_final": 170,
+      "text_px_final": 1153
+     },
+     {
+      "frame_y": [
+       795,
+       816
+      ],
+      "covered_text_px_final": 245,
+      "text_px_final": 263
+     }
+    ]
+   }
+  },
+  "max_text_lines_touched_by_head": 4
+ },
+ "smallest_text": {
+  "agent1-typing": {
+   "final_card_width_px": 278,
+   "scale_from_420px_frame": 0.662,
+   "smallest_line_height_px": 7.9,
+   "three_smallest_distinct_px": [
+    7.9,
+    8.6,
+    10.6
+   ],
+   "median_line_height_px": 15.2,
+   "p10_line_height_px": 11.9,
+   "n_bands": 86
+  },
+  "agent2-searching": {
+   "final_card_width_px": 278,
+   "scale_from_420px_frame": 0.662,
+   "smallest_line_height_px": 7.3,
+   "three_smallest_distinct_px": [
+    7.3,
+    7.9,
+    9.3
+   ],
+   "median_line_height_px": 11.9,
+   "p10_line_height_px": 9.3,
+   "n_bands": 58
+  },
+  "agent3-results": {
+   "final_card_width_px": 278,
+   "scale_from_420px_frame": 0.662,
+   "smallest_line_height_px": 7.9,
+   "three_smallest_distinct_px": [
+    7.9,
+    8.6,
+    9.3
+   ],
+   "median_line_height_px": 11.3,
+   "p10_line_height_px": 9.3,
+   "n_bands": 86
+  },
+  "plan-file": {
+   "final_card_width_px": 370,
+   "scale_from_420px_frame": 0.881,
+   "smallest_line_height_px": 5.3,
+   "three_smallest_distinct_px": [
+    5.3,
+    9.7,
+    11.5
+   ],
+   "median_line_height_px": 15.0,
+   "p10_line_height_px": 12.3,
+   "n_bands": 187
+  },
+  "_smallest_card": "agent2-searching"
+ },
+ "note": "line height = height of the light-pixel band (ascender to descender) at final size; frames sampled at 8 times per clip; reel-playing has no card geometry yet, so it is not measured"
+}

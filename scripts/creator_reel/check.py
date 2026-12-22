@@ -20,7 +20,8 @@ def inter(a, b, tol=0.5):
 
 def layout(frames):
     fails, minh, minfs = [], {}, {}
-    cnt = dict(margin=0, overlap=0, counted=0, min_text=0, card_top_hidden=0, label_hidden=0)
+    cnt = dict(margin=0, overlap=0, counted=0, min_text=0, card_top_hidden=0, label_hidden=0, together=0, c_hidden=0, meme_text_hidden=0)
+    nums = dict(c_min_d_at_rest=9.0, c_covered_samples_at_rest=0, meme_text_covered_px_at_rest=0, meme_text_px=0, frames_title_with_logo_or_meme=0, claude_visible_right_edge_max=0.0, claude_visible_right_edge_x_at_rest=0.0)
     for fr in frames:
         els = fr["els"]; t = fr["t"]
         vis = {k: v for k, v in els.items() if v["op"] >= 0.02 or v["kind"] in ALWAYS}
@@ -42,6 +43,23 @@ def layout(frames):
                 band = [x0, y0, x1, y0 + FRAC * (y1 - y0)]
                 if any(inter(band, p) for p in person):
                     cnt["card_top_hidden"] += 1; fails.append(f"t={t:.2f} {k} top two thirds covered by the person")
+        # title, logos and meme are never on screen together
+        grp = {vis[k]["kind"] for k in vis if vis[k]["kind"] in CFG["rules"]["exclusive"]}
+        if len(grp) > 1:
+            cnt["together"] += 1; nums["frames_title_with_logo_or_meme"] += 1; fails.append(f"t={t:.2f} {sorted(grp)} on screen together")
+        for k, v in vis.items():
+            if k == "logo_claude":
+                nums["claude_visible_right_edge_max"] = max(nums["claude_visible_right_edge_max"], v["rect"][2])
+            if v.get("phase") != "hold": continue
+            if "c_cov" in v:
+                nums["c_min_d_at_rest"] = min(nums["c_min_d_at_rest"], v["c_min_d"]); nums["c_covered_samples_at_rest"] += v["c_cov"]
+                if v["c_cov"] > 0 or v["c_min_d"] < CFG["rules"]["logo_c_min_clear"]:
+                    cnt["c_hidden"] += 1; fails.append(f"t={t:.2f} the C of Claude is covered or too close to the head (covered samples {v['c_cov']}, distance {v['c_min_d']})")
+            if k == "meme":
+                nums["meme_text_covered_px_at_rest"] = max(nums["meme_text_covered_px_at_rest"], v["text_cov_px"]); nums["meme_text_px"] = v["text_px"]
+                if v["text_cov_px"] > 0:
+                    cnt["meme_text_hidden"] += 1; fails.append(f"t={t:.2f} {v['text_cov_px']} px of the meme text are behind the person")
+            if k == "logo_claude": nums["claude_visible_right_edge_x_at_rest"] = max(nums["claude_visible_right_edge_x_at_rest"], v["rect"][2])
         ks = list(vis)
         for i in range(len(ks)):
             for j in range(i + 1, len(ks)):
@@ -58,7 +76,7 @@ def layout(frames):
         if row and other: cnt["counted"] += 1; fails.append(f"t={t:.2f} row visible together with {other}")
         elif not row and len(counted) > CFG["rules"]["max_counted_items"]: cnt["counted"] += 1; fails.append(f"t={t:.2f} {len(counted)} counted items: {counted}")
     uniq = list(dict.fromkeys(fails))
-    return dict(ok=not fails, failures=uniq[:40], failure_frames=len(fails), violation_frames=cnt, min_text_px_by_kind=minfs, min_rest_box_height_px=minh, margins_px=S, box=list(BOX))
+    return dict(ok=not fails, failures=uniq[:40], failure_frames=len(fails), violation_frames=cnt, numbers=nums, min_text_px_by_kind=minfs, min_rest_box_height_px=minh, margins_px=S, box=list(BOX))
 
 def motion(frames):
     """Every graphic must move when it appears and when it disappears (rect change of at least min_move_px within a few frames)."""

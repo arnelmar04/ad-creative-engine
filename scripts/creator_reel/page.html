@@ -76,21 +76,23 @@ async function init(cfg){
     const mk=(bg,size)=>{const d=document.createElement('div');d.style.cssText=`position:absolute;left:0;top:0;width:${w}px;height:${h}px;-webkit-mask-image:url(${uri});mask-image:url(${uri});-webkit-mask-size:100% 100%;mask-size:100% 100%;background:${bg};${size||''}`;c.appendChild(d);return d};
     mk(LG.gloss+','+LG.shade);                                                                                               // glossy diagonal shine on the upper half
     const sw=LG.shine,sweep=mk(`linear-gradient(${sw.angle_deg}deg, rgba(255,255,255,0) ${50-sw.width*100/2}%, rgba(255,255,255,${sw.alpha}) 50%, rgba(255,255,255,0) ${50+sw.width*100/2}%)`,'background-size:300% 100%;background-repeat:no-repeat;background-position:100% 0;opacity:0');
-    document.body.appendChild(c);const O={el:c,kind:'logo',unit:item.unit,fs:40,margin:true,ext:E,item,sweep};EL['logo_'+item.key]=O;window.LOGOS.push(O)}
+    document.body.appendChild(c);const O={el:c,kind:'logo',unit:item.unit,fs:40,margin:true,ext:E,item,sweep,box:{w,h},sc,pts:item.outline};EL['logo_'+item.key]=O;window.LOGOS.push(O)}
   // meme (real image, unmodified), behind the person layer
-  {const Mz=Z.meme,d2=document.createElement('div');d2.className='abs';d2.id='meme';d2.style.cssText=`left:${Mz.x}px;top:${Mz.y}px;width:${Mz.w}px;height:${Mz.h}px;border-radius:24px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.5);z-index:3`;
-    const im=new Image();im.src=cfg.data.meme;im.style.cssText='width:100%;height:100%;display:block';await im.decode();d2.appendChild(im);document.body.appendChild(d2);EL.meme={el:d2,kind:'meme',unit:'meme',fs:40,margin:true}}
+  {const Mz=Z.meme,d2=document.createElement('div');d2.className='abs';d2.id='meme';d2.style.cssText=`left:${Mz.cx-Mz.w/2}px;top:${Mz.cy-Mz.h/2}px;width:${Mz.w}px;height:${Mz.h}px;border-radius:${Mz.radius}px;overflow:hidden;box-shadow:0 22px 46px rgba(0,0,0,.5);z-index:3`;
+    const im=new Image();im.src=cfg.data.meme;im.style.cssText='width:100%;height:100%;display:block';await im.decode();d2.appendChild(im);document.body.appendChild(d2);EL.meme={el:d2,kind:'meme',unit:'meme',fs:40,margin:true,box:{w:Mz.w,h:Mz.h}}}
   // phone recordings: frames preloaded, drawn into the row cards
   window.CLIPFR={};for(const [name,urls] of Object.entries(cfg.data.frames)){CLIPFR[name]=await Promise.all(urls.map(async u=>{const i=new Image();i.src=u;await i.decode();return i}))}
   // cards
   const K=cfg.card;
-  function card(id,x,y,w,h,text){const c=document.createElement('div');c.className='abs';c.id=id;c.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${K.radius}px;background:${K.bezel};padding:${K.bezel_px}px`;
-    const s=document.createElement('div');s.style.cssText=`width:100%;height:100%;border-radius:${K.radius-K.bezel_px+2}px;background:linear-gradient(160deg,#D6D9DE,${K.screen});display:flex;align-items:center;justify-content:center;font:800 ${K.text_size}px/1.1 ${sans};color:${K.screen_ink};text-align:center`;
-    s.textContent=text;c.appendChild(s);document.body.appendChild(c);return c}
+  // a phone card is the recording itself in its own shape: no bezel, no bars, rounded corners, thin light edge drawn over the outer edge, soft shadow
+  function card(id,x,y,w,h){const c=document.createElement('div');c.className='abs';c.id=id;c.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${K.radius}px;overflow:hidden;box-shadow:${K.shadow_base};z-index:5`;
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';c.appendChild(cv);
+    const ring=document.createElement('div');ring.style.cssText=`position:absolute;left:0;top:0;right:0;bottom:0;border:${K.edge_px}px solid ${K.edge_color};border-radius:${K.radius}px;box-sizing:border-box`;c.appendChild(ring);document.body.appendChild(c);return{c,cv}}
+  {const P=Z.plan_card,cd=card('plan',P.cx-P.w/2,P.y,P.w,P.h);EL.plan={el:cd.c,kind:'card',unit:'plan',fs:K.text_size,margin:true,cv:cd.cv,last:-1}}
   const R=Z.row_cards,span=3*R.w+2*R.gap,x0=cfg.center_x-span/2;
   for(let i=0;i<3;i++){const x=x0+i*(R.w+R.gap);
-    const cel=card('card'+i,x,R.y,R.w,R.h,'');const scr=cel.firstChild;scr.style.overflow='hidden';scr.style.background='#000';const cv=document.createElement('canvas');cv.width=R.w-2*K.bezel_px;cv.height=R.h-2*K.bezel_px;cv.style.cssText='width:100%;height:100%;display:block';scr.appendChild(cv);
-    EL['card'+i]={el:cel,kind:'card',group:'row',fs:K.text_size,margin:true,idx:i,cv,last:-1};
+    const cd=card('card'+i,x,R.y,R.w,R.h);
+    EL['card'+i]={el:cd.c,kind:'card',group:'row',fs:K.text_size,margin:true,idx:i,cv:cd.cv,last:-1};
     const L=cfg.label;const lm=document.createElement('span');lm.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font:800 ${L.font_size}px ${serif}`;lm.innerHTML=L.texts[i].join('<br>');document.body.appendChild(lm);const lw=lm.getBoundingClientRect().width;lm.remove();
     const lwid=Math.min(R.w,Math.round(lw+2*L.pad_x+16)),lh=Z.row_labels.h+12;
     const lp=paper('label'+i,lwid,lh-12,L.rip,L.paper,'0 8px 14px rgba(0,0,0,.35)');lp.wrap.style.left=(x+(R.w-lwid)/2)+'px';lp.wrap.style.top=(Z.row_labels.y-6)+'px';
@@ -121,6 +123,7 @@ function typedCount(t,N,T){return t<T.type_start?0:Math.min(N,Math.floor((t-T.ty
 function apply(el,op,tr){el.style.opacity=op;el.style.visibility=op>0.001?'visible':'hidden';el.style.transform=tr}
 const PHN={pre:0,in:1,hold:2,out:3,gone:4};
 // rise-from-behind-the-person card motion shared by single card and row cards
+function drawFrame(E,fr,fi){if(E.last===fi)return;E.last=fi;const im=fr[fi],cx=E.cv.getContext('2d');cx.drawImage(im,0,0,im.naturalWidth,im.naturalHeight,0,0,E.cv.width,E.cv.height)}
 function riseCard(p,M){let op=0,ty=0;if(p.phase==='pre'||p.phase==='gone')return{op:0,ty:0};
   const e=ease(M.in_ease,p.uin);ty=M.rise_px*(1-e);op=clamp(p.uin/M.fade_in);
   if(p.uout>0){ty+=M.rise_px*ease(M.out_ease,p.uout);op*=1-clamp((p.uout-M.out_fade[0])/(M.out_fade[1]-M.out_fade[0]))}
@@ -154,17 +157,21 @@ function render(t){
   // meme: rises from behind the person, drifts 2% while held, sinks back behind the person
   {const E=EL.meme,M=MO.meme,S=TL.meme,p=ph(t,S.in,M.in_dur,S.out,M.out_dur),r=riseCard(p,M);
     const hu=clamp((t-(S.in+M.in_dur))/(S.out-(S.in+M.in_dur)));const sc=1+M.drift_scale*hu;
-    apply(E.el,r.op,`translate(0px,${r.ty.toFixed(3)}px) scale(${sc.toFixed(5)})`);out.meme={sig:[PHN[p.phase]],phase:p.phase}}
+    apply(E.el,r.op,`translate(0px,${r.ty.toFixed(3)}px) rotate(${Z.meme.tilt_deg}deg) scale(${sc.toFixed(5)})`);out.meme={sig:[PHN[p.phase]],phase:p.phase}}
+  // plan file card (full build scene 2; in the test it only exists in the preview stills)
+  {const E=EL.plan,S=TL.plan;if(S){const M=MO.plan||MO.card,p=ph(t,S.in,M.in_dur,S.out??null,M.out_dur),r=riseCard(p,M),fr=CLIPFR['plan-file'];
+      apply(E.el,r.op,`translate(0px,${r.ty.toFixed(3)}px)`);drawFrame(E,fr,Math.max(0,Math.min(fr.length-1,Math.floor((t-S.in)*CFG.media.frame_fps))));out.plan={sig:[PHN[p.phase]],phase:p.phase}}
+    else{E.el.style.opacity=0;E.el.style.visibility='hidden'}}
   // three-card row, staggered; named card gets a glow and a lift
   const R=TL.row,K=CFG.card,Fw=K.forward,MR=MO.row;
   for(let i=0;i<3;i++){
     const inT=R.in+i*MR.stagger,outT=R.out+i*MR.out_stagger,p=ph(t,inT,MR.in_dur,outT,MR.out_dur),r=riseCard(p,MR),id=p.phase==='hold'?idleAt(R.idle,t,3.1+i):{r:0,y:0};
     const w=R.forward[i];const f=sstep(w[0],w[0]+Fw.rise,t)*(1-sstep(w[1]-Fw.fall,w[1],t));
     const E=EL['card'+i];E.el.style.zIndex=f>0.001?6:5;
-    E.el.style.boxShadow=f>0.001?`${Fw.shadow.replace(/rgba\(0,0,0,0.55\)/,'rgba(0,0,0,'+(0.55*f).toFixed(3)+')')}, 0 0 0 ${Fw.glow_px}px rgba(34,211,238,${(0.9*f).toFixed(3)}), 0 0 ${Fw.glow_blur}px rgba(34,211,238,${(0.6*f).toFixed(3)})`:'none';
+    E.el.style.boxShadow=f>0.001?`${Fw.shadow.replace(/rgba\(0,0,0,0.55\)/,'rgba(0,0,0,'+(0.55*f).toFixed(3)+')')}, 0 0 0 ${Fw.glow_px}px rgba(34,211,238,${(0.9*f).toFixed(3)}), 0 0 ${Fw.glow_blur}px rgba(34,211,238,${(0.6*f).toFixed(3)})`:K.shadow_base;
     apply(E.el,r.op,`translate(0px,${(r.ty+id.y-Fw.lift_px*f).toFixed(3)}px)`);
     const fr=CLIPFR[CFG.media.row_clips[i]],fi=Math.max(0,Math.min(fr.length-1,Math.floor((t-inT)*CFG.media.frame_fps)));
-    if(E.last!==fi){E.last=fi;const im=fr[fi],cx=E.cv.getContext('2d'),dw=E.cv.width,dh=E.cv.height,k=Math.max(dw/im.naturalWidth,dh/im.naturalHeight),sw=dw/k,sh=dh/k;cx.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,0,0,dw,dh)}
+    drawFrame(E,fr,fi);
     const L=EL['label'+i],pl=ph(t,inT+MR.label_delay,MR.label_in_dur,outT,MR.label_out_dur),idl=pl.phase==='hold'?idleAt(R.idle,t,4.1+i):{r:0,y:0};let lop=0,lsc=1;
     if(pl.phase!=='pre'&&pl.phase!=='gone'){const e=ease(MR.in_ease,pl.uin);lsc=MR.label_from_scale+(1-MR.label_from_scale)*e;lop=clamp(pl.uin/0.3);if(pl.uout>0){lop=1;lsc*=1-ease(MR.label_out_ease,pl.uout)}}
     apply(L.el,lop,`translate(0px,${idl.y.toFixed(3)}px) rotate(${(CFG.label.tilts[i]+idl.r).toFixed(4)}deg) scale(${lsc.toFixed(5)})`);
@@ -176,14 +183,19 @@ function render(t){
       E.el.style.display='flex';[...E.el.children].forEach((s,i)=>s.style.color=i<=wi?P.color_current:P.color_dim);out.caption={sig:[key,wi]}}}
   return out}
 // ---------- measurement ----------
+function toScreen(E,lx,ly){const cs=getComputedStyle(E.el),M=new DOMMatrix(cs.transform),w=E.el.offsetWidth,h=E.el.offsetHeight,ox=E.el.offsetLeft+w/2,oy=E.el.offsetTop+h/2,x=lx-w/2,y=ly-h/2;return[ox+M.a*x+M.c*y+M.e,oy+M.b*x+M.d*y+M.f]}
+function personD(x,y){const H=CFG.zones.person_head,B=CFG.zones.person_body,dx=(x-(H.x+H.w/2))/(H.w/2),dy=(y-(H.y+H.h/2))/(H.h/2);return{d:Math.hypot(dx,dy),body:(x>=B.x&&x<=B.x+B.w&&y>=B.y)}}
+function covered(x,y){const q=personD(x,y);return q.d<=1||q.body}
 function measure(t){
   const sig=render(t),res={};
   for(const k of Object.keys(EL)){if(k==='__guides')continue;const E=EL[k],cs=getComputedStyle(E.el);const op=parseFloat(cs.opacity),shown=cs.display!=='none';
     let r=null;if(shown&&op>0.02){
       if(E.kind==='caption'){const kids=[...E.el.children];if(kids.length){const rs=kids.map(c=>c.getBoundingClientRect());r=[Math.min(...rs.map(a=>a.left)),Math.min(...rs.map(a=>a.top)),Math.max(...rs.map(a=>a.right)),Math.max(...rs.map(a=>a.bottom))]}}
-      else if(E.ext){const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right+E.ext,b.bottom+E.ext]}
+      else if(E.pts){const xs=[],ys=[];for(const q of E.pts){for(const o of [0,E.ext]){const p=toScreen(E,q[0]*E.sc+o,q[1]*E.sc+o);xs.push(p[0]);ys.push(p[1])}}r=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}
       else{const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right,b.bottom]}}
     if(r||E.kind==='person'||E.kind==='bg'||E.kind==='meta'){if(!r){const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right,b.bottom]}
-      res[k]={kind:E.kind,group:E.group||null,unit:E.unit||k,fs:E.fs,margin:E.margin,bleed_left:!!E.bleed_left,op:+op.toFixed(4),rect:r.map(v=>+v.toFixed(2)),sig:(sig[k]||{sig:[]}).sig,phase:(sig[k]||{}).phase||null}}}
+      res[k]={kind:E.kind,group:E.group||null,unit:E.unit||k,fs:E.fs,margin:E.margin,bleed_left:!!E.bleed_left,op:+op.toFixed(4),rect:r.map(v=>+v.toFixed(2)),sig:(sig[k]||{sig:[]}).sig,phase:(sig[k]||{}).phase||null};
+      if(E.item&&E.item.c_box&&op>0.02){const c=E.item.c_box;let n=0,tot=0,mind=9;for(let sy=c.y0;sy<=c.y1;sy+=3)for(let sx=c.x0;sx<=c.x1;sx+=3){const p=toScreen(E,sx*E.sc,sy*E.sc),q=personD(p[0],p[1]);tot++;if(q.d<=1||q.body)n++;mind=Math.min(mind,q.d)}res[k].c_cov=n;res[k].c_samples=tot;res[k].c_min_d=+mind.toFixed(3)}
+      if(k==='meme'&&op>0.02){let n=0,tot=0;const step=4,Mz=CFG.zones.meme,f=Mz.w/800;for(const tb of Mz.text_boxes)for(let sy=tb.y0;sy<=tb.y1;sy+=step)for(let sx=tb.x0;sx<=tb.x1;sx+=step){const p=toScreen(E,sx*f,sy*f);tot++;if(covered(p[0],p[1]))n++}res[k].text_cov_px=Math.round(n*step*step*f*f);res[k].text_px=Math.round(tot*step*step*f*f)}}}
   return res}
 </script></body></html>

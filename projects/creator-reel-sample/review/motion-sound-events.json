@@ -1,5 +1,5 @@
 {
- "duration": 6,
+ "duration": 7,
  "events": [
   {
    "t": 0.3,
@@ -32,11 +32,6 @@
    "label": "title letter 7"
   },
   {
-   "t": 0.57,
-   "kind": "pop",
-   "label": "github logo pops out from behind the head"
-  },
-  {
    "t": 0.58,
    "kind": "tick",
    "label": "title letter 8"
@@ -56,11 +51,6 @@
    "t": 0.66,
    "kind": "tick",
    "label": "title letter 10"
-  },
-  {
-   "t": 0.72,
-   "kind": "pop",
-   "label": "claude logo pops out from behind the head"
   },
   {
    "t": 0.74,
@@ -96,9 +86,25 @@
   },
   {
    "t": 1.5,
+   "kind": "pop",
+   "label": "github logo pops out from behind the head"
+  },
+  {
+   "t": 1.5,
+   "kind": "tick",
+   "label": "scene change 1",
+   "db": 0
+  },
+  {
+   "t": 1.5,
    "kind": "tick",
    "label": "caption word Plain",
    "db": -4
+  },
+  {
+   "t": 1.62,
+   "kind": "pop",
+   "label": "claude logo pops out from behind the head"
   },
   {
    "t": 1.8,
@@ -113,14 +119,14 @@
    "db": -4
   },
   {
-   "t": 2.5,
+   "t": 2.95,
    "kind": "pop",
    "label": "meme rises"
   },
   {
-   "t": 2.5,
+   "t": 2.95,
    "kind": "tick",
-   "label": "scene change 1",
+   "label": "scene change 2",
    "db": 0
   },
   {
@@ -143,30 +149,9 @@
   },
   {
    "t": 3.9,
-   "kind": "pop",
-   "label": "row card 1 rises"
-  },
-  {
-   "t": 3.9,
-   "kind": "tick",
-   "label": "scene change 2",
-   "db": 0
-  },
-  {
-   "t": 3.9,
    "kind": "tick",
    "label": "caption word Soft",
    "db": -4
-  },
-  {
-   "t": 4.02,
-   "kind": "pop",
-   "label": "row card 2 rises"
-  },
-  {
-   "t": 4.14,
-   "kind": "pop",
-   "label": "row card 3 rises"
   },
   {
    "t": 4.2,
@@ -175,20 +160,21 @@
    "db": -4
   },
   {
-   "t": 4.5,
-   "kind": "click",
-   "label": "named card 1 lifts"
-  },
-  {
    "t": 4.6,
    "kind": "tick",
    "label": "caption word Only",
    "db": -4
   },
   {
-   "t": 4.75,
-   "kind": "click",
-   "label": "named card 2 lifts"
+   "t": 4.9,
+   "kind": "pop",
+   "label": "row card 1 rises"
+  },
+  {
+   "t": 4.9,
+   "kind": "tick",
+   "label": "scene change 3",
+   "db": 0
   },
   {
    "t": 4.9,
@@ -197,15 +183,35 @@
    "db": -4
   },
   {
-   "t": 5,
-   "kind": "click",
-   "label": "named card 3 lifts"
+   "t": 5.02,
+   "kind": "pop",
+   "label": "row card 2 rises"
+  },
+  {
+   "t": 5.14,
+   "kind": "pop",
+   "label": "row card 3 rises"
   },
   {
    "t": 5.2,
    "kind": "tick",
    "label": "caption word test",
    "db": -4
+  },
+  {
+   "t": 5.45,
+   "kind": "click",
+   "label": "named card 1 lifts"
+  },
+  {
+   "t": 5.7,
+   "kind": "click",
+   "label": "named card 2 lifts"
+  },
+  {
+   "t": 5.95,
+   "kind": "click",
+   "label": "named card 3 lifts"
   }
  ]
 }

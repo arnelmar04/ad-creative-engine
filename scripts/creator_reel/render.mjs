@@ -16,11 +16,13 @@ for (const k of Object.keys(cfg.fonts)) cfg.fonts[k].url = "file://" + path.join
 const b64 = (f) => "data:image/png;base64," + fs.readFileSync(path.join(proj, f)).toString("base64");
 const root = path.resolve(here, "../..");
 cfg.data = { logos: Object.fromEntries(Object.entries(cfg.media.logos).map(([k, f]) => [k, b64(f)])), meme: b64(cfg.media.meme), frames: {} };
-for (const name of cfg.media.row_clips) {
+for (const name of [...cfg.media.row_clips, "plan-file"]) {
   const d = path.join(root, cfg.media.frames_dir, name);
   cfg.data.frames[name] = fs.readdirSync(d).filter((f) => f.endsWith(".jpg")).sort().slice(0, cfg.media.frame_count).map((f) => "file://" + path.join(d, f));
 }
 const [mode, outdir, arg, guides] = process.argv.slice(2);
+if (process.env.PREVIEW_PLAN_IN) cfg.test_timeline.plan = { in: +process.env.PREVIEW_PLAN_IN, out: null };
+cfg.motion.plan = cfg.motion.plan || cfg.motion.card;
 fs.mkdirSync(outdir, { recursive: true });
 const { fps, width, height } = cfg.canvas, TL = cfg.test_timeline, N = Math.round(TL.duration * fps);
 const browser = await chromium.launch();
@@ -34,7 +36,7 @@ if (mode === "stills") {
   for (const t of arg.split(",").map(Number)) fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.png`), await shot(t));
 } else {
   const t0 = Date.now();
-  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(fps), "-i", "-", "-c:v", "libx264", "-qp", "10", "-force_key_frames", "0,5.9667", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", String(fps), path.join(outdir, "silent.mp4")], { stdio: ["pipe", "inherit", "inherit"] });
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(fps), "-i", "-", "-c:v", "libx264", "-qp", "10", "-force_key_frames", `0,${((N - 1) / fps).toFixed(4)}`, "-preset", "medium", "-pix_fmt", "yuv420p", "-r", String(fps), path.join(outdir, "silent.mp4")], { stdio: ["pipe", "inherit", "inherit"] });
   const layout = [];
   for (let i = 0; i < N; i++) {
     const t = i / fps;
