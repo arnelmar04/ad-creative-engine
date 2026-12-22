@@ -44,19 +44,6 @@
       "h": 330,
       "note": "two stacked paper strips, centre y 434, 756 px wide; slides up 40 px while fading in"
     },
-    "sticker": {
-      "cx": 295,
-      "cy": 900,
-      "d": 370,
-      "note": "rest spot x 110-480, fully inside the left margin (x 65 or more); the head ellipse hides its right 70 px at y 900; behind the person layer"
-    },
-    "card_single": {
-      "x": 157,
-      "y": 625,
-      "w": 691,
-      "h": 330,
-      "note": "rises from behind the person; the head hides its bottom edge"
-    },
     "row_labels": {
       "y": 300,
       "h": 108
@@ -97,6 +84,13 @@
     "bg": {
       "label_y": 216,
       "note": "PLACEHOLDER for the background video, full frame"
+    },
+    "meme": {
+      "x": 202.5,
+      "y": 625,
+      "w": 600,
+      "h": 600,
+      "note": "meme image 600x600, unmodified, behind the person layer"
     }
   },
   "rules": {
@@ -104,21 +98,23 @@
     "counted_kinds": [
       "title",
       "label",
-      "card"
+      "card",
+      "meme"
     ],
     "exception": "row",
-    "not_counted": [
-      "caption",
-      "sticker"
-    ],
     "behind_layers": [
       "card",
-      "sticker"
+      "logo",
+      "meme"
     ],
     "person_may_cover": "card, sticker (and captions sit on top of the person)",
     "card_visible_fraction": 0.6667,
     "min_move_px": 8,
-    "move_window_frames": 6
+    "move_window_frames": 6,
+    "not_counted": [
+      "caption",
+      "logo"
+    ]
   },
   "title": {
     "strips": [
@@ -316,22 +312,28 @@
         3.4
       ]
     },
-    "sticker": {
-      "in": 0.57,
-      "out": 2.4,
-      "idle": [
-        0.95,
-        2.3
-      ]
+    "logos": {
+      "github": {
+        "in": 0.57,
+        "out": 2.15
+      },
+      "claude": {
+        "in": 0.72,
+        "out": 2.2
+      }
     },
-    "card_single": {
+    "meme": {
       "in": 2.5,
-      "out": 3.9
+      "out": 3.65
     },
     "row": {
-      "in": 4.15,
-      "out": 5.55,
+      "in": 3.9,
+      "out": 5.3,
       "forward": [
+        [
+          4.5,
+          4.75
+        ],
         [
           4.75,
           5.0
@@ -339,20 +341,16 @@
         [
           5.0,
           5.25
-        ],
-        [
-          5.25,
-          5.5
         ]
       ],
       "idle": [
-        4.75,
-        5.5
+        4.5,
+        5.25
       ]
     },
     "scene_changes": [
       2.5,
-      4.15
+      3.9
     ]
   },
   "sounds": {
@@ -448,19 +446,6 @@
       "out_ease": "in_soft",
       "out_style": "hard pop (scale to 0, opacity held)"
     },
-    "sticker": {
-      "in_dur": 0.3,
-      "in_ease": "overshoot_small",
-      "from_scale": 0.35,
-      "origin": {
-        "x": 500,
-        "y": 1030
-      },
-      "fade_in": 0.2,
-      "out_dur": 0.1,
-      "out_ease": "in_soft",
-      "out_style": "slide off the left edge"
-    },
     "card": {
       "in_dur": 0.3,
       "in_ease": "overshoot_small",
@@ -496,6 +481,117 @@
     },
     "scene_change": {
       "tick": "tick sound on the beat where the old graphic's OUT ends or starts and the new graphic's IN starts"
+    },
+    "logo": {
+      "in_dur": 0.35,
+      "in_ease": "overshoot_small",
+      "from_scale": 0.35,
+      "origin": {
+        "x": 500,
+        "y": 1030
+      },
+      "fade_in": 0.2,
+      "out_dur": 0.3,
+      "out_ease": "in_soft",
+      "out_fade": [
+        0.4,
+        0.8
+      ],
+      "out_style": "sinks back behind the head",
+      "float": "slow rotation and lift of a few degrees (idle_logo)",
+      "shine_delay_after_in": 0.1
+    },
+    "meme": {
+      "in_dur": 0.3,
+      "in_ease": "overshoot_small",
+      "rise_px": 300,
+      "fade_in": 0.25,
+      "drift_scale": 0.02,
+      "out_dur": 0.25,
+      "out_ease": "in_soft",
+      "out_fade": [
+        0.4,
+        0.8
+      ],
+      "out_style": "sinks back behind the person"
     }
+  },
+  "media": {
+    "_note": "Real assets, used unmodified (logos, meme). Recordings are cropped and trimmed by scripts/creator_reel/prep_media.py.",
+    "logos": {
+      "github": "assets/logos/logo-github-clean.png",
+      "claude": "assets/logos/logo-claude-clean.png"
+    },
+    "meme": "assets/meme/meme-change-one-line.png",
+    "frames_dir": ".build/creator-reel-sample/frames",
+    "frame_count": 70,
+    "frame_fps": 30,
+    "row_clips": [
+      "agent1-typing",
+      "agent2-searching",
+      "agent3-results"
+    ],
+    "status_bar_crop_px": 130,
+    "reel_playing_crop": "1170x1820 at y 486"
+  },
+  "logos": {
+    "box": 360,
+    "extrude_px": 14,
+    "extrude_dark": 0.45,
+    "items": [
+      {
+        "key": "github",
+        "cx": 290,
+        "cy": 785,
+        "tilt_deg": 4,
+        "unit": "logo_github",
+        "literal": {
+          "cx": 290,
+          "cy": 775
+        }
+      },
+      {
+        "key": "claude",
+        "cx": 765,
+        "cy": 800,
+        "tilt_deg": -4,
+        "unit": "logo_claude",
+        "literal": {
+          "cx": 815,
+          "cy": 735
+        },
+        "origin": {
+          "x": 540,
+          "y": 1075
+        }
+      }
+    ],
+    "rim_px": 2,
+    "glow": {
+      "blur": 22,
+      "opacity": 0.45,
+      "scale": 1.12
+    },
+    "shadow": {
+      "blur": 14,
+      "dx": 24,
+      "dy": 34,
+      "opacity": 0.5
+    },
+    "gloss": "linear-gradient(155deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 50%)",
+    "shade": "linear-gradient(155deg, rgba(0,0,0,0) 50%, rgba(10,20,40,.28) 100%)",
+    "shine": {
+      "angle_deg": 110,
+      "width": 0.2,
+      "alpha": 0.95,
+      "dur": 0.5
+    }
+  },
+  "idle_logo": {
+    "rot_deg": 3.0,
+    "y_px": 7.0,
+    "rot_hz": 0.5,
+    "y_hz": 0.4,
+    "ramp": 0.3
   }
 }

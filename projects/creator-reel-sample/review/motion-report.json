@@ -7,8 +7,8 @@
   1920
  ],
  "fps": 30,
- "render_seconds_frames": 13.3,
- "total_seconds_all_steps": 18.8,
+ "render_seconds_frames": 18.2,
+ "total_seconds_all_steps": 35.6,
  "sounds": {
   "pop": {
    "duration_ms": 180,
@@ -33,12 +33,12 @@
   }
  },
  "mix": {
-  "events": 37,
+  "events": 38,
   "duration_s": 6,
-  "mix_lufs_integrated": -35.0,
-  "mix_true_peak_dbtp": -19.5,
-  "mix_sample_peak_dbfs": -19.47,
-  "mix_rms_dbfs": -40.8
+  "mix_lufs_integrated": -34.2,
+  "mix_true_peak_dbtp": -18.9,
+  "mix_sample_peak_dbfs": -18.95,
+  "mix_rms_dbfs": -40.07
  },
  "layout_check": {
   "ok": true,
@@ -57,8 +57,9 @@
    "person": 40,
    "meta": 44,
    "title": 88,
-   "sticker": 40,
+   "logo": 40,
    "caption": 72,
+   "meme": 40,
    "card": 40,
    "label": 44
   },
@@ -66,10 +67,11 @@
    "title0": 121.2,
    "title1": 113.9,
    "caption": 72,
-   "sticker": 280.4,
-   "card-single": 330.0,
+   "logo_github": 306.8,
+   "logo_claude": 309.6,
+   "meme": 600.0,
    "card-row": 600.0,
-   "label-row": 30.1
+   "label-row": 38.9
   },
   "margins_px": {
    "top": 270,
@@ -89,21 +91,22 @@
  "motion_check": {
   "ok": true,
   "failures": [],
-  "graphics_checked": 9,
+  "graphics_checked": 10,
   "graphics": [
    "card0",
    "card1",
    "card2",
-   "card_single",
    "label0",
    "label1",
    "label2",
-   "sticker",
+   "logo_claude",
+   "logo_github",
+   "meme",
    "title"
   ],
-  "appear_disappear_events_checked": 18,
+  "appear_disappear_events_checked": 20,
   "min_move_px_required": 8,
-  "smallest_move_px": 8.5,
+  "smallest_move_px": 8.0,
   "events": [
    [
     "title",
@@ -118,100 +121,112 @@
     112.7
    ],
    [
-    "sticker",
+    "logo_github",
     "in",
     0.6,
-    221.5
+    261.4
    ],
    [
-    "sticker",
+    "logo_github",
     "out",
-    2.5,
-    142.2
+    2.4,
+    135.0
    ],
    [
-    "card_single",
+    "logo_claude",
+    "in",
+    0.7333,
+    351.2
+   ],
+   [
+    "logo_claude",
+    "out",
+    2.4667,
+    186.7
+   ],
+   [
+    "meme",
     "in",
     2.5333,
     194.1
    ],
    [
-    "card_single",
+    "meme",
     "out",
-    4.1,
-    89.0
+    3.8667,
+    118.4
    ],
    [
     "card0",
+    "in",
+    3.9333,
+    194.1
+   ],
+   [
+    "card0",
+    "out",
+    5.4667,
+    88.9
+   ],
+   [
+    "label0",
+    "in",
+    3.9667,
+    8.0
+   ],
+   [
+    "label0",
+    "out",
+    5.4,
+    24.0
+   ],
+   [
+    "card1",
+    "in",
+    4.0333,
+    259.6
+   ],
+   [
+    "card1",
+    "out",
+    5.5667,
+    135.2
+   ],
+   [
+    "label1",
+    "in",
+    4.0667,
+    11.2
+   ],
+   [
+    "label1",
+    "out",
+    5.5,
+    52.5
+   ],
+   [
+    "card2",
     "in",
     4.1667,
-    248.0
+    214.8
    ],
    [
-    "card0",
+    "card2",
     "out",
-    5.7333,
-    126.6
+    5.6333,
+    102.9
    ],
    [
-    "label0",
+    "label2",
     "in",
     4.2,
-    10.7
-   ],
-   [
-    "label0",
-    "out",
-    5.6667,
-    46.9
-   ],
-   [
-    "card1",
-    "in",
-    4.3,
-    204.3
-   ],
-   [
-    "card1",
-    "out",
-    5.8,
-    95.7
-   ],
-   [
-    "label1",
-    "in",
-    4.3333,
-    8.5
-   ],
-   [
-    "label1",
-    "out",
-    5.7333,
-    27.7
-   ],
-   [
-    "card2",
-    "in",
-    4.4,
-    271.5
-   ],
-   [
-    "card2",
-    "out",
-    5.9,
-    144.2
-   ],
-   [
-    "label2",
-    "in",
-    4.4333,
-    14.5
+    11.0
    ],
    [
     "label2",
     "out",
-    5.8333,
-    72.4
+    5.5667,
+    39.2
    ]
   ]
  },
@@ -221,18 +236,19 @@
   "longest_static_per_element_s": {
    "title0": 0.2,
    "title1": 0.233,
-   "sticker": 0.1,
+   "logo_github": 0.0,
    "caption": 0.3,
-   "card_single": 0.0,
-   "card0": 0.267,
-   "label0": 0.3,
-   "card1": 0.2,
+   "logo_claude": 0.0,
+   "meme": 0.0,
+   "card0": 0.033,
+   "label0": 0.333,
+   "card1": 0.0,
    "label1": 0.2,
-   "card2": 0.2,
+   "card2": 0.0,
    "label2": 0.233
   },
-  "longest_static_any_element_s": 0.3,
-  "longest_frames_with_nothing_moving_s": 0.1,
+  "longest_static_any_element_s": 0.333,
+  "longest_frames_with_nothing_moving_s": 0.367,
   "note": "background, person placeholder and STYLE TEST marker excluded; they are fixed layers, not style elements"
  },
  "loop_lossless_png": {
@@ -246,9 +262,9 @@
  "loop_decoded_mp4": {
   "first": "/home/user/ad-creative-engine/.build/creator-reel-sample/mp4-first.png",
   "last": "/home/user/ad-creative-engine/.build/creator-reel-sample/mp4-last.png",
-  "max_abs_diff": 6,
-  "mean_abs_diff": 0.05397826646090535,
-  "differing_pixels": 99314,
+  "max_abs_diff": 7,
+  "mean_abs_diff": 0.057765078446502055,
+  "differing_pixels": 105710,
   "identical": false
  }
 }
