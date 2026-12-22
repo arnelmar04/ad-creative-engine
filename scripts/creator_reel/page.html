@@ -27,7 +27,7 @@ function paper(id,w,h,rip,bg,shadow){
 }
 async function init(cfg){
   CFG=cfg;const C=cfg.canvas,F=cfg.fonts;
-  document.body.style.background=C.background;
+  document.body.style.background=cfg.firstcut?'transparent':C.background;
   for(const k of Object.keys(F)){const ff=new FontFace(F[k].family,'url('+F[k].url+')',{weight:String(F[k].weight)});await ff.load();document.fonts.add(ff)}
   await document.fonts.ready;
   const serif="'"+F.serif.family+"',serif",sans="'"+F.sans.family+"',sans-serif",Z=cfg.zones;
@@ -104,6 +104,7 @@ async function init(cfg){
   document.body.appendChild(d);EL.caption={el:d,kind:'caption',fs:P.font_size,margin:true,box:true};
   const gd=document.createElement('div');gd.id='guides';document.body.appendChild(gd);EL.__guides=gd;
   if(cfg.stl)await initS(cfg,serif,sans);
+  if(cfg.firstcut){for(const k of ['bg','person_head','person_body','watermark']){const e=EL[k].el;e.style.background='transparent';e.innerHTML='';if(k==='bg'||k==='watermark')e.style.display='none'}}
   window.__ready=true;
 }
 function setGuides(on){const g=EL.__guides;g.innerHTML='';if(!on)return;const S=CFG.safe,C=CFG.canvas,Z=CFG.zones;g.style.cssText='position:absolute;left:0;top:0;z-index:40';
@@ -178,7 +179,7 @@ function render(t){
     apply(L.el,lop,`translate(0px,${idl.y.toFixed(3)}px) rotate(${(CFG.label.tilts[i]+idl.r).toFixed(4)}deg) scale(${lsc.toFixed(5)})`);
     out['card'+i]={sig:[PHN[p.phase],Math.round(f*1000),fi],phase:p.phase};out['label'+i]={sig:[PHN[pl.phase]],phase:pl.phase}}
   // captions: spoken words bright, upcoming words dim
-  {const E=EL.caption,P=CFG.caption;let phrase=null,wi=-1;for(const ph0 of P.phrases){const end=ph0.start+ph0.words.length*ph0.word_dur;if(t>=ph0.start&&t<end){phrase=ph0;wi=Math.floor((t-ph0.start)/ph0.word_dur)}}
+  {const E=EL.caption,P=CFG.caption;let phrase=null,wi=-1;for(const ph0 of P.phrases){const end=ph0.end!=null?ph0.end:ph0.start+ph0.words.length*ph0.word_dur;if(t>=ph0.start&&t<end){phrase=ph0;wi=ph0.starts?ph0.starts.filter(s=>s<=t+1e-6).length-1:Math.floor((t-ph0.start)/ph0.word_dur)}}
     if(!phrase){E.el.style.display='none';E.el.dataset.key='';out.caption={sig:[-1]}}
     else{const key=P.phrases.indexOf(phrase);if(E.el.dataset.key!==String(key)){E.el.innerHTML=phrase.words.map(w=>`<span>${w}</span>`).join('');E.el.dataset.key=String(key)}
       E.el.style.display='flex';[...E.el.children].forEach((s,i)=>s.style.color=i<=wi?P.color_current:P.color_dim);out.caption={sig:[key,wi]}}}
@@ -186,7 +187,13 @@ function render(t){
 // ---------- measurement ----------
 function toScreen(E,lx,ly){const cs=getComputedStyle(E.el),M=new DOMMatrix(cs.transform),w=E.el.offsetWidth,h=E.el.offsetHeight,ox=E.el.offsetLeft+w/2,oy=E.el.offsetTop+h/2,x=lx-w/2,y=ly-h/2;return[ox+M.a*x+M.c*y+M.e,oy+M.b*x+M.d*y+M.f]}
 function personD(x,y){const H=CFG.zones.person_head,B=CFG.zones.person_body,dx=(x-(H.x+H.w/2))/(H.w/2),dy=(y-(H.y+H.h/2))/(H.h/2);return{d:Math.hypot(dx,dy),body:(x>=B.x&&x<=B.x+B.w&&y>=B.y)}}
-function covered(x,y){const q=personD(x,y);return q.d<=1||q.body}
+function covered(x,y){if(window.__matte){const ix=Math.floor(x/4),iy=Math.floor(y/4);return ix>=0&&ix<270&&iy>=0&&iy<480&&window.__matte[iy*270+ix]===1}const q=personD(x,y);return q.d<=1||q.body}
+function setFrameData(mb,fb){const un=(b)=>{const s=atob(b),a=new Uint8Array(270*480);for(let i=0;i<a.length;i++)a[i]=(s.charCodeAt(i>>3)>>(7-(i&7)))&1;return a};
+  const m=un(mb),f=un(fb);window.__matte=m;let fx0=1e9,fx1=-1,fy0=1e9,fy1=-1,mx0=1e9,mx1=-1,my0=1e9,hx0=1e9,hx1=-1,bx0=1e9,bx1=-1,by0=1e9;
+  for(let y=0;y<480;y++)for(let x=0;x<270;x++){if(f[y*270+x]){fx0=Math.min(fx0,x);fx1=Math.max(fx1,x);fy0=Math.min(fy0,y);fy1=Math.max(fy1,y)}}
+  const chin=fy1;for(let y=0;y<480;y++)for(let x=0;x<270;x++)if(m[y*270+x]){if(y<=chin){my0=Math.min(my0,y);hx0=Math.min(hx0,x);hx1=Math.max(hx1,x)}else{by0=Math.min(by0,y);bx0=Math.min(bx0,x);bx1=Math.max(bx1,x)}}
+  window.__faceE={cx:(fx0+fx1+1)*2,cy:(fy0+fy1+1)*2,a:(fx1-fx0+1)*2,b:(fy1-fy0+1)*2};window.__head=[hx0*4,my0*4,(hx1+1)*4,(chin+1)*4];window.__body=[bx0*4,by0*4,(bx1+1)*4,1920];
+  const set=(k,r)=>{const e=EL[k].el;e.style.left=r[0]+'px';e.style.top=r[1]+'px';e.style.width=(r[2]-r[0])+'px';e.style.height=(r[3]-r[1])+'px';e.style.borderRadius='0'};set('person_head',window.__head);set('person_body',window.__body)}
 function measure(t){
   const sig=(CFG.stl?renderS:render)(t),res={};window.__quads={};
   for(const k of Object.keys(EL)){if(k==='__guides')continue;const E=EL[k],cs=getComputedStyle(E.el);const op=parseFloat(cs.opacity),shown=cs.display!=='none';
@@ -206,8 +213,8 @@ function measure(t){
       if(E.big!==undefined)res[k].big=!!E.big;
       if(k==='meme'&&op>0.02){let n=0,tot=0;const step=4,Mz=CFG.zones.meme,f=Mz.w/800;for(const tb of Mz.text_boxes)for(let sy=tb.y0;sy<=tb.y1;sy+=step)for(let sx=tb.x0;sx<=tb.x1;sx+=step){const p=toScreen(E,sx*f,sy*f);tot++;if(covered(p[0],p[1]))n++}res[k].text_cov_px=Math.round(n*step*step*f*f);res[k].text_px=Math.round(tot*step*step*f*f)}}}
   // face: front-layer graphics (anything not behind the person) overlapping the real face ellipse
-  {const F=CFG.zones.face_real;let px=0;const st=4;
-    for(const k of Object.keys(res)){const v=res[k];if(['person','bg','meta','card','logo','meme'].includes(v.kind)||v.op<0.02)continue;const r=v.rect;
+  {const F=window.__faceE||CFG.zones.face_real;let px=0;const st=4;const behind=CFG.firstcut?['person','bg','meta','card','logo','meme','title','label','button']:['person','bg','meta','card','logo','meme'];
+    for(const k of Object.keys(res)){const v=res[k];if(behind.includes(v.kind)||v.op<0.02)continue;const r=v.rect;
       for(let y=Math.max(r[1],F.cy-F.b);y<Math.min(r[3],F.cy+F.b);y+=st)for(let x=Math.max(r[0],F.cx-F.a);x<Math.min(r[2],F.cx+F.a);x+=st)if(((x-F.cx)/F.a)**2+((y-F.cy)/F.b)**2<=1)px+=st*st}
     window.__face=px}
   return res}

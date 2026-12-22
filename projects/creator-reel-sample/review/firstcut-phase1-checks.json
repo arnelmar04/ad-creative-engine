@@ -1,0 +1,144 @@
+{
+ "total_s": 47.9,
+ "frames": 1437,
+ "layout_ok": true,
+ "layout_violation_frames": {
+  "margin": 0,
+  "overlap": 0,
+  "counted": 0,
+  "min_text": 0,
+  "card_top_hidden": 0,
+  "label_hidden": 0,
+  "together": 0,
+  "c_hidden": 0,
+  "meme_text_hidden": 0,
+  "title_reel": 0,
+  "key_hidden": 0,
+  "face_covered": 0
+ },
+ "key_content_covered_by_head_px_at_hold": {
+  "reel": 0,
+  "card0": 0,
+  "card1": 0,
+  "card2": 0
+ },
+ "key_content_covered_by_head_px_by_row_at_hold": {
+  "reel": {
+   "Step 2 / Claude Code card": 0
+  },
+  "card0": {
+   "typed line and input box": 0,
+   "first three commits with Verified": 0
+  },
+  "card1": {
+   "question bubble": 0,
+   "Researching": 0,
+   "Searching the web": 0,
+   "red and green changed lines": 0
+  },
+  "card2": {
+   "Meta line": 0,
+   "table label column": 0,
+   "table number column": 0,
+   "Scene 1 reel card line": 0,
+   "8 files changed (+38 -17)": 0
+  }
+ },
+ "key_content_covered_px_any_frame_incl_grow": {
+  "reel": 0,
+  "card0": 0,
+  "card1": 0,
+  "card2": 16464
+ },
+ "face_covered_by_front_graphic_px_max": 0,
+ "safe_box": {
+  "top": 270,
+  "left": 65,
+  "right_limit_x": 940,
+  "bottom_limit_y": 1480
+ },
+ "max_right_edge_px_incl_overshoot": 939.5,
+ "max_right_edge_element": [
+  "card2",
+  13.8333
+ ],
+ "min_top_px": 271.91,
+ "min_left_px": 65.5,
+ "max_bottom_px": 1456,
+ "overlaps_frames": 0,
+ "motion_ok": true,
+ "motion_failures": [],
+ "smallest_appear_disappear_move_px": 10.4,
+ "graphics_checked": [
+  "btn_email",
+  "btn_portfolio",
+  "btn_whatsapp",
+  "card0",
+  "card1",
+  "card2",
+  "lab8_agent0",
+  "lab8_agent1",
+  "lab8_agent2",
+  "lab8_row0",
+  "lab8_row1",
+  "lab8_row2",
+  "lab_agent0",
+  "lab_agent1",
+  "lab_agent2",
+  "lab_plan",
+  "lab_result",
+  "lab_row6",
+  "lab_solo",
+  "label0",
+  "label1",
+  "label2",
+  "logo_claude",
+  "logo_github",
+  "meme",
+  "plan",
+  "reel",
+  "result",
+  "title_hook",
+  "title_rules",
+  "title_want"
+ ],
+ "longest_static_any_element_s": 1.133,
+ "longest_frames_with_nothing_moving_s": 0.9,
+ "min_text_px_by_kind": {
+  "title": 84,
+  "caption": 72,
+  "card": 40,
+  "label": 44,
+  "logo": 40,
+  "meme": 40,
+  "button": 48
+ },
+ "min_text_rule": null,
+ "captions_equal_spoken_words": true,
+ "caption_words": 127,
+ "spoken_words": 127,
+ "loop_last_frame_clip9_vs_first_frame_clip1": {
+  "full_frame_max_abs_diff": 255,
+  "full_frame_mean_abs_diff": 13.448,
+  "avatar_only_max_abs_diff": 212,
+  "avatar_only_mean_abs_diff": 4.296,
+  "note": "difference only, no judgement; the last frame carries the three buttons and a caption, the first frame is the bare avatar"
+ },
+ "graphics_more_than_0_3_s_from_their_word": [
+  {
+   "scene": 3,
+   "graphic": "zoom 1 typing grows",
+   "offset_s": -1.217
+  },
+  {
+   "scene": 3,
+   "graphic": "zoom 2 searching grows",
+   "offset_s": -0.687
+  },
+  {
+   "scene": 3,
+   "graphic": "zoom 3 results grows",
+   "offset_s": -0.337
+  }
+ ]
+}

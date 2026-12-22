@@ -25,9 +25,15 @@ if (process.env.PREVIEW_PLAN_IN) cfg.test_timeline.plan = { in: +process.env.PRE
 cfg.motion.plan = cfg.motion.plan || cfg.motion.card;
 // scene mode: SC=shuffle|scenes picks a timeline from style.json "timelines"; the old renderer still draws logos and meme, through a synthetic test timeline
 const SC = process.env.SC;
+let FC = null, GI = null, GM = null, GF = null;
+if (SC === "firstcut") {   // first cut with the real avatar: timeline, captions and per-frame matte come from the firstcut scripts
+  FC = JSON.parse(fs.readFileSync(path.join(proj, "firstcut.json"), "utf8")); cfg.timelines.firstcut = FC.stl; cfg.firstcut = true;
+  const bd = path.join(root, ".build/firstcut"); GI = JSON.parse(fs.readFileSync(path.join(bd, "global.json"))); GM = fs.readFileSync(path.join(bd, "global-matte.bin")); GF = fs.readFileSync(path.join(bd, "global-face.bin"));
+}
+const packFrame = (buf, i) => { const o = i * 129600, out = Buffer.alloc(16200); for (let j = 0; j < 129600; j++) if (buf[o + j]) out[j >> 3] |= 128 >> (j & 7); return out.toString("base64"); };
 if (SC) {
   const stl = cfg.timelines[SC], far = { in: 9999, out: 10000 };
-  cfg.stl = stl; cfg.caption.phrases = [];
+  cfg.stl = stl; cfg.caption.phrases = FC ? FC.captions : [];
   cfg.test_timeline = { duration: stl.duration, title: { ...far, type_start: 9999, type_dur: 0.6, idle: null }, logos: stl.logos || { github: far, claude: far }, meme: stl.meme || far,
     row: { ...far, forward: [[9999, 10000], [9999, 10000], [9999, 10000]], idle: null }, scene_changes: stl.scene_changes };
   const rep = JSON.parse(fs.readFileSync(path.join(proj, "review/motion-report.json"), "utf8"));   // the previous step's real check numbers
@@ -41,16 +47,18 @@ const page = await browser.newPage({ viewport: { width, height }, deviceScaleFac
 await page.goto("file://" + path.join(here, "page.html"));
 await page.evaluate((c) => init(c), cfg);
 await page.waitForFunction(() => window.__ready === true);
-const shot = async (t) => { await page.evaluate((x) => measure(x), t); return page.screenshot({ type: "png" }); };
+const setData = async (t) => { if (FC) { const i = Math.min(GI.length - 1, Math.round(t * fps)); await page.evaluate(([a, b]) => setFrameData(a, b), [packFrame(GM, i), packFrame(GF, i)]); } };
+const shot = async (t) => { await setData(t); await page.evaluate((x) => measure(x), t); return page.screenshot({ type: "png", omitBackground: !!FC }); };
 if (mode === "stills") {
   if (guides === "guides") await page.evaluate(() => setGuides(true));
   for (const t of arg.split(",").map(Number)) {
-    fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.png`), await shot(t));
+    fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.png`), await (async () => { if (FC) await page.evaluate(() => { EL.caption.el.style.visibility = "hidden"; }); const b = await shot(t); if (FC) { await page.evaluate(() => { EL.caption.el.style.visibility = "hidden"; }); } return b; })());
+    if (FC) { await page.evaluate(() => { for (const k of Object.keys(EL)) if (k !== "caption" && k !== "__guides") EL[k].el.style.visibility = "hidden"; EL.caption.el.style.visibility = "visible"; }); fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}-cap.png`), await page.screenshot({ type: "png", omitBackground: true })); await page.evaluate(() => { EL.caption.el.style.visibility = "visible"; }); }
     fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.json`), JSON.stringify(await page.evaluate(() => window.__quads)));
   }
 } else if (mode === "measure") {      // layout only, no screenshots (fast): used for the long scenes timeline
   const layout = [];
-  for (let i = 0; i < N; i++) { const t = i / fps; const m = await page.evaluate((x) => measure(x), t); layout.push({ i, t: +t.toFixed(4), els: m, face: await page.evaluate(() => window.__face) }); }
+  for (let i = 0; i < N; i++) { const t = i / fps; await setData(t); const m = await page.evaluate((x) => measure(x), t); layout.push({ i, t: +t.toFixed(4), els: m, face: await page.evaluate(() => window.__face) }); }
   fs.writeFileSync(path.join(outdir, "layout.json"), JSON.stringify(layout));
 } else {
   const t0 = Date.now();

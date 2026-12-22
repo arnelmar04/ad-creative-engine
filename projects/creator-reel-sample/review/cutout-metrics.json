@@ -1,0 +1,101 @@
+{
+ "1": {
+  "frames": 175,
+  "area_px_min": 294604,
+  "area_px_max": 298291,
+  "flicker_one_minus_iou_mean": 0.00175,
+  "flicker_max": 0.00632,
+  "frames_with_holes": 175,
+  "hole_px_max": 7324,
+  "matte_where_segmenter_says_background_px_max": 13,
+  "segmenter_person_missing_from_matte_px_max": 96
+ },
+ "2": {
+  "frames": 139,
+  "area_px_min": 292291,
+  "area_px_max": 298635,
+  "flicker_one_minus_iou_mean": 0.00254,
+  "flicker_max": 0.0102,
+  "frames_with_holes": 139,
+  "hole_px_max": 9605,
+  "matte_where_segmenter_says_background_px_max": 7,
+  "segmenter_person_missing_from_matte_px_max": 94
+ },
+ "3": {
+  "frames": 75,
+  "area_px_min": 294556,
+  "area_px_max": 297978,
+  "flicker_one_minus_iou_mean": 0.0023,
+  "flicker_max": 0.00793,
+  "frames_with_holes": 75,
+  "hole_px_max": 7246,
+  "matte_where_segmenter_says_background_px_max": 10,
+  "segmenter_person_missing_from_matte_px_max": 94
+ },
+ "4": {
+  "frames": 141,
+  "area_px_min": 291017,
+  "area_px_max": 297412,
+  "flicker_one_minus_iou_mean": 0.00188,
+  "flicker_max": 0.00777,
+  "frames_with_holes": 141,
+  "hole_px_max": 9771,
+  "matte_where_segmenter_says_background_px_max": 9,
+  "segmenter_person_missing_from_matte_px_max": 99
+ },
+ "5": {
+  "frames": 196,
+  "area_px_min": 293414,
+  "area_px_max": 297460,
+  "flicker_one_minus_iou_mean": 0.00208,
+  "flicker_max": 0.0067,
+  "frames_with_holes": 196,
+  "hole_px_max": 8614,
+  "matte_where_segmenter_says_background_px_max": 10,
+  "segmenter_person_missing_from_matte_px_max": 101
+ },
+ "6": {
+  "frames": 136,
+  "area_px_min": 292002,
+  "area_px_max": 296562,
+  "flicker_one_minus_iou_mean": 0.00221,
+  "flicker_max": 0.008,
+  "frames_with_holes": 136,
+  "hole_px_max": 9680,
+  "matte_where_segmenter_says_background_px_max": 8,
+  "segmenter_person_missing_from_matte_px_max": 96
+ },
+ "7": {
+  "frames": 169,
+  "area_px_min": 292322,
+  "area_px_max": 297224,
+  "flicker_one_minus_iou_mean": 0.00224,
+  "flicker_max": 0.00927,
+  "frames_with_holes": 169,
+  "hole_px_max": 9314,
+  "matte_where_segmenter_says_background_px_max": 8,
+  "segmenter_person_missing_from_matte_px_max": 100
+ },
+ "8": {
+  "frames": 196,
+  "area_px_min": 291763,
+  "area_px_max": 297255,
+  "flicker_one_minus_iou_mean": 0.00198,
+  "flicker_max": 0.00833,
+  "frames_with_holes": 196,
+  "hole_px_max": 10056,
+  "matte_where_segmenter_says_background_px_max": 7,
+  "segmenter_person_missing_from_matte_px_max": 105
+ },
+ "9": {
+  "frames": 162,
+  "area_px_min": 292250,
+  "area_px_max": 297495,
+  "flicker_one_minus_iou_mean": 0.00219,
+  "flicker_max": 0.00854,
+  "frames_with_holes": 162,
+  "hole_px_max": 9727,
+  "matte_where_segmenter_says_background_px_max": 8,
+  "segmenter_person_missing_from_matte_px_max": 88
+ }
+}

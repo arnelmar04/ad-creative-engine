@@ -1,0 +1,728 @@
+{
+ "1": {
+  "file": "ea1a4b72-307013965_1797959700863615.mp4",
+  "trim": {
+   "start_s": 0.542,
+   "end_s": 5.55,
+   "lead_before_first_word_s": 0.178,
+   "tail_after_last_word_s": 0.25,
+   "tail_available_s": 0.737,
+   "note": null
+  },
+  "speed": 0.86,
+  "output_frames_30fps": 175,
+  "output_duration_s": 5.8333,
+  "speech_s_after": 5.326,
+  "words_per_second_before": 3.71,
+  "words_per_second_after": 3.19,
+  "skipped_peaks_in_voice_range_100_260hz": [],
+  "filters": [
+   "pan=mono|c0=0.5*c0+0.5*c1",
+   "highpass=f=60:poles=2",
+   "afftdn=nr=6:nf=-69:nt=w",
+   "trim+tempo 0.86"
+  ],
+  "notches_hz": [],
+  "before": {
+   "pitch_median_hz": 126.2,
+   "pitch_median_hz_intake_method": 122.1,
+   "spectral_centroid_hz": 932,
+   "noise_floor_dbfs": -68.6,
+   "lufs": -19.1,
+   "true_peak_dbtp": -4.3,
+   "hz50": {
+    "level_db": -29.3,
+    "above_neighbours_db": -7.8
+   },
+   "hz100": {
+    "level_db": -16.3,
+    "above_neighbours_db": 4.5
+   },
+   "tonal_peaks": []
+  },
+  "after": {
+   "pitch_median_hz": 125.7,
+   "pitch_median_hz_intake_method": 122.1,
+   "spectral_centroid_hz": 949,
+   "noise_floor_dbfs": -69.4,
+   "hz50": {
+    "level_db": -34.2,
+    "above_neighbours_db": -11.4
+   },
+   "hz100": {
+    "level_db": -18.8,
+    "above_neighbours_db": 2.6
+   },
+   "tonal_peaks": [],
+   "lufs": -18.4,
+   "true_peak_dbtp": -1.5
+  },
+  "gain": {
+   "applied_db": 6.8,
+   "needed_for_target_db": 11.2,
+   "allowed_by_true_peak_db": 6.8,
+   "limited_by": "true peak (-1.5 dBTP, no limiter used)"
+  },
+  "video_audio_sync": {
+   "frames_30fps": 175,
+   "video_duration_s": 5.8333,
+   "audio_duration_s": 5.8333,
+   "video_minus_audio_s": 0.0,
+   "under_one_frame": true
+  }
+ },
+ "2": {
+  "file": "ac4ef5af-1022491491_1797959901019802.mp4",
+  "trim": {
+   "start_s": 0.417,
+   "end_s": 5.035,
+   "lead_before_first_word_s": 0.183,
+   "tail_after_last_word_s": 0.075,
+   "tail_available_s": 0.075,
+   "note": "tail is shorter than 0.25 s because the file ends"
+  },
+  "speed": 1.0,
+  "output_frames_30fps": 139,
+  "output_duration_s": 4.6333,
+  "speech_s_after": 4.36,
+  "words_per_second_before": 2.98,
+  "words_per_second_after": 2.98,
+  "skipped_peaks_in_voice_range_100_260hz": [],
+  "filters": [
+   "pan=mono|c0=0.5*c0+0.5*c1",
+   "highpass=f=60:poles=2",
+   "afftdn=nr=6:nf=-59:nt=w"
+  ],
+  "notches_hz": [],
+  "before": {
+   "pitch_median_hz": 120.0,
+   "pitch_median_hz_intake_method": 115.9,
+   "spectral_centroid_hz": 910,
+   "noise_floor_dbfs": -58.8,
+   "lufs": -19.5,
+   "true_peak_dbtp": -4.5,
+   "hz50": {
+    "level_db": -5.3,
+    "above_neighbours_db": 6.7
+   },
+   "hz100": {
+    "level_db": -11.8,
+    "above_neighbours_db": -0.4
+   },
+   "tonal_peaks": []
+  },
+  "after": {
+   "pitch_median_hz": 124.3,
+   "pitch_median_hz_intake_method": 115.9,
+   "spectral_centroid_hz": 900,
+   "noise_floor_dbfs": -61.9,
+   "hz50": {
+    "level_db": -16.9,
+    "above_neighbours_db": -1.1
+   },
+   "hz100": {
+    "level_db": -14.7,
+    "above_neighbours_db": 0.3
+   },
+   "tonal_peaks": [],
+   "lufs": -20.0,
+   "true_peak_dbtp": -1.5
+  },
+  "gain": {
+   "applied_db": 2.5,
+   "needed_for_target_db": 8.5,
+   "allowed_by_true_peak_db": 2.5,
+   "limited_by": "true peak (-1.5 dBTP, no limiter used)"
+  },
+  "video_audio_sync": {
+   "frames_30fps": 139,
+   "video_duration_s": 4.6333,
+   "audio_duration_s": 4.6333,
+   "video_minus_audio_s": 0.0,
+   "under_one_frame": true
+  }
+ },
+ "3": {
+  "file": "f0874a92-899855302_1797960027994424.mp4",
+  "trim": {
+   "start_s": 0.542,
+   "end_s": 3.029,
+   "lead_before_first_word_s": 0.158,
+   "tail_after_last_word_s": 0.109,
+   "tail_available_s": 0.109,
+   "note": "tail is shorter than 0.25 s because the file ends"
+  },
+  "speed": 1.0,
+  "output_frames_30fps": 75,
+  "output_duration_s": 2.5,
+  "speech_s_after": 2.22,
+  "words_per_second_before": 3.15,
+  "words_per_second_after": 3.15,
+  "skipped_peaks_in_voice_range_100_260hz": [],
+  "filters": [
+   "pan=mono|c0=0.5*c0+0.5*c1",
+   "highpass=f=60:poles=2",
+   "afftdn=nr=6:nf=-71:nt=w"
+  ],
+  "notches_hz": [],
+  "before": {
+   "pitch_median_hz": 122.8,
+   "pitch_median_hz_intake_method": 124.0,
+   "spectral_centroid_hz": 971,
+   "noise_floor_dbfs": -71.4,
+   "lufs": -21.5,
+   "true_peak_dbtp": -6.9,
+   "hz50": {
+    "level_db": -16.1,
+    "above_neighbours_db": 8.3
+   },
+   "hz100": {
+    "level_db": -21.0,
+    "above_neighbours_db": 3.2
+   },
+   "tonal_peaks": []
+  },
+  "after": {
+   "pitch_median_hz": 123.0,
+   "pitch_median_hz_intake_method": 125.0,
+   "spectral_centroid_hz": 989,
+   "noise_floor_dbfs": -73.4,
+   "hz50": {
+    "level_db": -22.0,
+    "above_neighbours_db": 2.5
+   },
+   "hz100": {
+    "level_db": -21.9,
+    "above_neighbours_db": 2.3
+   },
+   "tonal_peaks": [],
+   "lufs": -19.5,
+   "true_peak_dbtp": -1.5
+  },
+  "gain": {
+   "applied_db": 4.9,
+   "needed_for_target_db": 10.4,
+   "allowed_by_true_peak_db": 4.9,
+   "limited_by": "true peak (-1.5 dBTP, no limiter used)"
+  },
+  "video_audio_sync": {
+   "frames_30fps": 75,
+   "video_duration_s": 2.5,
+   "audio_duration_s": 2.5,
+   "video_minus_audio_s": 0.0,
+   "under_one_frame": true
+  }
+ },
+ "4": {
+  "file": "3a1df545-536970338_1797960158300672.mp4",
+  "trim": {
+   "start_s": 0.333,
+   "end_s": 5.035,
+   "lead_before_first_word_s": 0.187,
+   "tail_after_last_word_s": -0.005,
+   "tail_available_s": -0.005,
+   "note": "tail is shorter than 0.25 s because the file ends"
+  },
+  "speed": 1.0,
+  "output_frames_30fps": 141,
+  "output_duration_s": 4.7,
+  "speech_s_after": 4.52,
+  "words_per_second_before": 3.1,
+  "words_per_second_after": 3.1,
+  "skipped_peaks_in_voice_range_100_260hz": [],
+  "filters": [
+   "pan=mono|c0=0.5*c0+0.5*c1",
+   "highpass=f=60:poles=2",
+   "afftdn=nr=6:nf=-60:nt=w",
+   "highshelf=f=3000:g=-3"
+  ],
+  "notches_hz": [],
+  "before": {
+   "pitch_median_hz": 118.4,
+   "pitch_median_hz_intake_method": 112.7,
+   "spectral_centroid_hz": 1104,
+   "noise_floor_dbfs": -60.5,
+   "lufs": -21.6,
+   "true_peak_dbtp": -8.0,
+   "hz50": {
+    "level_db": -8.2,
+    "above_neighbours_db": 4.9
+   },
+   "hz100": {
+    "level_db": -11.8,
+    "above_neighbours_db": 0.8
+   },
+   "tonal_peaks": []
+  },
+  "after": {
+   "pitch_median_hz": 117.2,
+   "pitch_median_hz_intake_method": 113.5,
+   "spectral_centroid_hz": 1001,
+   "noise_floor_dbfs": -65.1,
+   "hz50": {
+    "level_db": -14.7,
+    "above_neighbours_db": 0.8
+   },
+   "hz100": {
+    "level_db": -13.3,
+    "above_neighbours_db": 1.6
+   },
+   "tonal_peaks": [],
+   "lufs": -18.7,
+   "true_peak_dbtp": -1.5
+  },
+  "gain": {
+   "applied_db": 6.3,
+   "needed_for_target_db": 11.0,
+   "allowed_by_true_peak_db": 6.3,
+   "limited_by": "true peak (-1.5 dBTP, no limiter used)"
+  },
+  "video_audio_sync": {
+   "frames_30fps": 141,
+   "video_duration_s": 4.7,
+   "audio_duration_s": 4.7,
+   "video_minus_audio_s": 0.0,
+   "under_one_frame": true
+  }
+ },
+ "5": {
+  "file": "7653202a-453746959_1797960824547825.mp4",
+  "trim": {
+   "start_s": 0.542,
+   "end_s": 8.043,
+   "lead_before_first_word_s": 0.158,
+   "tail_after_last_word_s": 0.023,
+   "tail_available_s": 0.023,
+   "note": "tail is shorter than 0.25 s because the file ends"
+  },
+  "speed": 1.15,
+  "output_frames_30fps": 196,
+  "output_duration_s": 6.5333,
+  "speech_s_after": 6.365,
+  "words_per_second_before": 2.05,
+  "words_per_second_after": 2.36,
+  "skipped_peaks_in_voice_range_100_260hz": [],
+  "filters": [
+   "pan=mono|c0=0.5*c0+0.5*c1",
+   "highpass=f=60:poles=2",
+   "afftdn=nr=6:nf=-61:nt=w",
+   "trim+tempo 1.15"
+  ],
+  "notches_hz": [],
+  "before": {
+   "pitch_median_hz": 117.2,
+   "pitch_median_hz_intake_method": 115.1,
+   "spectral_centroid_hz": 899,
+   "noise_floor_dbfs": -60.8,
+   "lufs": -20.1,
+   "true_peak_dbtp": -5.0,
+   "hz50": {
+    "level_db": -15.2,
+    "above_neighbours_db": 3.5
+   },
+   "hz100": {
+    "level_db": -19.0,
+    "above_neighbours_db": -0.8
+   },
+   "tonal_peaks": []
+  },
+  "after": {
+   "pitch_median_hz": 117.1,
+   "pitch_median_hz_intake_method": 114.3,
+   "spectral_centroid_hz": 869,
+   "noise_floor_dbfs": -64.5,
+   "hz50": {
+    "level_db": -24.7,
+    "above_neighbours_db": -0.9
+   },
+   "hz100": {
+    "level_db": -24.2,
+    "above_neighbours_db": -3.0
+   },
+   "tonal_peaks": [],
+   "lufs": -20.5,
+   "true_peak_dbtp": -1.5
+  },
+  "gain": {
+   "applied_db": 5.6,
+   "needed_for_target_db": 12.1,
+   "allowed_by_true_peak_db": 5.6,
+   "limited_by": "true peak (-1.5 dBTP, no limiter used)"
+  },
+  "video_audio_sync": {
+   "frames_30fps": 196,
+   "video_duration_s": 6.5333,
+   "audio_duration_s": 6.5333,
+   "video_minus_audio_s": 0.0,
+   "under_one_frame": true
+  }
+ },
+ "6": {
+  "file": "fc6d11ce-201719151_1797960933472000.mp4",
+  "trim": {
+   "start_s": 0.5,
+   "end_s": 5.035,
+   "lead_before_first_word_s": 0.18,
+   "tail_after_last_word_s": 0.015,
+   "tail_available_s": 0.015,
+   "note": "tail is shorter than 0.25 s because the file ends"
+  },
+  "speed": 1.0,
+  "output_frames_30fps": 136,
+  "output_duration_s": 4.5333,
+  "speech_s_after": 4.34,
+  "words_per_second_before": 3.0,
+  "words_per_second_after": 3.0,
+  "skipped_peaks_in_voice_range_100_260hz": [
+   {
+    "hz": 180.0,
+    "above_neighbours_db": 14.7
+   }
+  ],
+  "filters": [
+   "pan=mono|c0=0.5*c0+0.5*c1",
+   "highpass=f=60:poles=2",
+   "bandreject=f=900.0:width_type=q:w=30",
+   "afftdn=nr=6:nf=-78:nt=w"
+  ],
+  "notches_hz": [
+   900.0
+  ],
+  "before": {
+   "pitch_median_hz": 101.2,
+   "pitch_median_hz_intake_method": 110.7,
+   "spectral_centroid_hz": 1007,
+   "noise_floor_dbfs": -77.6,
+   "lufs": -21.5,
+   "true_peak_dbtp": -4.7,
+   "hz50": {
+    "level_db": -37.8,
+    "above_neighbours_db": -5.8
+   },
+   "hz100": {
+    "level_db": -31.9,
+    "above_neighbours_db": 0.1
+   },
+   "tonal_peaks": [
+    {
+     "hz": 180.0,
+     "above_neighbours_db": 14.7
+    },
+    {
+     "hz": 900.0,
+     "above_neighbours_db": 10.1
+    }
+   ]
+  },
+  "after": {
+   "pitch_median_hz": 102.2,
+   "pitch_median_hz_intake_method": 110.3,
+   "spectral_centroid_hz": 1018,
+   "noise_floor_dbfs": -78.6,
+   "hz50": {
+    "level_db": -46.9,
+    "above_neighbours_db": -15.0
+   },
+   "hz100": {
+    "level_db": -31.3,
+    "above_neighbours_db": 1.0
+   },
+   "tonal_peaks": [
+    {
+     "hz": 180.0,
+     "above_neighbours_db": 15.4
+    },
+    {
+     "hz": 540.0,
+     "above_neighbours_db": 11.2
+    },
+    {
+     "hz": 1020.0,
+     "above_neighbours_db": 10.2
+    }
+   ],
+   "lufs": -21.4,
+   "true_peak_dbtp": -1.5
+  },
+  "gain": {
+   "applied_db": 3.0,
+   "needed_for_target_db": 10.4,
+   "allowed_by_true_peak_db": 3.0,
+   "limited_by": "true peak (-1.5 dBTP, no limiter used)"
+  },
+  "video_audio_sync": {
+   "frames_30fps": 136,
+   "video_duration_s": 4.5333,
+   "audio_duration_s": 4.5333,
+   "video_minus_audio_s": 0.0,
+   "under_one_frame": true
+  }
+ },
+ "7": {
+  "file": "9b254350-580523029_1797961029628069.mp4",
+  "trim": {
+   "start_s": 0.417,
+   "end_s": 6.037,
+   "lead_before_first_word_s": 0.183,
+   "tail_after_last_word_s": 0.057,
+   "tail_available_s": 0.057,
+   "note": "tail is shorter than 0.25 s because the file ends"
+  },
+  "speed": 1.0,
+  "output_frames_30fps": 169,
+  "output_duration_s": 5.6333,
+  "speech_s_after": 5.38,
+  "words_per_second_before": 2.79,
+  "words_per_second_after": 2.79,
+  "skipped_peaks_in_voice_range_100_260hz": [],
+  "filters": [
+   "pan=mono|c0=0.5*c0+0.5*c1",
+   "highpass=f=60:poles=2",
+   "afftdn=nr=6:nf=-72:nt=w"
+  ],
+  "notches_hz": [],
+  "before": {
+   "pitch_median_hz": 116.5,
+   "pitch_median_hz_intake_method": 116.8,
+   "spectral_centroid_hz": 934,
+   "noise_floor_dbfs": -72.3,
+   "lufs": -20.5,
+   "true_peak_dbtp": -4.2,
+   "hz50": {
+    "level_db": -38.3,
+    "above_neighbours_db": -9.9
+   },
+   "hz100": {
+    "level_db": -34.4,
+    "above_neighbours_db": -9.3
+   },
+   "tonal_peaks": []
+  },
+  "after": {
+   "pitch_median_hz": 116.9,
+   "pitch_median_hz_intake_method": 116.8,
+   "spectral_centroid_hz": 941,
+   "noise_floor_dbfs": -73.8,
+   "hz50": {
+    "level_db": -45.3,
+    "above_neighbours_db": -17.2
+   },
+   "hz100": {
+    "level_db": -37.3,
+    "above_neighbours_db": -11.2
+   },
+   "tonal_peaks": [],
+   "lufs": -20.0,
+   "true_peak_dbtp": -1.5
+  },
+  "gain": {
+   "applied_db": 3.4,
+   "needed_for_target_db": 9.4,
+   "allowed_by_true_peak_db": 3.4,
+   "limited_by": "true peak (-1.5 dBTP, no limiter used)"
+  },
+  "video_audio_sync": {
+   "frames_30fps": 169,
+   "video_duration_s": 5.6333,
+   "audio_duration_s": 5.6333,
+   "video_minus_audio_s": 0.0,
+   "under_one_frame": true
+  }
+ },
+ "8": {
+  "file": "c5cf4ca4-559542982_1797961184639028.mp4",
+  "trim": {
+   "start_s": 0.5,
+   "end_s": 7.05,
+   "lead_before_first_word_s": 0.18,
+   "tail_after_last_word_s": 0.25,
+   "tail_available_s": 1.243,
+   "note": null
+  },
+  "speed": 1.0,
+  "output_frames_30fps": 196,
+  "output_duration_s": 6.5333,
+  "speech_s_after": 6.12,
+  "words_per_second_before": 2.94,
+  "words_per_second_after": 2.94,
+  "skipped_peaks_in_voice_range_100_260hz": [
+   {
+    "hz": 215.0,
+    "above_neighbours_db": 12.4
+   }
+  ],
+  "filters": [
+   "pan=mono|c0=0.5*c0+0.5*c1",
+   "highpass=f=60:poles=2",
+   "bandreject=f=51.2:width_type=q:w=30",
+   "afftdn=nr=6:nf=-77:nt=w"
+  ],
+  "notches_hz": [
+   51.2
+  ],
+  "before": {
+   "pitch_median_hz": 126.7,
+   "pitch_median_hz_intake_method": 116.8,
+   "spectral_centroid_hz": 902,
+   "noise_floor_dbfs": -77.2,
+   "lufs": -20.7,
+   "true_peak_dbtp": -6.3,
+   "hz50": {
+    "level_db": -30.2,
+    "above_neighbours_db": 12.1
+   },
+   "hz100": {
+    "level_db": -41.4,
+    "above_neighbours_db": 0.3
+   },
+   "tonal_peaks": [
+    {
+     "hz": 215.0,
+     "above_neighbours_db": 12.4
+    },
+    {
+     "hz": 51.2,
+     "above_neighbours_db": 12.1
+    }
+   ]
+  },
+  "after": {
+   "pitch_median_hz": 126.9,
+   "pitch_median_hz_intake_method": 116.4,
+   "spectral_centroid_hz": 922,
+   "noise_floor_dbfs": -81.2,
+   "hz50": {
+    "level_db": -42.9,
+    "above_neighbours_db": 4.8
+   },
+   "hz100": {
+    "level_db": -48.3,
+    "above_neighbours_db": -1.1
+   },
+   "tonal_peaks": [
+    {
+     "hz": 213.8,
+     "above_neighbours_db": 14.4
+    }
+   ],
+   "lufs": -19.5,
+   "true_peak_dbtp": -1.5
+  },
+  "gain": {
+   "applied_db": 4.0,
+   "needed_for_target_db": 9.5,
+   "allowed_by_true_peak_db": 4.0,
+   "limited_by": "true peak (-1.5 dBTP, no limiter used)"
+  },
+  "video_audio_sync": {
+   "frames_30fps": 196,
+   "video_duration_s": 6.5333,
+   "audio_duration_s": 6.5333,
+   "video_minus_audio_s": 0.0,
+   "under_one_frame": true
+  }
+ },
+ "9": {
+  "file": "b98bb671-40981910_1797961949043780.mp4",
+  "trim": {
+   "start_s": 0.625,
+   "end_s": 6.037,
+   "lead_before_first_word_s": 0.155,
+   "tail_after_last_word_s": -0.003,
+   "tail_available_s": -0.003,
+   "note": "tail is shorter than 0.25 s because the file ends"
+  },
+  "speed": 1.0,
+  "output_frames_30fps": 162,
+  "output_duration_s": 5.4,
+  "speech_s_after": 5.26,
+  "words_per_second_before": 2.85,
+  "words_per_second_after": 2.85,
+  "skipped_peaks_in_voice_range_100_260hz": [
+   {
+    "hz": 192.5,
+    "above_neighbours_db": 12.4
+   }
+  ],
+  "filters": [
+   "pan=mono|c0=0.5*c0+0.5*c1",
+   "highpass=f=60:poles=2",
+   "bandreject=f=48.8:width_type=q:w=30",
+   "afftdn=nr=6:nf=-70:nt=w",
+   "rubberband=pitch=0.90545:tempo=1:formant=preserved:transients=smooth"
+  ],
+  "notches_hz": [
+   48.8
+  ],
+  "before": {
+   "pitch_median_hz": 128.0,
+   "pitch_median_hz_intake_method": 128.5,
+   "spectral_centroid_hz": 1035,
+   "noise_floor_dbfs": -69.9,
+   "lufs": -20.2,
+   "true_peak_dbtp": -5.7,
+   "hz50": {
+    "level_db": -13.6,
+    "above_neighbours_db": 13.2
+   },
+   "hz100": {
+    "level_db": -27.1,
+    "above_neighbours_db": -1.9
+   },
+   "tonal_peaks": [
+    {
+     "hz": 48.8,
+     "above_neighbours_db": 13.2
+    },
+    {
+     "hz": 192.5,
+     "above_neighbours_db": 12.4
+    }
+   ]
+  },
+  "after": {
+   "pitch_median_hz": 116.2,
+   "pitch_median_hz_intake_method": 120.3,
+   "spectral_centroid_hz": 1053,
+   "noise_floor_dbfs": -74.8,
+   "hz50": {
+    "level_db": -28.7,
+    "above_neighbours_db": 4.0
+   },
+   "hz100": {
+    "level_db": -34.5,
+    "above_neighbours_db": -3.5
+   },
+   "tonal_peaks": [
+    {
+     "hz": 173.8,
+     "above_neighbours_db": 13.2
+    }
+   ],
+   "lufs": -18.8,
+   "true_peak_dbtp": -1.5
+  },
+  "gain": {
+   "applied_db": 7.5,
+   "needed_for_target_db": 12.3,
+   "allowed_by_true_peak_db": 7.5,
+   "limited_by": "true peak (-1.5 dBTP, no limiter used)"
+  },
+  "video_audio_sync": {
+   "frames_30fps": 162,
+   "video_duration_s": 5.4,
+   "audio_duration_s": 5.4,
+   "video_minus_audio_s": 0.0,
+   "under_one_frame": true
+  }
+ },
+ "summary": {
+  "target_pitch_hz_intake_method": 116.3,
+  "target_pitch_hz_yin_method": 119.2,
+  "pitch_after_spread_pct_intake_method": 12.6,
+  "centroid_after_spread_pct": 19.4,
+  "pitch_shift_clip9_semitones": -1.72,
+  "loudness_note": "gain only; clips are peak-limited, so the voice cannot reach -14 LUFS without a limiter or compressor (not used)",
+  "sfx_rule": "sound effects peak at least 16 dB under the voice peak (voice true peak is at most -1.5 dBTP, so effects peak at -17.5 dBTP or lower)"
+ }
+}

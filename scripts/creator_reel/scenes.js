@@ -46,6 +46,15 @@ async function initS(cfg,serif,sans){
   // scene 8 labels: three row labels on two levels (the three lines are too wide for one level), and the big-screen labels
   {const L8=cfg.labels8;L8.row.forEach((tx,i)=>{const P=L8.row_pos[i],w=labelW([tx],serif,16);mkLabel('lab8_row'+i,[tx],null,P.right!=null?P.right-w/2:P.cx,P.y,P.tilt,serif,'row')});
     L8.agent.forEach((a,i)=>mkLabel('lab8_agent'+i,a.lines,a.x,null,a.y,a.tilt,serif,'row'))}
+  // scene 9 buttons (pill, off-white, drawn icon, text; no link, address or number)
+  {const Bc=cfg.buttons,ic={envelope:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 7.2l8.2 6.2 8.2-6.2"/>',chat:'<path d="M4.5 4.5h15a1.5 1.5 0 011.5 1.5v9a1.5 1.5 0 01-1.5 1.5H11l-5 4v-4H4.5A1.5 1.5 0 013 15V6a1.5 1.5 0 011.5-1.5z"/>',grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>'};
+    const ws=Bc.items.map(it=>Math.round(2*Bc.pad_x+Bc.icon+Bc.icon_gap+measureText(it.text,`800 ${Bc.font_size}px ${sans}`)));
+    for(let row=0;row<2;row++){const idx=Bc.items.map((it,i)=>i).filter(i=>Bc.items[i].row===row),tot=idx.reduce((a,i)=>a+ws[i],0)+(idx.length-1)*Bc.gap;let x=Bc.cx-tot/2;
+      for(const i of idx){const it=Bc.items[i],w=ws[i],d=document.createElement('div');d.className='abs';d.id='btn_'+it.key;
+        d.style.cssText=`left:${x}px;top:${Bc.row_y[row]}px;width:${w}px;height:${Bc.h}px;border-radius:${Bc.h/2}px;background:${Bc.fill};color:${Bc.ink};box-shadow:0 14px 26px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;gap:${Bc.icon_gap}px;font:800 ${Bc.font_size}px/1 ${sans};white-space:nowrap;overflow:hidden;opacity:0;visibility:hidden;z-index:4`;
+        d.innerHTML=`<svg width="${Bc.icon}" height="${Bc.icon}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[it.icon]}</svg><span>${it.text}</span>`;
+        const rp=document.createElement('div');rp.style.cssText=`position:absolute;left:50%;top:50%;width:${w*1.5}px;height:${w*1.5}px;border-radius:50%;background:rgba(255,255,255,.9);opacity:0;transform:translate(-50%,-50%) scale(0);pointer-events:none`;d.appendChild(rp);
+        document.body.appendChild(d);EL['btn_'+it.key]={el:d,kind:'button',unit:'btn_'+it.key,fs:Bc.font_size,margin:true,rip:rp,w};x+=w+Bc.gap}}}
   // reel card (his own reel, muted)
   {const R=Z.reel_card,cd=cardEl('reel',R.cx-R.w/2,R.top,R.w,R.h,true);EL.reel={el:cd.c,kind:'card',unit:'reel',fs:CFG.card.text_size,margin:true,cv:cd.cv,last:-1,keys:cfg.reel_keys,big:true,cur:{w:R.w,h:R.h,s0:0,s1:1}}}
   // result card with the real numbers
@@ -96,8 +105,9 @@ function renderS(t){
   out.result=riseSimple(EL.result,S.result||{in:9999,out:10000},MO.card,t,null);
   {const Rs=S.result;out.lab_result=Rs?animLabel(EL.lab_result,Rs.label.in,Rs.label.out,t,[Rs.label.in+0.4,Rs.label.out-0.1],4.4):animLabel(EL.lab_result,9999,10000,t)}
   // phone screens: row slots, shuffle (the same screen grows, tilts and lands behind the head), solo big screen
-  const R0=Z.row_cards,span=3*R0.w+2*R0.gap,x0=CFG.center_x-span/2,BG=Z.big,SH=CFG.shuffle,MR=MO.row,A=S.agents_key?CFG[S.agents_key]:CFG.agents;
-  const rowCfg=[S.row,S.row6].filter(c=>c&&t>=c.in-0.01&&t<=c.out+0.7)[0]||null,solo=S.solo&&t>=S.solo.in-0.01&&t<=S.solo.out+0.5?S.solo:null;
+  const R0=Z.row_cards,span=3*R0.w+2*R0.gap,x0=CFG.center_x-span/2,BG=Z.big,SH=CFG.shuffle,MR=MO.row;
+  const rowCfg=[S.row,S.row6,S.row8].filter(c=>c&&t>=c.in-0.01&&t<=c.out+0.7)[0]||null,solo=S.solo&&t>=S.solo.in-0.01&&t<=S.solo.out+0.5?S.solo:null;
+  const A=(rowCfg&&rowCfg.agents_key)?CFG[rowCfg.agents_key]:(S.agents_key?CFG[S.agents_key]:CFG.agents);
   let dimEnv=0;if(rowCfg&&rowCfg.shuffles){const g0=rowCfg.shuffles[0].grow,sl=rowCfg.shuffles[rowCfg.shuffles.length-1];dimEnv=sstep(g0,g0+0.2,t)*(1-sstep(sl.shrink,sl.shrink+0.3,t))}
   for(let i=0;i<3;i++){
     const E=EL['card'+i],ag=A[i],fr=CLIPFR[ag.clip],slot={cx:x0+i*(R0.w+R0.gap)+R0.w/2,cy:R0.y+R0.h/2,w:R0.w,h:R0.h},big={cx:BG.cx,cy:BG.top+BG.h/2,w:BG.w,h:BG.h};
@@ -120,10 +130,19 @@ function renderS(t){
     E.keys=ag.keys;E.clipT=clipT;E.big=m>0.001;E.cur={w:E.el.offsetWidth,h:E.el.offsetHeight,s0,s1};
     out['card'+i]={sig:[PHN[phase],Math.round(m*1000),fi],phase:m>0.001&&m<0.999?'in':phase};
     // labels: row labels above the slots, one agent label beside the big screen
-    const lw=rowCfg&&rowCfg.label_window,sh2=rowCfg&&rowCfg.shuffles&&rowCfg.shuffles.find(s=>s.agent===i),s8=!!S.labels8;
+    const lw=rowCfg&&rowCfg.label_window,sh2=rowCfg&&rowCfg.shuffles&&rowCfg.shuffles.find(s=>s.agent===i),s8=!!(S.labels8||(rowCfg&&rowCfg.labels8));
     for(const [id,on] of [['label'+i,!s8],['lab8_row'+i,s8]])out[id]=on&&lw&&!solo?animLabel(EL[id],lw[0]+i*MR.stagger+MR.label_delay,lw[1],t,rowCfg.idle,4.1+i):animLabel(EL[id],9999,10000,t);
     for(const [id,on] of [['lab_agent'+i,!s8],['lab8_agent'+i,s8]])out[id]=on&&sh2?animLabel(EL[id],sh2.grow+0.3,sh2.shrink,t,[sh2.grow+0.7,sh2.shrink-0.1],5.1+i,28):animLabel(EL[id],9999,10000,t);
   }
   out.lab_solo=S.solo?animLabel(EL.lab_solo,S.solo.label.in,S.solo.label.out,t,[S.solo.label.in+0.4,S.solo.label.out-0.1],6.2):animLabel(EL.lab_solo,9999,10000,t);
   out.lab_row6=S.row6?animLabel(EL.lab_row6,S.row6.label.in,S.row6.label.out,t,[S.row6.label.in+0.4,S.row6.label.out-0.1],7.3):animLabel(EL.lab_row6,9999,10000,t);
+  // scene 9: three tap buttons rise from behind the head; the portfolio button is tapped (blue fill, small ripple)
+  {const Bt=S.buttons,Bc=CFG.buttons,M=MO.row;let bi=0;
+    for(const it of Bc.items){const E=EL['btn_'+it.key],tin=Bt?Bt.in[it.key]:9999,p=ph(t,tin,M.in_dur,null,0.2),r=riseCard(p,M),id=p.phase==='hold'?idleAt([tin+M.in_dur,S.duration],t,5.5+bi):{r:0,y:0};
+      let sc=1,tu=-1;if(Bt&&Bt.tap!=null&&it.key==='portfolio'&&t>=Bt.tap)tu=(t-Bt.tap)/Bc.tap_dur;
+      if(tu>=0&&tu<0.3)sc=1-0.07*Math.sin(Math.PI*tu/0.3);const on=tu>=0.02;
+      E.el.style.background=on?Bc.tap_fill:Bc.fill;E.el.style.color=on?Bc.tap_ink:Bc.ink;
+      E.rip.style.opacity=tu>=0&&tu<=1?(0.55*(1-tu)).toFixed(3):0;E.rip.style.transform=`translate(-50%,-50%) scale(${(tu>=0?Math.min(1,tu):0).toFixed(3)})`;
+      apply(E.el,r.op,`translate(0px,${(r.ty+id.y).toFixed(3)}px) rotate(${id.r.toFixed(4)}deg) scale(${sc.toFixed(4)})`);
+      out['btn_'+it.key]={sig:[PHN[p.phase],tu<0?-1:Math.round(Math.min(tu,1)*100)],phase:p.phase};bi++}}
   return out}
