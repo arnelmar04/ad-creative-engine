@@ -20,8 +20,8 @@ def inter(a, b, tol=0.5):
 
 def layout(frames):
     fails, minh, minfs = [], {}, {}
-    cnt = dict(margin=0, overlap=0, counted=0, min_text=0, card_top_hidden=0, label_hidden=0, together=0, c_hidden=0, meme_text_hidden=0)
-    nums = dict(c_min_d_at_rest=9.0, c_covered_samples_at_rest=0, meme_text_covered_px_at_rest=0, meme_text_px=0, frames_title_with_logo_or_meme=0, claude_visible_right_edge_max=0.0, claude_visible_right_edge_x_at_rest=0.0)
+    cnt = dict(margin=0, overlap=0, counted=0, min_text=0, card_top_hidden=0, label_hidden=0, together=0, c_hidden=0, meme_text_hidden=0, title_reel=0, key_hidden=0, face_covered=0)
+    nums = dict(c_min_d_at_rest=9.0, c_covered_samples_at_rest=0, meme_text_covered_px_at_rest=0, meme_text_px=0, frames_title_with_logo_or_meme=0, claude_visible_right_edge_max=0.0, claude_visible_right_edge_x_at_rest=0.0, face_covered_px_max=0, key_covered_px_max_at_hold={}, key_covered_px_max_any_frame={}, key_px={}, title_reel_frames=0, big_card_overlaps_allowed=0)
     for fr in frames:
         els = fr["els"]; t = fr["t"]
         vis = {k: v for k, v in els.items() if v["op"] >= 0.02 or v["kind"] in ALWAYS}
@@ -60,6 +60,17 @@ def layout(frames):
                 if v["text_cov_px"] > 0:
                     cnt["meme_text_hidden"] += 1; fails.append(f"t={t:.2f} {v['text_cov_px']} px of the meme text are behind the person")
             if k == "logo_claude": nums["claude_visible_right_edge_x_at_rest"] = max(nums["claude_visible_right_edge_x_at_rest"], v["rect"][2])
+        if any(v["kind"] == "title" for v in vis.values()) and "reel" in vis:
+            cnt["title_reel"] += 1; nums["title_reel_frames"] += 1; fails.append(f"t={t:.2f} title and reel card on screen together")
+        fc = fr.get("face", 0); nums["face_covered_px_max"] = max(nums["face_covered_px_max"], fc)
+        if fc > 0: cnt["face_covered"] += 1; fails.append(f"t={t:.2f} {fc} px of the face are covered by a front-layer graphic")
+        for k, v in vis.items():
+            if "key_cov_px" in v and v["op"] >= 0.5:
+                nums["key_px"][k] = v["key_px"]
+                nums["key_covered_px_max_any_frame"][k] = max(nums["key_covered_px_max_any_frame"].get(k, 0), v["key_cov_px"])
+                if v.get("big") and v.get("phase") == "hold":
+                    nums["key_covered_px_max_at_hold"][k] = max(nums["key_covered_px_max_at_hold"].get(k, 0), v["key_cov_px"])
+                    if v["key_cov_px"] > 0: cnt["key_hidden"] += 1; fails.append(f"t={t:.2f} {k}: {v['key_cov_px']} px of the key content are behind the head")
         ks = list(vis)
         for i in range(len(ks)):
             for j in range(i + 1, len(ks)):
@@ -68,6 +79,9 @@ def layout(frames):
                 if "bg" in kinds or "meta" in kinds: continue
                 if A["kind"] == B["kind"] and A["kind"] in ("title", "person") and A["unit"] == B["unit"]: continue
                 if "person" in kinds and (kinds - {"person"}) <= (BEHIND | {"caption"}): continue   # person may cover cards and stickers; captions sit on top
+                if A["kind"] == "card" and B["kind"] == "card" and (A.get("big") or B.get("big")):
+                    if inter(A["rect"], B["rect"]): nums["big_card_overlaps_allowed"] += 1
+                    continue                                      # the big agent screen sits on top of the dimmed small screens on purpose
                 if inter(A["rect"], B["rect"]):
                     if "person" in kinds and "label" in kinds: cnt["label_hidden"] += 1
                     cnt["overlap"] += 1; fails.append(f"t={t:.2f} {ks[i]} overlaps {ks[j]}")

@@ -1,0 +1,115 @@
+{
+ "duration": 8.4,
+ "events": [
+  {
+   "t": 0.3,
+   "kind": "tick",
+   "label": "title hook letter 1"
+  },
+  {
+   "t": 0.3375,
+   "kind": "tick",
+   "label": "title hook letter 2"
+  },
+  {
+   "t": 0.375,
+   "kind": "tick",
+   "label": "title hook letter 3"
+  },
+  {
+   "t": 0.4125,
+   "kind": "tick",
+   "label": "title hook letter 4"
+  },
+  {
+   "t": 0.45,
+   "kind": "tick",
+   "label": "title hook letter 5"
+  },
+  {
+   "t": 0.525,
+   "kind": "tick",
+   "label": "title hook letter 7"
+  },
+  {
+   "t": 0.5625,
+   "kind": "tick",
+   "label": "title hook letter 8"
+  },
+  {
+   "t": 0.6,
+   "kind": "tick",
+   "label": "title hook letter 9"
+  },
+  {
+   "t": 0.6375,
+   "kind": "tick",
+   "label": "title hook letter 10"
+  },
+  {
+   "t": 0.7125,
+   "kind": "tick",
+   "label": "title hook letter 12"
+  },
+  {
+   "t": 0.7875,
+   "kind": "tick",
+   "label": "title hook letter 14"
+  },
+  {
+   "t": 0.825,
+   "kind": "tick",
+   "label": "title hook letter 15"
+  },
+  {
+   "t": 0.8625,
+   "kind": "tick",
+   "label": "title hook letter 16"
+  },
+  {
+   "t": 1.5,
+   "kind": "pop",
+   "label": "reel card rises"
+  },
+  {
+   "t": 1.5,
+   "kind": "tick",
+   "label": "scene change 1"
+  },
+  {
+   "t": 3,
+   "kind": "pop",
+   "label": "row card 1 rises"
+  },
+  {
+   "t": 3,
+   "kind": "tick",
+   "label": "scene change 2"
+  },
+  {
+   "t": 3.12,
+   "kind": "pop",
+   "label": "row card 2 rises"
+  },
+  {
+   "t": 3.24,
+   "kind": "pop",
+   "label": "row card 3 rises"
+  },
+  {
+   "t": 3.6,
+   "kind": "click",
+   "label": "agent 1 screen grows"
+  },
+  {
+   "t": 4.9,
+   "kind": "click",
+   "label": "agent 2 screen grows"
+  },
+  {
+   "t": 6.2,
+   "kind": "click",
+   "label": "agent 3 screen grows"
+  }
+ ]
+}

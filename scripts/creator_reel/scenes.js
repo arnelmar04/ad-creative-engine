@@ -1,0 +1,126 @@
+// Scene layer for the creator reel (scenes 1-9). Loaded by page.html; only active when CFG.stl (a timeline from style.json "timelines") is set.
+// Everything is a pure function of t. Logos and meme are still driven by render() in page.html (the old code), through a synthetic test_timeline.
+let TT={},SCN={};
+function cardEl(id,x,y,w,h,canvas){const K=CFG.card;const c=document.createElement('div');c.className='abs';c.id=id;c.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${K.radius}px;overflow:hidden;box-shadow:${K.shadow_base};z-index:5;opacity:0;visibility:hidden`;
+  let cv=null;if(canvas){cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';c.appendChild(cv)}
+  const ring=document.createElement('div');ring.style.cssText=`position:absolute;left:0;top:0;right:0;bottom:0;border:${K.edge_px}px solid ${K.edge_color};border-radius:${K.radius}px;box-sizing:border-box`;c.appendChild(ring);document.body.appendChild(c);return{c,cv,ring}}
+function measureText(txt,font,html){const m=document.createElement('span');m.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font:${font}`;if(html)m.innerHTML=txt;else m.textContent=txt;document.body.appendChild(m);const w=m.getBoundingClientRect().width;m.remove();return w}
+function mkLabel(id,lines,x,cx,y,tilt,serif,unitGroup){
+  const L=CFG.label,fs=L.font_size,lw=Math.max(...lines.map(l=>measureText(l,`800 ${fs}px ${serif}`)));
+  const w=Math.round(lw+2*L.pad_x+(x!=null?0:16)),h=Math.round(fs*L.line_height*lines.length+2*L.pad_y+4);
+  const lp=paper(id,w,h,L.rip,L.paper,'0 8px 14px rgba(0,0,0,.35)');
+  const left=x!=null?x:cx-w/2;lp.wrap.style.left=left+'px';lp.wrap.style.top=y+'px';lp.wrap.style.opacity=0;lp.wrap.style.visibility='hidden';
+  const lt=document.createElement('div');lt.className='abs';lt.style.cssText=`left:0;top:0;width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center;font:800 ${fs}px/${L.line_height} ${serif};color:${L.ink};text-align:center;white-space:nowrap`;
+  lt.innerHTML=lines.join('<br>');lp.paper.appendChild(lt);
+  const E={el:lp.wrap,kind:'label',unit:id,group:unitGroup||null,fs,margin:true,tilt,w,h};EL[id]=E;return E}
+function mkTitle(name,def,serif){
+  const T=CFG.title,strips=def.strips,fsz=def.font_size,sh=Math.round(fsz*1.25+2*T.pad_y),pw=def.width,step=sh-T.strip_overlap,totalH=sh+(strips.length-1)*step;
+  const top0=T.centre_y-totalH/2,Cx=CFG.center_x,Cy=T.centre_y,list=[];
+  strips.forEach((st,si)=>{
+    const tw=measureText(st.text,`800 ${fsz}px ${serif}`);if(tw>pw-2*T.pad_x)throw new Error(`title "${st.text}" is ${tw.toFixed(0)} px wide, max ${pw-2*T.pad_x}`);
+    const id=`t_${name}_${si}`,tp=paper(id,pw,sh,{...T.rip,seed:T.rip.seed+si+(name==='rules'?7:0)},T.paper,T.shadow);
+    const left=Cx-pw/2,top=top0+si*step;tp.wrap.style.left=left+'px';tp.wrap.style.top=top+'px';tp.wrap.style.transformOrigin='0 0';tp.wrap.style.opacity=0;tp.wrap.style.visibility='hidden';
+    const txtLeft=Math.round((pw-tw)/2),txt=document.createElement('div');txt.className='abs';txt.style.cssText=`left:${txtLeft}px;top:${T.pad_y}px;white-space:nowrap;font:800 ${fsz}px/${fsz*1.25}px ${serif};color:${T.ink}`;
+    const kw=st.key_word?st.text.indexOf(st.key_word):-1;
+    const chars=[...st.text].map((ch,i)=>{const sp=document.createElement('span');sp.textContent=ch;if(kw>=0&&i>=kw&&i<kw+st.key_word.length)sp.style.color=T.key_color;if(st.typed)sp.style.visibility='hidden';txt.appendChild(sp);return sp});
+    tp.paper.appendChild(txt);let cur=null;
+    if(st.typed){cur=document.createElement('span');cur.style.cssText=`position:absolute;top:${T.pad_y+fsz*0.14}px;width:5px;height:${fsz*0.98}px;background:${T.cursor_color};visibility:hidden`;tp.wrap.appendChild(cur)}
+    const E={el:tp.wrap,kind:'title',unit:'title_'+name,fs:fsz,margin:true,chars,cur,txtLeft,typed:st.typed,tilt:st.tilt_deg,hw:pw/2,hh:sh/2,px:Cx-left,py:Cy-top};EL[id]=E;list.push(E)});
+  TT[name]=list}
+async function initS(cfg,serif,sans){
+  const S=cfg.stl,Z=cfg.zones;
+  for(const [name,def] of Object.entries(cfg.titles))mkTitle(name,def,serif);
+  // pill (scene 9): big paper pill + small line
+  {const P=cfg.pill,tw=measureText(P.text,`800 ${P.font_size}px ${serif}`),w=Math.round(tw+2*P.pad_x);if(w>875)throw new Error('pill is '+w+' px wide');
+    const d=document.createElement('div');d.className='abs';d.id='pill';d.style.cssText=`left:${cfg.center_x-w/2}px;top:${P.y}px;width:${w}px;height:${P.h}px;border-radius:${P.h/2}px;background:${P.fill};box-shadow:0 14px 26px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font:800 ${P.font_size}px/1 ${serif};color:${P.ink};white-space:nowrap;opacity:0;visibility:hidden;z-index:4`;
+    d.innerHTML=P.text.replace('“reel”',`<span style="color:${P.accent};margin-left:.28em">“reel”</span>`);document.body.appendChild(d);EL.pill={el:d,kind:'title',unit:'pill',fs:P.font_size,margin:true,w};
+    mkLabel('pillsub',[P.sub.text],null,cfg.center_x,P.sub.y,-1.0,serif)}
+  // labels
+  const LB=cfg.labels2;
+  mkLabel('lab_plan',LB.plan.lines,LB.plan.x,null,LB.plan.y,LB.plan.tilt,serif);
+  mkLabel('lab_result',LB.result.lines,null,LB.result.cx,LB.result.y,LB.result.tilt,serif);
+  mkLabel('lab_solo',LB.solo.lines,LB.solo.x,null,LB.solo.y,LB.solo.tilt,serif,'row');
+  mkLabel('lab_row6',LB.scene6.lines,null,LB.scene6.cx,LB.scene6.y,LB.scene6.tilt,serif,'row');
+  for(let i=0;i<3;i++)mkLabel('lab_agent'+i,LB['agent'+i].lines,LB['agent'+i].x,null,LB['agent'+i].y,LB['agent'+i].tilt,serif,'row');
+  // reel card (his own reel, muted)
+  {const R=Z.reel_card,cd=cardEl('reel',R.cx-R.w/2,R.top,R.w,R.h,true);EL.reel={el:cd.c,kind:'card',unit:'reel',fs:CFG.card.text_size,margin:true,cv:cd.cv,last:-1}}
+  // result card with the real numbers
+  {const R=Z.result_card,Rs=cfg.result,cd=cardEl('result',R.cx-R.w/2,R.top,R.w,R.h,false);cd.c.style.background='#14171C';
+    const rows=Rs.rows.map(([a,b],i)=>`<div style="position:absolute;left:44px;right:44px;top:${28+i*((R.h-56)/Rs.rows.length)}px;height:${(R.h-56)/Rs.rows.length}px;display:flex;align-items:center;justify-content:space-between;font:800 ${Rs.font_size}px/1 ${sans};color:#F2F4F7;${i?'border-top:2px solid rgba(255,255,255,.14)':''}"><span>${a}</span><span style="color:#7EE2A8">${b}</span></div>`).join('');
+    cd.c.insertAdjacentHTML('afterbegin',rows);EL.result={el:cd.c,kind:'card',unit:'result',fs:Rs.font_size,margin:true}}
+  // row cards double as the big agent screens (one element per agent: it is the same screen leaving its slot)
+  for(let i=0;i<3;i++){const E=EL['card'+i];EL['label'+i].tilt=CFG.label.tilts[i];E.big=false;E.keys=cfg.agents[i].keys;E.cur={w:Z.row_cards.w,h:Z.row_cards.h,s0:0,s1:1};E.key=''}
+}
+function lerp(a,b,u){return a+(b-a)*u}
+function animTitle(list,D,t,seed){
+  const M=CFG.motion.title,p=ph(t,D.in,M.in_dur,D.out,M.out_dur);let op=0,sc=1,dy=0;
+  if(p.phase!=='pre'&&p.phase!=='gone'){const e=ease(M.in_ease,p.uin);op=e;dy=M.slide_px*(1-e);if(p.uout>0){op=1;sc=1-ease(M.out_ease,p.uout)}}
+  const id=p.phase==='hold'?idleAt([D.in+0.5,D.out-0.1],t,seed):{r:0,y:0},vis=op>0.001,ts=D.in+0.3,td=0.6,sig={};
+  list.forEach((E,si)=>{E.el.style.opacity=op;E.el.style.visibility=vis?'visible':'hidden';
+    E.el.style.transform=`translate(0px,${(id.y+dy).toFixed(3)}px) translate(${E.px}px,${E.py}px) scale(${sc.toFixed(5)}) translate(${-E.px}px,${-E.py}px) translate(${E.hw}px,${E.hh}px) rotate(${(E.tilt+id.r).toFixed(4)}deg) translate(${-E.hw}px,${-E.hh}px)`;
+    let s=[PHN[p.phase]];
+    if(E.typed){const N=E.chars.length,cnt=typedCount(t,N,{type_start:ts,type_dur:td});E.chars.forEach((c,i)=>c.style.visibility=i<cnt?'visible':'hidden');
+      const showCur=vis&&p.uout===0&&t>=ts-0.1&&t<ts+td+0.5&&(cnt<N||Math.floor((t-ts)*2.5)%2===0);E.cur.style.visibility=showCur?'visible':'hidden';
+      if(showCur){let x=E.txtLeft;if(cnt>0){let w=0;for(let i=0;i<cnt;i++)w+=E.chars[i].offsetWidth;x=E.txtLeft+w+2}E.cur.style.left=x+'px'}s=[PHN[p.phase],cnt,showCur?1:0]}
+    sig[E.el.id]={sig:s,phase:p.phase}});return sig}
+function animLabel(E,inT,outT,t,idleWin,seed,slide){
+  const MR=CFG.motion.row,p=ph(t,inT,MR.label_in_dur,outT,MR.label_out_dur);let op=0,sc=1,sy=0;
+  if(p.phase!=='pre'&&p.phase!=='gone'){const e=ease(MR.in_ease,p.uin);sy=(slide||0)*(1-e);sc=MR.label_from_scale+(1-MR.label_from_scale)*e;op=clamp(p.uin/0.3);if(p.uout>0){op=1;sc*=1-ease(MR.label_out_ease,p.uout)}}
+  const id=p.phase==='hold'?idleAt(idleWin,t,seed):{r:0,y:0};
+  apply(E.el,op,`translate(0px,${(id.y+sy).toFixed(3)}px) rotate(${(E.tilt+id.r).toFixed(4)}deg) scale(${sc.toFixed(5)})`);return{sig:[PHN[p.phase]],phase:p.phase}}
+function drawSlice(E,fr,fi,s0,s1,w,h){
+  const W=Math.max(2,Math.round(w)),H=Math.max(2,Math.round(h)),key=fi+'|'+W+'|'+H+'|'+s0.toFixed(4)+'|'+s1.toFixed(4);if(E.key===key)return;E.key=key;
+  if(E.cv.width!==W)E.cv.width=W;if(E.cv.height!==H)E.cv.height=H;
+  const im=fr[fi],cx=E.cv.getContext('2d');cx.drawImage(im,0,s0*im.naturalHeight,im.naturalWidth,(s1-s0)*im.naturalHeight,0,0,W,H)}
+function riseSimple(E,S,M,t,frames,seed){ // card that rises from behind the person, holds (idle sway), sinks back
+  const p=ph(t,S.in,M.in_dur,S.out,M.out_dur),r=riseCard(p,M),id=p.phase==='hold'?idleAt([S.in+M.in_dur,S.out],t,seed||2.1):{r:0,y:0};
+  apply(E.el,r.op,`translate(0px,${(r.ty+id.y).toFixed(3)}px) rotate(${id.r.toFixed(4)}deg)`);let fi=-1;
+  if(frames){fi=Math.max(0,Math.min(frames.length-1,Math.floor(Math.max(0,t-S.in)*CFG.media.frame_fps)));drawFrame(E,frames,fi)}return{sig:[PHN[p.phase],fi],phase:p.phase}}
+function renderS(t){
+  const out=render(t),S=CFG.stl,MO=CFG.motion,Z=CFG.zones;
+  // titles
+  for(const [name,list] of Object.entries(TT)){const D=S.titles&&S.titles[name]||{in:9999,out:10000};Object.assign(out,animTitle(list,D,t,name==='rules'?0.9:0.3))}
+  // pill
+  {const P=S.pill||{in:9999,out:10000},M=MO.title,p=ph(t,P.in,M.in_dur,P.out,M.out_dur);let op=0,sc=1,dy=0;
+    if(p.phase!=='pre'&&p.phase!=='gone'){const e=ease(M.in_ease,p.uin);op=e;dy=M.slide_px*(1-e);if(p.uout>0){op=1;sc=1-ease(M.out_ease,p.uout)}}
+    const id=p.phase==='hold'?idleAt([P.in+0.5,P.out-0.1],t,1.3):{r:0,y:0};apply(EL.pill.el,op,`translate(0px,${(dy+id.y).toFixed(3)}px) rotate(${(-1.2+id.r).toFixed(4)}deg) scale(${sc.toFixed(5)})`);
+    out.pill={sig:[PHN[p.phase]],phase:p.phase};out.pillsub=animLabel(EL.pillsub,P.in+0.15,P.out,t,[P.in+0.6,P.out-0.1],2.2)}
+  // reel (scene 1), plan (scene 2a), result (scene 2b)
+  out.reel=riseSimple(EL.reel,S.reel||{in:9999,out:10000},MO.card,t,CLIPFR['reel-playing']);
+  out.plan=riseSimple(EL.plan,S.plan||{in:9999,out:10000},MO.card,t,CLIPFR['plan-file']);
+  {const Pl=S.plan;out.lab_plan=Pl?animLabel(EL.lab_plan,Pl.label.in,Pl.label.out,t,[Pl.label.in+0.4,Pl.label.out-0.1],3.3):animLabel(EL.lab_plan,9999,10000,t)}
+  out.result=riseSimple(EL.result,S.result||{in:9999,out:10000},MO.card,t,null);
+  {const Rs=S.result;out.lab_result=Rs?animLabel(EL.lab_result,Rs.label.in,Rs.label.out,t,[Rs.label.in+0.4,Rs.label.out-0.1],4.4):animLabel(EL.lab_result,9999,10000,t)}
+  // phone screens: row slots, shuffle (the same screen grows, tilts and lands behind the head), solo big screen
+  const R0=Z.row_cards,span=3*R0.w+2*R0.gap,x0=CFG.center_x-span/2,BG=Z.big,SH=CFG.shuffle,MR=MO.row,A=CFG.agents;
+  const rowCfg=[S.row,S.row6].filter(c=>c&&t>=c.in-0.01&&t<=c.out+0.7)[0]||null,solo=S.solo&&t>=S.solo.in-0.01&&t<=S.solo.out+0.5?S.solo:null;
+  let dimEnv=0;if(rowCfg&&rowCfg.shuffles){const g0=rowCfg.shuffles[0].grow,sl=rowCfg.shuffles[rowCfg.shuffles.length-1];dimEnv=sstep(g0,g0+0.2,t)*(1-sstep(sl.shrink,sl.shrink+0.3,t))}
+  for(let i=0;i<3;i++){
+    const E=EL['card'+i],ag=A[i],fr=CLIPFR[ag.clip],slot={cx:x0+i*(R0.w+R0.gap)+R0.w/2,cy:R0.y+R0.h/2,w:R0.w,h:R0.h},big={cx:BG.cx,cy:BG.top+BG.h/2,w:BG.w,h:BG.h};
+    let op=0,ty=0,m=0,phase='pre',clipT=0,idl={r:0,y:0};
+    if(solo&&solo.agent===i){const M=MO.card,p=ph(t,solo.in,M.in_dur,solo.out,M.out_dur),r=riseCard(p,M);op=r.op;ty=r.ty;m=1;phase=p.phase;clipT=ag.key_t+(t-(solo.in+solo.out)/2);if(p.phase==='hold')idl=idleAt([solo.in+M.in_dur,solo.out],t,3.7+i)}
+    else if(rowCfg){const inT=rowCfg.in+i*MR.stagger,outT=rowCfg.out+i*MR.out_stagger,p=ph(t,inT,MR.in_dur,outT,MR.out_dur),r=riseCard(p,MR);op=r.op;ty=r.ty;phase=p.phase;clipT=t-inT;
+      const sh=(rowCfg.shuffles||[]).find(s=>s.agent===i);
+      if(sh){const gd=SH.grow_dur,sd=SH.shrink_dur;
+        if(t>=sh.grow&&t<sh.grow+gd)m=ease('overshoot_small',(t-sh.grow)/gd);else if(t>=sh.grow+gd&&t<sh.shrink)m=1;else if(t>=sh.shrink&&t<sh.shrink+sd)m=1-ease('in_out',(t-sh.shrink)/sd);
+        clipT=ag.key_t+(t-(sh.grow+gd+(sh.shrink-sh.grow-gd)/2));
+        if(m>=0.999&&t<sh.shrink)idl=idleAt([sh.grow+gd,sh.shrink],t,3.7+i);}
+      if(m===0&&p.phase==='hold'){idl=idleAt(rowCfg.idle,t,3.1+i);idl.r=0}}   // the row spans 874 of the 875 px between the side margins, so slot cards only sway up and down
+    const mc=clamp(m,0,1);if(rowCfg&&!solo&&dimEnv>0&&m<1)op*=1-(1-SH.dim_to)*dimEnv*(1-mc);
+    const w=lerp(slot.w,big.w,m),h=lerp(slot.h,big.h,m),cx=lerp(slot.cx,big.cx,m),cy=lerp(slot.cy,big.cy,m),tilt=ag.tilt_deg*mc;
+    const s0=lerp(0,ag.slice[0],mc),s1=lerp(1,ag.slice[1],mc);
+    const fi=Math.max(0,Math.min(fr.length-1,Math.floor(Math.max(0,clipT)*CFG.media.frame_fps)));
+    E.el.style.left=(cx-w/2)+'px';E.el.style.top=(cy-h/2)+'px';E.el.style.width=w+'px';E.el.style.height=h+'px';E.el.style.zIndex=m>0.001?7:5;
+    apply(E.el,op,`translate(0px,${(ty+idl.y).toFixed(3)}px) rotate(${(tilt+idl.r).toFixed(4)}deg)`);
+    if(op>0.001)drawSlice(E,fr,fi,s0,s1,w,h);
+    E.big=m>0.001;E.cur={w:E.el.offsetWidth,h:E.el.offsetHeight,s0,s1};
+    out['card'+i]={sig:[PHN[phase],Math.round(m*1000),fi],phase:m>0.001&&m<0.999?'in':phase};
+    // labels: row labels above the slots, one agent label beside the big screen
+    const rl=EL['label'+i],lw=rowCfg&&rowCfg.label_window;
+    out['label'+i]=lw&&!solo?animLabel(rl,lw[0]+i*MR.stagger+MR.label_delay,lw[1],t,rowCfg.idle,4.1+i):animLabel(rl,9999,10000,t);
+    const al=EL['lab_agent'+i],sh2=rowCfg&&rowCfg.shuffles&&rowCfg.shuffles.find(s=>s.agent===i);
+    out['lab_agent'+i]=sh2?animLabel(al,sh2.grow+0.3,sh2.shrink,t,[sh2.grow+0.7,sh2.shrink-0.1],5.1+i,28):animLabel(al,9999,10000,t);
+  }
+  out.lab_solo=S.solo?animLabel(EL.lab_solo,S.solo.label.in,S.solo.label.out,t,[S.solo.label.in+0.4,S.solo.label.out-0.1],6.2):animLabel(EL.lab_solo,9999,10000,t);
+  out.lab_row6=S.row6?animLabel(EL.lab_row6,S.row6.label.in,S.row6.label.out,t,[S.row6.label.in+0.4,S.row6.label.out-0.1],7.3):animLabel(EL.lab_row6,9999,10000,t);
+  return out}

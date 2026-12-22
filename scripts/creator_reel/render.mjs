@@ -16,13 +16,24 @@ for (const k of Object.keys(cfg.fonts)) cfg.fonts[k].url = "file://" + path.join
 const b64 = (f) => "data:image/png;base64," + fs.readFileSync(path.join(proj, f)).toString("base64");
 const root = path.resolve(here, "../..");
 cfg.data = { logos: Object.fromEntries(Object.entries(cfg.media.logos).map(([k, f]) => [k, b64(f)])), meme: b64(cfg.media.meme), frames: {} };
-for (const name of [...cfg.media.row_clips, "plan-file"]) {
+for (const name of [...cfg.media.row_clips, "plan-file", "reel-playing"]) {
   const d = path.join(root, cfg.media.frames_dir, name);
   cfg.data.frames[name] = fs.readdirSync(d).filter((f) => f.endsWith(".jpg")).sort().slice(0, cfg.media.frame_count).map((f) => "file://" + path.join(d, f));
 }
 const [mode, outdir, arg, guides] = process.argv.slice(2);
 if (process.env.PREVIEW_PLAN_IN) cfg.test_timeline.plan = { in: +process.env.PREVIEW_PLAN_IN, out: null };
 cfg.motion.plan = cfg.motion.plan || cfg.motion.card;
+// scene mode: SC=shuffle|scenes picks a timeline from style.json "timelines"; the old renderer still draws logos and meme, through a synthetic test timeline
+const SC = process.env.SC;
+if (SC) {
+  const stl = cfg.timelines[SC], far = { in: 9999, out: 10000 };
+  cfg.stl = stl; cfg.caption.phrases = [];
+  cfg.test_timeline = { duration: stl.duration, title: { ...far, type_start: 9999, type_dur: 0.6, idle: null }, logos: stl.logos || { github: far, claude: far }, meme: stl.meme || far,
+    row: { ...far, forward: [[9999, 10000], [9999, 10000], [9999, 10000]], idle: null }, scene_changes: stl.scene_changes };
+  const rep = JSON.parse(fs.readFileSync(path.join(proj, "review/motion-report.json"), "utf8"));   // the previous step's real check numbers
+  cfg.result.rows = [["Margin violations", String(rep.layout_check.violation_frames.margin)], ["Overlap violations", String(rep.layout_check.violation_frames.overlap)],
+    ["Motion check", rep.motion_check.ok ? "pass" : "FAIL"], ["Loop difference", String(rep.loop_lossless_png.max_abs_diff)]];
+}
 fs.mkdirSync(outdir, { recursive: true });
 const { fps, width, height } = cfg.canvas, TL = cfg.test_timeline, N = Math.round(TL.duration * fps);
 const browser = await chromium.launch();
@@ -33,7 +44,14 @@ await page.waitForFunction(() => window.__ready === true);
 const shot = async (t) => { await page.evaluate((x) => measure(x), t); return page.screenshot({ type: "png" }); };
 if (mode === "stills") {
   if (guides === "guides") await page.evaluate(() => setGuides(true));
-  for (const t of arg.split(",").map(Number)) fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.png`), await shot(t));
+  for (const t of arg.split(",").map(Number)) {
+    fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.png`), await shot(t));
+    fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.json`), JSON.stringify(await page.evaluate(() => window.__quads)));
+  }
+} else if (mode === "measure") {      // layout only, no screenshots (fast): used for the long scenes timeline
+  const layout = [];
+  for (let i = 0; i < N; i++) { const t = i / fps; const m = await page.evaluate((x) => measure(x), t); layout.push({ i, t: +t.toFixed(4), els: m, face: await page.evaluate(() => window.__face) }); }
+  fs.writeFileSync(path.join(outdir, "layout.json"), JSON.stringify(layout));
 } else {
   const t0 = Date.now();
   const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(fps), "-i", "-", "-c:v", "libx264", "-qp", "10", "-force_key_frames", `0,${((N - 1) / fps).toFixed(4)}`, "-preset", "medium", "-pix_fmt", "yuv420p", "-r", String(fps), path.join(outdir, "silent.mp4")], { stdio: ["pipe", "inherit", "inherit"] });
@@ -41,7 +59,7 @@ if (mode === "stills") {
   for (let i = 0; i < N; i++) {
     const t = i / fps;
     const m = await page.evaluate((x) => measure(x), t);
-    layout.push({ i, t: +t.toFixed(4), els: m });
+    layout.push({ i, t: +t.toFixed(4), els: m, face: await page.evaluate(() => window.__face) });
     const png = await page.screenshot({ type: "png" });
     if (i === 0) fs.writeFileSync(path.join(outdir, "frame-first.png"), png);
     if (i === N - 1) fs.writeFileSync(path.join(outdir, "frame-last.png"), png);
@@ -50,7 +68,21 @@ if (mode === "stills") {
   ff.stdin.end(); await new Promise((r) => ff.on("close", r));
   fs.writeFileSync(path.join(outdir, "layout.json"), JSON.stringify(layout));
   // sound events come from the same timeline
-  const ev = [], T = cfg.title.strips[0], Ttl = TL.title, Nch = [...T.text].length;
+  const ev = [];
+  if (SC) {
+    const S = cfg.stl, add = (t, kind, label) => ev.push({ t: +(+t).toFixed(4), kind, label });
+    for (const [k, D] of Object.entries(S.titles || {})) { const txt = cfg.titles[k].strips[0].text, n = [...txt].length; for (let c = 0; c < n; c++) if (txt[c] !== " ") add(D.in + 0.3 + c * 0.6 / n, "tick", `title ${k} letter ${c + 1}`); }
+    if (S.reel) add(S.reel.in, "pop", "reel card rises"); if (S.plan) add(S.plan.in, "pop", "plan card rises"); if (S.result) add(S.result.in, "pop", "result card rises");
+    for (const k of Object.keys(S.logos || {})) add(S.logos[k].in, "pop", k + " logo pops out");
+    if (S.meme) add(S.meme.in, "pop", "meme rises"); if (S.pill) add(S.pill.in, "pop", "pill rises");
+    for (const R of [S.row, S.row6]) if (R) for (let i = 0; i < 3; i++) add(R.in + i * cfg.motion.row.stagger, "pop", "row card " + (i + 1) + " rises");
+    if (S.row && S.row.shuffles) S.row.shuffles.forEach((s) => add(s.grow, "click", "agent " + (s.agent + 1) + " screen grows"));
+    if (S.solo) add(S.solo.in, "pop", "big agent screen rises");
+    (S.scene_changes || []).forEach((s, i) => add(s, "tick", "scene change " + (i + 1)));
+    ev.sort((a, b) => a.t - b.t); fs.writeFileSync(path.join(outdir, "events.json"), JSON.stringify({ duration: TL.duration, events: ev }, null, 1));
+    fs.writeFileSync(path.join(outdir, "render-seconds.txt"), String(((Date.now() - t0) / 1000).toFixed(1))); await browser.close(); process.exit(0);
+  }
+  const T = cfg.title.strips[0], Ttl = TL.title, Nch = [...T.text].length;
   for (let k = 0; k < Nch; k++) if (T.text[k] !== " ") ev.push({ t: +(Ttl.type_start + k * Ttl.type_dur / Nch).toFixed(4), kind: "tick", label: "title letter " + (k + 1) });
   for (const k of Object.keys(TL.logos)) ev.push({ t: TL.logos[k].in, kind: "pop", label: k + " logo pops out from behind the head" });
   ev.push({ t: TL.meme.in, kind: "pop", label: "meme rises" });

@@ -116,6 +116,34 @@
    "w": 370,
    "h": 759,
    "note": "plan file card (full build, scene 2); aspect 0.487; only shown in the preview still in the 6-7 s test"
+  },
+  "big": {
+   "cx": 500,
+   "top": 300,
+   "w": 420,
+   "h": 620,
+   "note": "big agent screen: a phone-wide slice of the recording, full width, never cropped at the sides"
+  },
+  "reel_card": {
+   "cx": 740,
+   "top": 300,
+   "w": 330,
+   "h": 513,
+   "note": "his reel playing (muted), own shape, behind the head"
+  },
+  "result_card": {
+   "cx": 502.5,
+   "top": 430,
+   "w": 640,
+   "h": 410,
+   "note": "result card: real numbers from the checks; label above"
+  },
+  "face_real": {
+   "cx": 545,
+   "cy": 1030,
+   "a": 165,
+   "b": 190,
+   "note": "his real face as given: eyes y 1000, chin y 1220, width about 330 around x 545. Used only to count covered pixels; the placeholder head is unchanged"
   }
  },
  "rules": {
@@ -145,7 +173,8 @@
    "logo",
    "meme"
   ],
-  "logo_c_min_clear": 1.15
+  "logo_c_min_clear": 1.15,
+  "title_reel_never_together": true
  },
  "title": {
   "strips": [
@@ -205,16 +234,16 @@
   "ink": "#16181D",
   "texts": [
    [
-    "TEST",
-    "ONE"
+    "Agent",
+    "1"
    ],
    [
-    "TEST",
-    "TWO"
+    "Agent",
+    "2"
    ],
    [
-    "TEST",
-    "THREE"
+    "Agent",
+    "3"
    ]
   ],
   "tilts": [
@@ -325,60 +354,6 @@
   "rot_hz": 0.42,
   "y_hz": 0.37,
   "ramp": 0.4
- },
- "test_timeline": {
-  "duration": 7.0,
-  "title": {
-   "in": 0.0,
-   "out": 1.4,
-   "type_start": 0.3,
-   "type_dur": 0.6,
-   "idle": [
-    0.5,
-    1.3
-   ]
-  },
-  "logos": {
-   "github": {
-    "in": 1.5,
-    "out": 2.55
-   },
-   "claude": {
-    "in": 1.62,
-    "out": 2.62
-   }
-  },
-  "meme": {
-   "in": 2.95,
-   "out": 4.65
-  },
-  "row": {
-   "in": 4.9,
-   "out": 6.25,
-   "forward": [
-    [
-     5.45,
-     5.7
-    ],
-    [
-     5.7,
-     5.95
-    ],
-    [
-     5.95,
-     6.2
-    ]
-   ],
-   "idle": [
-    5.45,
-    6.2
-   ]
-  },
-  "scene_changes": [
-   1.5,
-   2.95,
-   4.9
-  ]
  },
  "sounds": {
   "sample_rate": 48000,
@@ -4279,5 +4254,436 @@
   "rot_hz": 0.5,
   "y_hz": 0.4,
   "ramp": 0.3
+ },
+ "titles": {
+  "hook": {
+   "width": 820,
+   "font_size": 84,
+   "strips": [
+    {
+     "text": "Every line I say",
+     "key_word": "",
+     "typed": true,
+     "tilt_deg": -2.0
+    },
+    {
+     "text": "gets a real picture",
+     "key_word": "real picture",
+     "typed": false,
+     "tilt_deg": 1.2
+    }
+   ]
+  },
+  "rules": {
+   "width": 756,
+   "font_size": 88,
+   "strips": [
+    {
+     "text": "Here are",
+     "key_word": "Here",
+     "typed": true,
+     "tilt_deg": -2.0
+    },
+    {
+     "text": "three rules",
+     "key_word": "three rules",
+     "typed": false,
+     "tilt_deg": 1.2
+    }
+   ]
+  }
+ },
+ "pill": {
+  "text": "Comment \u201creel\u201d",
+  "font_size": 96,
+  "cx": 502.5,
+  "y": 300,
+  "h": 150,
+  "pad_x": 64,
+  "fill": "#FBF9F4",
+  "ink": "#16181D",
+  "accent": "#1D4ED8",
+  "sub": {
+   "text": "and I'll send you my setup",
+   "font_size": 44,
+   "y": 490
+  }
+ },
+ "labels2": {
+  "plan": {
+   "lines": [
+    "My plan"
+   ],
+   "x": 76,
+   "y": 300,
+   "tilt": -1.6
+  },
+  "result": {
+   "lines": [
+    "The result"
+   ],
+   "cx": 502.5,
+   "y": 296,
+   "tilt": 1.2
+  },
+  "solo": {
+   "lines": [
+    "1  Real",
+    "screens"
+   ],
+   "x": 76,
+   "y": 300,
+   "tilt": -1.2
+  },
+  "scene6": {
+   "lines": [
+    "2  A few at a time"
+   ],
+   "cx": 502.5,
+   "y": 300,
+   "tilt": -1.0
+  },
+  "agent0": {
+   "lines": [
+    "Agent",
+    "1"
+   ],
+   "x": 76,
+   "y": 300,
+   "tilt": -1.6
+  },
+  "agent1": {
+   "lines": [
+    "Agent",
+    "2"
+   ],
+   "x": 76,
+   "y": 300,
+   "tilt": 1.2
+  },
+  "agent2": {
+   "lines": [
+    "Agent",
+    "3"
+   ],
+   "x": 76,
+   "y": 300,
+   "tilt": -0.9
+  }
+ },
+ "agents": [
+  {
+   "clip": "agent1-typing",
+   "tilt_deg": -4,
+   "slice": [
+    0.14,
+    0.86
+   ],
+   "key_t": 2.9,
+   "keys": [
+    [
+     0.02,
+     0.452,
+     0.98,
+     0.585
+    ]
+   ],
+   "key_note": "typed line and its input box"
+  },
+  {
+   "clip": "agent2-searching",
+   "tilt_deg": 0,
+   "slice": [
+    0.05,
+    0.77
+   ],
+   "key_t": 2.4,
+   "keys": [
+    [
+     0.12,
+     0.085,
+     0.97,
+     0.18
+    ],
+    [
+     0.12,
+     0.205,
+     0.95,
+     0.24
+    ],
+    [
+     0.12,
+     0.335,
+     0.65,
+     0.39
+    ]
+   ],
+   "key_note": "question bubble, Researching..., Searching the web"
+  },
+  {
+   "clip": "agent3-results",
+   "tilt_deg": 4,
+   "slice": [
+    0.222,
+    0.942
+   ],
+   "key_t": 4.2,
+   "keys": [
+    [
+     0.02,
+     0.35,
+     0.99,
+     0.452
+    ],
+    [
+     0.02,
+     0.565,
+     0.99,
+     0.715
+    ]
+   ],
+   "key_note": "Meta's ad safe zone line, and the rows Top 269 / Bottom 672 / Each side 65"
+  }
+ ],
+ "shuffle": {
+  "grow_dur": 0.35,
+  "shrink_dur": 0.3,
+  "dim_to": 0.55,
+  "hold_test": 0.95,
+  "hold_full": 1.3,
+  "note": "the next screen rises while the current one shrinks; hold_test makes a 1.3 s period, hold_full is the full-build hold"
+ },
+ "result": {
+  "rows": [
+   [
+    "Margin violations",
+    "0"
+   ],
+   [
+    "Overlap violations",
+    "0"
+   ],
+   [
+    "Motion check",
+    "pass"
+   ],
+   [
+    "Loop difference",
+    "0"
+   ]
+  ],
+  "source": "review/motion-report.json of the previous step (margin 0, overlap 0, motion check pass, loop difference 0)",
+  "font_size": 46
+ },
+ "timelines": {
+  "shuffle": {
+   "duration": 8.4,
+   "titles": {
+    "hook": {
+     "in": 0.0,
+     "out": 1.35
+    }
+   },
+   "reel": {
+    "in": 1.5,
+    "out": 2.75
+   },
+   "row": {
+    "in": 3.0,
+    "out": 7.85,
+    "label_window": [
+     3.05,
+     3.4499999999999997
+    ],
+    "idle": [
+     3.5,
+     7.8
+    ],
+    "shuffles": [
+     {
+      "agent": 0,
+      "grow": 3.6,
+      "shrink": 4.9
+     },
+     {
+      "agent": 1,
+      "grow": 4.9,
+      "shrink": 6.2
+     },
+     {
+      "agent": 2,
+      "grow": 6.2,
+      "shrink": 7.5
+     }
+    ]
+   },
+   "scene_changes": [
+    1.5,
+    3.0
+   ]
+  },
+  "scenes": {
+   "duration": 43.0,
+   "titles": {
+    "hook": {
+     "in": 0.0,
+     "out": 2.0
+    },
+    "rules": {
+     "in": 23.5,
+     "out": 25.5
+    }
+   },
+   "reel": {
+    "in": 3.0,
+    "out": 5.75
+   },
+   "plan": {
+    "in": 7.0,
+    "out": 9.75,
+    "label": {
+     "in": 7.1,
+     "out": 9.7
+    }
+   },
+   "logos": {
+    "github": {
+     "in": 10.4,
+     "out": 12.2
+    },
+    "claude": {
+     "in": 10.52,
+     "out": 12.25
+    }
+   },
+   "result": {
+    "in": 13.5,
+    "out": 16.0,
+    "label": {
+     "in": 13.6,
+     "out": 15.95
+    }
+   },
+   "row": {
+    "in": 17.0,
+    "out": 21.9,
+    "label_window": [
+     17.05,
+     17.45
+    ],
+    "idle": [
+     17.4,
+     21.8
+    ],
+    "shuffles": [
+     {
+      "agent": 0,
+      "grow": 17.6,
+      "shrink": 18.9
+     },
+     {
+      "agent": 1,
+      "grow": 18.9,
+      "shrink": 20.2
+     },
+     {
+      "agent": 2,
+      "grow": 20.2,
+      "shrink": 21.5
+     }
+    ]
+   },
+   "solo": {
+    "in": 26.5,
+    "out": 29.25,
+    "agent": 2,
+    "label": {
+     "in": 26.6,
+     "out": 29.2
+    }
+   },
+   "row6": {
+    "in": 30.5,
+    "out": 33.0,
+    "label": {
+     "in": 30.6,
+     "out": 32.9
+    }
+   },
+   "meme": {
+    "in": 34.0,
+    "out": 37.0
+   },
+   "pill": {
+    "in": 38.5,
+    "out": 41.5
+   },
+   "scene_changes": [
+    3.0,
+    7.0,
+    10.4,
+    13.5,
+    17.0,
+    23.5,
+    26.5,
+    30.5,
+    34.0,
+    38.5
+   ]
+  }
+ },
+ "test_timeline": {
+  "duration": 7.0,
+  "title": {
+   "in": 0.0,
+   "out": 1.4,
+   "type_start": 0.3,
+   "type_dur": 0.6,
+   "idle": [
+    0.5,
+    1.3
+   ]
+  },
+  "logos": {
+   "github": {
+    "in": 1.5,
+    "out": 2.55
+   },
+   "claude": {
+    "in": 1.62,
+    "out": 2.62
+   }
+  },
+  "meme": {
+   "in": 2.95,
+   "out": 4.65
+  },
+  "row": {
+   "in": 4.9,
+   "out": 6.25,
+   "forward": [
+    [
+     5.45,
+     5.7
+    ],
+    [
+     5.7,
+     5.95
+    ],
+    [
+     5.95,
+     6.2
+    ]
+   ],
+   "idle": [
+    5.45,
+    6.2
+   ]
+  },
+  "scene_changes": [
+   1.5,
+   2.95,
+   4.9
+  ]
  }
 }
