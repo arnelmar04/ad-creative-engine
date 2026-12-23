@@ -103,6 +103,7 @@ async function init(cfg){
   d=document.createElement('div');d.className='abs';d.id='caption';d.style.cssText=`z-index:30;left:${CP.x}px;top:${CP.y}px;width:${CP.w}px;height:${CP.h}px;display:flex;align-items:center;justify-content:center;gap:${P.gap_px}px;font:800 ${P.font_size}px/1 ${sans};text-shadow:${P.shadow};white-space:nowrap`;
   document.body.appendChild(d);EL.caption={el:d,kind:'caption',fs:P.font_size,margin:true,box:true};
   const gd=document.createElement('div');gd.id='guides';document.body.appendChild(gd);EL.__guides=gd;
+  if(cfg.stl)await initS(cfg,serif,sans);
   window.__ready=true;
 }
 function setGuides(on){const g=EL.__guides;g.innerHTML='';if(!on)return;const S=CFG.safe,C=CFG.canvas,Z=CFG.zones;g.style.cssText='position:absolute;left:0;top:0;z-index:40';
@@ -159,12 +160,12 @@ function render(t){
     const hu=clamp((t-(S.in+M.in_dur))/(S.out-(S.in+M.in_dur)));const sc=1+M.drift_scale*hu;
     apply(E.el,r.op,`translate(0px,${r.ty.toFixed(3)}px) rotate(${Z.meme.tilt_deg}deg) scale(${sc.toFixed(5)})`);out.meme={sig:[PHN[p.phase]],phase:p.phase}}
   // plan file card (full build scene 2; in the test it only exists in the preview stills)
-  {const E=EL.plan,S=TL.plan;if(S){const M=MO.plan||MO.card,p=ph(t,S.in,M.in_dur,S.out??null,M.out_dur),r=riseCard(p,M),fr=CLIPFR['plan-file'];
+  if(!CFG.stl){const E=EL.plan,S=TL.plan;if(S){const M=MO.plan||MO.card,p=ph(t,S.in,M.in_dur,S.out??null,M.out_dur),r=riseCard(p,M),fr=CLIPFR['plan-file'];
       apply(E.el,r.op,`translate(0px,${r.ty.toFixed(3)}px)`);drawFrame(E,fr,Math.max(0,Math.min(fr.length-1,Math.floor((t-S.in)*CFG.media.frame_fps))));out.plan={sig:[PHN[p.phase]],phase:p.phase}}
     else{E.el.style.opacity=0;E.el.style.visibility='hidden'}}
   // three-card row, staggered; named card gets a glow and a lift
   const R=TL.row,K=CFG.card,Fw=K.forward,MR=MO.row;
-  for(let i=0;i<3;i++){
+  for(let i=0;i<(CFG.stl?0:3);i++){
     const inT=R.in+i*MR.stagger,outT=R.out+i*MR.out_stagger,p=ph(t,inT,MR.in_dur,outT,MR.out_dur),r=riseCard(p,MR),id=p.phase==='hold'?idleAt(R.idle,t,3.1+i):{r:0,y:0};
     const w=R.forward[i];const f=sstep(w[0],w[0]+Fw.rise,t)*(1-sstep(w[1]-Fw.fall,w[1],t));
     const E=EL['card'+i];E.el.style.zIndex=f>0.001?6:5;
@@ -187,7 +188,7 @@ function toScreen(E,lx,ly){const cs=getComputedStyle(E.el),M=new DOMMatrix(cs.tr
 function personD(x,y){const H=CFG.zones.person_head,B=CFG.zones.person_body,dx=(x-(H.x+H.w/2))/(H.w/2),dy=(y-(H.y+H.h/2))/(H.h/2);return{d:Math.hypot(dx,dy),body:(x>=B.x&&x<=B.x+B.w&&y>=B.y)}}
 function covered(x,y){const q=personD(x,y);return q.d<=1||q.body}
 function measure(t){
-  const sig=render(t),res={};
+  const sig=(CFG.stl?renderS:render)(t),res={};window.__quads={};
   for(const k of Object.keys(EL)){if(k==='__guides')continue;const E=EL[k],cs=getComputedStyle(E.el);const op=parseFloat(cs.opacity),shown=cs.display!=='none';
     let r=null;if(shown&&op>0.02){
       if(E.kind==='caption'){const kids=[...E.el.children];if(kids.length){const rs=kids.map(c=>c.getBoundingClientRect());r=[Math.min(...rs.map(a=>a.left)),Math.min(...rs.map(a=>a.top)),Math.max(...rs.map(a=>a.right)),Math.max(...rs.map(a=>a.bottom))]}}
@@ -196,6 +197,18 @@ function measure(t){
     if(r||E.kind==='person'||E.kind==='bg'||E.kind==='meta'){if(!r){const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right,b.bottom]}
       res[k]={kind:E.kind,group:E.group||null,unit:E.unit||k,fs:E.fs,margin:E.margin,bleed_left:!!E.bleed_left,op:+op.toFixed(4),rect:r.map(v=>+v.toFixed(2)),sig:(sig[k]||{sig:[]}).sig,phase:(sig[k]||{}).phase||null};
       if(E.item&&E.item.c_box&&op>0.02){const c=E.item.c_box;let n=0,tot=0,mind=9;for(let sy=c.y0;sy<=c.y1;sy+=3)for(let sx=c.x0;sx<=c.x1;sx+=3){const p=toScreen(E,sx*E.sc,sy*E.sc),q=personD(p[0],p[1]);tot++;if(q.d<=1||q.body)n++;mind=Math.min(mind,q.d)}res[k].c_cov=n;res[k].c_samples=tot;res[k].c_min_d=+mind.toFixed(3)}
+      if(E.keys&&E.cur&&op>0.02){const c=E.cur,st=4;let n=0,tot=0;const quads=[];
+        for(const kb of E.keys){const lx0=kb[0]*c.w,lx1=kb[2]*c.w,ly0=(kb[1]-c.s0)/(c.s1-c.s0)*c.h,ly1=(kb[3]-c.s0)/(c.s1-c.s0)*c.h;
+          quads.push([[lx0,ly0],[lx1,ly0],[lx1,ly1],[lx0,ly1]].map(p=>toScreen(E,p[0],p[1])));
+          for(let y=ly0;y<ly1;y+=st)for(let x=lx0;x<lx1;x+=st){const p=toScreen(E,x+st/2,y+st/2);tot++;if(covered(p[0],p[1]))n++}}
+        res[k].key_cov_px=n*st*st;res[k].key_px=tot*st*st;window.__quads[k]=quads}
+      if(E.big!==undefined)res[k].big=!!E.big;
       if(k==='meme'&&op>0.02){let n=0,tot=0;const step=4,Mz=CFG.zones.meme,f=Mz.w/800;for(const tb of Mz.text_boxes)for(let sy=tb.y0;sy<=tb.y1;sy+=step)for(let sx=tb.x0;sx<=tb.x1;sx+=step){const p=toScreen(E,sx*f,sy*f);tot++;if(covered(p[0],p[1]))n++}res[k].text_cov_px=Math.round(n*step*step*f*f);res[k].text_px=Math.round(tot*step*step*f*f)}}}
+  // face: front-layer graphics (anything not behind the person) overlapping the real face ellipse
+  {const F=CFG.zones.face_real;let px=0;const st=4;
+    for(const k of Object.keys(res)){const v=res[k];if(['person','bg','meta','card','logo','meme'].includes(v.kind)||v.op<0.02)continue;const r=v.rect;
+      for(let y=Math.max(r[1],F.cy-F.b);y<Math.min(r[3],F.cy+F.b);y+=st)for(let x=Math.max(r[0],F.cx-F.a);x<Math.min(r[2],F.cx+F.a);x+=st)if(((x-F.cx)/F.a)**2+((y-F.cy)/F.b)**2<=1)px+=st*st}
+    window.__face=px}
   return res}
-</script></body></html>
+</script>
+<script src="scenes.js"></script></body></html>
