@@ -64,6 +64,8 @@ def layout(frames):
             if k == "logo_claude": nums["claude_visible_right_edge_x_at_rest"] = max(nums["claude_visible_right_edge_x_at_rest"], v["rect"][2])
         if any(v["kind"] == "title" for v in vis.values()) and "reel" in vis:
             cnt["title_reel"] += 1; nums["title_reel_frames"] += 1; fails.append(f"t={t:.2f} title and reel card on screen together")
+        if any(v["kind"] == "logo" for v in vis.values()) and any(v["kind"] == "card" and v.get("group") == "row" for v in vis.values()):
+            cnt["together"] += 1; fails.append(f"t={t:.2f} a logo and the row of three recordings on screen together")   # scene 8: the GitHub logo leaves before the row rises
         fc = fr.get("face", 0); nums["face_covered_px_max"] = max(nums["face_covered_px_max"], fc)
         if fc > 0: cnt["face_covered"] += 1; fails.append(f"t={t:.2f} {fc} px of the face are covered by a front-layer graphic")
         for k, v in vis.items():
@@ -83,6 +85,7 @@ def layout(frames):
                 kinds = {A["kind"], B["kind"]}
                 if "bg" in kinds or "meta" in kinds: continue
                 if A["kind"] == B["kind"] and A["kind"] in ("title", "person") and A["unit"] == B["unit"]: continue
+                if A.get("group") == "switcher" and B.get("group") == "switcher": continue   # scene 7 app switcher: the three phones overlap while they slide, on purpose
                 if "cursor" in kinds: continue                          # the cursor sits on the Portfolio box on purpose
                 if "person" in kinds and (kinds - {"person"}) <= (BEHIND | {"caption"}): continue   # person may cover cards and stickers; captions sit on top
                 if A["kind"] == "card" and B["kind"] == "card" and (A.get("big") or B.get("big")):

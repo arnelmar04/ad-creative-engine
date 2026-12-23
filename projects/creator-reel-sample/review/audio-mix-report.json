@@ -1,38 +1,102 @@
 {
  "final_mix": {
-  "integrated_lufs": -15.2,
+  "integrated_lufs": -15.9,
   "true_peak_dbtp": -1.9,
-  "lra_lu": 2.5,
-  "duration_s": 47.9,
-  "silence_at_start_s": 0.021,
-  "silence_at_end_s": 0.144
+  "lra_lu": 2.4,
+  "duration_s": 48.033,
+  "silence_at_start_s": 0.015,
+  "silence_at_end_s": 0.019
  },
  "limiter": {
   "where": "final mix only",
   "limit_dbfs": -2.0,
-  "max_gain_reduction_db": 3.9,
+  "max_gain_reduction_db": 3.4,
   "rule_max_db": 4.0,
-  "lufs_before_limiter": -15.1,
+  "lufs_before_limiter": -15.8,
   "true_peak_before_limiter_dbtp": 0.0,
-  "voice_alone_peak_dbfs": 1.84
+  "voice_alone_peak_dbfs": 1.07
  },
  "target_lufs": -16.0,
- "reached_lufs": -15.2,
+ "reached_lufs": -15.9,
  "why_not_16": null,
  "voice": {
-  "clip_loudness_lufs_each": -15.0,
-  "clip_loudness_before_gain_lufs": {
-   "1": -22.2,
-   "2": -19.5,
-   "3": -21.4,
-   "4": -22.0,
-   "5": -23.1,
-   "6": -21.3,
-   "7": -20.4,
-   "8": -20.5,
-   "9": -23.3
+  "source": "original audio, trim only (no stretch, no pitch shift, no shelf, no notches, no high-pass, no noise reduction)",
+  "clip_loudness_lufs_each": -15.75,
+  "per_clip": {
+   "1": {
+    "gain_db": 3.25,
+    "lufs_before": -19.1,
+    "lufs_before_trimmed": -19.0,
+    "lufs_after_gain": -15.8,
+    "true_peak_before_dbtp": -4.3,
+    "true_peak_after_gain_dbtp": -1.1
+   },
+   "2": {
+    "gain_db": 3.55,
+    "lufs_before": -19.5,
+    "lufs_before_trimmed": -19.3,
+    "lufs_after_gain": -15.8,
+    "true_peak_before_dbtp": -4.5,
+    "true_peak_after_gain_dbtp": -1.0
+   },
+   "3": {
+    "gain_db": 5.65,
+    "lufs_before": -21.5,
+    "lufs_before_trimmed": -21.4,
+    "lufs_after_gain": -15.7,
+    "true_peak_before_dbtp": -6.9,
+    "true_peak_after_gain_dbtp": -1.2
+   },
+   "4": {
+    "gain_db": 5.85,
+    "lufs_before": -21.6,
+    "lufs_before_trimmed": -21.6,
+    "lufs_after_gain": -15.7,
+    "true_peak_before_dbtp": -8.0,
+    "true_peak_after_gain_dbtp": -2.1
+   },
+   "5": {
+    "gain_db": 4.35,
+    "lufs_before": -20.1,
+    "lufs_before_trimmed": -20.1,
+    "lufs_after_gain": -15.8,
+    "true_peak_before_dbtp": -5.0,
+    "true_peak_after_gain_dbtp": -0.7
+   },
+   "6": {
+    "gain_db": 5.75,
+    "lufs_before": -21.5,
+    "lufs_before_trimmed": -21.5,
+    "lufs_after_gain": -15.8,
+    "true_peak_before_dbtp": -4.7,
+    "true_peak_after_gain_dbtp": 1.1
+   },
+   "7": {
+    "gain_db": 4.75,
+    "lufs_before": -20.5,
+    "lufs_before_trimmed": -20.5,
+    "lufs_after_gain": -15.7,
+    "true_peak_before_dbtp": -4.2,
+    "true_peak_after_gain_dbtp": 0.6
+   },
+   "8": {
+    "gain_db": 4.85,
+    "lufs_before": -20.7,
+    "lufs_before_trimmed": -20.6,
+    "lufs_after_gain": -15.7,
+    "true_peak_before_dbtp": -6.3,
+    "true_peak_after_gain_dbtp": -1.5
+   },
+   "9": {
+    "gain_db": 4.55,
+    "lufs_before": -20.2,
+    "lufs_before_trimmed": -20.3,
+    "lufs_after_gain": -15.8,
+    "true_peak_before_dbtp": -5.7,
+    "true_peak_after_gain_dbtp": -1.2
+   }
   },
-  "note": "gain only per clip so all nine clips sit at the same loudness; no compression, no limiter on the voice"
+  "note": "gain only per clip so all nine clips sit at the same loudness; no compression, no limiter on the voice; the true peaks after gain are before the final-mix limiter"
  },
  "sfx_peaks_dbfs": {
   "pop": -20.0,
@@ -41,14 +105,14 @@
   "whoosh": -24.0
  },
  "sfx_peak_minus_voice_peak_db": {
-  "pop": -21.84,
-  "click": -24.84,
-  "tick": -27.84,
-  "whoosh": -25.84
+  "pop": -21.07,
+  "click": -24.07,
+  "tick": -27.07,
+  "whoosh": -25.07
  },
  "sfx_rule": "at least 16 dB under the voice peaks",
  "sfx_ok": true,
- "events": 67,
+ "events": 73,
  "event_list": [
   {
    "t": 0.3,
@@ -129,325 +193,361 @@
    "db": 0.0
   },
   {
-   "t": 2.074,
+   "t": 1.778,
    "kind": "pop",
    "label": "reel card",
    "db": 0.0
   },
   {
-   "t": 2.074,
+   "t": 1.778,
    "kind": "tick",
    "label": "scene change",
    "db": 0.0
   },
   {
-   "t": 6.316,
+   "t": 5.35,
    "kind": "pop",
    "label": "plan card",
    "db": 0.0
   },
   {
-   "t": 6.316,
+   "t": 5.35,
    "kind": "tick",
    "label": "scene change",
    "db": 0.0
   },
   {
-   "t": 9.756,
-   "kind": "whoosh",
-   "label": "github logo whoosh",
-   "db": 0.0
-  },
-  {
-   "t": 9.876,
-   "kind": "pop",
-   "label": "github logo pop",
-   "db": 0.0
-  },
-  {
-   "t": 9.876,
+   "t": 6.603,
    "kind": "whoosh",
    "label": "claude logo whoosh",
    "db": 0.0
   },
   {
-   "t": 9.876,
-   "kind": "tick",
-   "label": "scene change",
-   "db": 0.0
-  },
-  {
-   "t": 9.996,
+   "t": 6.723,
    "kind": "pop",
    "label": "claude logo pop",
    "db": 0.0
   },
   {
-   "t": 11.225,
+   "t": 6.723,
+   "kind": "tick",
+   "label": "scene change",
+   "db": 0.0
+  },
+  {
+   "t": 10.391,
    "kind": "pop",
    "label": "result card",
    "db": 0.0
   },
   {
-   "t": 11.225,
+   "t": 10.391,
    "kind": "tick",
    "label": "scene change",
    "db": 0.0
   },
   {
-   "t": 13.567,
+   "t": 12.733,
    "kind": "pop",
    "label": "row card 1",
    "db": 0.0
   },
   {
-   "t": 13.567,
+   "t": 12.733,
    "kind": "tick",
    "label": "scene change",
    "db": 0.0
   },
   {
-   "t": 13.687,
+   "t": 12.853,
    "kind": "pop",
    "label": "row card 2",
    "db": 0.0
   },
   {
-   "t": 13.807,
+   "t": 12.973,
    "kind": "pop",
    "label": "row card 3",
    "db": 0.0
   },
   {
-   "t": 14.017,
+   "t": 13.183,
    "kind": "click",
    "label": "zoom agent 1",
    "db": 0.0
   },
   {
-   "t": 15.367,
+   "t": 14.533,
    "kind": "click",
    "label": "zoom agent 2",
    "db": 0.0
   },
   {
-   "t": 16.717,
+   "t": 15.883,
    "kind": "click",
    "label": "zoom agent 3",
    "db": 0.0
   },
   {
-   "t": 18.937,
+   "t": 18.103,
    "kind": "tick",
    "label": "title rules letter",
    "db": 0.0
   },
   {
-   "t": 19.012,
+   "t": 18.178,
    "kind": "tick",
    "label": "title rules letter",
    "db": 0.0
   },
   {
-   "t": 19.087,
+   "t": 18.253,
    "kind": "tick",
    "label": "title rules letter",
    "db": 0.0
   },
   {
-   "t": 19.162,
+   "t": 18.328,
    "kind": "tick",
    "label": "title rules letter",
    "db": 0.0
   },
   {
-   "t": 19.312,
+   "t": 18.478,
    "kind": "tick",
    "label": "title rules letter",
    "db": 0.0
   },
   {
-   "t": 19.387,
+   "t": 18.553,
    "kind": "tick",
    "label": "title rules letter",
    "db": 0.0
   },
   {
-   "t": 19.462,
+   "t": 18.628,
    "kind": "tick",
    "label": "title rules letter",
    "db": 0.0
   },
   {
-   "t": 20.206,
+   "t": 19.641,
    "kind": "pop",
    "label": "big agent screen",
    "db": 0.0
   },
   {
-   "t": 20.206,
+   "t": 19.641,
    "kind": "tick",
    "label": "scene change",
    "db": 0.0
   },
   {
-   "t": 25.25,
+   "t": 25.383,
    "kind": "pop",
    "label": "row card 1",
    "db": 0.0
   },
   {
-   "t": 25.25,
+   "t": 25.383,
    "kind": "tick",
    "label": "scene change",
    "db": 0.0
   },
   {
-   "t": 25.37,
+   "t": 25.503,
    "kind": "pop",
    "label": "row card 2",
    "db": 0.0
   },
   {
-   "t": 25.49,
+   "t": 25.623,
    "kind": "pop",
    "label": "row card 3",
    "db": 0.0
   },
   {
-   "t": 33.756,
+   "t": 30.25,
+   "kind": "pop",
+   "label": "glass label",
+   "db": 0.0
+  },
+  {
+   "t": 31.89,
+   "kind": "pop",
+   "label": "glass card",
+   "db": 0.0
+  },
+  {
+   "t": 32.19,
+   "kind": "tick",
+   "label": "switch 1 on",
+   "db": 0.0
+  },
+  {
+   "t": 32.51,
+   "kind": "tick",
+   "label": "switch 2 on",
+   "db": 0.0
+  },
+  {
+   "t": 32.83,
+   "kind": "tick",
+   "label": "switch 3 on",
+   "db": 0.0
+  },
+  {
+   "t": 33.45,
+   "kind": "whoosh",
+   "label": "cards swipe",
+   "db": 0.0
+  },
+  {
+   "t": 34.13,
+   "kind": "pop",
+   "label": "message bubble",
+   "db": 0.0
+  },
+  {
+   "t": 34.75,
    "kind": "pop",
    "label": "meme",
    "db": 0.0
   },
   {
-   "t": 33.756,
+   "t": 34.75,
    "kind": "tick",
    "label": "scene change",
    "db": 0.0
   },
   {
-   "t": 35.817,
+   "t": 36.98,
+   "kind": "whoosh",
+   "label": "github logo whoosh",
+   "db": 0.0
+  },
+  {
+   "t": 37.1,
+   "kind": "pop",
+   "label": "github logo pop",
+   "db": 0.0
+  },
+  {
+   "t": 38.11,
    "kind": "pop",
    "label": "row card 1",
    "db": 0.0
   },
   {
-   "t": 35.817,
+   "t": 38.11,
    "kind": "tick",
    "label": "scene change",
    "db": 0.0
   },
   {
-   "t": 35.937,
+   "t": 38.23,
    "kind": "pop",
    "label": "row card 2",
    "db": 0.0
   },
   {
-   "t": 36.057,
+   "t": 38.35,
    "kind": "pop",
    "label": "row card 3",
    "db": 0.0
   },
   {
-   "t": 36.677,
-   "kind": "click",
-   "label": "zoom agent 1",
-   "db": 0.0
-  },
-  {
-   "t": 38.027,
+   "t": 38.8,
    "kind": "click",
    "label": "zoom agent 2",
    "db": 0.0
   },
   {
-   "t": 40.7,
+   "t": 40.833,
    "kind": "click",
    "label": "zoom agent 3",
    "db": 0.0
   },
   {
-   "t": 42.92,
+   "t": 43.053,
    "kind": "tick",
    "label": "title want letter",
    "db": 0.0
   },
   {
-   "t": 42.995,
+   "t": 43.128,
    "kind": "tick",
    "label": "title want letter",
    "db": 0.0
   },
   {
-   "t": 43.07,
+   "t": 43.203,
    "kind": "tick",
    "label": "title want letter",
    "db": 0.0
   },
   {
-   "t": 43.145,
+   "t": 43.278,
    "kind": "tick",
    "label": "title want letter",
    "db": 0.0
   },
   {
-   "t": 43.295,
+   "t": 43.428,
    "kind": "tick",
    "label": "title want letter",
    "db": 0.0
   },
   {
-   "t": 43.37,
+   "t": 43.503,
    "kind": "tick",
    "label": "title want letter",
    "db": 0.0
   },
   {
-   "t": 43.445,
+   "t": 43.578,
    "kind": "tick",
    "label": "title want letter",
    "db": 0.0
   },
   {
-   "t": 45.035,
+   "t": 45.168,
    "kind": "whoosh",
    "label": "gmail logo whoosh",
    "db": 0.0
   },
   {
-   "t": 45.155,
+   "t": 45.288,
    "kind": "pop",
    "label": "gmail logo pop",
    "db": 0.0
   },
   {
-   "t": 45.155,
+   "t": 45.288,
    "kind": "tick",
    "label": "scene change",
    "db": 0.0
   },
   {
-   "t": 45.675,
+   "t": 45.808,
    "kind": "whoosh",
    "label": "whatsapp logo whoosh",
    "db": 0.0
   },
   {
-   "t": 45.795,
+   "t": 45.928,
    "kind": "pop",
    "label": "whatsapp logo pop",
    "db": 0.0
   },
   {
-   "t": 46.455,
+   "t": 46.588,
    "kind": "pop",
    "label": "Portfolio box",
    "db": 0.0
   },
   {
-   "t": 46.995,
+   "t": 47.128,
    "kind": "click",
    "label": "cursor click",
    "db": 0.0

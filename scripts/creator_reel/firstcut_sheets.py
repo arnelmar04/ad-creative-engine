@@ -13,13 +13,14 @@ rows = []
 def bar(name, a, b, col): rows.append((name, a, b, col))
 for c in T["clips"]: bar(f'clip {c["clip"]}' + (f' (x{c["speed"]})' if c["speed"] != 1 else ""), c["start"], c["end"], "#3b6ea5")
 bar("title: Every line I say", stl["titles"]["hook"]["in"], stl["titles"]["hook"]["out"], "#d4a72c"); bar("reel card", stl["reel"]["in"], stl["reel"]["out"], "#2ca58d")
-bar("plan card + label", stl["plan"]["in"], stl["plan"]["out"], "#2ca58d"); bar("GitHub + Claude logos", stl["logos"]["github"]["in"], stl["logos"]["claude"]["out"], "#8e5bd4"); bar("result card + label", stl["result"]["in"], stl["result"]["out"], "#2ca58d")
+bar("plan card + label", stl["plan"]["in"], stl["plan"]["out"], "#2ca58d"); bar("Claude logo (word grows to Claude Code)", stl["logos"]["claude"]["in"], stl["logos"]["claude"]["out"], "#8e5bd4"); bar("result card + label", stl["result"]["in"], stl["result"]["out"], "#2ca58d")
 bar("row of three (scene 3)", stl["row"]["in"], stl["row"]["out"], "#2ca58d")
 for i, s in enumerate(stl["row"]["shuffles"]): bar(f"  zoom {i + 1}", s["grow"], s["shrink"], "#7fd6c2")
 bar("title: Here are three rules", stl["titles"]["rules"]["in"], stl["titles"]["rules"]["out"], "#d4a72c"); bar("big agent 3 + '1 Real screens'", stl["solo"]["in"], stl["solo"]["out"], "#2ca58d")
-bar("row (scene 6) + '2 A few at a time'", stl["row6"]["in"], stl["row6"]["out"], "#2ca58d"); bar("meme", stl["meme"]["in"], stl["meme"]["out"], "#8e5bd4")
+bar("row (scene 6) + '2 A few at a time'", stl["row6"]["in"], stl["row6"]["out"], "#2ca58d"); G7 = stl["glass"]; bar("glass label 3 Calm and sharp", G7["label"]["in"], G7["label"]["out"], "#4a90d9"); bar("glass card + switches", G7["card"]["in"], G7["card"]["out"], "#4a90d9"); bar("app switcher", G7["switcher"]["in"], G7["switcher"]["out"], "#4a90d9"); bar("message bubble", G7["bubble"]["in"], G7["bubble"]["out"], "#4a90d9")
+bar("meme", stl["meme"]["in"], stl["meme"]["out"], "#8e5bd4"); bar("GitHub logo", stl["logos"]["github"]["in"], stl["logos"]["github"]["out"], "#8e5bd4")
 bar("row of three (scene 8)", stl["row8"]["in"], stl["row8"]["out"], "#2ca58d")
-for i, s in enumerate(stl["row8"]["shuffles"]): bar(f"  zoom {['My repo', 'Change a line', 'The new cut'][i]}", s["grow"], s["shrink"], "#7fd6c2")
+for i, s_ in enumerate(stl["row8"]["shuffles"]): bar(f"  zoom {['Change a line', 'The new cut'][i]}", s_["grow"], s_["shrink"], "#7fd6c2")
 bar("title: Want ads like this?", stl["titles"]["want"]["in"], stl["titles"]["want"]["out"], "#d4a72c")
 bar("Gmail logo", stl["logos"]["gmail"]["in"], stl["logos"]["gmail"]["out"], "#555"); bar("WhatsApp logo", stl["logos"]["whatsapp"]["in"], stl["logos"]["whatsapp"]["out"], "#555")
 bar("Portfolio box + cursor", stl["titles"]["portfolio"]["in"], stl["titles"]["portfolio"]["out"], "#e0e0e0")
@@ -33,9 +34,13 @@ for tt in T["graphics_tied_to_words"]:
 ax.set_xlim(0, T["total_s"]); ax.set_title(f"First cut timeline, {T['total_s']} s, {T['frames']} frames at 30 fps. Yellow lines: the spoken word each graphic is tied to (word shown at the top).", color="#ffd60a")
 ax.set_xlabel("seconds", color="#ddd"); fig.tight_layout(); fig.savefig(R / "timeline.png", dpi=75, facecolor=fig.get_facecolor()); plt.close(fig)
 # ---- stills
-tt = {"1 title": 1.0, "1 reel card": 4.0, "2a plan card": 7.8, "2a logos": 11.0 - 0.3, "2b result card": 12.4, "3 row": 13.9, "3 zoom 1": 15.0, "3 zoom 2": 16.4, "3 zoom 3": 17.8, "4 title rules": 19.1, "5 big screen + label": 22.8,
-      "6 row + label": 27.5, "7 meme": 35.2, "8 row": 36.6, "8 zoom My repo": 37.8, "8 zoom Change a line": 39.4, "8 zoom The new cut": 41.5,
-      "9 title": 43.2, "9 logos (email, WhatsApp)": 46.3, "9 Portfolio in": stl["titles"]["portfolio"]["in"] + 0.3, "9 hover": stl["portfolio"]["land"] + 0.2, "9 click": stl["portfolio"]["press"] + 0.12, "9 last frame": T["frames"] / 30 - 1 / 30, "loop: first frame": 0.0}
+G7 = stl["glass"]; cl = stl["logos"]["claude"]
+tt = {"1 title": 1.0, "1 reel card": 4.0, "2a plan card": stl["plan"]["in"] + 0.7, "2a Claude logo": cl["in"] + 0.6, "2a word grown": cl["grow"] + 0.5, "2b result card": stl["result"]["in"] + 1.0, "3 row": stl["row"]["in"] + 0.7, "3 zoom 2": stl["row"]["shuffles"][1]["grow"] + 0.6, "4 title rules": stl["titles"]["rules"]["in"] + 0.5,
+      "5 big screen + label": stl["solo"]["in"] + 1.4, "6 row + label": stl["row6"]["in"] + 1.6, "7 glass label": G7["label"]["in"] + 0.5, "7 card, all off": G7["card"]["in"] + 0.3, "7 switch tapped": G7["card"]["toggles"][1] + 0.08, "7 all on": G7["card"]["toggles"][2] + 0.16,
+      "7 moving cards": G7["switcher"]["swipe"] + 0.17, "7 bubble": G7["bubble"]["in"] + 0.4, "7 meme": stl["meme"]["in"] + 0.5, "8 GitHub logo": stl["logos"]["github"]["in"] + 0.4, "8 row": stl["row8"]["in"] + 0.7, "8 zoom Change a line": stl["row8"]["shuffles"][0]["grow"] + 0.7, "8 zoom The new cut": stl["row8"]["shuffles"][1]["grow"] + 0.7,
+      "9 title": stl["titles"]["want"]["in"] + 0.6, "9 logos (email, WhatsApp)": stl["logos"]["whatsapp"]["in"] + 0.5, "9 Portfolio in": stl["titles"]["portfolio"]["in"] + 0.3, "9 hover": stl["portfolio"]["land"] + 0.2, "9 click": stl["portfolio"]["press"] + 0.12, "9 last frame": T["frames"] / 30 - 1 / 30, "loop: first frame": 0.0}
+ph3 = next(p_ for p_ in json.loads((P / "firstcut.json").read_text())["captions"] if len(p_["words"]) == 3 and p_["clip"] == 4)
+tt.update({"caption first word": ph3["starts"][0] + 0.1, "caption middle word": ph3["starts"][1] + 0.1, "caption last word": ph3["starts"][2] + 0.1})
 tt = {k: round(v + 0.0004, 2) for k, v in tt.items()}; times = sorted(set(tt.values())); d = O / "stills"; env = dict(os.environ, SC="firstcut")
 subprocess.run(["node", str(ROOT / "scripts/creator_reel/render.mjs"), "stills", str(d), ",".join(f"{t:.4f}" for t in times)], env=env, check=True, capture_output=True)
 imgs = {}
@@ -47,6 +52,9 @@ def label(im, txt): im = im.copy(); cv2.rectangle(im, (0, 0), (im.shape[1], 30),
 cells = [label(cv2.resize(imgs[t], (270, 480), interpolation=cv2.INTER_AREA), f"{k} {t:.2f}s") for k, t in tt.items()]
 cols = 6; rows_ = [np.hstack(cells[i:i + cols] + [np.zeros_like(cells[0])] * (cols - len(cells[i:i + cols]))) for i in range(0, len(cells), cols)]
 cv2.imwrite(str(R / "firstcut-scenes-sheet.png"), np.vstack(rows_))
+def sheet(keys, name, cols=4, w=405, h=720):
+    cs = [label(cv2.resize(imgs[tt[k]], (w, h), interpolation=cv2.INTER_AREA), f"{k} {tt[k]:.2f}s") for k in keys]; rws = [np.hstack(cs[i:i + cols] + [np.zeros_like(cs[0])] * (cols - len(cs[i:i + cols]))) for i in range(0, len(cs), cols)]; cv2.imwrite(str(R / name), np.vstack(rws))
+sheet(["7 glass label", "7 card, all off", "7 switch tapped", "7 all on", "7 moving cards", "7 bubble", "7 meme"], "scene7-stills.png"); sheet(["2a Claude logo", "2a word grown", "8 GitHub logo", "8 row"], "scene2a-scene8-stills.png"); sheet(["caption first word", "caption middle word", "caption last word"], "caption-stills.png", cols=3)
 s9 = [label(cv2.resize(imgs[tt[k]], (405, 720), interpolation=cv2.INTER_AREA), f"{k} {tt[k]:.2f}s") for k in ("9 title", "9 logos (email, WhatsApp)", "9 Portfolio in", "9 hover", "9 click", "9 last frame")]
 cv2.imwrite(str(R / "scene9-stills.png"), np.vstack([np.hstack(s9[:3]), np.hstack(s9[3:])]))
 # ---- phone movement sheet (reel card and plan card, entering, turning to front, sway, glint)

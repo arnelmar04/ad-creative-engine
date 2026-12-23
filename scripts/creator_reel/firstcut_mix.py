@@ -32,6 +32,7 @@ def voice(lt):
 snd = {k: readw(O / f"sounds/{k}.wav") for k in ("pop", "click", "tick", "whoosh")}
 ev = []; add = lambda t, k, label, d=0.0: ev.append(dict(t=round(float(t), 3), kind=k, label=label, db=d))
 for k, D in stl["titles"].items():
+    if k not in CFG["titles"]: continue
     txt = CFG["titles"][k]["strips"][0]["text"]
     if CFG["titles"][k]["strips"][0].get("typed"):
         for i, ch in enumerate(txt):
@@ -44,23 +45,34 @@ for R_ in (stl["row"], stl["row6"], stl["row8"]):
     for i in range(3): add(R_["in"] + i * CFG["motion"]["row"]["stagger"], "pop", f"row card {i + 1}")
     for s in R_.get("shuffles", []): add(s["grow"], "click", f"zoom agent {s['agent'] + 1}")
 add(stl["solo"]["in"], "pop", "big agent screen"); add(stl["titles"]["portfolio"]["in"], "pop", "Portfolio box"); add(stl["portfolio"]["press"], "click", "cursor click")
+Gs = stl["glass"]; add(Gs["label"]["in"], "pop", "glass label"); add(Gs["card"]["in"], "pop", "glass card")
+for i, tg in enumerate(Gs["card"]["toggles"]): add(tg, "tick", f"switch {i + 1} on")
+add(Gs["switcher"]["swipe"] - 0.05, "whoosh", "cards swipe"); add(Gs["bubble"]["in"], "pop", "message bubble")
 for t in stl["scene_changes"]: add(t, "tick", "scene change")
 ev.sort(key=lambda e: e["t"]); sfx = np.zeros((N, 2))
 for e in ev:
     x = snd[e["kind"]] * 10 ** (e["db"] / 20); a = int(round(e["t"] * SR)); sfx[a:a + len(x), :] += x[:N - a, None]
-LIM = 10 ** (-2.0 / 20); best = None
-for lt in np.arange(-24, -14, 0.25):
+LIM = 10 ** (-2.0 / 20); best = None; tmp_ = O / "mix-try.wav"
+for lt in np.arange(-19.0, -14.0, 0.25):     # the voice level whose limited final mix is closest to -16 LUFS, with at most 4 dB of gain reduction
     v = voice(lt); mix = v + sfx; pk = np.max(np.abs(mix)); gr = max(0.0, db(pk) - db(LIM))
-    if gr <= 4.0: best = (lt, gr)
-lt, gr = best; v = voice(lt); mix = v + sfx; pre = O / "mix-prelimit.wav"; wr(pre, mix)
+    if gr > 4.0: continue
+    wr(tmp_, mix); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp_), "-af", f"alimiter=limit={LIM:.5f}:attack=5:release=60:level=0", "-c:a", "pcm_s16le", str(O / "mix-try2.wav")], check=True)
+    I_ = ebur(O / "mix-try2.wav")[0]
+    if best is None or abs(I_ + 16.0) < abs(best[2] + 16.0): best = (lt, gr, I_)
+lt, gr = best[0], best[1]; v = voice(lt); mix = v + sfx; pre = O / "mix-prelimit.wav"; wr(pre, mix)
 out = O / "mix.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pre), "-af", f"alimiter=limit={LIM:.5f}:attack=5:release=60:level=0", "-c:a", "pcm_s16le", str(out)], check=True)
+percl = {}
+for n in clips:
+    g = lt - lufs[n]; tmpf = O / f"audio/clip{n}.gain.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(O / f"audio/clip{n}.nogain.wav"), "-af", f"volume={g:.3f}dB", "-c:a", "pcm_f32le", str(tmpf)], check=True)
+    i2, p2, _ = ebur(tmpf); orig = json.loads((R / "audio-fix-report.json").read_text())[str(n)]
+    percl[str(n)] = dict(gain_db=round(g, 2), lufs_before=orig["original_lufs"], lufs_before_trimmed=round(lufs[n], 2), lufs_after_gain=round(i2, 2), true_peak_before_dbtp=orig["original_true_peak_dbtp"], true_peak_after_gain_dbtp=round(p2, 2)); tmpf.unlink()
 y = readf(out); I, TP, LRA = ebur(out); I0, TP0, _ = ebur(pre); vpk = db(np.max(np.abs(v)))
 peaks = {k: round(db(np.max(np.abs(snd[k]))), 2) for k in snd}
 act = np.flatnonzero(np.abs(y).max(1) > 10 ** (-60 / 20)); lead = act[0] / SR; tail = (N - act[-1]) / SR
 rep = dict(final_mix=dict(integrated_lufs=I, true_peak_dbtp=TP, lra_lu=LRA, duration_s=round(len(y) / SR, 3), silence_at_start_s=round(lead, 3), silence_at_end_s=round(tail, 3)),
   limiter=dict(where="final mix only", limit_dbfs=-2.0, max_gain_reduction_db=round(gr, 2), rule_max_db=4.0, lufs_before_limiter=I0, true_peak_before_limiter_dbtp=TP0, voice_alone_peak_dbfs=round(vpk, 2)),
   target_lufs=-16.0, reached_lufs=I, why_not_16=None if I >= -16.2 else "the 4 dB gain-reduction cap: the voice peaks 14.8 to 17 dB above its loudness, so a louder voice needs more than 4 dB of limiting",
-  voice=dict(clip_loudness_lufs_each=round(lt, 2), clip_loudness_before_gain_lufs={str(n): round(lufs[n], 2) for n in lufs}, note="gain only per clip so all nine clips sit at the same loudness; no compression, no limiter on the voice"),
+  voice=dict(source="original audio, trim only (no stretch, no pitch shift, no shelf, no notches, no high-pass, no noise reduction)", clip_loudness_lufs_each=round(lt, 2), per_clip=percl, note="gain only per clip so all nine clips sit at the same loudness; no compression, no limiter on the voice; the true peaks after gain are before the final-mix limiter"),
   sfx_peaks_dbfs=peaks, sfx_peak_minus_voice_peak_db={k: round(peaks[k] - vpk, 2) for k in peaks}, sfx_rule="at least 16 dB under the voice peaks", sfx_ok=all(peaks[k] - vpk <= -16 for k in peaks), events=len(ev),
 event_list=ev)
 (R / "audio-mix-report.json").write_text(json.dumps(rep, indent=1)); print(json.dumps({k: v for k, v in rep.items() if k != "event_list"}, indent=1))

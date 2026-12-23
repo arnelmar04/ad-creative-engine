@@ -1,6 +1,6 @@
 {
- "total_s": 47.9,
- "frames": 1437,
+ "total_s": 48.033,
+ "frames": 1441,
  "layout_ok": true,
  "layout_violation_frames": {
   "margin": 0,
@@ -27,8 +27,7 @@
    "Step 2 / Claude Code card": 0
   },
   "card0": {
-   "typed line and input box": 0,
-   "first three commits with Verified": 0
+   "typed line and input box": 0
   },
   "card1": {
    "question bubble": 0,
@@ -48,7 +47,7 @@
   "reel": 0,
   "card0": 0,
   "card1": 0,
-  "card2": 11232
+  "card2": 11872
  },
  "face_covered_by_front_graphic_px_max": 0,
  "safe_box": {
@@ -60,21 +59,23 @@
  "max_right_edge_px_incl_overshoot": 938.33,
  "max_right_edge_element": [
   "card2",
-  14.9333
+  14.1
  ],
- "min_top_px": 271.91,
+ "min_top_px": 271.9,
  "min_left_px": 66.67,
- "max_bottom_px": 1456,
+ "max_bottom_px": 1466,
  "overlaps_frames": 0,
  "motion_ok": true,
  "motion_failures": [],
- "smallest_appear_disappear_move_px": 10.4,
+ "smallest_appear_disappear_move_px": 9.3,
  "graphics_checked": [
+  "bubble",
   "card0",
   "card1",
   "card2",
   "cursor",
-  "lab8_agent0",
+  "glass_card",
+  "glass_label",
   "lab8_agent1",
   "lab8_agent2",
   "lab8_row0",
@@ -98,13 +99,14 @@
   "plan",
   "reel",
   "result",
+  "switcher",
   "title_hook",
   "title_portfolio",
   "title_rules",
   "title_want"
  ],
- "longest_static_any_element_s": 1.133,
- "longest_frames_with_nothing_moving_s": 0.9,
+ "longest_static_any_element_s": 1.333,
+ "longest_frames_with_nothing_moving_s": 0.467,
  "min_text_px_by_kind": {
   "title": 84,
   "caption": 72,
@@ -126,12 +128,17 @@
  "spoken_words": 127,
  "loop_last_frame_clip9_vs_first_frame_clip1": {
   "full_frame_max_abs_diff": 255,
-  "full_frame_mean_abs_diff": 4.819,
+  "full_frame_mean_abs_diff": 5.738,
   "avatar_only_max_abs_diff": 212,
   "avatar_only_mean_abs_diff": 4.296,
   "note": "difference only, no judgement; the last frame carries a caption, the first frame is the bare avatar"
  },
  "graphics_more_than_0_3_s_from_their_word": [
+  {
+   "scene": "2a",
+   "graphic": "Claude logo leaves (soft pop out)",
+   "offset_s": 0.54
+  },
   {
    "scene": 3,
    "graphic": "zoom 1 typing grows",
