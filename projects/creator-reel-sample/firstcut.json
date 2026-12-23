@@ -13,6 +13,10 @@
    "want": {
     "in": 42.62,
     "out": 43.815
+   },
+   "portfolio": {
+    "in": 46.455,
+    "out": 47.195
    }
   },
   "reel": {
@@ -35,6 +39,14 @@
    "claude": {
     "in": 9.996,
     "out": 10.597
+   },
+   "gmail": {
+    "in": 45.155,
+    "out": 46.135
+   },
+   "whatsapp": {
+    "in": 45.795,
+    "out": 46.165
    }
   },
   "result": {
@@ -126,14 +138,9 @@
     }
    ]
   },
-  "buttons": {
-   "in": {
-    "email": 45.155,
-    "whatsapp": 45.795,
-    "portfolio": 46.555
-   },
-   "tap": 46.955,
-   "out": null
+  "portfolio": {
+   "land": 46.955,
+   "press": 46.995
   },
   "scene_changes": [
    2.074,
@@ -240,7 +247,7 @@
   {
    "words": [
     "I",
-    "brainstormed",
+    "brainstorm",
     "the"
    ],
    "starts": [

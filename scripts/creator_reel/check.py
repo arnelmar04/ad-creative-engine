@@ -81,6 +81,7 @@ def layout(frames):
                 kinds = {A["kind"], B["kind"]}
                 if "bg" in kinds or "meta" in kinds: continue
                 if A["kind"] == B["kind"] and A["kind"] in ("title", "person") and A["unit"] == B["unit"]: continue
+                if "cursor" in kinds: continue                          # the cursor sits on the Portfolio box on purpose
                 if "person" in kinds and (kinds - {"person"}) <= (BEHIND | {"caption"}): continue   # person may cover cards and stickers; captions sit on top
                 if A["kind"] == "card" and B["kind"] == "card" and (A.get("big") or B.get("big")):
                     if inter(A["rect"], B["rect"]): nums["big_card_overlaps_allowed"] += 1

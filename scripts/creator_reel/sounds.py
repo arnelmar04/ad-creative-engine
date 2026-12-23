@@ -34,6 +34,13 @@ def tick():
     noise = bandpass(r.standard_normal(n), 2000, 4000)
     return (noise * np.exp(-t / 0.0025) + 0.45 * np.sin(2 * np.pi * 700 * t) * np.exp(-t / 0.006)) * np.minimum(1, t / 0.0005)
 
+def whoosh():
+    """light rising whoosh: band-passed noise, centre sweeping 500 to 2600 Hz, soft in and out (plays just before the pop of a logo)"""
+    n = int(0.32 * SR); t = np.arange(n) / SR; r = np.random.default_rng(21); x = np.zeros(n); noise = r.standard_normal(n)
+    for k, f in enumerate(np.geomspace(500, 2600, 8)):
+        a, b = int(k * n / 8), int((k + 2) * n / 8); seg = noise[a:b]; x[a:b] += bandpass(seg, f * 0.7, f * 1.4) * np.hanning(len(seg))
+    return x * np.sin(np.pi * t / 0.32) ** 1.5
+
 def write(path, x, ch=1):
     d = (np.clip(x, -1, 1) * 32767).astype("<i2")
     if ch == 2: d = np.repeat(d[:, None], 2, 1)
@@ -54,7 +61,7 @@ def db(x):
 
 if sys.argv[1] == "make":
     d = Path(sys.argv[2]); d.mkdir(parents=True, exist_ok=True); S = CFG["sounds"]; out = {}
-    for name, fn in (("pop", pop), ("click", click), ("tick", tick)):
+    for name, fn in (("pop", pop), ("click", click), ("tick", tick), ("whoosh", whoosh)):
         x = norm_peak(fn(), S["design_peak_dbfs"] + S[name]["gain_db"]); write(d / f"{name}.wav", x)
         _, tp = ebur(d / f"{name}.wav")
         out[name] = dict(duration_ms=round(len(x) / SR * 1000), sample_peak_dbfs=round(db(np.max(np.abs(x))), 2), true_peak_dbtp=tp,
@@ -63,7 +70,7 @@ if sys.argv[1] == "make":
     print(json.dumps(out, indent=1))
 else:
     d = Path(sys.argv[2]); ev = json.loads(Path(sys.argv[3]).read_text()); dur = ev["duration"]
-    buf = np.zeros(int(dur * SR)); wavs = {k: read(d / f"{k}.wav") for k in ("pop", "click", "tick")}
+    buf = np.zeros(int(dur * SR)); wavs = {k: read(d / f"{k}.wav") for k in ("pop", "click", "tick", "whoosh")}
     for e in ev["events"]:
         x = wavs[e["kind"]] * 10 ** (e.get("db", 0) / 20); i = int(round(e["t"] * SR)); buf[i:i + len(x)] += x[:len(buf) - i]
     write(Path(sys.argv[4]), buf, 2)

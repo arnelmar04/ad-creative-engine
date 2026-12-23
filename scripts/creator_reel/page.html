@@ -64,7 +64,7 @@ async function init(cfg){
   window.LOGOS=[];const LG=cfg.logos;
   for(const item of LG.items){
     const uri=cfg.data.logos[item.key];const im=new Image();im.src=uri;await im.decode();
-    const sc=Math.min(LG.box/im.naturalWidth,LG.box/im.naturalHeight),w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc);
+    const sc=item.px_scale||Math.min(LG.box/im.naturalWidth,LG.box/im.naturalHeight),w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc);
     const c=document.createElement('div');c.className='abs';c.id='logo_'+item.key;c.style.cssText=`left:${item.cx-w/2}px;top:${item.cy-h/2}px;width:${w}px;height:${h}px;z-index:3`;
     const layer=(css)=>{const i=document.createElement('img');i.src=uri;i.style.cssText=`position:absolute;left:0;top:0;width:${w}px;height:${h}px;${css}`;c.appendChild(i);return i};
     const G=LG.glow,SH=LG.shadow,E=LG.extrude_px;
@@ -85,9 +85,8 @@ async function init(cfg){
   // cards
   const K=cfg.card;
   // a phone card is the recording itself in its own shape: no bezel, no bars, rounded corners, thin light edge drawn over the outer edge, soft shadow
-  function card(id,x,y,w,h){const c=document.createElement('div');c.className='abs';c.id=id;c.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${K.radius}px;overflow:hidden;box-shadow:${K.shadow_base};z-index:5`;
-    const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';c.appendChild(cv);
-    const ring=document.createElement('div');ring.style.cssText=`position:absolute;left:0;top:0;right:0;bottom:0;border:${K.edge_px}px solid ${K.edge_color};border-radius:${K.radius}px;box-sizing:border-box`;c.appendChild(ring);document.body.appendChild(c);return{c,cv}}
+  function card(id,x,y,w,h0){const h=phoneH(w),c=document.createElement('div');c.className='abs';c.id=id;c.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;box-shadow:${K.shadow_base};z-index:5`;
+    const cv=phoneBuild(c,w,h);document.body.appendChild(c);return{c,cv}}
   {const P=Z.plan_card,cd=card('plan',P.cx-P.w/2,P.y,P.w,P.h);EL.plan={el:cd.c,kind:'card',unit:'plan',fs:K.text_size,margin:true,cv:cd.cv,last:-1}}
   const R=Z.row_cards,span=3*R.w+2*R.gap,x0=cfg.center_x-span/2;
   for(let i=0;i<3;i++){const x=x0+i*(R.w+R.gap);
@@ -107,6 +106,16 @@ async function init(cfg){
   if(cfg.firstcut){for(const k of ['bg','person_head','person_body','watermark']){const e=EL[k].el;e.style.background='transparent';e.innerHTML='';if(k==='bg'||k==='watermark')e.style.display='none'}}
   window.__ready=true;
 }
+// phone: black bezel and a thin steel rim around the recording (screen inset by bezel+rim on every side, keeps the recording's aspect)
+function phoneH(w){const P=CFG.phone.bezel_px+CFG.phone.rim_px;return Math.round((w-2*P)/CFG.card.aspect+2*P)}
+function phoneBuild(c,w,h){const ph=CFG.phone,P=ph.bezel_px+ph.rim_px,sw=w-2*P,R=Math.round(ph.radius_pct*sw),rf=ph.rim_from.join(','),rt=ph.rim_to.join(',');c.style.borderRadius=(R+P)+'px';
+  const mk=(css)=>{const d=document.createElement('div');d.style.cssText='position:absolute;'+css;c.appendChild(d);return d};
+  mk(`left:0;top:0;right:0;bottom:0;border-radius:${R+P}px;background:linear-gradient(135deg,rgb(${rf}),rgb(${rt}));box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)`);
+  const glint=mk(`left:0;top:0;right:0;bottom:0;border-radius:${R+P}px;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 62%);background-size:300% 100%;background-position:100% 0;opacity:0`);
+  mk(`left:${ph.rim_px}px;top:${ph.rim_px}px;right:${ph.rim_px}px;bottom:${ph.rim_px}px;border-radius:${R+ph.bezel_px}px;background:#050607`);
+  const scr=mk(`left:${P}px;top:${P}px;right:${P}px;bottom:${P}px;border-radius:${R}px;overflow:hidden;background:#000`);
+  const cv=document.createElement('canvas');cv.width=sw;cv.height=h-2*P;cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';scr.appendChild(cv);
+  const shade=mk(`left:0;top:0;right:0;bottom:0;border-radius:${R+P}px;opacity:0;pointer-events:none`);c._ph={pad:P,glint,shade};return cv}
 function setGuides(on){const g=EL.__guides;g.innerHTML='';if(!on)return;const S=CFG.safe,C=CFG.canvas,Z=CFG.zones;g.style.cssText='position:absolute;left:0;top:0;z-index:40';
   const add=(x,y,w,h,label,col)=>{const e=document.createElement('div');e.className='guide';e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;${col?'border-color:'+col+';color:'+col:''}`;e.innerHTML=label?`<span style="position:absolute;left:6px;top:4px">${label}</span>`:'';g.appendChild(e)};
   add(S.left,S.top,C.width-S.left-S.right,S.captions_end_y-S.top,'SAFE BOX','rgba(120,255,160,.9)');
@@ -185,7 +194,8 @@ function render(t){
       E.el.style.display='flex';[...E.el.children].forEach((s,i)=>s.style.color=i<=wi?P.color_current:P.color_dim);out.caption={sig:[key,wi]}}}
   return out}
 // ---------- measurement ----------
-function toScreen(E,lx,ly){const cs=getComputedStyle(E.el),M=new DOMMatrix(cs.transform),w=E.el.offsetWidth,h=E.el.offsetHeight,ox=E.el.offsetLeft+w/2,oy=E.el.offsetTop+h/2,x=lx-w/2,y=ly-h/2;return[ox+M.a*x+M.c*y+M.e,oy+M.b*x+M.d*y+M.f]}
+function toScreen(E,lx,ly){const cs=getComputedStyle(E.el),M=new DOMMatrix(cs.transform),w=E.el.offsetWidth,h=E.el.offsetHeight,ox=E.el.offsetLeft+w/2,oy=E.el.offsetTop+h/2,x=lx-w/2,y=ly-h/2;
+  const X=M.m11*x+M.m21*y+M.m41,Y=M.m12*x+M.m22*y+M.m42,Wd=M.m14*x+M.m24*y+M.m44;return[ox+X/Wd,oy+Y/Wd]}   // full 4x4 so the perspective of a turned phone is projected correctly
 function personD(x,y){const H=CFG.zones.person_head,B=CFG.zones.person_body,dx=(x-(H.x+H.w/2))/(H.w/2),dy=(y-(H.y+H.h/2))/(H.h/2);return{d:Math.hypot(dx,dy),body:(x>=B.x&&x<=B.x+B.w&&y>=B.y)}}
 function covered(x,y){if(window.__matte){const ix=Math.floor(x/4),iy=Math.floor(y/4);return ix>=0&&ix<270&&iy>=0&&iy<480&&window.__matte[iy*270+ix]===1}const q=personD(x,y);return q.d<=1||q.body}
 function setFrameData(mb,fb){const un=(b)=>{const s=atob(b),a=new Uint8Array(270*480);for(let i=0;i<a.length;i++)a[i]=(s.charCodeAt(i>>3)>>(7-(i&7)))&1;return a};
@@ -205,7 +215,7 @@ function measure(t){
       res[k]={kind:E.kind,group:E.group||null,unit:E.unit||k,fs:E.fs,margin:E.margin,bleed_left:!!E.bleed_left,op:+op.toFixed(4),rect:r.map(v=>+v.toFixed(2)),sig:(sig[k]||{sig:[]}).sig,phase:(sig[k]||{}).phase||null};
       if(E.item&&E.item.c_box&&op>0.02){const c=E.item.c_box;let n=0,tot=0,mind=9;for(let sy=c.y0;sy<=c.y1;sy+=3)for(let sx=c.x0;sx<=c.x1;sx+=3){const p=toScreen(E,sx*E.sc,sy*E.sc),q=personD(p[0],p[1]);tot++;if(q.d<=1||q.body)n++;mind=Math.min(mind,q.d)}res[k].c_cov=n;res[k].c_samples=tot;res[k].c_min_d=+mind.toFixed(3)}
       if(E.keys&&E.cur&&op>0.02){const c=E.cur,st=4;let n=0,tot=0;const quads=[];
-        for(const kb of E.keys){let ky0=kb[1],ky1=kb[3];if(kb[5]){const u=clamp((E.clipT-kb[5].tA)/(kb[5].tB-kb[5].tA));ky0=kb[1]+(kb[5].y0B-kb[1])*u;ky1=kb[3]+(kb[5].y1B-kb[3])*u}const lx0=kb[0]*c.w,lx1=kb[2]*c.w,ly0=(ky0-c.s0)/(c.s1-c.s0)*c.h,ly1=(ky1-c.s0)/(c.s1-c.s0)*c.h;
+        for(const kb of E.keys){let ky0=kb[1],ky1=kb[3];if(kb[5]){const u=clamp((E.clipT-kb[5].tA)/(kb[5].tB-kb[5].tA));ky0=kb[1]+(kb[5].y0B-kb[1])*u;ky1=kb[3]+(kb[5].y1B-kb[3])*u}const Pd=E.el._ph?E.el._ph.pad:0,iw=c.w-2*Pd,ih=c.h-2*Pd,lx0=Pd+kb[0]*iw,lx1=Pd+kb[2]*iw,ly0=Pd+(ky0-c.s0)/(c.s1-c.s0)*ih,ly1=Pd+(ky1-c.s0)/(c.s1-c.s0)*ih;
           quads.push([[lx0,ly0],[lx1,ly0],[lx1,ly1],[lx0,ly1]].map(p=>toScreen(E,p[0],p[1])));
           let kn=0,kt=0;for(let y=ly0;y<ly1;y+=st)for(let x=lx0;x<lx1;x+=st){const p=toScreen(E,x+st/2,y+st/2);tot++;kt++;if(covered(p[0],p[1])){n++;kn++}}
           (res[k].key_by=res[k].key_by||{})[kb[4]||'key']=[kn*st*st,kt*st*st]}

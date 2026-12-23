@@ -1,7 +1,7 @@
 // Scene layer for the creator reel (scenes 1-9). Loaded by page.html; only active when CFG.stl (a timeline from style.json "timelines") is set.
 // Everything is a pure function of t. Logos and meme are still driven by render() in page.html (the old code), through a synthetic test_timeline.
 let TT={},SCN={};
-function cardEl(id,x,y,w,h,canvas){const K=CFG.card;const c=document.createElement('div');c.className='abs';c.id=id;c.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${K.radius}px;overflow:hidden;box-shadow:${K.shadow_base};z-index:5;opacity:0;visibility:hidden`;
+function cardEl(id,x,y,w,h,canvas){const K=CFG.card;if(canvas){h=phoneH(w);const c=document.createElement('div');c.className='abs';c.id=id;c.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;box-shadow:${K.shadow_base};z-index:5;opacity:0;visibility:hidden`;const cv=phoneBuild(c,w,h);document.body.appendChild(c);return{c,cv,ring:null}}const c=document.createElement('div');c.className='abs';c.id=id;c.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${K.radius}px;overflow:hidden;box-shadow:${K.shadow_base};z-index:5;opacity:0;visibility:hidden`;
   let cv=null;if(canvas){cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';c.appendChild(cv)}
   const ring=document.createElement('div');ring.style.cssText=`position:absolute;left:0;top:0;right:0;bottom:0;border:${K.edge_px}px solid ${K.edge_color};border-radius:${K.radius}px;box-sizing:border-box`;c.appendChild(ring);document.body.appendChild(c);return{c,cv,ring}}
 function measureText(txt,font,html){const m=document.createElement('span');m.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font:${font}`;if(html)m.innerHTML=txt;else m.textContent=txt;document.body.appendChild(m);const w=m.getBoundingClientRect().width;m.remove();return w}
@@ -15,7 +15,7 @@ function mkLabel(id,lines,x,cx,y,tilt,serif,unitGroup){
   const E={el:lp.wrap,kind:'label',unit:id,group:unitGroup||null,fs,margin:true,tilt,w,h};EL[id]=E;return E}
 function mkTitle(name,def,serif){
   const T=CFG.title,strips=def.strips,fsz=def.font_size,sh=Math.round(fsz*1.25+2*T.pad_y),pw=def.width,step=sh-T.strip_overlap,totalH=sh+(strips.length-1)*step;
-  const top0=T.centre_y-totalH/2,Cx=CFG.center_x,Cy=T.centre_y,list=[];
+  const Cx=def.cx||CFG.center_x,Cy=def.cy||T.centre_y,top0=Cy-totalH/2,list=[];
   strips.forEach((st,si)=>{
     const tw=measureText(st.text,`800 ${fsz}px ${serif}`);if(tw>pw-2*T.pad_x)throw new Error(`title "${st.text}" is ${tw.toFixed(0)} px wide, max ${pw-2*T.pad_x}`);
     const id=`t_${name}_${si}`,tp=paper(id,pw,sh,{...T.rip,seed:T.rip.seed+si+(name==='rules'?7:0)},T.paper,T.shadow);
@@ -23,9 +23,9 @@ function mkTitle(name,def,serif){
     const txtLeft=Math.round((pw-tw)/2),txt=document.createElement('div');txt.className='abs';txt.style.cssText=`left:${txtLeft}px;top:${T.pad_y}px;white-space:nowrap;font:800 ${fsz}px/${fsz*1.25}px ${serif};color:${T.ink}`;
     const kw=st.key_word?st.text.indexOf(st.key_word):-1;
     const chars=[...st.text].map((ch,i)=>{const sp=document.createElement('span');sp.textContent=ch;if(kw>=0&&i>=kw&&i<kw+st.key_word.length)sp.style.color=T.key_color;if(st.typed)sp.style.visibility='hidden';txt.appendChild(sp);return sp});
-    tp.paper.appendChild(txt);let cur=null;
+    tp.paper.appendChild(txt);let cur=null,ov=null;if(name==='portfolio'){ov=document.createElement('div');ov.style.cssText='position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,0)';tp.paper.appendChild(ov)}
     if(st.typed){cur=document.createElement('span');cur.style.cssText=`position:absolute;top:${T.pad_y+fsz*0.14}px;width:5px;height:${fsz*0.98}px;background:${T.cursor_color};visibility:hidden`;tp.wrap.appendChild(cur)}
-    const E={el:tp.wrap,kind:'title',unit:'title_'+name,fs:fsz,margin:true,chars,cur,txtLeft,typed:st.typed,tilt:st.tilt_deg,hw:pw/2,hh:sh/2,px:Cx-left,py:Cy-top};EL[id]=E;list.push(E)});
+    const E={el:tp.wrap,kind:'title',unit:'title_'+name,fs:fsz,margin:true,ov,chars,cur,txtLeft,typed:st.typed,tilt:st.tilt_deg,hw:pw/2,hh:sh/2,px:Cx-left,py:Cy-top};EL[id]=E;list.push(E)});
   TT[name]=list}
 function labelW(lines,serif,slack){const L=CFG.label;return Math.round(Math.max(...lines.map(l=>measureText(l,`800 ${L.font_size}px ${serif}`)))+2*L.pad_x+slack)}
 async function initS(cfg,serif,sans){
@@ -46,23 +46,17 @@ async function initS(cfg,serif,sans){
   // scene 8 labels: three row labels on two levels (the three lines are too wide for one level), and the big-screen labels
   {const L8=cfg.labels8;L8.row.forEach((tx,i)=>{const P=L8.row_pos[i],w=labelW([tx],serif,16);mkLabel('lab8_row'+i,[tx],null,P.right!=null?P.right-w/2:P.cx,P.y,P.tilt,serif,'row')});
     L8.agent.forEach((a,i)=>mkLabel('lab8_agent'+i,a.lines,a.x,null,a.y,a.tilt,serif,'row'))}
-  // scene 9 buttons (pill, off-white, drawn icon, text; no link, address or number)
-  {const Bc=cfg.buttons,ic={envelope:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 7.2l8.2 6.2 8.2-6.2"/>',chat:'<path d="M4.5 4.5h15a1.5 1.5 0 011.5 1.5v9a1.5 1.5 0 01-1.5 1.5H11l-5 4v-4H4.5A1.5 1.5 0 013 15V6a1.5 1.5 0 011.5-1.5z"/>',grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>'};
-    const ws=Bc.items.map(it=>Math.round(2*Bc.pad_x+Bc.icon+Bc.icon_gap+measureText(it.text,`800 ${Bc.font_size}px ${sans}`)));
-    for(let row=0;row<2;row++){const idx=Bc.items.map((it,i)=>i).filter(i=>Bc.items[i].row===row),tot=idx.reduce((a,i)=>a+ws[i],0)+(idx.length-1)*Bc.gap;let x=Bc.cx-tot/2;
-      for(const i of idx){const it=Bc.items[i],w=ws[i],d=document.createElement('div');d.className='abs';d.id='btn_'+it.key;
-        d.style.cssText=`left:${x}px;top:${Bc.row_y[row]}px;width:${w}px;height:${Bc.h}px;border-radius:${Bc.h/2}px;background:${Bc.fill};color:${Bc.ink};box-shadow:0 14px 26px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;gap:${Bc.icon_gap}px;font:800 ${Bc.font_size}px/1 ${sans};white-space:nowrap;overflow:hidden;opacity:0;visibility:hidden;z-index:4`;
-        d.innerHTML=`<svg width="${Bc.icon}" height="${Bc.icon}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[it.icon]}</svg><span>${it.text}</span>`;
-        const rp=document.createElement('div');rp.style.cssText=`position:absolute;left:50%;top:50%;width:${w*1.5}px;height:${w*1.5}px;border-radius:50%;background:rgba(255,255,255,.9);opacity:0;transform:translate(-50%,-50%) scale(0);pointer-events:none`;d.appendChild(rp);
-        document.body.appendChild(d);EL['btn_'+it.key]={el:d,kind:'button',unit:'btn_'+it.key,fs:Bc.font_size,margin:true,rip:rp,w};x+=w+Bc.gap}}}
+  // cursor: black arrow with a white outline (hot spot = the tip)
+  {const Cu=cfg.cursor,k=Cu.height/36,d=document.createElement('div');d.className='abs';d.id='cursor';d.style.cssText=`left:0;top:0;width:${24*k}px;height:${Cu.height}px;z-index:8;opacity:0;visibility:hidden;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))`;
+    d.innerHTML=`<svg width="${24*k}" height="${Cu.height}" viewBox="0 0 24 36"><path d="M2 2 L2 30 L8.6 24.2 L13 34 L17.2 32 L12.8 22.6 L21 22.4 Z" fill="#000" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>`;document.body.appendChild(d);EL.cursor={el:d,kind:'cursor',unit:'cursor',fs:40,margin:true}}
   // reel card (his own reel, muted)
-  {const R=Z.reel_card,cd=cardEl('reel',R.cx-R.w/2,R.top,R.w,R.h,true);EL.reel={el:cd.c,kind:'card',unit:'reel',fs:CFG.card.text_size,margin:true,cv:cd.cv,last:-1,keys:cfg.reel_keys,big:true,cur:{w:R.w,h:R.h,s0:0,s1:1}}}
+  {const R=Z.reel_card,cd=cardEl('reel',R.cx-R.w/2,R.top,R.w,R.h,true);EL.reel={el:cd.c,kind:'card',unit:'reel',fs:CFG.card.text_size,margin:true,cv:cd.cv,last:-1,keys:cfg.reel_keys,big:true,cur:{w:R.w,h:phoneH(R.w),s0:0,s1:1}}}
   // result card with the real numbers
   {const R=Z.result_card,Rs=cfg.result,cd=cardEl('result',R.cx-R.w/2,R.top,R.w,R.h,false);cd.c.style.background='#14171C';
     const rows=Rs.rows.map(([a,b],i)=>`<div style="position:absolute;left:44px;right:44px;top:${28+i*((R.h-56)/Rs.rows.length)}px;height:${(R.h-56)/Rs.rows.length}px;display:flex;align-items:center;justify-content:space-between;font:800 ${Rs.font_size}px/1 ${sans};color:#F2F4F7;${i?'border-top:2px solid rgba(255,255,255,.14)':''}"><span>${a}</span><span style="color:#7EE2A8">${b}</span></div>`).join('');
     cd.c.insertAdjacentHTML('afterbegin',rows);EL.result={el:cd.c,kind:'card',unit:'result',fs:Rs.font_size,margin:true}}
   // row cards double as the big agent screens (one element per agent: it is the same screen leaving its slot)
-  for(let i=0;i<3;i++){const E=EL['card'+i];EL['label'+i].tilt=CFG.label.tilts[i];E.big=false;E.keys=cfg.agents[i].keys;E.cur={w:Z.row_cards.w,h:Z.row_cards.h,s0:0,s1:1};E.key=''}
+  for(let i=0;i<3;i++){const E=EL['card'+i];EL['label'+i].tilt=CFG.label.tilts[i];E.big=false;E.keys=cfg.agents[i].keys;E.cur={w:Z.row_cards.w,h:phoneH(Z.row_cards.w),s0:0,s1:1};E.key=''}
 }
 function lerp(a,b,u){return a+(b-a)*u}
 function animTitle(list,D,t,seed){
@@ -82,12 +76,19 @@ function animLabel(E,inT,outT,t,idleWin,seed,slide){
   const id=p.phase==='hold'?idleAt(idleWin,t,seed):{r:0,y:0};
   apply(E.el,op,`translate(0px,${(id.y+sy).toFixed(3)}px) rotate(${(E.tilt+id.r).toFixed(4)}deg) scale(${sc.toFixed(5)})`);return{sig:[PHN[p.phase]],phase:p.phase}}
 function drawSlice(E,fr,fi,s0,s1,w,h){
-  const W=Math.max(2,Math.round(w)),H=Math.max(2,Math.round(h)),key=fi+'|'+W+'|'+H+'|'+s0.toFixed(4)+'|'+s1.toFixed(4);if(E.key===key)return;E.key=key;
+  const Pd=E.el._ph.pad,W=Math.max(2,Math.round(w)-2*Pd),H=Math.max(2,Math.round(h)-2*Pd),key=fi+'|'+W+'|'+H+'|'+s0.toFixed(4)+'|'+s1.toFixed(4);if(E.key===key)return;E.key=key;
   if(E.cv.width!==W)E.cv.width=W;if(E.cv.height!==H)E.cv.height=H;
   const im=fr[fi],cx=E.cv.getContext('2d');cx.drawImage(im,0,s0*im.naturalHeight,im.naturalWidth,(s1-s0)*im.naturalHeight,0,0,W,H)}
-function riseSimple(E,S,M,t,frames,seed,drift){ // card that rises from behind the person, holds (idle sway), sinks back
+function phoneAnim(E,t,inT,outT,sign,mc){ // turned in, eases to the front, slow sway, one glint along the rim, far side shaded; returns the 3D part of the transform
+  const Ph=CFG.phone,P=E.el._ph,e=ease('out_soft',clamp((t-inT)/Ph.yaw_enter_dur));let yaw=sign*Ph.yaw_enter_deg*(1-e),pitch=0;
+  const env=sstep(inT+Ph.yaw_enter_dur,inT+Ph.yaw_enter_dur+0.4,t)*(outT==null?1:1-sstep(outT-0.2,outT,t)),ph0=2*Math.PI*(t-inT)/Ph.sway_period_s+sign,A=lerp(Ph.yaw_sway_deg,Ph.zoom_sway_deg,mc||0);
+  yaw+=env*A*Math.sin(ph0);pitch=env*Ph.pitch_sway_deg*Math.sin(ph0+1.3);
+  const u=(t-(inT+Ph.glint_delay))/Ph.glint_dur;if(u>0&&u<1){P.glint.style.opacity=(0.9*Math.sin(Math.PI*u)).toFixed(3);P.glint.style.backgroundPosition=(100-100*u).toFixed(2)+'% 0'}else P.glint.style.opacity=0;
+  const a=Ph.far_shade_max*clamp(Math.abs(yaw)/Ph.yaw_enter_deg);P.shade.style.opacity=1;P.shade.style.background=`linear-gradient(${yaw>0?'270deg':'90deg'},rgba(0,0,0,${a.toFixed(3)}),rgba(0,0,0,0) 75%)`;
+  return ` perspective(${Ph.focal_px}px) rotateY(${yaw.toFixed(3)}deg) rotateX(${pitch.toFixed(3)}deg)`}
+function riseSimple(E,S,M,t,frames,seed,drift,sign){ // card that rises from behind the person, holds (idle sway), sinks back
   const p=ph(t,S.in,M.in_dur,S.out,M.out_dur),r=riseCard(p,M),id=p.phase==='hold'?idleAt([S.in+M.in_dur,S.out],t,seed||2.1):{r:0,y:0};
-  const hu=drift?clamp((t-(S.in+M.in_dur))/(S.out-(S.in+M.in_dur))):0,dsc=1+(drift||0)*hu;apply(E.el,r.op,`translate(0px,${(r.ty+id.y).toFixed(3)}px) rotate(${id.r.toFixed(4)}deg) scale(${dsc.toFixed(5)})`);let fi=-1;
+  const hu=drift?clamp((t-(S.in+M.in_dur))/(S.out-(S.in+M.in_dur))):0,dsc=1+(drift||0)*hu;apply(E.el,r.op,`translate(0px,${(r.ty+id.y).toFixed(3)}px) rotate(${id.r.toFixed(4)}deg) scale(${dsc.toFixed(5)})`+(E.el._ph&&r.op>0?phoneAnim(E,t,S.in,S.out,sign||1,0):''));let fi=-1;
   if(frames){fi=Math.max(0,Math.min(frames.length-1,Math.floor(Math.max(0,t-S.in)*CFG.media.frame_fps)));drawFrame(E,frames,fi)}return{sig:[PHN[p.phase],fi],phase:p.phase}}
 function renderS(t){
   const out=render(t),S=CFG.stl,MO=CFG.motion,Z=CFG.zones;
@@ -99,8 +100,8 @@ function renderS(t){
     const id=p.phase==='hold'?idleAt([P.in+0.5,P.out-0.1],t,1.3):{r:0,y:0};apply(EL.pill.el,op,`translate(0px,${(dy+id.y).toFixed(3)}px) rotate(${(-1.2+id.r).toFixed(4)}deg) scale(${sc.toFixed(5)})`);
     out.pill={sig:[PHN[p.phase]],phase:p.phase};out.pillsub=animLabel(EL.pillsub,P.in+0.15,P.out,t,[P.in+0.6,P.out-0.1],2.2)}
   // reel (scene 1), plan (scene 2a), result (scene 2b)
-  out.reel=riseSimple(EL.reel,S.reel||{in:9999,out:10000},MO.card,t,CLIPFR['reel-playing'],2.1,MO.card.drift_scale);
-  out.plan=riseSimple(EL.plan,S.plan||{in:9999,out:10000},MO.card,t,CLIPFR['plan-file']);
+  out.reel=riseSimple(EL.reel,S.reel||{in:9999,out:10000},MO.card,t,CLIPFR['reel-playing'],2.1,MO.card.drift_scale,1);
+  out.plan=riseSimple(EL.plan,S.plan||{in:9999,out:10000},MO.card,t,CLIPFR['plan-file'],null,null,-1);
   {const Pl=S.plan;out.lab_plan=Pl?animLabel(EL.lab_plan,Pl.label.in,Pl.label.out,t,[Pl.label.in+0.4,Pl.label.out-0.1],3.3):animLabel(EL.lab_plan,9999,10000,t)}
   out.result=riseSimple(EL.result,S.result||{in:9999,out:10000},MO.card,t,null);
   {const Rs=S.result;out.lab_result=Rs?animLabel(EL.lab_result,Rs.label.in,Rs.label.out,t,[Rs.label.in+0.4,Rs.label.out-0.1],4.4):animLabel(EL.lab_result,9999,10000,t)}
@@ -110,10 +111,10 @@ function renderS(t){
   const A=(rowCfg&&rowCfg.agents_key)?CFG[rowCfg.agents_key]:(S.agents_key?CFG[S.agents_key]:CFG.agents);
   let dimEnv=0;if(rowCfg&&rowCfg.shuffles){const g0=rowCfg.shuffles[0].grow,sl=rowCfg.shuffles[rowCfg.shuffles.length-1];dimEnv=sstep(g0,g0+0.2,t)*(1-sstep(sl.shrink,sl.shrink+0.3,t))}
   for(let i=0;i<3;i++){
-    const E=EL['card'+i],ag=A[i],fr=CLIPFR[ag.clip],slot={cx:x0+i*(R0.w+R0.gap)+R0.w/2,cy:R0.y+R0.h/2,w:R0.w,h:R0.h},big={cx:BG.cx,cy:BG.top+BG.h/2,w:BG.w,h:BG.h};
-    let op=0,ty=0,m=0,phase='pre',clipT=0,idl={r:0,y:0};
-    if(solo&&solo.agent===i){const M=MO.card,p=ph(t,solo.in,M.in_dur,solo.out,M.out_dur),r=riseCard(p,M);op=r.op;ty=r.ty;m=1;phase=p.phase;clipT=ag.key_t+(t-(solo.in+solo.out)/2);if(p.phase==='hold')idl=idleAt([solo.in+M.in_dur,solo.out],t,3.7+i)}
-    else if(rowCfg){const inT=rowCfg.in+i*MR.stagger,outT=rowCfg.out+i*MR.out_stagger,p=ph(t,inT,MR.in_dur,outT,MR.out_dur),r=riseCard(p,MR);op=r.op;ty=r.ty;phase=p.phase;clipT=t-inT;
+    const E=EL['card'+i],ag=A[i],fr=CLIPFR[ag.clip],Hr=phoneH(R0.w),Hb=phoneH(BG.w),slot={cx:x0+i*(R0.w+R0.gap)+R0.w/2,cy:R0.y+Hr/2,w:R0.w,h:Hr},big={cx:BG.cx,cy:BG.top+Hb/2,w:BG.w,h:Hb};
+    let op=0,ty=0,m=0,phase='pre',clipT=0,idl={r:0,y:0},inRef=9999,outRef=null;
+    if(solo&&solo.agent===i){const M=MO.card,p=ph(t,solo.in,M.in_dur,solo.out,M.out_dur),r=riseCard(p,M);op=r.op;ty=r.ty;m=1;phase=p.phase;inRef=solo.in;outRef=solo.out;clipT=ag.key_t+(t-(solo.in+solo.out)/2);if(p.phase==='hold')idl=idleAt([solo.in+M.in_dur,solo.out],t,3.7+i)}
+    else if(rowCfg){const inT=rowCfg.in+i*MR.stagger,outT=rowCfg.out+i*MR.out_stagger,p=ph(t,inT,MR.in_dur,outT,MR.out_dur),r=riseCard(p,MR);op=r.op;ty=r.ty;phase=p.phase;clipT=t-inT;inRef=inT;outRef=outT;
       const sh=(rowCfg.shuffles||[]).find(s=>s.agent===i);
       if(sh){const gd=SH.grow_dur,sd=SH.shrink_dur;
         if(t>=sh.grow&&t<sh.grow+gd)m=ease('overshoot_small',(t-sh.grow)/gd);else if(t>=sh.grow+gd&&t<sh.shrink)m=1;else if(t>=sh.shrink&&t<sh.shrink+sd)m=1-ease('in_out',(t-sh.shrink)/sd);
@@ -125,7 +126,7 @@ function renderS(t){
     const s0=0,s1=1;
     const fi=Math.max(0,Math.min(fr.length-1,Math.floor(Math.max(0,clipT)*CFG.media.frame_fps)));
     E.el.style.left=(cx-w/2)+'px';E.el.style.top=(cy-h/2)+'px';E.el.style.width=w+'px';E.el.style.height=h+'px';E.el.style.zIndex=m>0.001?7:5;
-    apply(E.el,op,`translate(0px,${(ty+idl.y).toFixed(3)}px) rotate(${(tilt+idl.r).toFixed(4)}deg)`);
+    apply(E.el,op,`translate(0px,${(ty+idl.y).toFixed(3)}px) rotate(${(tilt+idl.r).toFixed(4)}deg)`+(op>0?phoneAnim(E,t,inRef,outRef,[1,-1,1][i],mc):''));
     if(op>0.001)drawSlice(E,fr,fi,s0,s1,w,h);
     E.keys=ag.keys;E.clipT=clipT;E.big=m>0.001;E.cur={w:E.el.offsetWidth,h:E.el.offsetHeight,s0,s1};
     out['card'+i]={sig:[PHN[phase],Math.round(m*1000),fi],phase:m>0.001&&m<0.999?'in':phase};
@@ -136,13 +137,13 @@ function renderS(t){
   }
   out.lab_solo=S.solo?animLabel(EL.lab_solo,S.solo.label.in,S.solo.label.out,t,[S.solo.label.in+0.4,S.solo.label.out-0.1],6.2):animLabel(EL.lab_solo,9999,10000,t);
   out.lab_row6=S.row6?animLabel(EL.lab_row6,S.row6.label.in,S.row6.label.out,t,[S.row6.label.in+0.4,S.row6.label.out-0.1],7.3):animLabel(EL.lab_row6,9999,10000,t);
-  // scene 9: three tap buttons rise from behind the head; the portfolio button is tapped (blue fill, small ripple)
-  {const Bt=S.buttons,Bc=CFG.buttons,M=MO.row;let bi=0;
-    for(const it of Bc.items){const E=EL['btn_'+it.key],tin=Bt?Bt.in[it.key]:9999,p=ph(t,tin,M.in_dur,null,0.2),r=riseCard(p,M),id=p.phase==='hold'?idleAt([tin+M.in_dur,S.duration],t,5.5+bi):{r:0,y:0};
-      let sc=1,tu=-1;if(Bt&&Bt.tap!=null&&it.key==='portfolio'&&t>=Bt.tap)tu=(t-Bt.tap)/Bc.tap_dur;
-      if(tu>=0&&tu<0.3)sc=1-0.07*Math.sin(Math.PI*tu/0.3);const on=tu>=0.02;
-      E.el.style.background=on?Bc.tap_fill:Bc.fill;E.el.style.color=on?Bc.tap_ink:Bc.ink;
-      E.rip.style.opacity=tu>=0&&tu<=1?(0.55*(1-tu)).toFixed(3):0;E.rip.style.transform=`translate(-50%,-50%) scale(${(tu>=0?Math.min(1,tu):0).toFixed(3)})`;
-      apply(E.el,r.op,`translate(0px,${(r.ty+id.y).toFixed(3)}px) rotate(${id.r.toFixed(4)}deg) scale(${sc.toFixed(4)})`);
-      out['btn_'+it.key]={sig:[PHN[p.phase],tu<0?-1:Math.round(Math.min(tu,1)*100)],phase:p.phase};bi++}}
+  // scene 9: the Portfolio box (serif title box) is hovered and pressed by a cursor
+  {const Pf=S.portfolio,Cu=CFG.cursor,E=TT.portfolio&&TT.portfolio[0],C=EL.cursor;
+    if(E){let lift=0,sc=1,dim=0;if(Pf){lift=Cu.hover_lift_px*sstep(Pf.land,Pf.land+0.12,t);const pu=sstep(Pf.press,Pf.press+0.06,t);sc=1-(1-Cu.press_scale)*pu;dim=Cu.press_dim*pu}
+      E.el.style.filter=`drop-shadow(0 ${(14+lift*1.4).toFixed(2)}px ${(26+lift*1.8).toFixed(2)}px rgba(0,0,0,${(0.38+lift*0.012).toFixed(3)}))`;
+      E.el.style.transform+=` translate(${E.hw}px,${E.hh}px) scale(${sc.toFixed(4)}) translate(${-E.hw}px,${-E.hh}px) translate(0px,${(-lift).toFixed(2)}px)`;E.ov.style.background=`rgba(0,0,0,${dim.toFixed(3)})`;
+      if(out[E.el.id])out[E.el.id].sig.push(Math.round(lift*10),Math.round(sc*1000))}
+    if(C){const D=S.titles&&S.titles.portfolio||{in:9999,out:10000},p=ph(t,D.in,Cu.glide_dur,D.out,0.1);let op=0,sc=1,x=Cu.start[0],y=Cu.start[1];
+      if(p.phase!=='pre'&&p.phase!=='gone'){const u=ease('out_soft',clamp((t-D.in)/Cu.glide_dur)),c=Cu.control,P0=Cu.start,P1=Cu.land_tip;x=(1-u)*(1-u)*P0[0]+2*(1-u)*u*c[0]+u*u*P1[0];y=(1-u)*(1-u)*P0[1]+2*(1-u)*u*c[1]+u*u*P1[1];op=clamp((t-D.in)/Cu.fade_in);if(p.uout>0){op=1;sc=1-ease('in_soft',p.uout)}}
+      const k=Cu.height/36;C.el.style.left=(x-2*k)+'px';C.el.style.top=(y-2*k)+'px';C.el.style.transformOrigin=`${2*k}px ${2*k}px`;apply(C.el,op,`scale(${sc.toFixed(4)})`);out.cursor={sig:[PHN[p.phase],Math.round(x),Math.round(y)],phase:p.phase}}}
   return out}

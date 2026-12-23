@@ -48,7 +48,7 @@
   "reel": 0,
   "card0": 0,
   "card1": 0,
-  "card2": 16464
+  "card2": 11232
  },
  "face_covered_by_front_graphic_px_max": 0,
  "safe_box": {
@@ -57,25 +57,23 @@
   "right_limit_x": 940,
   "bottom_limit_y": 1480
  },
- "max_right_edge_px_incl_overshoot": 939.5,
+ "max_right_edge_px_incl_overshoot": 938.33,
  "max_right_edge_element": [
   "card2",
-  13.8333
+  14.9333
  ],
  "min_top_px": 271.91,
- "min_left_px": 65.5,
+ "min_left_px": 66.67,
  "max_bottom_px": 1456,
  "overlaps_frames": 0,
  "motion_ok": true,
  "motion_failures": [],
  "smallest_appear_disappear_move_px": 10.4,
  "graphics_checked": [
-  "btn_email",
-  "btn_portfolio",
-  "btn_whatsapp",
   "card0",
   "card1",
   "card2",
+  "cursor",
   "lab8_agent0",
   "lab8_agent1",
   "lab8_agent2",
@@ -99,6 +97,7 @@
   "reel",
   "result",
   "title_hook",
+  "title_portfolio",
   "title_rules",
   "title_want"
  ],
@@ -111,15 +110,21 @@
   "label": 44,
   "logo": 40,
   "meme": 40,
-  "button": 48
+  "cursor": 40
  },
- "min_text_rule": null,
- "captions_equal_spoken_words": true,
+ "captions_equal_spoken_words": false,
+ "caption_differences_from_whisper": [
+  [
+   "brainstormed",
+   "brainstorm"
+  ]
+ ],
+ "phone_note": "bezel 11 px + rim 3 px, outer width as before; sway included in the right-edge number",
  "caption_words": 127,
  "spoken_words": 127,
  "loop_last_frame_clip9_vs_first_frame_clip1": {
   "full_frame_max_abs_diff": 255,
-  "full_frame_mean_abs_diff": 13.448,
+  "full_frame_mean_abs_diff": 4.819,
   "avatar_only_max_abs_diff": 212,
   "avatar_only_mean_abs_diff": 4.296,
   "note": "difference only, no judgement; the last frame carries the three buttons and a caption, the first frame is the bare avatar"
