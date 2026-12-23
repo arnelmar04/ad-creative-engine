@@ -1,0 +1,74 @@
+{
+ "full_render_aac": {
+  "lufs": -15.9,
+  "true_peak_dbtp": -1.9,
+  "audio_s": 44.885,
+  "end_silence_s_below_minus60dBFS": 0.0714,
+  "lead_silence_s": 0.0543
+ },
+ "review_1080p": {
+  "lufs": -15.9,
+  "true_peak_dbtp": -1.8,
+  "audio_s": 44.885,
+  "end_silence_s_below_minus60dBFS": 0.0714,
+  "lead_silence_s": 0.0543
+ },
+ "review_720p": {
+  "lufs": -15.9,
+  "true_peak_dbtp": -1.7
+ },
+ "video_1080p": {
+  "width": 1080,
+  "height": 1920,
+  "r_frame_rate": "30/1",
+  "duration": "44.866667",
+  "nb_frames": "1346"
+ },
+ "black_frames": 0,
+ "sizes_mb": {
+  "720p": 5.87,
+  "1080p": 15.04
+ },
+ "captions_face": {
+  "pixel_check_frames_touching_face": 0,
+  "max_px": 0,
+  "frames_checked": 1346
+ },
+ "mix": {
+  "where": "final mix only",
+  "limit_dbfs": -2.0,
+  "max_gain_reduction_db": 3.07,
+  "rule_max_db": 4.0,
+  "lufs_before_limiter": -15.8,
+  "true_peak_before_limiter_dbtp": 0.0,
+  "voice_alone_peak_dbfs": 1.07
+ },
+ "scene6_fixes": {
+  "ring": "ellipse centre (540,995) rx 155 ry 235, behind everything",
+  "ring_min_gap_px": {
+   "br0": 43.0,
+   "br1": 183.7,
+   "br2": 3.0,
+   "logo6c": 64.2,
+   "scr6": 49.0,
+   "logo6g": 45.4,
+   "badge0": 306.4,
+   "badge1": 184.6,
+   "badge2": 247.1,
+   "k6b": 465.0
+  },
+  "ring_note": "nearest is the right bracket lower-left corner at 3.0 px (alpha>60 ink, so about 4.5 px centre-line to centre-line); it touches and crosses nothing",
+  "badge3": "centre (915,735): ink right edge 939 (the 3 px amber ring included; 918 would have ended at 943)",
+  "github": {
+   "scale": 0.64,
+   "ink_box": [
+    736,
+    758,
+    899,
+    975
+   ],
+   "gap_to_bracket_px": 21.2,
+   "note": ">= 15 px at alpha>60 (21.2) and alpha>128 (30.2)"
+  }
+ }
+}

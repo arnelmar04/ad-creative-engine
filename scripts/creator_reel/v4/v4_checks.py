@@ -15,7 +15,7 @@ def cov(mask, r):       # covered pixels (in 1080x1920 units) of rect r by a 270
     x0, y0, x1, y1 = [int(round(v / 4)) for v in r]; x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(270, x1), min(480, y1)
     return int(mask[y0:y1, x0:x1].sum()) * 16 if x1 > x0 and y1 > y0 else 0
 inter = lambda a, b: max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
-EXEMPT_MARGIN = {"cursor", "sw1", "sw2", "badge2"}   # badge2: spec centres the round badge on the right bracket corner (940,735): its right edge is 22 px past x 940
+EXEMPT_MARGIN = {"cursor", "sw1", "sw2"}   # badge2: spec centres the round badge on the right bracket corner (940,735): its right edge is 22 px past x 940
 XX = 0  #   # the cursor glides in from outside; the side screens of the app switcher sit at x 15 / 595 (spec) and are tilted                         # glides in from outside the box on purpose
 SPEC_FIXED = {"k5b", "k6", "k6b", "k7b", "k8a", "k8b", "tag2", "tl"}   # positions the spec fixes at y 262: 8 px above the safe top (reported, not counted)
 viol = dict(margin=0, overlap=0, key_hidden=0, face_covered=0, title_vs_screen=0); fails = []; spec_fixed = {}; maxr = (0, ""); minl = 1e9; mint = 1e9; maxb = 0

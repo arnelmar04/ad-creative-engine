@@ -2,16 +2,22 @@
  "t": 27.0,
  "ink_boxes": {
   "ring6": [
-   324,
-   774,
-   755,
-   1205
+   383,
+   759,
+   695,
+   1230
   ],
   "br0": [
    98,
    733,
    341,
    986
+  ],
+  "br1": [
+   258,
+   310,
+   821,
+   704
   ],
   "br2": [
    698,
@@ -25,23 +31,98 @@
    322,
    973
   ],
+  "scr6": [
+   275,
+   330,
+   814,
+   710
+  ],
   "logo6g": [
-   722,
-   741,
-   913,
-   995
+   736,
+   758,
+   899,
+   975
+  ],
+  "badge0": [
+   75,
+   710,
+   124,
+   760
+  ],
+  "badge1": [
+   235,
+   678,
+   284,
+   728
+  ],
+  "badge2": [
+   890,
+   710,
+   939,
+   760
+  ],
+  "k6b": [
+   85,
+   273,
+   745,
+   296
   ]
  },
  "gaps": {
-  "ring6 | br0": 0.0,
-  "ring6 | br2": 22.0,
-  "ring6 | logo6c": 5.2,
-  "ring6 | logo6g": 0.0,
+  "ring6 | br0": 43.0,
+  "ring6 | br1": 183.7,
+  "ring6 | br2": 3.0,
+  "ring6 | logo6c": 64.2,
+  "ring6 | scr6": 49.0,
+  "ring6 | logo6g": 45.4,
+  "ring6 | badge0": 306.4,
+  "ring6 | badge1": 184.6,
+  "ring6 | badge2": 247.1,
+  "ring6 | k6b": 465.0,
+  "br0 | br1": 33.4,
   "br0 | br2": 357.0,
   "br0 | logo6c": 14.6,
-  "br0 | logo6g": 382.6,
+  "br0 | scr6": 23.0,
+  "br0 | logo6g": 398.9,
+  "br0 | badge0": 0.0,
+  "br0 | badge1": 32.0,
+  "br0 | badge2": 549.0,
+  "br0 | k6b": 437.0,
+  "br1 | br2": 62.9,
+  "br1 | logo6c": 48.2,
+  "br1 | scr6": 2.0,
+  "br1 | logo6g": 54.0,
+  "br1 | badge0": 138.9,
+  "br1 | badge1": 0.0,
+  "br1 | badge2": 73.9,
+  "br1 | k6b": 14.0,
   "br2 | logo6c": 377.2,
-  "br2 | logo6g": 1.0,
-  "logo6c | logo6g": 400.2
+  "br2 | scr6": 23.0,
+  "br2 | logo6g": 21.2,
+  "br2 | badge0": 574.0,
+  "br2 | badge1": 418.9,
+  "br2 | badge2": 0.0,
+  "br2 | k6b": 437.0,
+  "logo6c | scr6": 68.9,
+  "logo6c | logo6g": 416.6,
+  "logo6c | badge0": 27.4,
+  "logo6c | badge1": 23.4,
+  "logo6c | badge2": 608.6,
+  "logo6c | k6b": 446.0,
+  "scr6 | logo6g": 61.3,
+  "scr6 | badge0": 163.0,
+  "scr6 | badge1": 2.8,
+  "scr6 | badge2": 86.7,
+  "scr6 | k6b": 34.0,
+  "logo6g | badge0": 640.6,
+  "logo6g | badge1": 486.9,
+  "logo6g | badge2": 42.0,
+  "logo6g | k6b": 477.2,
+  "badge0 | badge1": 115.1,
+  "badge0 | badge2": 766.0,
+  "badge0 | k6b": 414.0,
+  "badge1 | badge2": 610.1,
+  "badge1 | k6b": 384.0,
+  "badge2 | k6b": 448.7
  }
 }

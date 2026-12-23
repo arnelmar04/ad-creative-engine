@@ -98,15 +98,15 @@ async function init(cfg){
    reg(d,{id:'keycard',kind:'card',group:'scr5',in:T.s5_card,out:T.s5_card_out,layer:'back',cw:W,ch:H})}
   // 6: layers back to front: ring, brackets, items, numbered badges, kicker (kicker last in the front layer)
   {const d=document.createElement('div');d.className='a';d.style.cssText='left:0;top:0;width:1080px;height:1920px';
-   d.innerHTML='<svg width="1080" height="1920" style="position:absolute;left:0;top:0"><circle id="ring6" cx="540" cy="990" r="215" fill="none" stroke="rgba(255,255,255,.47)" stroke-width="3" stroke-dasharray="1351" stroke-dashoffset="1351" transform="rotate(-90 540 990)"/></svg>';
-   reg(d,{id:'ring6',kind:'ring',group:'g6r',in:T.s6_ring,out:T.s6_out,ring:true,ring6:true,layer:'back',rectFn:()=>[325,775,755,1205]})}
-  const BR=[[100,735,340,985],[260,312,820,703],[700,735,940,985]],BG=['g6a','g6b','g6c'],BD=[[100,735],[260,703],[940,735]];
+   d.innerHTML='<svg width="1080" height="1920" style="position:absolute;left:0;top:0"><path id="ring6" d="M540 760 A155 235 0 1 1 539.99 760" pathLength="1000" fill="none" stroke="rgba(255,255,255,.47)" stroke-width="3" stroke-dasharray="1000" stroke-dashoffset="1000"/></svg>';
+   reg(d,{id:'ring6',kind:'ring',group:'g6r',in:T.s6_ring,out:T.s6_out,ring:true,ring6:true,layer:'back',rectFn:()=>[383,758,697,1232]})}
+  const BR=[[100,735,340,985],[260,312,820,703],[700,735,940,985]],BG=['g6a','g6b','g6c'],BD=[[100,735],[260,703],[915,735]];
   BR.forEach(([x0,y0,x1,y1],i)=>{const d=document.createElement('div');d.className='a';d.style.cssText='left:0;top:0;width:1080px;height:1920px';const L=30,s='stroke="rgba(255,255,255,.75)" stroke-width="4" fill="none" stroke-linecap="square"';
     d.innerHTML=`<svg width="1080" height="1920" style="position:absolute;left:0;top:0"><path d="M${x0} ${y0+L}V${y0}H${x0+L}M${x1-L} ${y0}H${x1}V${y0+L}M${x1} ${y1-L}V${y1}H${x1-L}M${x0+L} ${y1}H${x0}V${y1-L}" ${s}/></svg>`;
     reg(d,{id:'br'+i,kind:'bracket',group:BG[i],in:T.s6_brackets[i],out:T.s6_out,layer:'back',rectFn:()=>[x0,y0,x1,y1]})});
   await logo('claude',{id:'logo6c',cx:220-18.5*0.75,cy:860-18*0.75,sc:0.75,in:T.s6_items[0],out:T.s6_out,group:'g6a'});
   screen({id:'scr6',name:'agent1',x:280,y:330,w:520,h:355,r:26,rim:3,bez:9,in:T.s6_items[1],out:T.s6_out,rise:false,group:'g6b'});
-  await logo('github',{id:'logo6g',cx:820,cy:860,center:[820,860],sc:0.75,in:T.s6_items[2],out:T.s6_out,group:'g6c'});
+  await logo('github',{id:'logo6g',cx:820,cy:860,center:[820,860],sc:0.64,in:T.s6_items[2],out:T.s6_out,group:'g6c'});
   BD.forEach(([x,y],i)=>{const d=document.createElement('div');d.className='a';d.style.cssText=`left:${x-22}px;top:${y-22}px;width:44px;height:44px;border-radius:22px;background:rgb(6,6,9);box-shadow:0 0 0 3px ${AMB},0 6px 14px rgba(0,0,0,.45);color:#fff;font:700 24px/44px Inter,sans-serif;text-align:center`;d.textContent=String(i+1);
     reg(d,{id:'badge'+i,kind:'badge',group:BG[i],in:T.s6_brackets[i]+0.04,out:T.s6_out})});
   kicker('02 - A few at a time',sx,270,T.s6_kicker,T.s6_kicker2,'k6','k6g');kicker(`Set spots - face ${F.face_px} px covered`,sx,270,T.s6_kicker2,T.s6_out,'k6b','k6g');
@@ -181,7 +181,7 @@ function render(t){
     else if(E.cursor){const g=clamp((t-E.in)/0.45),e=1-Math.pow(1-g,3),px=lerp(1000,640,e),py=lerp(560,520,e);n.style.left=px+'px';n.style.top=py+'px';tf=`scale(${s.sc})`;op=s.al;
       if(t>=T.s9_press){const d=t-T.s9_press;tf=`scale(${1-0.04*(d<0.06?d/0.06:d<0.14?1-(d-0.06)/0.08:0)})`}}
     else if(E.ring){tf='';op=s.al;if(E.id==='apr'){$('apr_c').style.strokeDashoffset=817*(1-clamp((t-E.in)/0.3));$('apr_t').style.strokeDashoffset=230*(1-clamp((t-T.s3_B.tick)/0.2))}
-      if(E.ring6){$('ring6').style.strokeDashoffset=1351*(1-clamp((t-T.s6_ring)/(T.s6_ring_close-T.s6_ring)))}}
+      if(E.ring6){$('ring6').style.strokeDashoffset=1000*(1-clamp((t-T.s6_ring)/(T.s6_ring_close-T.s6_ring)))}}
     else if(E.tl){tf=`translateY(${12*(1-s.e)}px)`;op=s.al;timelineUpdate(t,E)}
     else if(E.kind==='bracket'){tf='';op=s.al}
     else if(E.kind==='card'){const u0=t-E.in,lift=1-Math.pow(1-clamp(u0/0.35),3),pk=u0<0.35?clamp(u0/0.35):1-0.7*(1-Math.pow(1-clamp((u0-0.35)/0.2),2));
