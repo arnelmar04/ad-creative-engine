@@ -27,6 +27,7 @@ function mkTitle(name,def,serif){
     if(st.typed){cur=document.createElement('span');cur.style.cssText=`position:absolute;top:${T.pad_y+fsz*0.14}px;width:5px;height:${fsz*0.98}px;background:${T.cursor_color};visibility:hidden`;tp.wrap.appendChild(cur)}
     const E={el:tp.wrap,kind:'title',unit:'title_'+name,fs:fsz,margin:true,chars,cur,txtLeft,typed:st.typed,tilt:st.tilt_deg,hw:pw/2,hh:sh/2,px:Cx-left,py:Cy-top};EL[id]=E;list.push(E)});
   TT[name]=list}
+function labelW(lines,serif,slack){const L=CFG.label;return Math.round(Math.max(...lines.map(l=>measureText(l,`800 ${L.font_size}px ${serif}`)))+2*L.pad_x+slack)}
 async function initS(cfg,serif,sans){
   const S=cfg.stl,Z=cfg.zones;
   for(const [name,def] of Object.entries(cfg.titles))mkTitle(name,def,serif);
@@ -42,6 +43,9 @@ async function initS(cfg,serif,sans){
   mkLabel('lab_solo',LB.solo.lines,LB.solo.x,null,LB.solo.y,LB.solo.tilt,serif,'row');
   mkLabel('lab_row6',LB.scene6.lines,null,LB.scene6.cx,LB.scene6.y,LB.scene6.tilt,serif,'row');
   for(let i=0;i<3;i++)mkLabel('lab_agent'+i,LB['agent'+i].lines,LB['agent'+i].x,null,LB['agent'+i].y,LB['agent'+i].tilt,serif,'row');
+  // scene 8 labels: three row labels on two levels (the three lines are too wide for one level), and the big-screen labels
+  {const L8=cfg.labels8;L8.row.forEach((tx,i)=>{const P=L8.row_pos[i],w=labelW([tx],serif,16);mkLabel('lab8_row'+i,[tx],null,P.right!=null?P.right-w/2:P.cx,P.y,P.tilt,serif,'row')});
+    L8.agent.forEach((a,i)=>mkLabel('lab8_agent'+i,a.lines,a.x,null,a.y,a.tilt,serif,'row'))}
   // reel card (his own reel, muted)
   {const R=Z.reel_card,cd=cardEl('reel',R.cx-R.w/2,R.top,R.w,R.h,true);EL.reel={el:cd.c,kind:'card',unit:'reel',fs:CFG.card.text_size,margin:true,cv:cd.cv,last:-1,keys:cfg.reel_keys,big:true,cur:{w:R.w,h:R.h,s0:0,s1:1}}}
   // result card with the real numbers
@@ -92,7 +96,7 @@ function renderS(t){
   out.result=riseSimple(EL.result,S.result||{in:9999,out:10000},MO.card,t,null);
   {const Rs=S.result;out.lab_result=Rs?animLabel(EL.lab_result,Rs.label.in,Rs.label.out,t,[Rs.label.in+0.4,Rs.label.out-0.1],4.4):animLabel(EL.lab_result,9999,10000,t)}
   // phone screens: row slots, shuffle (the same screen grows, tilts and lands behind the head), solo big screen
-  const R0=Z.row_cards,span=3*R0.w+2*R0.gap,x0=CFG.center_x-span/2,BG=Z.big,SH=CFG.shuffle,MR=MO.row,A=CFG.agents;
+  const R0=Z.row_cards,span=3*R0.w+2*R0.gap,x0=CFG.center_x-span/2,BG=Z.big,SH=CFG.shuffle,MR=MO.row,A=S.agents_key?CFG[S.agents_key]:CFG.agents;
   const rowCfg=[S.row,S.row6].filter(c=>c&&t>=c.in-0.01&&t<=c.out+0.7)[0]||null,solo=S.solo&&t>=S.solo.in-0.01&&t<=S.solo.out+0.5?S.solo:null;
   let dimEnv=0;if(rowCfg&&rowCfg.shuffles){const g0=rowCfg.shuffles[0].grow,sl=rowCfg.shuffles[rowCfg.shuffles.length-1];dimEnv=sstep(g0,g0+0.2,t)*(1-sstep(sl.shrink,sl.shrink+0.3,t))}
   for(let i=0;i<3;i++){
@@ -113,13 +117,12 @@ function renderS(t){
     E.el.style.left=(cx-w/2)+'px';E.el.style.top=(cy-h/2)+'px';E.el.style.width=w+'px';E.el.style.height=h+'px';E.el.style.zIndex=m>0.001?7:5;
     apply(E.el,op,`translate(0px,${(ty+idl.y).toFixed(3)}px) rotate(${(tilt+idl.r).toFixed(4)}deg)`);
     if(op>0.001)drawSlice(E,fr,fi,s0,s1,w,h);
-    E.big=m>0.001;E.cur={w:E.el.offsetWidth,h:E.el.offsetHeight,s0,s1};
+    E.keys=ag.keys;E.clipT=clipT;E.big=m>0.001;E.cur={w:E.el.offsetWidth,h:E.el.offsetHeight,s0,s1};
     out['card'+i]={sig:[PHN[phase],Math.round(m*1000),fi],phase:m>0.001&&m<0.999?'in':phase};
     // labels: row labels above the slots, one agent label beside the big screen
-    const rl=EL['label'+i],lw=rowCfg&&rowCfg.label_window;
-    out['label'+i]=lw&&!solo?animLabel(rl,lw[0]+i*MR.stagger+MR.label_delay,lw[1],t,rowCfg.idle,4.1+i):animLabel(rl,9999,10000,t);
-    const al=EL['lab_agent'+i],sh2=rowCfg&&rowCfg.shuffles&&rowCfg.shuffles.find(s=>s.agent===i);
-    out['lab_agent'+i]=sh2?animLabel(al,sh2.grow+0.3,sh2.shrink,t,[sh2.grow+0.7,sh2.shrink-0.1],5.1+i,28):animLabel(al,9999,10000,t);
+    const lw=rowCfg&&rowCfg.label_window,sh2=rowCfg&&rowCfg.shuffles&&rowCfg.shuffles.find(s=>s.agent===i),s8=!!S.labels8;
+    for(const [id,on] of [['label'+i,!s8],['lab8_row'+i,s8]])out[id]=on&&lw&&!solo?animLabel(EL[id],lw[0]+i*MR.stagger+MR.label_delay,lw[1],t,rowCfg.idle,4.1+i):animLabel(EL[id],9999,10000,t);
+    for(const [id,on] of [['lab_agent'+i,!s8],['lab8_agent'+i,s8]])out[id]=on&&sh2?animLabel(EL[id],sh2.grow+0.3,sh2.shrink,t,[sh2.grow+0.7,sh2.shrink-0.1],5.1+i,28):animLabel(EL[id],9999,10000,t);
   }
   out.lab_solo=S.solo?animLabel(EL.lab_solo,S.solo.label.in,S.solo.label.out,t,[S.solo.label.in+0.4,S.solo.label.out-0.1],6.2):animLabel(EL.lab_solo,9999,10000,t);
   out.lab_row6=S.row6?animLabel(EL.lab_row6,S.row6.label.in,S.row6.label.out,t,[S.row6.label.in+0.4,S.row6.label.out-0.1],7.3):animLabel(EL.lab_row6,9999,10000,t);

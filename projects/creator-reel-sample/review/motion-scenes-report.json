@@ -1,8 +1,8 @@
 {
  "video": "projects/creator-reel-sample/review/motion-shuffle-6s.mp4",
  "video_duration_s": 8.4,
- "render_seconds_frames": 30.4,
- "total_seconds_all_steps": 65.1,
+ "render_seconds_frames": 29.5,
+ "total_seconds_all_steps": 107.0,
  "sounds": {
   "pop": {
    "duration_ms": 180,
