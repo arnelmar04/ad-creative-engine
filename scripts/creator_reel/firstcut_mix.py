@@ -38,7 +38,8 @@ for k, D in stl["titles"].items():
             if ch != " ": add(D["in"] + 0.3 + i * 0.6 / len(txt), "tick", f"title {k} letter")
 add(stl["reel"]["in"], "pop", "reel card"); add(stl["plan"]["in"], "pop", "plan card"); add(stl["result"]["in"], "pop", "result card"); add(stl["meme"]["in"], "pop", "meme")
 for k, L in stl["logos"].items():
-    if (P / CFG["media"]["logos"].get(k, "missing")).exists(): add(L["in"] - 0.12, "whoosh", f"{k} logo whoosh"); add(L["in"], "pop", f"{k} logo pop")
+    assert (P / CFG["media"]["logos"][k]).exists(), f"logo file missing: {k}"
+    add(L["in"] - 0.12, "whoosh", f"{k} logo whoosh"); add(L["in"], "pop", f"{k} logo pop")
 for R_ in (stl["row"], stl["row6"], stl["row8"]):
     for i in range(3): add(R_["in"] + i * CFG["motion"]["row"]["stagger"], "pop", f"row card {i + 1}")
     for s in R_.get("shuffles", []): add(s["grow"], "click", f"zoom agent {s['agent'] + 1}")
@@ -61,5 +62,5 @@ rep = dict(final_mix=dict(integrated_lufs=I, true_peak_dbtp=TP, lra_lu=LRA, dura
   target_lufs=-16.0, reached_lufs=I, why_not_16=None if I >= -16.2 else "the 4 dB gain-reduction cap: the voice peaks 14.8 to 17 dB above its loudness, so a louder voice needs more than 4 dB of limiting",
   voice=dict(clip_loudness_lufs_each=round(lt, 2), clip_loudness_before_gain_lufs={str(n): round(lufs[n], 2) for n in lufs}, note="gain only per clip so all nine clips sit at the same loudness; no compression, no limiter on the voice"),
   sfx_peaks_dbfs=peaks, sfx_peak_minus_voice_peak_db={k: round(peaks[k] - vpk, 2) for k in peaks}, sfx_rule="at least 16 dB under the voice peaks", sfx_ok=all(peaks[k] - vpk <= -16 for k in peaks), events=len(ev),
-  pending_logo_sounds="Gmail and WhatsApp logos are not on this machine yet, so their whoosh and pop are not in the mix", event_list=ev)
+event_list=ev)
 (R / "audio-mix-report.json").write_text(json.dumps(rep, indent=1)); print(json.dumps({k: v for k, v in rep.items() if k != "event_list"}, indent=1))

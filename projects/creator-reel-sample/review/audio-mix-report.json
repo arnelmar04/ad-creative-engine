@@ -48,8 +48,7 @@
  },
  "sfx_rule": "at least 16 dB under the voice peaks",
  "sfx_ok": true,
- "events": 63,
- "pending_logo_sounds": "Gmail and WhatsApp logos are not on this machine yet, so their whoosh and pop are not in the mix",
+ "events": 67,
  "event_list": [
   {
    "t": 0.3,
@@ -412,9 +411,33 @@
    "db": 0.0
   },
   {
+   "t": 45.035,
+   "kind": "whoosh",
+   "label": "gmail logo whoosh",
+   "db": 0.0
+  },
+  {
+   "t": 45.155,
+   "kind": "pop",
+   "label": "gmail logo pop",
+   "db": 0.0
+  },
+  {
    "t": 45.155,
    "kind": "tick",
    "label": "scene change",
+   "db": 0.0
+  },
+  {
+   "t": 45.675,
+   "kind": "whoosh",
+   "label": "whatsapp logo whoosh",
+   "db": 0.0
+  },
+  {
+   "t": 45.795,
+   "kind": "pop",
+   "label": "whatsapp logo pop",
    "db": 0.0
   },
   {

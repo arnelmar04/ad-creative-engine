@@ -21,7 +21,7 @@ bar("row (scene 6) + '2 A few at a time'", stl["row6"]["in"], stl["row6"]["out"]
 bar("row of three (scene 8)", stl["row8"]["in"], stl["row8"]["out"], "#2ca58d")
 for i, s in enumerate(stl["row8"]["shuffles"]): bar(f"  zoom {['My repo', 'Change a line', 'The new cut'][i]}", s["grow"], s["shrink"], "#7fd6c2")
 bar("title: Want ads like this?", stl["titles"]["want"]["in"], stl["titles"]["want"]["out"], "#d4a72c")
-bar("Gmail logo (waiting for file)", stl["logos"]["gmail"]["in"], stl["logos"]["gmail"]["out"], "#555"); bar("WhatsApp logo (waiting for file)", stl["logos"]["whatsapp"]["in"], stl["logos"]["whatsapp"]["out"], "#555")
+bar("Gmail logo", stl["logos"]["gmail"]["in"], stl["logos"]["gmail"]["out"], "#555"); bar("WhatsApp logo", stl["logos"]["whatsapp"]["in"], stl["logos"]["whatsapp"]["out"], "#555")
 bar("Portfolio box + cursor", stl["titles"]["portfolio"]["in"], stl["titles"]["portfolio"]["out"], "#e0e0e0")
 bar("captions (1-3 words)", 0, T["total_s"], "#555")
 for i, (nm, a, b, col) in enumerate(rows):
@@ -63,7 +63,7 @@ cv2.imwrite(str(R / "scene2-logos.png"), FS.composite(lt_, d))
 # ---- loop: last frame of clip 9 against first frame of clip 1 (hard cut)
 a = imgs[tt["9 last frame"]].astype(int); b = imgs[0.0].astype(int); dd = np.abs(a - b)
 Fa, _ = FS.avatar(tt["9 last frame"]); Fb, _ = FS.avatar(0.0); da = np.abs(Fa.astype(int) - Fb.astype(int))
-loop = dict(full_frame_max_abs_diff=int(dd.max()), full_frame_mean_abs_diff=round(float(dd.mean()), 3), avatar_only_max_abs_diff=int(da.max()), avatar_only_mean_abs_diff=round(float(da.mean()), 3), note="difference only, no judgement; the last frame carries the three buttons and a caption, the first frame is the bare avatar")
+loop = dict(full_frame_max_abs_diff=int(dd.max()), full_frame_mean_abs_diff=round(float(dd.mean()), 3), avatar_only_max_abs_diff=int(da.max()), avatar_only_mean_abs_diff=round(float(da.mean()), 3), note="difference only, no judgement; the last frame carries a caption, the first frame is the bare avatar")
 # ---- numbers from the layout run
 L = json.loads((O / "measure/layout.json").read_text()); mx = 0; mn_top = 1e9; mx_bot = 0; mn_left = 1e9; who = None
 for fr in L:

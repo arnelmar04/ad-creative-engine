@@ -223,7 +223,7 @@ function measure(t){
       if(E.big!==undefined)res[k].big=!!E.big;
       if(k==='meme'&&op>0.02){let n=0,tot=0;const step=4,Mz=CFG.zones.meme,f=Mz.w/800;for(const tb of Mz.text_boxes)for(let sy=tb.y0;sy<=tb.y1;sy+=step)for(let sx=tb.x0;sx<=tb.x1;sx+=step){const p=toScreen(E,sx*f,sy*f);tot++;if(covered(p[0],p[1]))n++}res[k].text_cov_px=Math.round(n*step*step*f*f);res[k].text_px=Math.round(tot*step*step*f*f)}}}
   // face: front-layer graphics (anything not behind the person) overlapping the real face ellipse
-  {const F=window.__faceE||CFG.zones.face_real;let px=0;const st=4;const behind=CFG.firstcut?['person','bg','meta','card','logo','meme','title','label','button']:['person','bg','meta','card','logo','meme'];
+  {const F=window.__faceE||CFG.zones.face_real;let px=0;const st=4;const behind=CFG.firstcut?['person','bg','meta','card','logo','meme','title','label']:['person','bg','meta','card','logo','meme'];
     for(const k of Object.keys(res)){const v=res[k];if(behind.includes(v.kind)||v.op<0.02)continue;const r=v.rect;
       for(let y=Math.max(r[1],F.cy-F.b);y<Math.min(r[3],F.cy+F.b);y+=st)for(let x=Math.max(r[0],F.cx-F.a);x<Math.min(r[2],F.cx+F.a);x+=st)if(((x-F.cx)/F.a)**2+((y-F.cy)/F.b)**2<=1)px+=st*st}
     window.__face=px}

@@ -92,6 +92,8 @@
   "label2",
   "logo_claude",
   "logo_github",
+  "logo_gmail",
+  "logo_whatsapp",
   "meme",
   "plan",
   "reel",
@@ -127,7 +129,7 @@
   "full_frame_mean_abs_diff": 4.819,
   "avatar_only_max_abs_diff": 212,
   "avatar_only_mean_abs_diff": 4.296,
-  "note": "difference only, no judgement; the last frame carries the three buttons and a caption, the first frame is the bare avatar"
+  "note": "difference only, no judgement; the last frame carries a caption, the first frame is the bare avatar"
  },
  "graphics_more_than_0_3_s_from_their_word": [
   {

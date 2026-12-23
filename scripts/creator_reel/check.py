@@ -12,7 +12,7 @@ S = CFG["safe"]; BOX = (S["left"], S["top"], W - S["right"], S["captions_end_y"]
 MIN = CFG["min_sizes"]; COUNTED = set(CFG["rules"]["counted_kinds"])
 
 ALWAYS = ("person", "bg", "meta")
-BEHIND = set(CFG["rules"]["behind_layers"]) | ({"title", "label", "button"} if __import__("os").environ.get("FIRSTCUT") else set())          # layers the person cutout may cover: card, logo, meme (captions sit on top of the person)
+BEHIND = set(CFG["rules"]["behind_layers"]) | ({"title", "label"} if __import__("os").environ.get("FIRSTCUT") else set())          # layers the person cutout may cover: card, logo, meme (captions sit on top of the person)
 FRAC = CFG["rules"]["card_visible_fraction"]
 
 def inter(a, b, tol=0.5):

@@ -15,8 +15,8 @@ for (const k of Object.keys(cfg.fonts)) cfg.fonts[k].url = "file://" + path.join
 // real assets are passed as data URIs (unmodified bytes) so CSS masks work from a file page
 const b64 = (f) => "data:image/png;base64," + fs.readFileSync(path.join(proj, f)).toString("base64");
 const root = path.resolve(here, "../..");
-cfg.logos.items = cfg.logos.items.filter((it) => fs.existsSync(path.join(proj, cfg.media.logos[it.key] || "missing")));   // a logo whose file has not arrived yet is left out, never replaced
-cfg.data = { logos: Object.fromEntries(Object.entries(cfg.media.logos).filter(([k, f]) => fs.existsSync(path.join(proj, f))).map(([k, f]) => [k, b64(f)])), meme: b64(cfg.media.meme), frames: {} };
+for (const it of cfg.logos.items) { const f = cfg.media.logos[it.key]; if (!f || !fs.existsSync(path.join(proj, f))) { console.error(`ERROR: logo file missing for "${it.key}": ${f ? path.join(proj, f) : "(no path in style.json media.logos)"}`); process.exit(2); } }   // a missing logo stops the build, it is never skipped
+cfg.data = { logos: Object.fromEntries(Object.entries(cfg.media.logos).map(([k, f]) => [k, b64(f)])), meme: b64(cfg.media.meme), frames: {} };
 for (const name of [...cfg.media.row_clips, "plan-file", "reel-playing", "repo-commits", "repo-diff", "repo-render"]) {
   const d = path.join(root, cfg.media.frames_dir, name);
   cfg.data.frames[name] = fs.readdirSync(d).filter((f) => f.endsWith(".jpg")).sort().slice(0, cfg.media.frame_count).map((f) => "file://" + path.join(d, f));
