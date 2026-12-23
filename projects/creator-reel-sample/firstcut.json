@@ -1,0 +1,866 @@
+{
+ "stl": {
+  "duration": 47.9,
+  "titles": {
+   "hook": {
+    "in": 0.0,
+    "out": 1.914
+   },
+   "rules": {
+    "in": 18.637,
+    "out": 20.056
+   },
+   "want": {
+    "in": 42.62,
+    "out": 43.815
+   }
+  },
+  "reel": {
+   "in": 2.074,
+   "out": 5.733
+  },
+  "plan": {
+   "in": 6.316,
+   "out": 9.346,
+   "label": {
+    "in": 6.416,
+    "out": 9.296
+   }
+  },
+  "logos": {
+   "github": {
+    "in": 9.876,
+    "out": 10.567
+   },
+   "claude": {
+    "in": 9.996,
+    "out": 10.597
+   }
+  },
+  "result": {
+   "in": 11.225,
+   "out": 13.267,
+   "label": {
+    "in": 11.325,
+    "out": 13.217
+   }
+  },
+  "row": {
+   "in": 13.567,
+   "out": 18.267,
+   "label_window": [
+    13.617,
+    14.017
+   ],
+   "idle": [
+    14.067,
+    18.167
+   ],
+   "shuffles": [
+    {
+     "agent": 0,
+     "grow": 14.017,
+     "shrink": 15.367
+    },
+    {
+     "agent": 1,
+     "grow": 15.367,
+     "shrink": 16.717
+    },
+    {
+     "agent": 2,
+     "grow": 16.717,
+     "shrink": 18.067
+    }
+   ]
+  },
+  "solo": {
+   "in": 20.206,
+   "out": 24.9,
+   "agent": 2,
+   "label": {
+    "in": 20.882,
+    "out": 24.85
+   }
+  },
+  "row6": {
+   "in": 25.25,
+   "out": 29.613,
+   "label": {
+    "in": 25.72,
+    "out": 29.513
+   }
+  },
+  "meme": {
+   "in": 33.756,
+   "out": 35.517
+  },
+  "row8": {
+   "in": 35.817,
+   "out": 42.25,
+   "agents_key": "agents8",
+   "labels8": true,
+   "label_window": [
+    35.867,
+    36.267
+   ],
+   "idle": [
+    36.317,
+    42.15
+   ],
+   "shuffles": [
+    {
+     "agent": 0,
+     "grow": 36.677,
+     "shrink": 38.027
+    },
+    {
+     "agent": 1,
+     "grow": 38.027,
+     "shrink": 39.377
+    },
+    {
+     "agent": 2,
+     "grow": 40.7,
+     "shrink": 42.05
+    }
+   ]
+  },
+  "buttons": {
+   "in": {
+    "email": 45.155,
+    "whatsapp": 45.795,
+    "portfolio": 46.555
+   },
+   "tap": 46.955,
+   "out": null
+  },
+  "scene_changes": [
+   2.074,
+   6.316,
+   9.876,
+   11.225,
+   13.567,
+   20.206,
+   25.25,
+   33.756,
+   35.817,
+   45.155
+  ]
+ },
+ "captions": [
+  {
+   "words": [
+    "Every",
+    "line",
+    "I"
+   ],
+   "starts": [
+    0.207,
+    0.44,
+    0.858
+   ],
+   "start": 0.207,
+   "end": 1.137,
+   "clip": 1
+  },
+  {
+   "words": [
+    "say",
+    "gets",
+    "a"
+   ],
+   "starts": [
+    1.137,
+    1.416,
+    1.858
+   ],
+   "start": 1.137,
+   "end": 2.114,
+   "clip": 1
+  },
+  {
+   "words": [
+    "real",
+    "picture",
+    "on"
+   ],
+   "starts": [
+    2.114,
+    2.37,
+    2.812
+   ],
+   "start": 2.114,
+   "end": 2.998,
+   "clip": 1
+  },
+  {
+   "words": [
+    "the",
+    "screen"
+   ],
+   "starts": [
+    2.998,
+    3.137
+   ],
+   "start": 2.998,
+   "end": 3.719,
+   "clip": 1
+  },
+  {
+   "words": [
+    "so",
+    "you",
+    "never"
+   ],
+   "starts": [
+    3.719,
+    4.207,
+    4.393
+   ],
+   "start": 3.719,
+   "end": 4.649,
+   "clip": 1
+  },
+  {
+   "words": [
+    "just",
+    "hear",
+    "it"
+   ],
+   "starts": [
+    4.649,
+    4.998,
+    5.277
+   ],
+   "start": 4.649,
+   "end": 5.683,
+   "clip": 1
+  },
+  {
+   "words": [
+    "I",
+    "brainstormed",
+    "the"
+   ],
+   "starts": [
+    6.216,
+    6.316,
+    6.936
+   ],
+   "start": 6.216,
+   "end": 7.056,
+   "clip": 2
+  },
+  {
+   "words": [
+    "plan",
+    "with",
+    "Claude"
+   ],
+   "starts": [
+    7.056,
+    7.276,
+    7.556
+   ],
+   "start": 7.056,
+   "end": 8.066,
+   "clip": 2
+  },
+  {
+   "words": [
+    "Claude",
+    "writes",
+    "the"
+   ],
+   "starts": [
+    8.456,
+    8.776,
+    9.056
+   ],
+   "start": 8.456,
+   "end": 9.256,
+   "clip": 2
+  },
+  {
+   "words": [
+    "prompts",
+    "for",
+    "Claude"
+   ],
+   "starts": [
+    9.256,
+    9.596,
+    9.876
+   ],
+   "start": 9.256,
+   "end": 10.156,
+   "clip": 2
+  },
+  {
+   "words": [
+    "Code"
+   ],
+   "starts": [
+    10.156
+   ],
+   "start": 10.156,
+   "end": 10.667,
+   "clip": 2
+  },
+  {
+   "words": [
+    "I",
+    "check",
+    "the"
+   ],
+   "starts": [
+    11.025,
+    11.225,
+    11.405
+   ],
+   "start": 11.025,
+   "end": 11.545,
+   "clip": 3
+  },
+  {
+   "words": [
+    "result",
+    "and",
+    "approve"
+   ],
+   "starts": [
+    11.545,
+    11.985,
+    12.685
+   ],
+   "start": 11.545,
+   "end": 12.985,
+   "clip": 3
+  },
+  {
+   "words": [
+    "it"
+   ],
+   "starts": [
+    12.985
+   ],
+   "start": 12.985,
+   "end": 13.367,
+   "clip": 3
+  },
+  {
+   "words": [
+    "Say",
+    "three",
+    "agents"
+   ],
+   "starts": [
+    13.754,
+    13.954,
+    14.234
+   ],
+   "start": 13.754,
+   "end": 14.674,
+   "clip": 4
+  },
+  {
+   "words": [
+    "research",
+    "and",
+    "you"
+   ],
+   "starts": [
+    14.674,
+    15.234,
+    15.714
+   ],
+   "start": 14.674,
+   "end": 15.894,
+   "clip": 4
+  },
+  {
+   "words": [
+    "see",
+    "three",
+    "agents"
+   ],
+   "starts": [
+    15.894,
+    16.054,
+    16.314
+   ],
+   "start": 15.894,
+   "end": 16.714,
+   "clip": 4
+  },
+  {
+   "words": [
+    "actually",
+    "going",
+    "off"
+   ],
+   "starts": [
+    16.714,
+    17.054,
+    17.354
+   ],
+   "start": 16.714,
+   "end": 17.534,
+   "clip": 4
+  },
+  {
+   "words": [
+    "to",
+    "research"
+   ],
+   "starts": [
+    17.534,
+    17.674
+   ],
+   "start": 17.534,
+   "end": 18.267,
+   "clip": 4
+  },
+  {
+   "words": [
+    "Here",
+    "are",
+    "three"
+   ],
+   "starts": [
+    18.604,
+    18.726,
+    18.882
+   ],
+   "start": 18.604,
+   "end": 19.074,
+   "clip": 5
+  },
+  {
+   "words": [
+    "rules"
+   ],
+   "starts": [
+    19.074
+   ],
+   "start": 19.074,
+   "end": 20.256,
+   "clip": 5
+  },
+  {
+   "words": [
+    "One"
+   ],
+   "starts": [
+    20.256
+   ],
+   "start": 20.256,
+   "end": 20.882,
+   "clip": 5
+  },
+  {
+   "words": [
+    "real",
+    "screens"
+   ],
+   "starts": [
+    20.882,
+    21.074
+   ],
+   "start": 20.882,
+   "end": 21.665,
+   "clip": 5
+  },
+  {
+   "words": [
+    "big",
+    "and",
+    "readable"
+   ],
+   "starts": [
+    21.665,
+    22.03,
+    22.256
+   ],
+   "start": 21.665,
+   "end": 22.952,
+   "clip": 5
+  },
+  {
+   "words": [
+    "never",
+    "tiny"
+   ],
+   "starts": [
+    22.952,
+    23.23
+   ],
+   "start": 22.952,
+   "end": 24.013,
+   "clip": 5
+  },
+  {
+   "words": [
+    "never",
+    "cut",
+    "off"
+   ],
+   "starts": [
+    24.013,
+    24.1,
+    24.343
+   ],
+   "start": 24.013,
+   "end": 25.0,
+   "clip": 5
+  },
+  {
+   "words": [
+    "Two"
+   ],
+   "starts": [
+    25.38
+   ],
+   "start": 25.38,
+   "end": 25.72,
+   "clip": 6
+  },
+  {
+   "words": [
+    "A",
+    "few",
+    "things"
+   ],
+   "starts": [
+    25.72,
+    26.16,
+    26.28
+   ],
+   "start": 25.72,
+   "end": 26.56,
+   "clip": 6
+  },
+  {
+   "words": [
+    "at",
+    "a",
+    "time"
+   ],
+   "starts": [
+    26.56,
+    26.74,
+    26.82
+   ],
+   "start": 26.56,
+   "end": 27.18,
+   "clip": 6
+  },
+  {
+   "words": [
+    "in",
+    "set",
+    "spots"
+   ],
+   "starts": [
+    27.18,
+    27.76,
+    28.08
+   ],
+   "start": 27.18,
+   "end": 28.54,
+   "clip": 6
+  },
+  {
+   "words": [
+    "around",
+    "my",
+    "face"
+   ],
+   "starts": [
+    28.54,
+    28.88,
+    29.04
+   ],
+   "start": 28.54,
+   "end": 29.733,
+   "clip": 6
+  },
+  {
+   "words": [
+    "Three"
+   ],
+   "starts": [
+    30.116
+   ],
+   "start": 30.116,
+   "end": 30.576,
+   "clip": 7
+  },
+  {
+   "words": [
+    "Calm",
+    "and",
+    "sharp"
+   ],
+   "starts": [
+    30.576,
+    30.936,
+    31.116
+   ],
+   "start": 30.576,
+   "end": 32.056,
+   "clip": 7
+  },
+  {
+   "words": [
+    "Soft",
+    "pops"
+   ],
+   "starts": [
+    32.056,
+    32.376
+   ],
+   "start": 32.056,
+   "end": 32.896,
+   "clip": 7
+  },
+  {
+   "words": [
+    "moving",
+    "cards"
+   ],
+   "starts": [
+    32.896,
+    33.156
+   ],
+   "start": 32.896,
+   "end": 33.756,
+   "clip": 7
+  },
+  {
+   "words": [
+    "the",
+    "right",
+    "meme"
+   ],
+   "starts": [
+    33.756,
+    33.896,
+    34.136
+   ],
+   "start": 33.756,
+   "end": 34.396,
+   "clip": 7
+  },
+  {
+   "words": [
+    "at",
+    "the",
+    "right"
+   ],
+   "starts": [
+    34.396,
+    34.536,
+    34.656
+   ],
+   "start": 34.396,
+   "end": 34.856,
+   "clip": 7
+  },
+  {
+   "words": [
+    "moment"
+   ],
+   "starts": [
+    34.856
+   ],
+   "start": 34.856,
+   "end": 35.567,
+   "clip": 7
+  },
+  {
+   "words": [
+    "I",
+    "do",
+    "it"
+   ],
+   "starts": [
+    35.947,
+    36.087,
+    36.287
+   ],
+   "start": 35.947,
+   "end": 36.447,
+   "clip": 8
+  },
+  {
+   "words": [
+    "with",
+    "code",
+    "in"
+   ],
+   "starts": [
+    36.447,
+    36.707,
+    36.967
+   ],
+   "start": 36.447,
+   "end": 37.187,
+   "clip": 8
+  },
+  {
+   "words": [
+    "a",
+    "repo"
+   ],
+   "starts": [
+    37.187,
+    37.387
+   ],
+   "start": 37.187,
+   "end": 38.027,
+   "clip": 8
+  },
+  {
+   "words": [
+    "Change",
+    "a",
+    "line"
+   ],
+   "starts": [
+    38.027,
+    38.567,
+    38.667
+   ],
+   "start": 38.027,
+   "end": 39.407,
+   "clip": 8
+  },
+  {
+   "words": [
+    "run",
+    "one",
+    "command"
+   ],
+   "starts": [
+    39.407,
+    39.707,
+    39.947
+   ],
+   "start": 39.407,
+   "end": 40.807,
+   "clip": 8
+  },
+  {
+   "words": [
+    "get",
+    "the",
+    "new"
+   ],
+   "starts": [
+    40.807,
+    41.347,
+    41.507
+   ],
+   "start": 40.807,
+   "end": 41.707,
+   "clip": 8
+  },
+  {
+   "words": [
+    "cut"
+   ],
+   "starts": [
+    41.707
+   ],
+   "start": 41.707,
+   "end": 42.217,
+   "clip": 8
+  },
+  {
+   "words": [
+    "Want",
+    "ads",
+    "like"
+   ],
+   "starts": [
+    42.655,
+    42.795,
+    43.075
+   ],
+   "start": 42.655,
+   "end": 43.295,
+   "clip": 9
+  },
+  {
+   "words": [
+    "this?"
+   ],
+   "starts": [
+    43.295
+   ],
+   "start": 43.295,
+   "end": 44.015,
+   "clip": 9
+  },
+  {
+   "words": [
+    "Contact",
+    "me",
+    "directly"
+   ],
+   "starts": [
+    44.015,
+    44.295,
+    44.495
+   ],
+   "start": 44.015,
+   "end": 44.915,
+   "clip": 9
+  },
+  {
+   "words": [
+    "by",
+    "email",
+    "or"
+   ],
+   "starts": [
+    44.915,
+    45.155,
+    45.495
+   ],
+   "start": 44.915,
+   "end": 45.795,
+   "clip": 9
+  },
+  {
+   "words": [
+    "WhatsApp",
+    "or",
+    "check"
+   ],
+   "starts": [
+    45.795,
+    46.095,
+    46.555
+   ],
+   "start": 45.795,
+   "end": 46.815,
+   "clip": 9
+  },
+  {
+   "words": [
+    "my",
+    "portfolio"
+   ],
+   "starts": [
+    46.815,
+    46.955
+   ],
+   "start": 46.815,
+   "end": 47.9,
+   "clip": 9
+  }
+ ]
+}
