@@ -1,0 +1,18 @@
+[
+ "Sheets A-H were not received: every layout comes from the text spec; this sheet is the first time you see it.",
+ "Screen 'rises from behind the avatar's back': the 7% top squeeze is a perspective tilt (rotateX 20.6 deg to 0), the top y goes 1210 -> 330 as specified.",
+ "Caption 'y 1262' is read as the TOP of the first line box (line step 104, two lines end at 1470, inside the safe bottom 1480). Read as the centre it covers the chin in 1327 of 1352 frames.",
+ "Caption pill: 16 px side padding as specified, 96 px high (text box 104 px), radius 28.",
+ "Scene 2a: the plan screen is up only ~1.0 s (it must leave before the Claude logo at 'Claude'); the screen rise (0.6 s) takes most of it.",
+ "Scene 2b: the numbers can only be on screen ~0.45 s (clip 3 is 2.4 s long); 'Approved' follows on 'approve it' as specified.",
+ "Scene 3: cascade screens appear one by one 0.15 s apart on the second 'and ... three agents'; the title leaves before them.",
+ "Scene 4+5: agent-3 recording is shown from its frame 80 (before that the crop is empty) so the Top and Bottom rows are in view.",
+ "Scene 6: the counter and the first kicker leave when the ring starts (the TOP tag and bracket would overlap them); the counter does not count up; tags leave on 'around'.",
+ "Scene 7: toggle x = right edge 30 px inside the capsule (the spec formula would run past the safe right edge); capsule ring turns amber when its toggle is on.",
+ "Scene 7 app switcher contents: centre = diff screen, left = plan, right = render screen (not specified); it comes up with a soft rise, no slide.",
+ "Scene 7 timeline: spans 31.75-33.25 s so the 0.68 marker is exactly the word 'moment'; label shows the reel time; meme drops 200 px from the marker.",
+ "Scene 8: commits screen is 530x362 at x 410 instead of 620x424 at x 380 (that would end at x 1000, past the safe right edge 940, and touch the GitHub logo).",
+ "Kickers at y 262 (scenes with a screen below) sit 8 px above the safe top 270 by spec; reported, not counted as violations.",
+ "Logos keep the earlier 3D look, tilt -4 deg, no shine sweep or idle motion; pop in 0.8 -> 1, fade out.",
+ "Approved tick and ring are amber #FFC440 ('gold')."
+]

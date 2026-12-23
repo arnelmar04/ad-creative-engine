@@ -1,0 +1,135 @@
+{
+ "total_s": 45.067,
+ "frames": 1352,
+ "cuts": [
+  {
+   "cut": 1,
+   "at_s": 4.733,
+   "last_word": "it",
+   "last_word_end_s": 4.64,
+   "next_word": "I",
+   "next_word_start_s": 4.793,
+   "word_gap_s": 0.153,
+   "silence_measured_s": 0.292,
+   "silence_window_s": [
+    4.531,
+    4.822
+   ],
+   "clip_end_note": "tail is the full 0.10 s",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 2,
+   "at_s": 9.233,
+   "last_word": "Code",
+   "last_word_end_s": 9.153,
+   "next_word": "I",
+   "next_word_start_s": 9.293,
+   "word_gap_s": 0.14,
+   "silence_measured_s": 0.259,
+   "silence_window_s": [
+    9.061,
+    9.321
+   ],
+   "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 3,
+   "at_s": 11.6,
+   "last_word": "it",
+   "last_word_end_s": 11.513,
+   "next_word": "Say",
+   "next_word_start_s": 11.66,
+   "word_gap_s": 0.147,
+   "silence_measured_s": 0.225,
+   "silence_window_s": [
+    11.415,
+    11.64
+   ],
+   "clip_end_note": "tail is the full 0.10 s",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 4,
+   "at_s": 16.167,
+   "last_word": "research",
+   "last_word_end_s": 16.18,
+   "next_word": "Here",
+   "next_word_start_s": 16.227,
+   "word_gap_s": 0.047,
+   "silence_measured_s": 0.141,
+   "silence_window_s": [
+    16.082,
+    16.224
+   ],
+   "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 5,
+   "at_s": 23.567,
+   "last_word": "off",
+   "last_word_end_s": 23.547,
+   "next_word": "Two",
+   "next_word_start_s": 23.627,
+   "word_gap_s": 0.08,
+   "silence_measured_s": 0.441,
+   "silence_window_s": [
+    23.192,
+    23.633
+   ],
+   "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 6,
+   "at_s": 27.967,
+   "last_word": "face",
+   "last_word_end_s": 27.967,
+   "next_word": "Three",
+   "next_word_start_s": 28.027,
+   "word_gap_s": 0.06,
+   "silence_measured_s": 0.232,
+   "silence_window_s": [
+    27.808,
+    28.041
+   ],
+   "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 7,
+   "at_s": 33.467,
+   "last_word": "moment",
+   "last_word_end_s": 33.407,
+   "next_word": "I",
+   "next_word_start_s": 33.527,
+   "word_gap_s": 0.12,
+   "silence_measured_s": 0.318,
+   "silence_window_s": [
+    33.253,
+    33.572
+   ],
+   "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 8,
+   "at_s": 39.733,
+   "last_word": "cut",
+   "last_word_end_s": 39.647,
+   "next_word": "Want",
+   "next_word_start_s": 39.793,
+   "word_gap_s": 0.147,
+   "silence_measured_s": 0.158,
+   "silence_window_s": [
+    39.622,
+    39.779
+   ],
+   "clip_end_note": "tail is the full 0.10 s",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  }
+ ],
+ "silencedetect": "ffmpeg silencedetect n=-45dB d=0.03 on the voice-only concat (original audio, trim + 10 ms fades)"
+}

@@ -1,0 +1,443 @@
+{
+ "total_s": 45.067,
+ "clips": [
+  {
+   "clip": 1,
+   "start": 0.0,
+   "end": 4.733,
+   "frames": 142,
+   "first_word": 0.06,
+   "last_word_end": 4.64
+  },
+  {
+   "clip": 2,
+   "start": 4.733,
+   "end": 9.233,
+   "frames": 135,
+   "first_word": 4.793,
+   "last_word_end": 9.153
+  },
+  {
+   "clip": 3,
+   "start": 9.233,
+   "end": 11.6,
+   "frames": 71,
+   "first_word": 9.293,
+   "last_word_end": 11.513
+  },
+  {
+   "clip": 4,
+   "start": 11.6,
+   "end": 16.167,
+   "frames": 137,
+   "first_word": 11.66,
+   "last_word_end": 16.18
+  },
+  {
+   "clip": 5,
+   "start": 16.167,
+   "end": 23.567,
+   "frames": 222,
+   "first_word": 16.227,
+   "last_word_end": 23.547
+  },
+  {
+   "clip": 6,
+   "start": 23.567,
+   "end": 27.967,
+   "frames": 132,
+   "first_word": 23.627,
+   "last_word_end": 27.967
+  },
+  {
+   "clip": 7,
+   "start": 27.967,
+   "end": 33.467,
+   "frames": 165,
+   "first_word": 28.027,
+   "last_word_end": 33.407
+  },
+  {
+   "clip": 8,
+   "start": 33.467,
+   "end": 39.733,
+   "frames": 188,
+   "first_word": 33.527,
+   "last_word_end": 39.647
+  },
+  {
+   "clip": 9,
+   "start": 39.733,
+   "end": 45.067,
+   "frames": 160,
+   "first_word": 39.793,
+   "last_word_end": 45.053
+  }
+ ],
+ "graphics_tied_to_words": [
+  {
+   "scene": 1,
+   "graphic": "title leaves (before the screen)",
+   "t": 2.0,
+   "clip": 1,
+   "word": "on",
+   "word_time": 2.3,
+   "offset_s": -0.3
+  },
+  {
+   "scene": 1,
+   "graphic": "plan screen rises",
+   "t": 2.3,
+   "clip": 1,
+   "word": "on",
+   "word_time": 2.3,
+   "offset_s": 0.0
+  },
+  {
+   "scene": "2a",
+   "graphic": "plan screen rises",
+   "t": 4.893,
+   "clip": 2,
+   "word": "brainstormed",
+   "word_time": 4.893,
+   "offset_s": 0.0
+  },
+  {
+   "scene": "2a",
+   "graphic": "Claude logo pops",
+   "t": 6.133,
+   "clip": 2,
+   "word": "Claude",
+   "word_time": 6.133,
+   "offset_s": 0.0
+  },
+  {
+   "scene": "2a",
+   "graphic": "word grows to Claude Code",
+   "t": 8.733,
+   "clip": 2,
+   "word": "Code",
+   "word_time": 8.733,
+   "offset_s": 0.0
+  },
+  {
+   "scene": "2b",
+   "graphic": "result screen rises",
+   "t": 9.293,
+   "clip": 3,
+   "word": "I",
+   "word_time": 9.293,
+   "offset_s": 0.0
+  },
+  {
+   "scene": "2b",
+   "graphic": "numbers leave for Approved",
+   "t": 10.783,
+   "clip": 3,
+   "word": "approve",
+   "word_time": 10.953,
+   "offset_s": -0.17
+  },
+  {
+   "scene": 3,
+   "graphic": "screens fan out",
+   "t": 14.96,
+   "clip": 4,
+   "word": "going",
+   "word_time": 14.96,
+   "offset_s": 0.0
+  },
+  {
+   "scene": "4+5",
+   "graphic": "agent-3 screen rises",
+   "t": 18.847,
+   "clip": 5,
+   "word": "real",
+   "word_time": 18.847,
+   "offset_s": 0.0
+  },
+  {
+   "scene": "4+5",
+   "graphic": "amber outline on the key rows",
+   "t": 21.227,
+   "clip": 5,
+   "word": "never",
+   "word_time": 21.227,
+   "offset_s": 0.0
+  },
+  {
+   "scene": 6,
+   "graphic": "one item (Claude logo)",
+   "t": 24.527,
+   "clip": 6,
+   "word": "things",
+   "word_time": 24.527,
+   "offset_s": 0.0
+  },
+  {
+   "scene": 6,
+   "graphic": "counter and first kicker leave",
+   "t": 25.407,
+   "clip": 6,
+   "word": "in",
+   "word_time": 25.427,
+   "offset_s": -0.02
+  },
+  {
+   "scene": 6,
+   "graphic": "ring starts drawing",
+   "t": 25.427,
+   "clip": 6,
+   "word": "in",
+   "word_time": 25.427,
+   "offset_s": 0.0
+  },
+  {
+   "scene": 6,
+   "graphic": "small screen snaps in",
+   "t": 26.787,
+   "clip": 6,
+   "word": "around",
+   "word_time": 26.787,
+   "offset_s": 0.0
+  },
+  {
+   "scene": 7,
+   "graphic": "capsule card pops",
+   "t": 29.897,
+   "clip": 7,
+   "word": "Soft",
+   "word_time": 29.967,
+   "offset_s": -0.07
+  },
+  {
+   "scene": 7,
+   "graphic": "app switcher",
+   "t": 31.047,
+   "clip": 7,
+   "word": "cards",
+   "word_time": 31.067,
+   "offset_s": -0.02
+  },
+  {
+   "scene": 7,
+   "graphic": "marker lights, meme drops",
+   "t": 32.767,
+   "clip": 7,
+   "word": "moment",
+   "word_time": 32.767,
+   "offset_s": 0.0
+  },
+  {
+   "scene": 8,
+   "graphic": "GitHub logo and commits screen",
+   "t": 34.547,
+   "clip": 8,
+   "word": "in",
+   "word_time": 34.547,
+   "offset_s": 0.0
+  },
+  {
+   "scene": 8,
+   "graphic": "diff screen",
+   "t": 35.607,
+   "clip": 8,
+   "word": "Change",
+   "word_time": 35.607,
+   "offset_s": 0.0
+  },
+  {
+   "scene": 8,
+   "graphic": "render screen",
+   "t": 38.387,
+   "clip": 8,
+   "word": "get",
+   "word_time": 38.387,
+   "offset_s": 0.0
+  },
+  {
+   "scene": 9,
+   "graphic": "Gmail logo",
+   "t": 42.193,
+   "clip": 9,
+   "word": "email",
+   "word_time": 42.293,
+   "offset_s": -0.1
+  },
+  {
+   "scene": 9,
+   "graphic": "WhatsApp logo",
+   "t": 42.833,
+   "clip": 9,
+   "word": "WhatsApp",
+   "word_time": 42.933,
+   "offset_s": -0.1
+  },
+  {
+   "scene": 9,
+   "graphic": "Portfolio capsule and cursor",
+   "t": 43.693,
+   "clip": 9,
+   "word": "check",
+   "word_time": 43.693,
+   "offset_s": 0.0
+  },
+  {
+   "scene": 9,
+   "graphic": "real press",
+   "t": 44.143,
+   "clip": 9,
+   "word": "portfolio",
+   "word_time": 44.093,
+   "offset_s": 0.05
+  }
+ ],
+ "T": {
+  "s1_title": [
+   0.12,
+   0.2,
+   0.28,
+   0.36
+  ],
+  "s1_title_out": 2.0,
+  "s1_screen": [
+   2.3,
+   4.483
+  ],
+  "s2_screen": [
+   4.893,
+   5.853
+  ],
+  "s2_logo": [
+   6.133,
+   9.033
+  ],
+  "s2_grow": 8.733,
+  "s3_screen": [
+   9.293,
+   9.933
+  ],
+  "s3_A": {
+   "kicker": 10.153,
+   "l1": 10.233,
+   "l2": 10.313,
+   "hair": 10.393,
+   "n": [
+    10.293,
+    10.373,
+    10.453
+   ],
+   "out": 10.783
+  },
+  "s3_B": {
+   "ring": 11.033,
+   "tick": 11.333,
+   "text": 11.293,
+   "out": 11.55
+  },
+  "s4_title": [
+   11.78,
+   11.86,
+   11.94,
+   12.02
+  ],
+  "s4_title_out": 12.93,
+  "s4_cas": [
+   13.2,
+   13.35,
+   13.5
+  ],
+  "s4_fan": 14.96,
+  "s4_out": 15.917,
+  "s5_title": [
+   16.247,
+   16.327,
+   16.407,
+   16.487
+  ],
+  "s5_title_out": 18.527,
+  "s5_screen": [
+   18.847,
+   23.217
+  ],
+  "s5_kicker": 18.947,
+  "s5_outline": 21.227,
+  "s6_kicker": 23.867,
+  "s6_counter": 23.967,
+  "s6_item": 24.527,
+  "s6_clear": 25.407,
+  "s6_ring": 25.427,
+  "s6_brackets": [
+   25.707,
+   25.787,
+   25.867
+  ],
+  "s6_nodes": [
+   26.057,
+   26.207,
+   26.357
+  ],
+  "s6_tags_out": 26.767,
+  "s6_snap": [
+   26.787,
+   26.887
+  ],
+  "s6_kicker2": 26.827,
+  "s6_out": 27.717,
+  "s7_title": [
+   28.297,
+   28.377,
+   28.457
+  ],
+  "s7_title_out": 29.667,
+  "s7_caps": [
+   29.897,
+   29.977,
+   30.057
+  ],
+  "s7_tog": [
+   30.297,
+   30.497,
+   30.697
+  ],
+  "s7_caps_out": 30.927,
+  "s7_sw": [
+   31.047,
+   31.627
+  ],
+  "s7_tl": 31.747,
+  "s7_tl_t0": 31.747,
+  "s7_moment": 32.767,
+  "s7_tl_t1": 33.247,
+  "s7_out": 33.217,
+  "s8_logo": [
+   34.547,
+   35.247
+  ],
+  "s8_commits": [
+   34.587,
+   35.247
+  ],
+  "s8_diff": [
+   35.607,
+   38.087
+  ],
+  "s8_render": [
+   38.387,
+   39.453
+  ],
+  "s9_title": [
+   39.783,
+   39.863,
+   39.943,
+   40.023
+  ],
+  "s9_title_out": 40.853,
+  "s9_gmail": 42.193,
+  "s9_wa": 42.833,
+  "s9_port": 43.693,
+  "s9_press": 44.143,
+  "s9_out": 44.463,
+  "total": 45.067
+ }
+}
