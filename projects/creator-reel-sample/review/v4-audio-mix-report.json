@@ -112,7 +112,7 @@
  },
  "sfx_rule": "at least 16 dB under the voice peaks",
  "sfx_ok": true,
- "events": 36,
+ "events": 39,
  "event_list": [
   {
    "t": 2.3,
@@ -124,6 +124,12 @@
    "t": 4.893,
    "kind": "whoosh",
    "label": "s2_screen rises",
+   "db": 0.0
+  },
+  {
+   "t": 5.853,
+   "kind": "whoosh",
+   "label": "plan screen eases left",
    "db": 0.0
   },
   {
@@ -145,19 +151,13 @@
    "db": 0.0
   },
   {
-   "t": 9.293,
-   "kind": "whoosh",
-   "label": "s3_screen rises",
-   "db": 0.0
-  },
-  {
-   "t": 11.033,
+   "t": 10.793,
    "kind": "pop",
    "label": "Approved ring",
    "db": 0.0
   },
   {
-   "t": 11.333,
+   "t": 11.093,
    "kind": "tick",
    "label": "Approved tick",
    "db": 0.0
@@ -193,39 +193,57 @@
    "db": 0.0
   },
   {
-   "t": 21.227,
-   "kind": "pop",
-   "label": "amber outline",
+   "t": 21.027,
+   "kind": "whoosh",
+   "label": "key rows lift",
    "db": 0.0
   },
   {
-   "t": 24.24,
-   "kind": "whoosh",
-   "label": "Claude logo (item) whoosh",
+   "t": 21.377,
+   "kind": "pop",
+   "label": "key rows card lands",
    "db": 0.0
   },
   {
    "t": 24.36,
    "kind": "pop",
-   "label": "Claude logo item pop",
+   "label": "scene 6 item 1",
    "db": 0.0
   },
   {
-   "t": 26.6,
-   "kind": "whoosh",
-   "label": "GitHub logo whoosh",
-   "db": 0.0
-  },
-  {
-   "t": 26.62,
+   "t": 24.44,
    "kind": "pop",
-   "label": "small screen snaps",
+   "label": "scene 6 item 2",
+   "db": 0.0
+  },
+  {
+   "t": 24.46,
+   "kind": "tick",
+   "label": "badge 1",
+   "db": 0.0
+  },
+  {
+   "t": 24.52,
+   "kind": "pop",
+   "label": "scene 6 item 3",
+   "db": 0.0
+  },
+  {
+   "t": 24.54,
+   "kind": "tick",
+   "label": "badge 2",
+   "db": 0.0
+  },
+  {
+   "t": 24.62,
+   "kind": "tick",
+   "label": "badge 3",
    "db": 0.0
   },
   {
    "t": 26.72,
    "kind": "pop",
-   "label": "GitHub logo snaps",
+   "label": "ring closes",
    "db": 0.0
   },
   {

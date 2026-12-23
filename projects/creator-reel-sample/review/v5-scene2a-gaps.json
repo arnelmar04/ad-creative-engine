@@ -1,0 +1,38 @@
+{
+ "7.5s alpha>40": {
+  "logo_ink_box": [
+   645,
+   526,
+   932,
+   850
+  ],
+  "gap_to_screen_edge_px": 145.0
+ },
+ "7.5s alpha>128": {
+  "logo_ink_box": [
+   646,
+   526,
+   923,
+   833
+  ],
+  "gap_to_screen_edge_px": 146.0
+ },
+ "8.9s alpha>40": {
+  "logo_ink_box": [
+   425,
+   534,
+   928,
+   865
+  ],
+  "gap_to_screen_edge_px": 30.0
+ },
+ "8.9s alpha>128": {
+  "logo_ink_box": [
+   426,
+   534,
+   913,
+   848
+  ],
+  "gap_to_screen_edge_px": 30.0
+ }
+}
