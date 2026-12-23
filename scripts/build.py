@@ -4,7 +4,8 @@
     python3 scripts/build.py <project> [stage ...] [options]
 
 Stages (default: everything after the inbox, in order):
-  new          scaffold projects/<name>/, assets/<name>/ and inbox/<name>/ from projects/_template/
+  new          scaffold projects/<name>/, assets/<name>/ and inbox/<name>/ from projects/_template/ ONLY (blank). `--preset <id>` also copies presets/<id>/style.json (style only)
+  carried-over print what the project got from outside itself (ALWAYS ON / SAVED LOOK / PROJECT ONLY) and compare it with every other project; any identical file or setting is LEAKED (exit 1)
   inbox        sort inbox/<project>/ into assets/<project>/ (plan first; stops and asks if anything is unclear)
   check-clips  one clip per line, 9:16, audio present, Groq transcript matches the script line
   timing       Groq word times + speech bounds -> output/<p>/timing/timing.json (reports the diff against timing_lock)
@@ -39,8 +40,9 @@ def sub(script, project):
         raise SystemExit(f"{script} failed")
 
 
-def new_project(name):
-    """Scaffold projects/<name>/, assets/<name>/{clips,voiceover,brand,music,broll,images}/ and inbox/<name>/ from projects/_template/."""
+def new_project(name, preset=None):
+    """Scaffold a BLANK project from projects/_template/ only: project.json (minimum config) and the empty folders listed under projects/_template/{assets,inbox}.
+    Nothing is read from any other project. `preset` (presets/<id>/) copies that preset's style.json and nothing else."""
     import json
     import re
     import shutil
@@ -49,15 +51,21 @@ def new_project(name):
     T = ROOT / "projects" / "_template"; dst = ROOT / "projects" / name
     if dst.exists():
         raise SystemExit(f"{dst} already exists")
+    if preset and not (ROOT / "presets" / preset / "style.json").exists():
+        raise SystemExit(f"no such preset: presets/{preset}/style.json")
     dst.mkdir(parents=True)
     c = json.loads((T / "project.json").read_text())
+    if preset:
+        c["preset"] = preset
     txt = json.dumps(c, indent=2, ensure_ascii=False).replace("<name>", name).replace('"_template"', json.dumps(name))
     (dst / "project.json").write_text(txt + "\n")
-    for sub_ in ("clips", "voiceover", "brand", "music", "broll", "images"):
-        (ROOT / "assets" / name / sub_).mkdir(parents=True, exist_ok=True); (ROOT / "assets" / name / sub_ / ".gitkeep").touch()
+    if preset:
+        shutil.copyfile(ROOT / "presets" / preset / "style.json", dst / "style.json")
+    for d in sorted(p for p in (T / "assets").iterdir() if p.is_dir()):
+        (ROOT / "assets" / name / d.name).mkdir(parents=True, exist_ok=True); (ROOT / "assets" / name / d.name / ".gitkeep").touch()
     (ROOT / "inbox" / name).mkdir(parents=True, exist_ok=True); (ROOT / "inbox" / name / ".gitkeep").touch()
-    print(f"created projects/{name}/project.json, assets/{name}/ and inbox/{name}/. Next: write briefs/{name}.md, fill lines + scenes in project.json, "
-          f"upload files to inbox/{name}/, then: build.py {name} inbox")
+    print(f"created BLANK projects/{name}/project.json, assets/{name}/ and inbox/{name}/" + (f", plus the saved look {preset} (projects/{name}/style.json)" if preset else " (no saved look)")
+          + f". Next: write briefs/{name}.md, choose format, strategy, look, then fill lines + scenes; upload files to inbox/{name}/, then: build.py {name} inbox. Report: build.py {name} carried-over")
 
 
 def main():
@@ -65,7 +73,7 @@ def main():
     ap.add_argument("project"); ap.add_argument("stages", nargs="*")
     ap.add_argument("--final"); ap.add_argument("--mix", default="mix-final.wav"); ap.add_argument("--reuse-silent", action="store_true"); ap.add_argument("--stills"); ap.add_argument("--confirm", action="store_true")
     ap.add_argument("--assign", action="append", default=[]); ap.add_argument("--ignore", action="append", default=[])
-    ap.add_argument("--replace", action="append", type=int, default=[])
+    ap.add_argument("--replace", action="append", type=int, default=[]); ap.add_argument("--preset")
     a = ap.parse_args()
     if a.stages == ["preview-pack"]:
         from adv import preview
@@ -76,9 +84,16 @@ def main():
     if a.project == "studio-manifest":
         from adv import manifest
         return manifest.run(a.stages[0] if a.stages else None)
+    if a.preset and a.stages != ["new"]:
+        raise SystemExit("--preset only goes with the new stage")
     if a.stages == ["new"]:
-        return new_project(a.project)
+        return new_project(a.project, a.preset)
+    if a.stages == ["carried-over"]:
+        from adv import carried
+        raise SystemExit(carried.run(a.project))
     C = cfgmod.load(a.project)
+    if any(st in ("graphics", "audio", "mux", "report", "safezone") for st in (a.stages or ORDER)) and "look" not in C:
+        raise SystemExit(f"projects/{a.project}/project.json has no look chosen: set look to A, B, C or D (nothing is chosen by default)")
     stages = a.stages or ORDER
     for st in stages:
         if st not in ORDER + ["inbox", "safezone"]:

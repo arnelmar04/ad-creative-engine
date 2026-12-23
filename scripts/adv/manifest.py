@@ -121,6 +121,14 @@ def _capabilities(g):
             "scene_free_resize": "def build_scene(" in g and 'sc.get("width"' in g and "MINMAX" in g}
 
 
+def _presets():
+    """Saved looks: presets/<id>/preset.json (id, name, contains). Never applied by default."""
+    out = []
+    for f in sorted((ROOT / "presets").glob("*/preset.json")):
+        d = json.loads(f.read_text()); out.append({"id": d["id"], "name": d["name"], "contains": d["contains"]})
+    return out
+
+
 def build(project=None):
     g = (ROOT / "scripts" / "adv" / "graphics.py").read_text()
     v = (ROOT / "scripts" / "adv" / "video.py").read_text()
@@ -173,7 +181,7 @@ def build(project=None):
     m = {"studio_manifest": 1,
          "engine": {"commit": _git("rev-parse", "--short", "HEAD"), "date": _git("log", "-1", "--format=%cI")},
          "looks": [{"id": x, "built": x == "D" or (x in looks.CSS and (x != "C" or any(d.endswith("_c") for d in defs)))} for x in looks.LOOKS],
-         "capabilities": _capabilities(g), "effects": effects, "scene_types": scene_types, "formats": fmts, "project": None}
+         "capabilities": _capabilities(g), "effects": effects, "scene_types": scene_types, "formats": fmts, "project": None, "presets": _presets()}
     if notes:
         m["rect_notes"] = notes
     if project:

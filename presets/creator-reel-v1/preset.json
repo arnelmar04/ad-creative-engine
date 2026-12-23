@@ -1,0 +1,20 @@
+{
+ "id": "creator-reel-v1",
+ "name": "Creator reel v1",
+ "contains": [
+  "style.json: tokens for glass, capsule (Dynamic Island), editorial type, motion, phone frame, cursor, sounds, caption pill, safe zones and layout rules"
+ ],
+ "copies": [
+  "style.json"
+ ],
+ "never_copies": [
+  "script",
+  "assets",
+  "avatar",
+  "clips",
+  "voice",
+  "logos",
+  "fonts files",
+  "text"
+ ]
+}
