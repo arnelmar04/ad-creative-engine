@@ -12,7 +12,17 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const proj = path.resolve(here, "../../projects/creator-reel-sample");
 const cfg = JSON.parse(fs.readFileSync(path.join(proj, "style.json"), "utf8"));
 for (const k of Object.keys(cfg.fonts)) cfg.fonts[k].url = "file://" + path.join(proj, cfg.fonts[k].file);
+// real assets are passed as data URIs (unmodified bytes) so CSS masks work from a file page
+const b64 = (f) => "data:image/png;base64," + fs.readFileSync(path.join(proj, f)).toString("base64");
+const root = path.resolve(here, "../..");
+cfg.data = { logos: Object.fromEntries(Object.entries(cfg.media.logos).map(([k, f]) => [k, b64(f)])), meme: b64(cfg.media.meme), frames: {} };
+for (const name of [...cfg.media.row_clips, "plan-file"]) {
+  const d = path.join(root, cfg.media.frames_dir, name);
+  cfg.data.frames[name] = fs.readdirSync(d).filter((f) => f.endsWith(".jpg")).sort().slice(0, cfg.media.frame_count).map((f) => "file://" + path.join(d, f));
+}
 const [mode, outdir, arg, guides] = process.argv.slice(2);
+if (process.env.PREVIEW_PLAN_IN) cfg.test_timeline.plan = { in: +process.env.PREVIEW_PLAN_IN, out: null };
+cfg.motion.plan = cfg.motion.plan || cfg.motion.card;
 fs.mkdirSync(outdir, { recursive: true });
 const { fps, width, height } = cfg.canvas, TL = cfg.test_timeline, N = Math.round(TL.duration * fps);
 const browser = await chromium.launch();
@@ -26,7 +36,7 @@ if (mode === "stills") {
   for (const t of arg.split(",").map(Number)) fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.png`), await shot(t));
 } else {
   const t0 = Date.now();
-  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(fps), "-i", "-", "-c:v", "libx264", "-qp", "10", "-force_key_frames", "0,5.9667", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", String(fps), path.join(outdir, "silent.mp4")], { stdio: ["pipe", "inherit", "inherit"] });
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(fps), "-i", "-", "-c:v", "libx264", "-qp", "10", "-force_key_frames", `0,${((N - 1) / fps).toFixed(4)}`, "-preset", "medium", "-pix_fmt", "yuv420p", "-r", String(fps), path.join(outdir, "silent.mp4")], { stdio: ["pipe", "inherit", "inherit"] });
   const layout = [];
   for (let i = 0; i < N; i++) {
     const t = i / fps;
@@ -42,11 +52,11 @@ if (mode === "stills") {
   // sound events come from the same timeline
   const ev = [], T = cfg.title.strips[0], Ttl = TL.title, Nch = [...T.text].length;
   for (let k = 0; k < Nch; k++) if (T.text[k] !== " ") ev.push({ t: +(Ttl.type_start + k * Ttl.type_dur / Nch).toFixed(4), kind: "tick", label: "title letter " + (k + 1) });
-  ev.push({ t: TL.sticker.in, kind: "pop", label: "sticker pop" });
-  ev.push({ t: TL.card_single.in, kind: "pop", label: "single card pop" });
-  for (let i = 0; i < 3; i++) ev.push({ t: +(TL.row.in + i * TL.row.stagger).toFixed(4), kind: "pop", label: "row card " + (i + 1) + " pop" });
-  TL.row.forward.forEach((w, i) => ev.push({ t: w[0], kind: "click", label: "pop-forward " + (i + 1) }));
-  ev.push({ t: Ttl.segments[1].in, kind: "pop", label: "title returns", db: -3 });
+  for (const k of Object.keys(TL.logos)) ev.push({ t: TL.logos[k].in, kind: "pop", label: k + " logo pops out from behind the head" });
+  ev.push({ t: TL.meme.in, kind: "pop", label: "meme rises" });
+  for (let i = 0; i < 3; i++) ev.push({ t: +(TL.row.in + i * cfg.motion.row.stagger).toFixed(4), kind: "pop", label: "row card " + (i + 1) + " rises" });
+  TL.scene_changes.forEach((s, i) => ev.push({ t: s, kind: "tick", label: "scene change " + (i + 1), db: 0 }));
+  TL.row.forward.forEach((w, i) => ev.push({ t: w[0], kind: "click", label: "named card " + (i + 1) + " lifts" }));
   for (const ph of cfg.caption.phrases) ph.words.forEach((w, i) => ev.push({ t: +(ph.start + i * ph.word_dur).toFixed(4), kind: "tick", label: "caption word " + w, db: cfg.sounds.caption_tick_db }));
   ev.sort((a, b) => a.t - b.t);
   fs.writeFileSync(path.join(outdir, "events.json"), JSON.stringify({ duration: TL.duration, events: ev }, null, 1));
