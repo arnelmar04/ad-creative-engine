@@ -1,0 +1,35 @@
+{
+ "5": {
+  "frames": 218,
+  "area_px_min": 293414,
+  "area_px_max": 297460,
+  "flicker_one_minus_iou_mean": 0.00183,
+  "flicker_max": 0.0067,
+  "frames_with_holes": 218,
+  "hole_px_max": 8614,
+  "matte_where_segmenter_says_background_px_max": 10,
+  "segmenter_person_missing_from_matte_px_max": 101
+ },
+ "6": {
+  "frames": 131,
+  "area_px_min": 292002,
+  "area_px_max": 296562,
+  "flicker_one_minus_iou_mean": 0.00218,
+  "flicker_max": 0.008,
+  "frames_with_holes": 131,
+  "hole_px_max": 9680,
+  "matte_where_segmenter_says_background_px_max": 8,
+  "segmenter_person_missing_from_matte_px_max": 96
+ },
+ "8": {
+  "frames": 187,
+  "area_px_min": 291763,
+  "area_px_max": 297255,
+  "flicker_one_minus_iou_mean": 0.002,
+  "flicker_max": 0.00833,
+  "frames_with_holes": 187,
+  "hole_px_max": 10056,
+  "matte_where_segmenter_says_background_px_max": 7,
+  "segmenter_person_missing_from_matte_px_max": 105
+ }
+}

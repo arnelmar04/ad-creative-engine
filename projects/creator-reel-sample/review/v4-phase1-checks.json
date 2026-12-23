@@ -1,0 +1,487 @@
+{
+ "total_s": 44.867,
+ "frames": 1346,
+ "layout_ok": true,
+ "violation_frames": {
+  "margin": 0,
+  "overlap": 0,
+  "key_hidden": 0,
+  "face_covered": 0,
+  "title_vs_screen": 0
+ },
+ "numbers": {
+  "frames": 1346,
+  "max_right_edge_px": 940,
+  "max_right_edge_element": "tl",
+  "face_px_max": 0,
+  "key_covered_px_max": 0,
+  "screen_bottom_edge_covered_px_max": {
+   "scr1": 8368,
+   "scr2": 8320,
+   "scr3": 8224,
+   "scr5": 8512,
+   "scr8b": 8400,
+   "scr8c": 8352
+  },
+  "smallest_translate_move_px": 25.6,
+  "smallest_move_element": "t9_l0",
+  "longest_nothing_moves_s": 1.233,
+  "spec_fixed_positions_above_safe_top": {},
+  "face_px_scene_graphics_pixels_max": 0,
+  "face_px_scene_graphics_at_frame": null,
+  "face_px_captions_pixels_max": 1456,
+  "face_px_captions_frames": 35,
+  "face_px_captions_window_s": [
+   9.53,
+   43.27
+  ]
+ },
+ "facts_on_cards": {
+  "clips": 9,
+  "overlaps": 0,
+  "face_px": 0,
+  "length_s": "44.9",
+  "loop": "4.2",
+  "loop_exact": 4.184
+ },
+ "cuts": [
+  {
+   "cut": 1,
+   "at_s": 4.733,
+   "last_word": "it",
+   "last_word_end_s": 4.64,
+   "next_word": "I",
+   "next_word_start_s": 4.793,
+   "word_gap_s": 0.153,
+   "silence_measured_s": 0.292,
+   "silence_window_s": [
+    4.531,
+    4.822
+   ],
+   "clip_end_note": "tail is the full 0.10 s",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 2,
+   "at_s": 9.233,
+   "last_word": "Code",
+   "last_word_end_s": 9.153,
+   "next_word": "I",
+   "next_word_start_s": 9.293,
+   "word_gap_s": 0.14,
+   "silence_measured_s": 0.259,
+   "silence_window_s": [
+    9.061,
+    9.321
+   ],
+   "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 3,
+   "at_s": 11.6,
+   "last_word": "it",
+   "last_word_end_s": 11.513,
+   "next_word": "Say",
+   "next_word_start_s": 11.66,
+   "word_gap_s": 0.147,
+   "silence_measured_s": 0.225,
+   "silence_window_s": [
+    11.415,
+    11.64
+   ],
+   "clip_end_note": "tail is the full 0.10 s",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 4,
+   "at_s": 16.167,
+   "last_word": "research",
+   "last_word_end_s": 16.18,
+   "next_word": "Here",
+   "next_word_start_s": 16.227,
+   "word_gap_s": 0.047,
+   "silence_measured_s": 0.141,
+   "silence_window_s": [
+    16.082,
+    16.224
+   ],
+   "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 5,
+   "at_s": 23.433,
+   "last_word": "off",
+   "last_word_end_s": 23.547,
+   "next_word": "Two",
+   "next_word_start_s": 23.46,
+   "word_gap_s": -0.086,
+   "silence_measured_s": 0.275,
+   "silence_window_s": [
+    23.192,
+    23.467
+   ],
+   "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 6,
+   "at_s": 27.8,
+   "last_word": "face",
+   "last_word_end_s": 27.8,
+   "next_word": "Three",
+   "next_word_start_s": 27.86,
+   "word_gap_s": 0.06,
+   "silence_measured_s": 0.232,
+   "silence_window_s": [
+    27.642,
+    27.874
+   ],
+   "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 7,
+   "at_s": 33.3,
+   "last_word": "moment",
+   "last_word_end_s": 33.24,
+   "next_word": "I",
+   "next_word_start_s": 33.327,
+   "word_gap_s": 0.087,
+   "silence_measured_s": 0.285,
+   "silence_window_s": [
+    33.087,
+    33.372
+   ],
+   "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  },
+  {
+   "cut": 8,
+   "at_s": 39.533,
+   "last_word": "cut",
+   "last_word_end_s": 39.447,
+   "next_word": "Want",
+   "next_word_start_s": 39.593,
+   "word_gap_s": 0.146,
+   "silence_measured_s": 0.158,
+   "silence_window_s": [
+    39.422,
+    39.579
+   ],
+   "clip_end_note": "tail is the full 0.10 s",
+   "next_clip_start_note": "starts 0.06 s before the first word"
+  }
+ ],
+ "cut_jumps": [
+  {
+   "cut": 1,
+   "head_shift_px": 11.7,
+   "mouth_end_pct": 0.14,
+   "mouth_next_start_pct": 10.47,
+   "mouth_change_points": 10.33,
+   "full_frame_mean_diff": 3.4,
+   "flagged": true,
+   "why": [
+    "head shift",
+    "mouth change"
+   ]
+  },
+  {
+   "cut": 2,
+   "head_shift_px": 18.6,
+   "mouth_end_pct": 0.08,
+   "mouth_next_start_pct": 7.52,
+   "mouth_change_points": 7.44,
+   "full_frame_mean_diff": 3.74,
+   "flagged": true,
+   "why": [
+    "head shift",
+    "mouth change"
+   ]
+  },
+  {
+   "cut": 3,
+   "head_shift_px": 12.4,
+   "mouth_end_pct": 0.21,
+   "mouth_next_start_pct": 4.68,
+   "mouth_change_points": 4.47,
+   "full_frame_mean_diff": 3.35,
+   "flagged": true,
+   "why": [
+    "head shift",
+    "mouth change"
+   ]
+  },
+  {
+   "cut": 4,
+   "head_shift_px": 18.1,
+   "mouth_end_pct": 0.56,
+   "mouth_next_start_pct": 4.12,
+   "mouth_change_points": 3.56,
+   "full_frame_mean_diff": 3.71,
+   "flagged": true,
+   "why": [
+    "head shift",
+    "mouth change"
+   ]
+  },
+  {
+   "cut": 5,
+   "head_shift_px": 8.9,
+   "mouth_end_pct": 3.47,
+   "mouth_next_start_pct": 3.35,
+   "mouth_change_points": 0.12,
+   "full_frame_mean_diff": 3.85,
+   "flagged": false,
+   "why": []
+  },
+  {
+   "cut": 6,
+   "head_shift_px": 10.5,
+   "mouth_end_pct": 0.18,
+   "mouth_next_start_pct": 2.6,
+   "mouth_change_points": 2.42,
+   "full_frame_mean_diff": 3.35,
+   "flagged": true,
+   "why": [
+    "head shift"
+   ]
+  },
+  {
+   "cut": 7,
+   "head_shift_px": 15.1,
+   "mouth_end_pct": 3.65,
+   "mouth_next_start_pct": 7.74,
+   "mouth_change_points": 4.09,
+   "full_frame_mean_diff": 3.85,
+   "flagged": true,
+   "why": [
+    "head shift",
+    "mouth change"
+   ]
+  },
+  {
+   "cut": 8,
+   "head_shift_px": 6.8,
+   "mouth_end_pct": 0.01,
+   "mouth_next_start_pct": 2.17,
+   "mouth_change_points": 2.16,
+   "full_frame_mean_diff": 3.73,
+   "flagged": false,
+   "why": []
+  }
+ ],
+ "clip_ends": {
+  "1": {
+   "mouth_open_at_end_pct": 0.14,
+   "tail_after_last_word_s": 0.1,
+   "file_ends_before_tail_by_s": 0.0,
+   "note": "tail is the full 0.10 s"
+  },
+  "2": {
+   "mouth_open_at_end_pct": 0.08,
+   "tail_after_last_word_s": 0.075,
+   "file_ends_before_tail_by_s": 0.025,
+   "note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open"
+  },
+  "3": {
+   "mouth_open_at_end_pct": 0.21,
+   "tail_after_last_word_s": 0.1,
+   "file_ends_before_tail_by_s": 0.0,
+   "note": "tail is the full 0.10 s"
+  },
+  "4": {
+   "mouth_open_at_end_pct": 0.56,
+   "tail_after_last_word_s": -0.005,
+   "file_ends_before_tail_by_s": 0.105,
+   "note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open"
+  },
+  "5": {
+   "mouth_open_at_end_pct": 3.47,
+   "tail_after_last_word_s": -0.111,
+   "file_ends_before_tail_by_s": 0.077,
+   "note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open"
+  },
+  "6": {
+   "mouth_open_at_end_pct": 0.18,
+   "tail_after_last_word_s": 0.015,
+   "file_ends_before_tail_by_s": 0.085,
+   "note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open"
+  },
+  "7": {
+   "mouth_open_at_end_pct": 3.65,
+   "tail_after_last_word_s": 0.057,
+   "file_ends_before_tail_by_s": 0.043,
+   "note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open"
+  },
+  "8": {
+   "mouth_open_at_end_pct": 0.01,
+   "tail_after_last_word_s": 0.1,
+   "file_ends_before_tail_by_s": 0.0,
+   "note": "tail is the full 0.10 s"
+  },
+  "9": {
+   "mouth_open_at_end_pct": 0.26,
+   "tail_after_last_word_s": -0.003,
+   "file_ends_before_tail_by_s": 0.103,
+   "note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open"
+  }
+ },
+ "screen_text": {
+  "note": "text height = recording body text 17 pt (51 px at 1170 wide) x crop scale; footnote text 13 pt (39 px)",
+  "per_screen": {
+   "wide screens 875x598 (scenes 1, 2a, 2b, 4+5, 8)": {
+    "scale": 0.719,
+    "body_text_px": 36.7,
+    "footnote_px": 28.0,
+    "reaches_30": true
+   },
+   "scene 3 cascade/fan 600x410": {
+    "scale": 0.484,
+    "body_text_px": 24.7,
+    "footnote_px": 18.9,
+    "reaches_30": false
+   },
+   "scene 7 switcher centre 700x478": {
+    "scale": 0.581,
+    "body_text_px": 29.6,
+    "footnote_px": 22.7,
+    "reaches_30": false
+   },
+   "scene 7 switcher sides 470x321": {
+    "scale": 0.385,
+    "body_text_px": 19.6,
+    "footnote_px": 15.0,
+    "reaches_30": false
+   },
+   "scene 8 commits 530x362": {
+    "scale": 0.431,
+    "body_text_px": 22.0,
+    "footnote_px": 16.8,
+    "reaches_30": false
+   },
+   "scene 6 small screen 560x383": {
+    "scale": 0.448,
+    "body_text_px": 22.8,
+    "footnote_px": 17.5,
+    "reaches_30": false
+   }
+  }
+ },
+ "min_text_sizes_px": {
+  "caption": 96,
+  "title": "92 / 96 / 104 / 80 (the 2b title is 80 by spec)",
+  "numbers": 150,
+  "capsule_title": 44,
+  "capsule_sub": 32,
+  "kicker": 30,
+  "number_labels": 28,
+  "time_label": 28,
+  "right_moment_label": 26,
+  "tags": 26,
+  "voice_label": 24,
+  "portfolio": 84
+ },
+ "audio": {
+  "final": {
+   "integrated_lufs": -15.9,
+   "true_peak_dbtp": -2.0,
+   "lra_lu": 2.1,
+   "duration_s": 44.867,
+   "silence_at_start_s": 0.054,
+   "silence_at_end_s": 0.048
+  },
+  "limiter": {
+   "where": "final mix only",
+   "limit_dbfs": -2.0,
+   "max_gain_reduction_db": 3.07,
+   "rule_max_db": 4.0,
+   "lufs_before_limiter": -15.8,
+   "true_peak_before_limiter_dbtp": 0.0,
+   "voice_alone_peak_dbfs": 1.07
+  },
+  "sfx_vs_voice_peak_db": {
+   "pop": -21.07,
+   "click": -24.07,
+   "tick": -27.07,
+   "whoosh": -25.07
+  },
+  "sfx_ok": true,
+  "per_clip_gain": {
+   "1": {
+    "gain_db": 3.45,
+    "lufs_before": -19.1,
+    "lufs_before_trimmed": -19.2,
+    "lufs_after_gain": -15.8,
+    "true_peak_before_dbtp": -4.3,
+    "true_peak_after_gain_dbtp": -0.9
+   },
+   "2": {
+    "gain_db": 3.55,
+    "lufs_before": -19.5,
+    "lufs_before_trimmed": -19.3,
+    "lufs_after_gain": -15.7,
+    "true_peak_before_dbtp": -4.5,
+    "true_peak_after_gain_dbtp": -1.0
+   },
+   "3": {
+    "gain_db": 5.25,
+    "lufs_before": -21.5,
+    "lufs_before_trimmed": -21.0,
+    "lufs_after_gain": -15.8,
+    "true_peak_before_dbtp": -6.9,
+    "true_peak_after_gain_dbtp": -1.6
+   },
+   "4": {
+    "gain_db": 5.85,
+    "lufs_before": -21.6,
+    "lufs_before_trimmed": -21.6,
+    "lufs_after_gain": -15.7,
+    "true_peak_before_dbtp": -8.0,
+    "true_peak_after_gain_dbtp": -2.1
+   },
+   "5": {
+    "gain_db": 4.55,
+    "lufs_before": -20.1,
+    "lufs_before_trimmed": -20.3,
+    "lufs_after_gain": -15.7,
+    "true_peak_before_dbtp": -5.0,
+    "true_peak_after_gain_dbtp": -0.5
+   },
+   "6": {
+    "gain_db": 5.75,
+    "lufs_before": -21.5,
+    "lufs_before_trimmed": -21.5,
+    "lufs_after_gain": -15.8,
+    "true_peak_before_dbtp": -4.7,
+    "true_peak_after_gain_dbtp": 1.1
+   },
+   "7": {
+    "gain_db": 4.85,
+    "lufs_before": -20.5,
+    "lufs_before_trimmed": -20.6,
+    "lufs_after_gain": -15.7,
+    "true_peak_before_dbtp": -4.2,
+    "true_peak_after_gain_dbtp": 0.7
+   },
+   "8": {
+    "gain_db": 4.65,
+    "lufs_before": -20.7,
+    "lufs_before_trimmed": -20.4,
+    "lufs_after_gain": -15.8,
+    "true_peak_before_dbtp": -6.3,
+    "true_peak_after_gain_dbtp": -1.7
+   },
+   "9": {
+    "gain_db": 4.65,
+    "lufs_before": -20.2,
+    "lufs_before_trimmed": -20.4,
+    "lufs_after_gain": -15.7,
+    "true_peak_before_dbtp": -5.7,
+    "true_peak_after_gain_dbtp": -1.1
+   }
+  }
+ }
+}

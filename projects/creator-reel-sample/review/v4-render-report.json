@@ -1,0 +1,27 @@
+{
+ "full_render_aac": {
+  "lufs": -15.9,
+  "true_peak_dbtp": -1.9
+ },
+ "review_1080p": {
+  "lufs": -15.9,
+  "true_peak_dbtp": -1.6
+ },
+ "review_720p": {
+  "lufs": -15.9,
+  "true_peak_dbtp": -1.9
+ },
+ "end_silence_final_aac_s_below_-60dBFS": 0.0714,
+ "duration_s": 44.867,
+ "black_frames": 0,
+ "sizes_mb": {
+  "720p": 5.95,
+  "1080p": 15.17
+ },
+ "caption_vs_face": {
+  "mouth (lips)": 0,
+  "chin (below lips to chin tip)": 34,
+  "jaw/neck edge below chin tip": 1,
+  "other (above lips)": 0
+ }
+}
