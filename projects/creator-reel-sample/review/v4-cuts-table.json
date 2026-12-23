@@ -1,6 +1,6 @@
 {
- "total_s": 45.067,
- "frames": 1352,
+ "total_s": 44.867,
+ "frames": 1346,
  "cuts": [
   {
    "cut": 1,
@@ -68,64 +68,64 @@
   },
   {
    "cut": 5,
-   "at_s": 23.567,
+   "at_s": 23.433,
    "last_word": "off",
    "last_word_end_s": 23.547,
    "next_word": "Two",
-   "next_word_start_s": 23.627,
-   "word_gap_s": 0.08,
-   "silence_measured_s": 0.441,
+   "next_word_start_s": 23.46,
+   "word_gap_s": -0.086,
+   "silence_measured_s": 0.275,
    "silence_window_s": [
     23.192,
-    23.633
+    23.467
    ],
    "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
    "next_clip_start_note": "starts 0.06 s before the first word"
   },
   {
    "cut": 6,
-   "at_s": 27.967,
+   "at_s": 27.8,
    "last_word": "face",
-   "last_word_end_s": 27.967,
+   "last_word_end_s": 27.8,
    "next_word": "Three",
-   "next_word_start_s": 28.027,
+   "next_word_start_s": 27.86,
    "word_gap_s": 0.06,
    "silence_measured_s": 0.232,
    "silence_window_s": [
-    27.808,
-    28.041
+    27.642,
+    27.874
    ],
    "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
    "next_clip_start_note": "starts 0.06 s before the first word"
   },
   {
    "cut": 7,
-   "at_s": 33.467,
+   "at_s": 33.3,
    "last_word": "moment",
-   "last_word_end_s": 33.407,
+   "last_word_end_s": 33.24,
    "next_word": "I",
-   "next_word_start_s": 33.527,
-   "word_gap_s": 0.12,
-   "silence_measured_s": 0.318,
+   "next_word_start_s": 33.327,
+   "word_gap_s": 0.087,
+   "silence_measured_s": 0.285,
    "silence_window_s": [
-    33.253,
-    33.572
+    33.087,
+    33.372
    ],
    "clip_end_note": "the recording ends before the 0.10 s tail: the cut is the end of the file, the mouth may still be open",
    "next_clip_start_note": "starts 0.06 s before the first word"
   },
   {
    "cut": 8,
-   "at_s": 39.733,
+   "at_s": 39.533,
    "last_word": "cut",
-   "last_word_end_s": 39.647,
+   "last_word_end_s": 39.447,
    "next_word": "Want",
-   "next_word_start_s": 39.793,
-   "word_gap_s": 0.147,
+   "next_word_start_s": 39.593,
+   "word_gap_s": 0.146,
    "silence_measured_s": 0.158,
    "silence_window_s": [
-    39.622,
-    39.779
+    39.422,
+    39.579
    ],
    "clip_end_note": "tail is the full 0.10 s",
    "next_clip_start_note": "starts 0.06 s before the first word"

@@ -53,11 +53,11 @@
  },
  {
   "cut": 5,
-  "head_shift_px": 6.7,
-  "mouth_end_pct": 4.93,
-  "mouth_next_start_pct": 4.1,
-  "mouth_change_points": 0.83,
-  "full_frame_mean_diff": 3.68,
+  "head_shift_px": 8.9,
+  "mouth_end_pct": 3.47,
+  "mouth_next_start_pct": 3.35,
+  "mouth_change_points": 0.12,
+  "full_frame_mean_diff": 3.85,
   "flagged": false,
   "why": []
  },
@@ -75,11 +75,11 @@
  },
  {
   "cut": 7,
-  "head_shift_px": 14.7,
+  "head_shift_px": 15.1,
   "mouth_end_pct": 3.65,
-  "mouth_next_start_pct": 9.41,
-  "mouth_change_points": 5.76,
-  "full_frame_mean_diff": 3.68,
+  "mouth_next_start_pct": 7.74,
+  "mouth_change_points": 4.09,
+  "full_frame_mean_diff": 3.85,
   "flagged": true,
   "why": [
    "head shift",
@@ -88,11 +88,11 @@
  },
  {
   "cut": 8,
-  "head_shift_px": 6.3,
+  "head_shift_px": 6.8,
   "mouth_end_pct": 0.01,
   "mouth_next_start_pct": 2.17,
   "mouth_change_points": 2.16,
-  "full_frame_mean_diff": 3.66,
+  "full_frame_mean_diff": 3.73,
   "flagged": false,
   "why": []
  }

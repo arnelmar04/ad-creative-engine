@@ -35,7 +35,7 @@ function screen(o){ // o: name,x,y,w,h,in,out,rise,r,rim,bez,t0,id,group
   const rim=o.rim||3,bez=o.bez||14,r=o.r||34,d=document.createElement('div');d.className='a';
   d.style.cssText=`left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px;border-radius:${r}px;padding:${rim}px;background:linear-gradient(to bottom,rgb(222,225,231) 0%,rgb(152,155,161) 62%,rgb(140,143,149) 100%);box-shadow:0 28px 46px rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.35)`;
   const b=document.createElement('div');b.style.cssText=`width:100%;height:100%;border-radius:${r-rim}px;background:#050507;padding:${bez}px`;
-  const cv=document.createElement('canvas');cv.width=841;cv.height=564;cv.style.cssText=`width:100%;height:100%;display:block;border-radius:${r-rim-bez}px;background:#0b0c10`;b.appendChild(cv);d.appendChild(b);
+  const cv=document.createElement('canvas');cv.width=841;cv.height=o.h===590?556:564;cv.style.cssText=`width:100%;height:100%;display:block;border-radius:${r-rim-bez}px;background:#0b0c10`;b.appendChild(cv);d.appendChild(b);
   return reg(d,{id:o.id,kind:'screen',group:o.group||o.id,in:o.in,out:o.out,rise:o.rise,cv,name:o.name,t0:o.t0??o.in,x:o.x,y:o.y,w:o.w,h:o.h,layer:'back',rot:o.rot||0,alpha:o.alpha??1,fan:o.fan,glassw:o.w-2*(rim+bez),keep:o.keep,off:({agent3:80}[o.name]||0)})}
 function drawScreen(E,t){const fr=FR[E.name];if(!fr)return;const i=clamp((E.off||0)+Math.floor((t-E.t0)*30),0,fr.length-1),im=fr[i],c=E.cv.getContext('2d');c.drawImage(im,0,0,841,564)}
 // ----- 3D logos (same stack as before: glow, shadow, extruded edge, lit rim, gloss; the real PNG on top)
@@ -92,20 +92,20 @@ async function init(cfg){
   cas.forEach(([n,x,y,i])=>screen({id:'cas'+i,name:n,x,y,w:600,h:410,r:28,rim:3,bez:10,in:T.s4_cas[i],out:T.s4_out,rise:false,group:'cascade',fan:{t:T.s4_fan,to:fan[i],from:[x,y]},t0:T.s4_cas[i]}));
   // 4+5
   kicker('Three rules',sx,285,T.s5_title[0],T.s5_title_out,'k5','t5');title([`Three rules.`,`${B('Short.')} ${A('Sharp.')}`],{y:285,size:92,ins:T.s5_title,out:T.s5_title_out,grp:'t5'});
-  screen({id:'scr5',name:'agent3',x:65,y:330,w:875,h:598,in:T.s5_screen[0],out:T.s5_screen[1],rise:true,group:'scr5'});kicker('01 - Real screens',sx,262,T.s5_kicker,T.s5_screen[1],'k5b','scr5k');
-  {const d=document.createElement('div');d.className='a';d.style.cssText='left:75px;top:745px;width:855px;height:120px;border:6px solid '+AMB+';border-radius:24px';reg(d,{id:'outline',kind:'outline',group:'scr5',in:T.s5_outline,out:T.s5_screen[1]})}
+  screen({id:'scr5',name:'agent3',x:65,y:338,w:875,h:590,in:T.s5_screen[0],out:T.s5_screen[1],rise:true,group:'scr5'});kicker('01 - Real screens',sx,270,T.s5_kicker,T.s5_screen[1],'k5b','scr5k');
+  {const d=document.createElement('div');d.className='a';d.style.cssText='left:75px;top:753px;width:855px;height:120px;border:6px solid '+AMB+';border-radius:24px';reg(d,{id:'outline',kind:'outline',group:'scr5',in:T.s5_outline,out:T.s5_screen[1]})}
   // 6
-  kicker('02 - A few at a time',sx,262,T.s6_kicker,T.s6_clear,'k6','c6');reg(txt(`1<span style="font-size:64px"> / 3</span>`,{x:84,y:320,size:150,w:300,lh:1}),{id:'counter',kind:'number',group:'c6',in:T.s6_counter,out:T.s6_clear});
+  kicker('02 - A few at a time',sx,270,T.s6_kicker,T.s6_clear,'k6','c6');reg(txt(`1<span style="font-size:64px"> / 3</span>`,{x:84,y:328,size:150,w:300,lh:1}),{id:'counter',kind:'number',group:'c6',in:T.s6_counter,out:T.s6_clear});
   await logo('claude',{id:'logo6c',cx:250,cy:830,sc:0.66,in:T.s6_item,out:T.s6_out,group:'spots'});await logo('github',{id:'logo6g',cx:790,cy:840,sc:0.66,in:T.s6_snap[1],out:T.s6_out,group:'spots'});
-  screen({id:'scr6',name:'agent1',x:260,y:300,w:560,h:383,r:26,rim:3,bez:9,in:T.s6_snap[0],out:T.s6_out,rise:false,group:'spots'});
+  screen({id:'scr6',name:'agent1',x:260,y:308,w:560,h:383,r:26,rim:3,bez:9,in:T.s6_snap[0],out:T.s6_out,rise:false,group:'spots'});
   {const d=document.createElement('div');d.className='a';d.style.cssText='left:0;top:0;width:1080px;height:1920px';let h='<svg width="1080" height="1920" style="position:absolute;left:0;top:0"><circle id="ring6" cx="540" cy="990" r="320" fill="none" stroke="rgba(255,255,255,.67)" stroke-width="3" stroke-dasharray="2011" stroke-dashoffset="2011" transform="rotate(-90 540 990)"/>';
    [[-90],[200],[-20]].forEach(([an],i)=>{const x=540+320*Math.cos(an*Math.PI/180),y=990+320*Math.sin(an*Math.PI/180);h+=`<g id="node${i}" opacity="0"><circle cx="${x}" cy="${y}" r="22" fill="rgba(255,196,64,.47)"/><circle cx="${x}" cy="${y}" r="11" fill="${AMB}"/></g>`});
    h+='</svg>';d.innerHTML=h;reg(d,{id:'ring6',kind:'ring',group:'spots',in:T.s6_ring,out:T.s6_out,ring:true,ring6:true,rectFn:()=>[220,670,860,1310]});}
-  const BR=[[140,730,360,930,'LEFT',150,690],[690,740,910,940,'RIGHT',746,700],[260,300,820,683,'TOP',270,262]];
+  const BR=[[140,730,360,930,'LEFT',150,690],[690,740,910,940,'RIGHT',746,700],[260,308,820,691,'TOP',270,270]];
   BR.forEach(([x0,y0,x1,y1,tag,tx,ty],i)=>{const d=document.createElement('div');d.className='a';d.style.cssText='left:0;top:0;width:1080px;height:1920px';const L=34,s='stroke="#fff" stroke-width="4" fill="none" stroke-linecap="square"';
     d.innerHTML=`<svg width="1080" height="1920" style="position:absolute;left:0;top:0"><path d="M${x0} ${y0+L}V${y0}H${x0+L}M${x1-L} ${y0}H${x1}V${y0+L}M${x1} ${y1-L}V${y1}H${x1-L}M${x0+L} ${y1}H${x0}V${y1-L}" ${s}/></svg>`;
     reg(d,{id:'br'+i,kind:'bracket',group:'spots',in:T.s6_brackets[i],out:T.s6_out,rectFn:()=>[x0,y0,x1,y1]});reg(txt(tag,{x:tx,y:ty,size:26,w:400,ls:5,color:'rgba(255,255,255,.85)',lh:1}),{id:'tag'+i,kind:'label',group:'spots',in:T.s6_brackets[i]+0.1,out:T.s6_tags_out})});
-  kicker(`Set spots - face ${F.face_px} px covered`,sx,262,T.s6_kicker2,T.s6_out,'k6b','spots');
+  kicker(`Set spots - face ${F.face_px} px covered`,sx,270,T.s6_kicker2,T.s6_out,'k6b','spots');
   // 7
   kicker('03 - Calm and sharp',sx,285,T.s7_title[0],T.s7_title_out,'k7','t7');title([`Calm ${B('and sharp.')}`],{y:285,size:96,ins:[T.s7_title[0],T.s7_title[1],T.s7_title[2]],out:T.s7_title_out,grp:'t7'});
   const rows=[['Plan approved',`${F.clips} clips, script locked`],['Checks passed',`${F.overlaps} overlaps, face ${F.face_px} px`],['Render done',`${F.length} s, 1080 x 1920`]];
@@ -121,8 +121,8 @@ async function init(cfg){
   // 8
   await logo('github',{id:'logo8',cx:290,cy:790,in:T.s8_logo[0],out:T.s8_logo[1],group:'g8'});
   screen({id:'scr8a',name:'repo-commits',x:410,y:330,w:530,h:362,r:28,bez:10,in:T.s8_commits[0],out:T.s8_commits[1],rise:false,group:'g8'});
-  screen({id:'scr8b',name:'repo-diff',x:65,y:330,w:875,h:598,in:T.s8_diff[0],out:T.s8_diff[1],rise:true,group:'g8b'});kicker('02 - One line',sx,262,T.s8_diff[0]+0.1,T.s8_diff[1],'k8a','g8b');
-  screen({id:'scr8c',name:'repo-render',x:65,y:330,w:875,h:598,in:T.s8_render[0],out:T.s8_render[1],rise:true,group:'g8c'});kicker('03 - New cut',sx,262,T.s8_render[0]+0.1,T.s8_render[1],'k8b','g8c');
+  screen({id:'scr8b',name:'repo-diff',x:65,y:338,w:875,h:590,in:T.s8_diff[0],out:T.s8_diff[1],rise:true,group:'g8b'});kicker('02 - One line',sx,270,T.s8_diff[0]+0.1,T.s8_diff[1],'k8a','g8b');
+  screen({id:'scr8c',name:'repo-render',x:65,y:338,w:875,h:590,in:T.s8_render[0],out:T.s8_render[1],rise:true,group:'g8c'});kicker('03 - New cut',sx,270,T.s8_render[0]+0.1,T.s8_render[1],'k8b','g8c');
   // 9
   kicker("Let's talk",sx,285,T.s9_title[0],T.s9_title_out,'k9','t9');title([`Want ${B('ads')}`,`like ${A('this?')}`],{y:285,size:104,ins:T.s9_title,out:T.s9_title_out,grp:'t9'});
   await logo('gmail',{id:'logo9a',cx:345,cy:810,in:T.s9_gmail,out:T.s9_out,group:'l9a'});await logo('whatsapp',{id:'logo9b',cx:745,cy:785,in:T.s9_wa,out:T.s9_out,group:'l9b'});
@@ -133,7 +133,7 @@ async function init(cfg){
   const pe=EL.find(e=>e.port);const pr=$('port');pr.style.left='0px';pr.style.width='10px';const tw=document.createElement('span');tw.style.cssText='font:300 84px Inter;position:absolute;visibility:hidden';tw.textContent='Portfolio';document.body.appendChild(tw);const PW=tw.getBoundingClientRect().width+130;tw.remove();pe.pw=PW;pr.style.left=(540-PW/2)+'px';pr.style.width=PW+'px';
   fixHair();window.__ready=true}
 function buildTimeline(){
-  const x0=84,x1=940,y=365,c=document.createElement('div');c.className='a';c.style.cssText='left:0;top:0;width:1080px;height:1920px';c.id='tl';
+  const x0=84,x1=940,y=365,c=document.createElement('div');c.className='a';c.style.cssText='left:0;top:0;width:1080px;height:1920px';c.id='tl';c.style.top='8px';
   let h='<svg width="1080" height="1920" style="position:absolute;left:0;top:0">';h+=`<line id="tlbase" x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-dasharray="856" stroke-dashoffset="856"/>`;
   for(let i=0;i*24<=856;i++){const x=x0+i*24,L=i%5===0?24:12;h+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+L}" stroke="rgba(255,255,255,.6)" stroke-width="2" class="tick"/>`}
   const NB=72;for(let i=0;i<NB;i++){const x=x0+i*12,hh=8+38*(F.wave[i]||0);h+=`<rect class="wv" data-x="${x}" x="${x}" y="${y-8-hh}" width="4" height="${hh}" rx="2" fill="#fff" opacity=".5"/>`}
@@ -142,7 +142,7 @@ function buildTimeline(){
   c.innerHTML=h;
   const vl=txt('VOICE',{x:x0,y:405,size:24,w:400,ls:3,color:'rgba(255,255,255,.85)',lh:1});vl.id='vl';c.appendChild(vl);const rm=txt('RIGHT MOMENT',{x:xm+34,y:435,size:26,w:400,ls:3,color:'rgba(255,255,255,.85)',lh:1});rm.id='rm';c.appendChild(rm);
   const tl=txt('0.0 s',{x:x0+16,y:395,size:28,w:700,color:AMB,lh:1});tl.id='tlt';c.appendChild(tl);
-  reg(c,{id:'tl',kind:'timeline',group:'tl',in:T.s7_tl,out:T.s7_out,tl:true,xm,x0,x1,y,rectFn:()=>[84,262,940,473]});kicker('03 - The right moment',84,262,T.s7_tl,T.s7_out,'k7b','tl')}
+  reg(c,{id:'tl',kind:'timeline',group:'tl',in:T.s7_tl,out:T.s7_out,tl:true,xm,x0,x1,y,rectFn:()=>[84,270,940,481]});kicker('03 - The right moment',84,270,T.s7_tl,T.s7_out,'k7b','tl')}
 function buildCaptions(){
   const cap=document.createElement('div');cap.className='a';cap.id='cap';cap.style.cssText='left:80px;top:1262px;width:920px;text-align:center;font:700 96px/104px "Liberation Sans",Arial,sans-serif;color:#fff;white-space:normal';
   const pill=document.createElement('div');pill.className='a';pill.id='pill';pill.style.cssText='background:#fff;border-radius:28px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.28)';$('front').appendChild(pill);$('front').appendChild(cap);window.CAPPH=C.captions;window.__capKey=''}
@@ -160,7 +160,7 @@ function render(t){
     if(!s){n.style.display='none';continue}
     n.style.display='block';let tf='',op=s.al*(E.alpha??1),settled=s.settled;
     if(E.kind==='screen'){
-      if(E.rise){const u=clamp((t-E.in)/0.6),e=1-Math.pow(1-u,3),dy=(1210-330)*(1-e),sc=lerp(0.95,1,e),rot=-4*(1-e),th=20.6*(1-e);let al=1,sc2=1;
+      if(E.rise){const u=clamp((t-E.in)/0.6),e=1-Math.pow(1-u,3),dy=(1210-E.y)*(1-e),sc=lerp(0.95,1,e),rot=-4*(1-e),th=20.6*(1-e);let al=1,sc2=1;
         if(E.out!=null&&t>E.out){const w=clamp((t-E.out)/OUT);al=1-w;sc2=1-0.04*w}
         tf=`translateY(${dy}px) rotate(${rot}deg) scale(${sc*sc2}) perspective(1400px) rotateX(${th}deg)`;op=al;settled=u>=1&&(E.out==null||t<=E.out)}
       else if(E.fan){const f=E.fan,u=t<f.t?0:clamp((t-f.t)/0.5),e=1-Math.pow(1-u,3),dx=(f.to[0]-f.from[0])*e,dy=(f.to[1]-f.from[1])*e;const al=lerp(1,f.to[3],e);tf=`translate(${dx}px,${dy}px) rotate(${f.to[2]*e}deg) scale(${s.sc})`;op=s.al*al;if(u>0)settled=false;else settled=s.settled;

@@ -22,8 +22,9 @@ guesses = [
  "Scene 7: toggle x = right edge 30 px inside the capsule (the spec formula would run past the safe right edge); capsule ring turns amber when its toggle is on.",
  "Scene 7 app switcher contents: centre = diff screen, left = plan, right = render screen (not specified); it comes up with a soft rise, no slide.",
  "Scene 7 timeline: spans 31.75-33.25 s so the 0.68 marker is exactly the word 'moment'; label shows the reel time; meme drops 200 px from the marker.",
- "Scene 8: commits screen is 530x362 at x 410 instead of 620x424 at x 380 (that would end at x 1000, past the safe right edge 940, and touch the GitHub logo).",
- "Kickers at y 262 (scenes with a screen below) sit 8 px above the safe top 270 by spec; reported, not counted as violations.",
+ "Scene 8: commits screen 530x362 at x 410 (accepted by Arnel). Side screens at about 25 px text and the jump cuts as they are (accepted).",
+ "Kickers are at y 270 (safe top); the content below them (screens of scenes 4+5 and 8, scene 6 counter, small screen, TOP bracket and tag, amber outline, scene 7 timeline) moved down 8 px. Those three wide screens are 590 px high (bottom stays at y 928) so the head never covers their key area.",
+ "Silence cap 0.30 s: clip 5 ends 4 frames earlier (0.133 s, audio under -45 dB), clips 6 and 8 start 1 frame later (lead 0.027 s). Total 44.867 s.",
  "Logos keep the earlier 3D look, tilt -4 deg, no shine sweep or idle motion; pop in 0.8 -> 1, fade out.",
  "Approved tick and ring are amber #FFC440 ('gold').",
 ]

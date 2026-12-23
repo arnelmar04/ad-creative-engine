@@ -1,5 +1,5 @@
 {
- "total_s": 45.067,
+ "total_s": 44.867,
  "clips": [
   {
    "clip": 1,
@@ -36,42 +36,42 @@
   {
    "clip": 5,
    "start": 16.167,
-   "end": 23.567,
-   "frames": 222,
+   "end": 23.433,
+   "frames": 218,
    "first_word": 16.227,
    "last_word_end": 23.547
   },
   {
    "clip": 6,
-   "start": 23.567,
-   "end": 27.967,
-   "frames": 132,
-   "first_word": 23.627,
-   "last_word_end": 27.967
+   "start": 23.433,
+   "end": 27.8,
+   "frames": 131,
+   "first_word": 23.46,
+   "last_word_end": 27.8
   },
   {
    "clip": 7,
-   "start": 27.967,
-   "end": 33.467,
+   "start": 27.8,
+   "end": 33.3,
    "frames": 165,
-   "first_word": 28.027,
-   "last_word_end": 33.407
+   "first_word": 27.86,
+   "last_word_end": 33.24
   },
   {
    "clip": 8,
-   "start": 33.467,
-   "end": 39.733,
-   "frames": 188,
-   "first_word": 33.527,
-   "last_word_end": 39.647
+   "start": 33.3,
+   "end": 39.533,
+   "frames": 187,
+   "first_word": 33.327,
+   "last_word_end": 39.447
   },
   {
    "clip": 9,
-   "start": 39.733,
-   "end": 45.067,
+   "start": 39.533,
+   "end": 44.867,
    "frames": 160,
-   "first_word": 39.793,
-   "last_word_end": 45.053
+   "first_word": 39.593,
+   "last_word_end": 44.853
   }
  ],
  "graphics_tied_to_words": [
@@ -168,127 +168,127 @@
   {
    "scene": 6,
    "graphic": "one item (Claude logo)",
-   "t": 24.527,
+   "t": 24.36,
    "clip": 6,
    "word": "things",
-   "word_time": 24.527,
+   "word_time": 24.36,
    "offset_s": 0.0
   },
   {
    "scene": 6,
    "graphic": "counter and first kicker leave",
-   "t": 25.407,
+   "t": 25.24,
    "clip": 6,
    "word": "in",
-   "word_time": 25.427,
+   "word_time": 25.26,
    "offset_s": -0.02
   },
   {
    "scene": 6,
    "graphic": "ring starts drawing",
-   "t": 25.427,
+   "t": 25.26,
    "clip": 6,
    "word": "in",
-   "word_time": 25.427,
+   "word_time": 25.26,
    "offset_s": 0.0
   },
   {
    "scene": 6,
    "graphic": "small screen snaps in",
-   "t": 26.787,
+   "t": 26.62,
    "clip": 6,
    "word": "around",
-   "word_time": 26.787,
+   "word_time": 26.62,
    "offset_s": 0.0
   },
   {
    "scene": 7,
    "graphic": "capsule card pops",
-   "t": 29.897,
+   "t": 29.73,
    "clip": 7,
    "word": "Soft",
-   "word_time": 29.967,
+   "word_time": 29.8,
    "offset_s": -0.07
   },
   {
    "scene": 7,
    "graphic": "app switcher",
-   "t": 31.047,
+   "t": 30.88,
    "clip": 7,
    "word": "cards",
-   "word_time": 31.067,
+   "word_time": 30.9,
    "offset_s": -0.02
   },
   {
    "scene": 7,
    "graphic": "marker lights, meme drops",
-   "t": 32.767,
+   "t": 32.6,
    "clip": 7,
    "word": "moment",
-   "word_time": 32.767,
+   "word_time": 32.6,
    "offset_s": 0.0
   },
   {
    "scene": 8,
    "graphic": "GitHub logo and commits screen",
-   "t": 34.547,
+   "t": 34.347,
    "clip": 8,
    "word": "in",
-   "word_time": 34.547,
+   "word_time": 34.347,
    "offset_s": 0.0
   },
   {
    "scene": 8,
    "graphic": "diff screen",
-   "t": 35.607,
+   "t": 35.407,
    "clip": 8,
    "word": "Change",
-   "word_time": 35.607,
+   "word_time": 35.407,
    "offset_s": 0.0
   },
   {
    "scene": 8,
    "graphic": "render screen",
-   "t": 38.387,
+   "t": 38.187,
    "clip": 8,
    "word": "get",
-   "word_time": 38.387,
+   "word_time": 38.187,
    "offset_s": 0.0
   },
   {
    "scene": 9,
    "graphic": "Gmail logo",
-   "t": 42.193,
+   "t": 41.993,
    "clip": 9,
    "word": "email",
-   "word_time": 42.293,
+   "word_time": 42.093,
    "offset_s": -0.1
   },
   {
    "scene": 9,
    "graphic": "WhatsApp logo",
-   "t": 42.833,
+   "t": 42.633,
    "clip": 9,
    "word": "WhatsApp",
-   "word_time": 42.933,
+   "word_time": 42.733,
    "offset_s": -0.1
   },
   {
    "scene": 9,
    "graphic": "Portfolio capsule and cursor",
-   "t": 43.693,
+   "t": 43.493,
    "clip": 9,
    "word": "check",
-   "word_time": 43.693,
+   "word_time": 43.493,
    "offset_s": 0.0
   },
   {
    "scene": 9,
    "graphic": "real press",
-   "t": 44.143,
+   "t": 43.943,
    "clip": 9,
    "word": "portfolio",
-   "word_time": 44.093,
+   "word_time": 43.893,
    "offset_s": 0.05
   }
  ],
@@ -358,86 +358,86 @@
   "s5_title_out": 18.527,
   "s5_screen": [
    18.847,
-   23.217
+   23.083
   ],
   "s5_kicker": 18.947,
   "s5_outline": 21.227,
-  "s6_kicker": 23.867,
-  "s6_counter": 23.967,
-  "s6_item": 24.527,
-  "s6_clear": 25.407,
-  "s6_ring": 25.427,
+  "s6_kicker": 23.7,
+  "s6_counter": 23.8,
+  "s6_item": 24.36,
+  "s6_clear": 25.24,
+  "s6_ring": 25.26,
   "s6_brackets": [
-   25.707,
-   25.787,
-   25.867
+   25.54,
+   25.62,
+   25.7
   ],
   "s6_nodes": [
-   26.057,
-   26.207,
-   26.357
+   25.89,
+   26.04,
+   26.19
   ],
-  "s6_tags_out": 26.767,
+  "s6_tags_out": 26.6,
   "s6_snap": [
-   26.787,
-   26.887
+   26.62,
+   26.72
   ],
-  "s6_kicker2": 26.827,
-  "s6_out": 27.717,
+  "s6_kicker2": 26.66,
+  "s6_out": 27.55,
   "s7_title": [
-   28.297,
-   28.377,
-   28.457
+   28.13,
+   28.21,
+   28.29
   ],
-  "s7_title_out": 29.667,
+  "s7_title_out": 29.5,
   "s7_caps": [
-   29.897,
-   29.977,
-   30.057
+   29.73,
+   29.81,
+   29.89
   ],
   "s7_tog": [
-   30.297,
-   30.497,
-   30.697
+   30.13,
+   30.33,
+   30.53
   ],
-  "s7_caps_out": 30.927,
+  "s7_caps_out": 30.76,
   "s7_sw": [
-   31.047,
-   31.627
+   30.88,
+   31.46
   ],
-  "s7_tl": 31.747,
-  "s7_tl_t0": 31.747,
-  "s7_moment": 32.767,
-  "s7_tl_t1": 33.247,
-  "s7_out": 33.217,
+  "s7_tl": 31.58,
+  "s7_tl_t0": 31.58,
+  "s7_moment": 32.6,
+  "s7_tl_t1": 33.08,
+  "s7_out": 33.05,
   "s8_logo": [
-   34.547,
-   35.247
+   34.347,
+   35.047
   ],
   "s8_commits": [
-   34.587,
-   35.247
+   34.387,
+   35.047
   ],
   "s8_diff": [
-   35.607,
-   38.087
+   35.407,
+   37.887
   ],
   "s8_render": [
-   38.387,
-   39.453
+   38.187,
+   39.253
   ],
   "s9_title": [
-   39.783,
-   39.863,
-   39.943,
-   40.023
+   39.583,
+   39.663,
+   39.743,
+   39.823
   ],
-  "s9_title_out": 40.853,
-  "s9_gmail": 42.193,
-  "s9_wa": 42.833,
-  "s9_port": 43.693,
-  "s9_press": 44.143,
-  "s9_out": 44.463,
-  "total": 45.067
+  "s9_title_out": 40.653,
+  "s9_gmail": 41.993,
+  "s9_wa": 42.633,
+  "s9_port": 43.493,
+  "s9_press": 43.943,
+  "s9_out": 44.263,
+  "total": 44.867
  }
 }
