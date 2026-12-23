@@ -57,6 +57,39 @@ async function initS(cfg,serif,sans){
     cd.c.insertAdjacentHTML('afterbegin',rows);EL.result={el:cd.c,kind:'card',unit:'result',fs:Rs.font_size,margin:true}}
   // row cards double as the big agent screens (one element per agent: it is the same screen leaving its slot)
   for(let i=0;i<3;i++){const E=EL['card'+i];EL['label'+i].tilt=CFG.label.tilts[i];E.big=false;E.keys=cfg.agents[i].keys;E.cur={w:Z.row_cards.w,h:phoneH(Z.row_cards.w),s0:0,s1:1};E.key=''}
+  // ---------- scene 7: iPhone-style frosted glass (the blur of the picture behind is added by the compositor, from the glass mask) ----------
+  {const G=cfg.glass,gEl=(id,x,y,w,h,radius)=>{const d=document.createElement('div');d.className='abs glass';d.id=id;d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${radius}px;opacity:0;visibility:hidden;z-index:6;box-shadow:${G.shadow}`;
+      const add=(css,cls)=>{const e=document.createElement('div');e.style.cssText='position:absolute;'+css;if(cls)e.className=cls;d.appendChild(e);return e};
+      add(`left:0;top:0;right:0;bottom:0;border-radius:${radius}px`,'gmask');
+      add(`left:0;top:0;right:0;height:50%;border-radius:${radius}px ${radius}px 0 0;background:linear-gradient(180deg,rgba(255,255,255,${G.spec_alpha}),rgba(255,255,255,0))`);
+      add(`left:0;top:0;right:0;bottom:0;border-radius:${radius}px;border:${G.edge_px}px solid rgba(255,255,255,${G.edge_alpha});box-sizing:border-box`);
+      add(`left:${G.edge_px}px;top:${G.edge_px}px;right:${G.edge_px}px;bottom:${G.edge_px}px;border-radius:${radius-G.edge_px}px;border:1px solid rgba(255,255,255,${G.inner_edge_alpha});box-sizing:border-box`);
+      const body=add('left:0;top:0;right:0;bottom:0');document.body.appendChild(d);return{d,body}};
+    // label capsule "3  Calm and sharp" (no icon)
+    {const L=G.label,font=`800 ${L.font_size}px ${sans}`,w1=measureText(L.text[0],font),w2=measureText(L.text[1],font),w=Math.round(w1+L.gap_px+w2+2*L.pad_x),h=Math.round(L.font_size+2*L.pad_y);
+      const x=L.cx-w/2,y=L.cy-h/2,o=gEl('glass_label',x,y,w,h,h/2);o.body.style.cssText+=`;display:flex;align-items:center;justify-content:center;gap:${L.gap_px}px;font:${font};color:#fff;white-space:nowrap;line-height:1`;
+      o.body.innerHTML=`<span>${L.text[0]}</span><span>${L.text[1]}</span>`;EL.glass_label={el:o.d,kind:'label',unit:'glass_label',fs:L.font_size,margin:true,tilt:0,w,h}}
+    // card with three toggle rows
+    {const C=G.card,F=cfg.facts,Tg=C.toggle,H=C.rows*C.row_h,x=C.cx-C.w/2,o=gEl('glass_card',x,C.top,C.w,H,C.radius);
+      const rows=[['Plan approved',`${F.clips} clips, script locked`],['Checks passed',`${F.overlaps} overlaps, face ${F.face_px} px`],['Render done',`${F.length} s, ${cfg.canvas.width} x ${cfg.canvas.height}`]];const tg=[];
+      rows.forEach(([a,b],i)=>{const r=document.createElement('div');r.style.cssText=`position:absolute;left:0;right:0;top:${i*C.row_h}px;height:${C.row_h}px;${i?'border-top:1px solid rgba(255,255,255,.14)':''}`;
+        r.innerHTML=`<div style="position:absolute;left:${C.pad_x}px;top:0;height:${C.row_h}px;display:flex;flex-direction:column;justify-content:center;gap:6px;font-family:${sans};color:#fff;white-space:nowrap"><div style="font-weight:800;font-size:${C.title_px}px;line-height:1">${a}</div><div style="font-weight:600;font-size:${C.fact_px}px;line-height:1;color:rgba(255,255,255,.72)">${b}</div></div>`;
+        const ty=(C.row_h-Tg.h)/2,tr=document.createElement('div');tr.style.cssText=`position:absolute;right:36px;top:${ty}px;width:${Tg.w}px;height:${Tg.h}px;border-radius:${Tg.h/2}px;background:${Tg.off}`;
+        const on=document.createElement('div');on.style.cssText=`position:absolute;left:0;top:0;right:0;bottom:0;border-radius:${Tg.h/2}px;background:${Tg.on};opacity:0`;tr.appendChild(on);
+        const tap=document.createElement('div');tap.style.cssText=`position:absolute;left:0;top:${(Tg.h-Tg.knob*1.7)/2}px;width:${Tg.knob*1.7}px;height:${Tg.knob*1.7}px;border-radius:50%;background:rgba(255,255,255,.35);opacity:0`;tr.appendChild(tap);
+        const kb=document.createElement('div');kb.style.cssText=`position:absolute;left:6px;top:${(Tg.h-Tg.knob)/2}px;width:${Tg.knob}px;height:${Tg.knob}px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35)`;tr.appendChild(kb);r.appendChild(tr);o.body.appendChild(r);tg.push({on,kb,tap})});
+      EL.glass_card={el:o.d,kind:'card',unit:'glass_card',fs:C.fact_px,margin:true,tilt:0,tg,H}}
+    // app switcher: three phones (plan file, result with real numbers, the new cut) and two ghost trails
+    {const Sw=G.switcher,w=Sw.front_w,h=phoneH(w);const R=cfg.result,sw=[];
+      for(let i=0;i<3;i++){const cd=cardEl('sw'+i,Sw.front_cx-w/2,Sw.cy-h/2,w,h,true);cd.c.style.zIndex=6;EL['sw'+i]={el:cd.c,kind:'card',unit:'switcher',group:'switcher',fs:CFG.card.text_size,margin:true,cv:cd.cv,last:-1};sw.push(EL['sw'+i])}
+      const scr=sw[1].el._ph.scr;sw[1].cv.style.display='none';
+      const rowsH=R.rows.map(([a,b],i)=>`<div style="position:absolute;left:22px;right:22px;top:${i*(h-2*sw[1].el._ph.pad)/R.rows.length}px;height:${(h-2*sw[1].el._ph.pad)/R.rows.length}px;display:flex;flex-direction:column;justify-content:center;gap:6px;${i?'border-top:1px solid rgba(255,255,255,.14)':''}"><span style="font:600 26px/1 ${sans};color:rgba(255,255,255,.7)">${a}</span><span style="font:800 54px/1 ${sans};color:#7EE2A8">${b}</span></div>`).join('');
+      scr.style.background='#14171C';scr.insertAdjacentHTML('beforeend',rowsH);
+      for(let k=0;k<2;k++){const gh=document.createElement('div');gh.className='abs';gh.id='ghost'+k;gh.style.cssText=`left:${Sw.front_cx-w/2}px;top:${Sw.cy-h/2}px;width:${w}px;height:${h}px;border-radius:${Math.round(0.12*(w-28))+14}px;background:rgba(215,222,235,${Sw.ghost_alpha});border:2px solid rgba(255,255,255,.25);z-index:5;opacity:0;visibility:hidden`;document.body.appendChild(gh);EL['ghost'+k]={el:gh,kind:'meta',unit:'ghost'+k,fs:40,margin:false}}}
+    // received message bubble with the meme as a thumbnail
+    {const B=G.bubble,d=document.createElement('div');d.className='abs';d.id='bubble';d.style.cssText=`left:${B.cx-B.w/2}px;top:${B.cy-B.h/2}px;width:${B.w}px;height:${B.h}px;border-radius:${B.radius}px;background:${B.color};box-shadow:0 10px 24px rgba(0,0,0,.35);opacity:0;visibility:hidden;z-index:6`;
+      d.innerHTML=`<img src="${cfg.data.meme}" style="position:absolute;left:${B.pad}px;top:${B.pad}px;width:${B.w-2*B.pad}px;height:${B.h-2*B.pad}px;border-radius:${B.thumb_radius}px;object-fit:cover;display:block"><svg width="34" height="30" viewBox="0 0 34 30" style="position:absolute;left:-14px;bottom:0"><path d="M34 0 L34 30 C20 30 8 26 0 30 C10 24 12 12 14 0 Z" fill="${B.color}"/></svg>`;
+      document.body.appendChild(d);EL.bubble={el:d,kind:'card',unit:'bubble',fs:40,margin:true,tilt:0}}}
 }
 function lerp(a,b,u){return a+(b-a)*u}
 function animTitle(list,D,t,seed){
@@ -137,6 +170,27 @@ function renderS(t){
   }
   out.lab_solo=S.solo?animLabel(EL.lab_solo,S.solo.label.in,S.solo.label.out,t,[S.solo.label.in+0.4,S.solo.label.out-0.1],6.2):animLabel(EL.lab_solo,9999,10000,t);
   out.lab_row6=S.row6?animLabel(EL.lab_row6,S.row6.label.in,S.row6.label.out,t,[S.row6.label.in+0.4,S.row6.label.out-0.1],7.3):animLabel(EL.lab_row6,9999,10000,t);
+  // ---------- scene 7 ----------
+  {const Gs=S.glass;
+    out.glass_label=Gs?animLabel(EL.glass_label,Gs.label.in,Gs.label.out,t,[Gs.label.in+0.5,Gs.label.out-0.1],8.8):animLabel(EL.glass_label,9999,10000,t);
+    out.glass_card=Gs?animLabel(EL.glass_card,Gs.card.in,Gs.card.out,t,[Gs.card.in+0.5,Gs.card.out-0.1],9.9):animLabel(EL.glass_card,9999,10000,t);
+    {const E=EL.glass_card,T=CFG.glass.card.toggle,tgs=Gs?Gs.card.toggles:[9999,9999,9999],sg=[];E.tg.forEach((o,i)=>{const f=ease('out_soft',clamp((t-tgs[i])/T.flip_dur)),tu=clamp((t-tgs[i])/T.tap_dur);
+        o.on.style.opacity=f;o.kb.style.left=(6+f*(T.w-T.knob-12))+'px';o.tap.style.left=(6+f*(T.w-T.knob-12)-(T.knob*0.7)/2)+'px';o.tap.style.opacity=t>=tgs[i]&&tu<1?0.9*(1-tu):0;o.tap.style.transform=`scale(${(0.8+0.5*tu).toFixed(3)})`;sg.push(Math.round(f*50),Math.round(tu*20))});
+      if(out.glass_card)out.glass_card.sig=out.glass_card.sig.concat(sg)}
+    // app switcher
+    {const Sw=CFG.glass.switcher,D=Gs?Gs.switcher:{in:9999,swipe:9999,out:10000},w=Sw.front_w,h=phoneH(w),pitch=Sw.front_cx-Sw.left_cx,slot=[Sw.left_cx,Sw.front_cx,Sw.right_cx],scl=[Sw.side_scale,1,Sw.side_scale];
+      const sAt=(tt)=>ease('in_out',clamp((tt-D.swipe)/Sw.swipe_dur));
+      const state=(i,tt)=>{const s=sAt(tt);if(i===0)return{x:lerp(slot[0],slot[0]-pitch,s),sc:lerp(scl[0],0.72,s),op:1-clamp(s*4)};if(i===1)return{x:lerp(slot[1],slot[0],s),sc:lerp(1,scl[0],s),op:1};return{x:lerp(slot[2],slot[1],s),sc:lerp(scl[2],1,s),op:1}};
+      const frames=[CLIPFR['plan-file'],null,CLIPFR['repo-render']];
+      for(let i=0;i<3;i++){const E=EL['sw'+i],p=ph(t,D.in+i*0.05,0.28,D.out+i*0.03,0.18),st=state(i,t);let op=0,pop=1;
+        if(p.phase!=='pre'&&p.phase!=='gone'){const e=ease('overshoot_small',p.uin);pop=0.7+0.3*e;op=clamp(p.uin/0.4)*st.op;if(p.uout>0){const eo=ease('in_soft',p.uout);pop*=1-eo;op*=1-clamp(p.uout/0.8)}}
+        apply(E.el,op,`translate(${(st.x-Sw.front_cx).toFixed(2)}px,0px) scale(${(st.sc*pop).toFixed(4)})`);
+        let fi=-1;if(frames[i]&&op>0.001){fi=Math.max(0,Math.min(frames[i].length-1,Math.floor(Math.max(0,t-D.in)*CFG.media.frame_fps)));drawSlice(E,frames[i],fi,0,1,w,h)}
+        out['sw'+i]={sig:[PHN[p.phase],Math.round(st.x),Math.round(st.sc*100),fi],phase:p.phase}}
+      // ghost trails behind the two phones that move to the front and to the left (22 percent)
+      [[2,1],[1,2]].forEach(([ph0,k],gi)=>{const lag=Sw.ghost_lag_s*(gi+1),tt=t-lag,s=sAt(tt),G=EL['ghost'+gi],st=state(ph0,tt),on=Gs&&t>=D.swipe&&t<D.swipe+Sw.swipe_dur+lag+0.05,gate=(1-Math.abs(2*s-1)**2);
+        apply(G.el,on?Math.max(0,gate):0,`translate(${(st.x-Sw.front_cx).toFixed(2)}px,0px) scale(${st.sc.toFixed(4)})`);out['ghost'+gi]={sig:[on?Math.round(st.x):-1,on?Math.round(gate*50):0],phase:on?'hold':'gone'}})}
+    out.bubble=Gs?animLabel(EL.bubble,Gs.bubble.in,Gs.bubble.out,t,[Gs.bubble.in+0.4,Gs.bubble.out-0.1],11.1):animLabel(EL.bubble,9999,10000,t)}
   // scene 9: the Portfolio box (serif title box) is hovered and pressed by a cursor
   {const Pf=S.portfolio,Cu=CFG.cursor,E=TT.portfolio&&TT.portfolio[0],C=EL.cursor;
     if(E){let lift=0,sc=1,dim=0;if(Pf){lift=Cu.hover_lift_px*sstep(Pf.land,Pf.land+0.12,t);const pu=sstep(Pf.press,Pf.press+0.06,t);sc=1-(1-Cu.press_scale)*pu;dim=Cu.press_dim*pu}

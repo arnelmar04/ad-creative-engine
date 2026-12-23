@@ -4,6 +4,14 @@
 html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden}
 body{position:relative}
 .abs{position:absolute;box-sizing:border-box;will-change:transform,opacity}
+.L-g #caption,.L-g .cappill{visibility:hidden!important}
+.L-c .abs:not(#caption):not(.cappill){visibility:hidden!important}
+.glass>.gmask{display:none}
+.gm .glass>.gmask{display:block!important;visibility:visible!important;background:#fff}
+.gm .abs{visibility:hidden!important}
+.gm .glass{visibility:visible!important;box-shadow:none!important;filter:none!important}
+.gm .glass>*{visibility:hidden!important}
+.gm .glass>.gmask{visibility:visible!important}
 .guide{position:absolute;border:2px dashed rgba(255,255,255,.55);box-sizing:border-box;pointer-events:none;font:700 24px/1 sans-serif;color:rgba(255,255,255,.8)}
 </style></head><body>
 <script>
@@ -20,6 +28,34 @@ function ripPoly(w,h,r){ // ripped paper: jagged top and bottom edge, slightly u
   for(let i=3;i>=1;i--)pts.push([r.amp*0.5*R(),h*i/4]);
   return 'polygon('+pts.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
 }
+// Claude logo built from parts (icon, the word Claude, the word Code) on a canvas so the word can grow; same 3D layers as the other logos
+async function composeLogo(item,LG,cfg){
+  const ld=async(u)=>{const i=new Image();i.src=u;await i.decode();return i},K=item.compose,stack=await ld(cfg.data.logos[item.key]),codeIm=await ld(cfg.data.code_word),W=K.box[0],H=K.box[1],cw=codeIm.naturalWidth;
+  const c=document.createElement('div');c.className='abs';c.id='logo_'+item.key;c.style.cssText=`left:${item.cx-K.a_cx}px;top:${item.cy-H/2}px;width:${W}px;height:${H}px;z-index:3;transform-origin:${K.a_cx}px ${H/2}px`;
+  const master=document.createElement('canvas');master.width=W;master.height=H;const mx=master.getContext('2d'),layers=[],masks=[];
+  const layer=(css)=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText=`position:absolute;left:0;top:0;width:${W}px;height:${H}px;${css}`;c.appendChild(cv);layers.push(cv);return cv};
+  const G=LG.glow,SH=LG.shadow,E=LG.extrude_px;
+  layer(`filter:blur(${G.blur}px) brightness(1.4);opacity:${G.opacity};transform:scale(${G.scale})`);
+  layer(`filter:brightness(0) blur(${SH.blur}px);opacity:${SH.opacity};transform:translate(${SH.dx}px,${SH.dy}px)`);
+  for(let k=E;k>=1;k--)layer(`filter:brightness(${(LG.extrude_dark+(1-LG.extrude_dark)*(1-k/E)).toFixed(3)});transform:translate(${k}px,${k}px)`);
+  layer(`filter:brightness(0) invert(1);opacity:.9;transform:translate(-${LG.rim_px}px,-${LG.rim_px}px)`);
+  layer('');
+  const mk=(bg,size)=>{const d=document.createElement('div');d.style.cssText=`position:absolute;left:0;top:0;width:${W}px;height:${H}px;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:${bg};${size||''}`;c.appendChild(d);masks.push(d);return d};
+  mk(LG.gloss+','+LG.shade);const sw=LG.shine,sweep=mk(`linear-gradient(${sw.angle_deg}deg, rgba(255,255,255,0) ${50-sw.width*100/2}%, rgba(255,255,255,${sw.alpha}) 50%, rgba(255,255,255,0) ${50+sw.width*100/2}%)`,'background-size:300% 100%;background-repeat:no-repeat;background-position:100% 0;opacity:0');
+  document.body.appendChild(c);
+  const O={el:c,kind:'logo',unit:item.unit,fs:40,margin:true,ext:E,item,sweep,box:{w:W,h:H},sc:1,pts:[[0,0],[W,0],[W,H],[0,H]],compose:true};let lastKey='';
+  O.paint=(t,S)=>{const g=S&&S.grow!=null?S.grow:9999,e=ease('out_soft',clamp((t-(g-K.grow_dur))/K.grow_dur)),cxb=lerp(K.a_cx,K.b_cx,e),lineW=K.word[2]+K.gap+cw,WL=lerp(K.a_cx-K.word[2]/2,K.b_cx-lineW/2,e),
+      u=clamp((t-g)/0.25),cs=t<g?0:0.5+0.5*ease('overshoot_small',u),ca=clamp((t-g)/0.12);const key=[e.toFixed(3),cs.toFixed(3),ca.toFixed(3)].join('|');
+    const xr=Math.max(cxb+K.icon[2]/2,WL+K.word[2]+(ca>0?K.gap+cw*Math.max(cs,0.01):0)),xl=Math.min(cxb-K.icon[2]/2,WL);
+    O.pts=[[xl,0],[xr,0],[xr,H],[xl,H]];item.c_box={x0:WL,y0:K.word[1]+1,x1:WL+K.c_w,y1:K.word[1]+K.word[3]-1};
+    O.word_box=[WL,K.word[1],WL+K.word[2],K.word[1]+K.word[3]];
+    if(key===lastKey)return;lastKey=key;mx.clearRect(0,0,W,H);
+    mx.drawImage(stack,K.icon[0],K.icon[1],K.icon[2],K.icon[3],cxb-K.icon[2]/2,K.icon[1],K.icon[2],K.icon[3]);
+    mx.drawImage(stack,K.word[0],K.word[1],K.word[2],K.word[3],WL,K.word[1],K.word[2],K.word[3]);
+    if(ca>0&&cs>0){const x0=WL+K.word[2]+K.gap,w=cw*cs,h=K.word[3]*cs;mx.globalAlpha=ca;mx.drawImage(codeIm,x0+(cw-w)/2,K.word[1]+(K.word[3]-h)/2,w,h);mx.globalAlpha=1}
+    for(const l of layers){const cx=l.getContext('2d');cx.clearRect(0,0,W,H);cx.drawImage(master,0,0)}
+    const url=`url(${master.toDataURL('image/png')})`;for(const m of masks){m.style.webkitMaskImage=url;m.style.maskImage=url}};
+  EL['logo_'+item.key]=O;window.LOGOS.push(O)}
 function paper(id,w,h,rip,bg,shadow){
   const wrap=document.createElement('div');wrap.className='abs';wrap.id=id;wrap.style.width=w+'px';wrap.style.height=h+'px';wrap.style.filter='drop-shadow('+shadow.replace(/^0 /,'0 ').replace(/ (rgba.*)$/,' $1')+')';
   const p=document.createElement('div');p.className='abs';p.style.cssText='left:0;top:0;width:'+w+'px;height:'+h+'px;background:'+bg+';clip-path:'+ripPoly(w,h,rip);
@@ -62,7 +98,9 @@ async function init(cfg){
     EL['title'+si]=E;window.TS.push(E)});
   // logos (real PNGs, unmodified, as the face of a 3D stack) behind the person layer
   window.LOGOS=[];const LG=cfg.logos;
+  const ldImg=async(u)=>{const i=new Image();i.src=u;await i.decode();return i};
   for(const item of LG.items){
+    if(item.compose){await composeLogo(item,LG,cfg);continue}
     const uri=cfg.data.logos[item.key];const im=new Image();im.src=uri;await im.decode();
     const sc=item.px_scale||Math.min(LG.box/im.naturalWidth,LG.box/im.naturalHeight),w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc);
     const c=document.createElement('div');c.className='abs';c.id='logo_'+item.key;c.style.cssText=`left:${item.cx-w/2}px;top:${item.cy-h/2}px;width:${w}px;height:${h}px;z-index:3`;
@@ -100,7 +138,8 @@ async function init(cfg){
   // caption (one fixed box; words laid out per phrase, current word bright)
   const P=cfg.caption,CP=Z.caption;
   d=document.createElement('div');d.className='abs';d.id='caption';d.style.cssText=`z-index:30;left:${CP.x}px;top:${CP.y}px;width:${CP.w}px;height:${CP.h}px;display:flex;align-items:center;justify-content:center;gap:${P.gap_px}px;font:800 ${P.font_size}px/1 ${sans};text-shadow:${P.shadow};white-space:nowrap`;
-  document.body.appendChild(d);EL.caption={el:d,kind:'caption',fs:P.font_size,margin:true,box:true};
+  const pill=document.createElement('div');pill.className='abs cappill';pill.style.cssText=`z-index:29;background:${P.pill.fill};border-radius:${P.pill.radius}px;display:none;box-shadow:0 2px 8px rgba(0,0,0,.28)`;document.body.appendChild(pill);   // under the caption words (z 30)
+  document.body.appendChild(d);EL.caption={el:d,kind:'caption',fs:P.font_size,margin:true,box:true,pill,rects:null};
   const gd=document.createElement('div');gd.id='guides';document.body.appendChild(gd);EL.__guides=gd;
   if(cfg.stl)await initS(cfg,serif,sans);
   if(cfg.firstcut){for(const k of ['bg','person_head','person_body','watermark']){const e=EL[k].el;e.style.background='transparent';e.innerHTML='';if(k==='bg'||k==='watermark')e.style.display='none'}}
@@ -115,7 +154,7 @@ function phoneBuild(c,w,h){const ph=CFG.phone,P=ph.bezel_px+ph.rim_px,sw=w-2*P,R
   mk(`left:${ph.rim_px}px;top:${ph.rim_px}px;right:${ph.rim_px}px;bottom:${ph.rim_px}px;border-radius:${R+ph.bezel_px}px;background:#050607`);
   const scr=mk(`left:${P}px;top:${P}px;right:${P}px;bottom:${P}px;border-radius:${R}px;overflow:hidden;background:#000`);
   const cv=document.createElement('canvas');cv.width=sw;cv.height=h-2*P;cv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block';scr.appendChild(cv);
-  const shade=mk(`left:0;top:0;right:0;bottom:0;border-radius:${R+P}px;opacity:0;pointer-events:none`);c._ph={pad:P,glint,shade};return cv}
+  const shade=mk(`left:0;top:0;right:0;bottom:0;border-radius:${R+P}px;opacity:0;pointer-events:none`);c._ph={pad:P,glint,shade,scr};return cv}
 function setGuides(on){const g=EL.__guides;g.innerHTML='';if(!on)return;const S=CFG.safe,C=CFG.canvas,Z=CFG.zones;g.style.cssText='position:absolute;left:0;top:0;z-index:40';
   const add=(x,y,w,h,label,col)=>{const e=document.createElement('div');e.className='guide';e.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;${col?'border-color:'+col+';color:'+col:''}`;e.innerHTML=label?`<span style="position:absolute;left:6px;top:4px">${label}</span>`:'';g.appendChild(e)};
   add(S.left,S.top,C.width-S.left-S.right,S.captions_end_y-S.top,'SAFE BOX','rgba(120,255,160,.9)');
@@ -156,7 +195,7 @@ function render(t){
         sig=[PHN[p.phase],cnt,showCur?1:0]}
       out['title'+si]={sig,phase:p.phase}})}
   // logos: pop out from behind the head with a small bounce, one shine sweep, slow float, sink back behind the head
-  window.LOGOS.forEach((E,li)=>{const it=E.item,S=TL.logos[it.key],M=MO.logo,p=ph(t,S.in,M.in_dur,S.out,M.out_dur);let op=0,sc=1,tx=0,ty=0;
+  window.LOGOS.forEach((E,li)=>{const it=E.item,S=TL.logos[it.key],M=MO.logo,p=ph(t,S.in,M.in_dur,S.out,M.out_dur);let op=0,sc=1,tx=0,ty=0;if(E.paint&&p.phase!=='pre'&&p.phase!=='gone')E.paint(t,S);
     const O0=it.origin||M.origin,dx=O0.x-it.cx,dy=O0.y-it.cy;
     if(p.phase!=='pre'&&p.phase!=='gone'){const e=ease(M.in_ease,p.uin);sc=M.from_scale+(1-M.from_scale)*e;tx=dx*(1-e);ty=dy*(1-e);op=clamp(p.uin/M.fade_in);
       if(p.uout>0){const e2=ease(M.out_ease,p.uout);tx+=dx*e2;ty+=dy*e2;sc=sc*(1-(1-M.from_scale)*e2);op*=1-clamp((p.uout-M.out_fade[0])/(M.out_fade[1]-M.out_fade[0]))}}
@@ -187,11 +226,18 @@ function render(t){
     if(pl.phase!=='pre'&&pl.phase!=='gone'){const e=ease(MR.in_ease,pl.uin);lsc=MR.label_from_scale+(1-MR.label_from_scale)*e;lop=clamp(pl.uin/0.3);if(pl.uout>0){lop=1;lsc*=1-ease(MR.label_out_ease,pl.uout)}}
     apply(L.el,lop,`translate(0px,${idl.y.toFixed(3)}px) rotate(${(CFG.label.tilts[i]+idl.r).toFixed(4)}deg) scale(${lsc.toFixed(5)})`);
     out['card'+i]={sig:[PHN[p.phase],Math.round(f*1000),fi],phase:p.phase};out['label'+i]={sig:[PHN[pl.phase]],phase:pl.phase}}
-  // captions: spoken words bright, upcoming words dim
+  // captions: all words white with the thin outline; a white rounded pill with dark text sits behind the CURRENT word only
   {const E=EL.caption,P=CFG.caption;let phrase=null,wi=-1;for(const ph0 of P.phrases){const end=ph0.end!=null?ph0.end:ph0.start+ph0.words.length*ph0.word_dur;if(t>=ph0.start&&t<end){phrase=ph0;wi=ph0.starts?ph0.starts.filter(s=>s<=t+1e-6).length-1:Math.floor((t-ph0.start)/ph0.word_dur)}}
-    if(!phrase){E.el.style.display='none';E.el.dataset.key='';out.caption={sig:[-1]}}
-    else{const key=P.phrases.indexOf(phrase);if(E.el.dataset.key!==String(key)){E.el.innerHTML=phrase.words.map(w=>`<span>${w}</span>`).join('');E.el.dataset.key=String(key)}
-      E.el.style.display='flex';[...E.el.children].forEach((s,i)=>s.style.color=i<=wi?P.color_current:P.color_dim);out.caption={sig:[key,wi]}}}
+    if(!phrase){E.el.style.display='none';E.el.dataset.key='';E.pill.style.display='none';out.caption={sig:[-1]}}
+    else{const key=P.phrases.indexOf(phrase);if(E.el.dataset.key!==String(key)){E.el.innerHTML=phrase.words.map(w=>`<span>${w}</span>`).join('');E.el.dataset.key=String(key);E.rects=null}
+      E.el.style.display='flex';const kids=[...E.el.children];
+      if(!E.rects){E.rects=kids.map(k=>({x:k.offsetLeft,y:k.offsetTop,w:k.offsetWidth,h:k.offsetHeight}))}
+      kids.forEach((s,i)=>{const cur=i===wi;s.style.color=cur?P.pill.ink:P.color_current;s.style.textShadow=cur?'none':P.shadow;s.style.position='relative';s.style.zIndex=2});
+      if(wi>=0){const R=E.rects[wi],Q=P.pill,pr=wi>0?E.rects[wi-1]:null,ws=phrase.starts?phrase.starts[wi]:phrase.start,u=pr?ease('out_soft',clamp((t-ws)/Q.glide_s)):1,
+          x=(pr?lerp(pr.x,R.x,u):R.x),w=(pr?lerp(pr.w,R.w,u):R.w);
+        const pad=Q.pad_x,ph1=Q.pad_y,CP0=CFG.zones.caption;E.pill.style.display='block';E.pill.style.left=(CP0.x+x-pad)+'px';E.pill.style.top=(CP0.y+R.y-ph1)+'px';E.pill.style.width=(w+2*pad)+'px';E.pill.style.height=(R.h+2*ph1)+'px';
+        const oh=pr?(1-u):0;E.pill.style.opacity=1}else E.pill.style.display='none';
+      out.caption={sig:[key,wi,wi>=0?Math.round(E.pill.offsetLeft/4):0]}}}
   return out}
 // ---------- measurement ----------
 function toScreen(E,lx,ly){const cs=getComputedStyle(E.el),M=new DOMMatrix(cs.transform),w=E.el.offsetWidth,h=E.el.offsetHeight,ox=E.el.offsetLeft+w/2,oy=E.el.offsetTop+h/2,x=lx-w/2,y=ly-h/2;
@@ -208,12 +254,13 @@ function measure(t){
   const sig=(CFG.stl?renderS:render)(t),res={};window.__quads={};
   for(const k of Object.keys(EL)){if(k==='__guides')continue;const E=EL[k],cs=getComputedStyle(E.el);const op=parseFloat(cs.opacity),shown=cs.display!=='none';
     let r=null;if(shown&&op>0.02){
-      if(E.kind==='caption'){const kids=[...E.el.children];if(kids.length){const rs=kids.map(c=>c.getBoundingClientRect());r=[Math.min(...rs.map(a=>a.left)),Math.min(...rs.map(a=>a.top)),Math.max(...rs.map(a=>a.right)),Math.max(...rs.map(a=>a.bottom))]}}
+      if(E.kind==='caption'){const kids=[...E.el.children];if(kids.length){const rs=kids.map(c=>c.getBoundingClientRect());if(E.pill&&E.pill.style.display==='block')rs.push(E.pill.getBoundingClientRect());r=[Math.min(...rs.map(a=>a.left)),Math.min(...rs.map(a=>a.top)),Math.max(...rs.map(a=>a.right)),Math.max(...rs.map(a=>a.bottom))]}}
       else if(E.pts){const xs=[],ys=[];for(const q of E.pts){for(const o of [0,E.ext]){const p=toScreen(E,q[0]*E.sc+o,q[1]*E.sc+o);xs.push(p[0]);ys.push(p[1])}}r=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]}
       else{const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right,b.bottom]}}
     if(r||E.kind==='person'||E.kind==='bg'||E.kind==='meta'){if(!r){const b=E.el.getBoundingClientRect();r=[b.left,b.top,b.right,b.bottom]}
       res[k]={kind:E.kind,group:E.group||null,unit:E.unit||k,fs:E.fs,margin:E.margin,bleed_left:!!E.bleed_left,op:+op.toFixed(4),rect:r.map(v=>+v.toFixed(2)),sig:(sig[k]||{sig:[]}).sig,phase:(sig[k]||{}).phase||null};
       if(E.item&&E.item.c_box&&op>0.02){const c=E.item.c_box;let n=0,tot=0,mind=9;for(let sy=c.y0;sy<=c.y1;sy+=3)for(let sx=c.x0;sx<=c.x1;sx+=3){const p=toScreen(E,sx*E.sc,sy*E.sc),q=personD(p[0],p[1]);tot++;if(q.d<=1||q.body)n++;mind=Math.min(mind,q.d)}res[k].c_cov=n;res[k].c_samples=tot;res[k].c_min_d=+mind.toFixed(3)}
+      if(E.word_box&&op>0.02){let n=0,tot=0;const b=E.word_box;for(let sy=b[1];sy<=b[3];sy+=3)for(let sx=b[0];sx<=b[2];sx+=3){const p=toScreen(E,sx,sy);tot++;if(covered(p[0],p[1]))n++}res[k].word_cov=n;res[k].word_samples=tot}
       if(E.keys&&E.cur&&op>0.02){const c=E.cur,st=4;let n=0,tot=0;const quads=[];
         for(const kb of E.keys){let ky0=kb[1],ky1=kb[3];if(kb[5]){const u=clamp((E.clipT-kb[5].tA)/(kb[5].tB-kb[5].tA));ky0=kb[1]+(kb[5].y0B-kb[1])*u;ky1=kb[3]+(kb[5].y1B-kb[3])*u}const Pd=E.el._ph?E.el._ph.pad:0,iw=c.w-2*Pd,ih=c.h-2*Pd,lx0=Pd+kb[0]*iw,lx1=Pd+kb[2]*iw,ly0=Pd+(ky0-c.s0)/(c.s1-c.s0)*ih,ly1=Pd+(ky1-c.s0)/(c.s1-c.s0)*ih;
           quads.push([[lx0,ly0],[lx1,ly0],[lx1,ly1],[lx0,ly1]].map(p=>toScreen(E,p[0],p[1])));

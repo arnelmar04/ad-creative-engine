@@ -16,7 +16,8 @@ for (const k of Object.keys(cfg.fonts)) cfg.fonts[k].url = "file://" + path.join
 const b64 = (f) => "data:image/png;base64," + fs.readFileSync(path.join(proj, f)).toString("base64");
 const root = path.resolve(here, "../..");
 for (const it of cfg.logos.items) { const f = cfg.media.logos[it.key]; if (!f || !fs.existsSync(path.join(proj, f))) { console.error(`ERROR: logo file missing for "${it.key}": ${f ? path.join(proj, f) : "(no path in style.json media.logos)"}`); process.exit(2); } }   // a missing logo stops the build, it is never skipped
-cfg.data = { logos: Object.fromEntries(Object.entries(cfg.media.logos).map(([k, f]) => [k, b64(f)])), meme: b64(cfg.media.meme), frames: {} };
+cfg.data = { logos: Object.fromEntries(Object.entries(cfg.media.logos).map(([k, f]) => [k, b64(f)])), meme: b64(cfg.media.meme), code_word: b64(cfg.media.logo_code_word), frames: {} };
+if (process.env.SC === "firstcut") { const ff = path.join(proj, "facts.json"); if (!fs.existsSync(ff)) { console.error(`ERROR: ${ff} is missing: run firstcut_facts.py (the scene 7 card shows real numbers from the reports, never typed by hand)`); process.exit(2); } cfg.facts = JSON.parse(fs.readFileSync(ff, "utf8")); }
 for (const name of [...cfg.media.row_clips, "plan-file", "reel-playing", "repo-commits", "repo-diff", "repo-render"]) {
   const d = path.join(root, cfg.media.frames_dir, name);
   cfg.data.frames[name] = fs.readdirSync(d).filter((f) => f.endsWith(".jpg")).sort().slice(0, cfg.media.frame_count).map((f) => "file://" + path.join(d, f));
@@ -50,21 +51,25 @@ await page.evaluate((c) => init(c), cfg);
 await page.waitForFunction(() => window.__ready === true);
 const setData = async (t) => { if (FC) { const i = Math.min(GI.length - 1, Math.round(t * fps)); await page.evaluate(([a, b]) => setFrameData(a, b), [packFrame(GM, i), packFrame(GF, i)]); } };
 const shot = async (t) => { await setData(t); await page.evaluate((x) => measure(x), t); return page.screenshot({ type: "png", omitBackground: !!FC }); };
+// first cut: the graphics layer (no captions), the captions layer, and, while a glass panel is on screen, the glass mask (the compositor blurs the avatar behind it)
+const layerShots = async (t) => {
+  await setData(t); const meas = await page.evaluate((x) => measure(x), t), face = await page.evaluate(() => window.__face), shotL = async (cls) => { await page.evaluate((c) => { document.body.className = c; }, cls); return page.screenshot({ type: "png", omitBackground: true }); };
+  const g = await shotL("L-g"), c = await shotL("L-c"), glass = await page.evaluate(() => Object.values(EL).some((E) => E && E.el && E.el.classList && E.el.classList.contains("glass") && parseFloat(getComputedStyle(E.el).opacity) > 0.004));
+  const m = glass ? await shotL("gm L-g") : null; await page.evaluate(() => { document.body.className = ""; }); return { meas, face, g, c, m };
+};
 if (mode === "stills") {
   if (guides === "guides") await page.evaluate(() => setGuides(true));
   for (const t of arg.split(",").map(Number)) {
-    fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.png`), await (async () => { if (FC) await page.evaluate(() => { EL.caption.el.style.visibility = "hidden"; }); const b = await shot(t); if (FC) { await page.evaluate(() => { EL.caption.el.style.visibility = "hidden"; }); } return b; })());
-    if (FC) { await page.evaluate(() => { for (const k of Object.keys(EL)) if (k !== "caption" && k !== "__guides") EL[k].el.style.visibility = "hidden"; EL.caption.el.style.visibility = "visible"; }); fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}-cap.png`), await page.screenshot({ type: "png", omitBackground: true })); await page.evaluate(() => { EL.caption.el.style.visibility = "visible"; }); }
+    if (!FC) fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.png`), await shot(t));
+    else { const L = await layerShots(t); fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.png`), L.g); fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}-cap.png`), L.c); if (L.m) fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}-glass.png`), L.m); }
     fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.json`), JSON.stringify(await page.evaluate(() => window.__quads)));
   }
 } else if (mode === "layers") {      // first cut: every frame as two transparent layers (graphics without captions, captions only) plus layout.json; firstcut_render.py composites them with the avatar
   const layout = []; fs.mkdirSync(path.join(outdir, "g"), { recursive: true }); fs.mkdirSync(path.join(outdir, "c"), { recursive: true });
   for (let i = 0; i < N; i++) {
-    const t = i / fps; await setData(t); await page.evaluate(() => { for (const k of Object.keys(EL)) if (k !== "__guides") EL[k].el.style.visibility = ""; });
-    await page.evaluate(() => { EL.caption.el.style.visibility = "hidden"; }); const m = await page.evaluate((x) => measure(x), t); layout.push({ i, t: +t.toFixed(4), els: m, face: await page.evaluate(() => window.__face) });
-    fs.writeFileSync(path.join(outdir, "g", `${String(i).padStart(4, "0")}.png`), await page.screenshot({ type: "png", omitBackground: true }));
-    await page.evaluate(() => { for (const k of Object.keys(EL)) if (k !== "caption" && k !== "__guides") EL[k].el.style.visibility = "hidden"; EL.caption.el.style.visibility = "visible"; });
-    fs.writeFileSync(path.join(outdir, "c", `${String(i).padStart(4, "0")}.png`), await page.screenshot({ type: "png", omitBackground: true }));
+    const t = i / fps; const L = await layerShots(t); layout.push({ i, t: +t.toFixed(4), els: L.meas, face: L.face });
+    fs.writeFileSync(path.join(outdir, "g", `${String(i).padStart(4, "0")}.png`), L.g); fs.writeFileSync(path.join(outdir, "c", `${String(i).padStart(4, "0")}.png`), L.c);
+    if (L.m) { fs.mkdirSync(path.join(outdir, "m"), { recursive: true }); fs.writeFileSync(path.join(outdir, "m", `${String(i).padStart(4, "0")}.png`), L.m); }
   }
   fs.writeFileSync(path.join(outdir, "layout.json"), JSON.stringify(layout));
 } else if (mode === "measure") {      // layout only, no screenshots (fast): used for the long scenes timeline
