@@ -1,8 +1,8 @@
 {
  "video": "projects/creator-reel-sample/review/motion-shuffle-6s.mp4",
  "video_duration_s": 8.4,
- "render_seconds_frames": 30.0,
- "total_seconds_all_steps": 63.2,
+ "render_seconds_frames": 29.0,
+ "total_seconds_all_steps": 59.4,
  "sounds": {
   "pop": {
    "duration_ms": 180,
@@ -73,11 +73,26 @@
    },
    "key_px": {
     "card0": 20368,
-    "card1": 22816,
-    "card2": 40256
+    "card1": 28944,
+    "card2": 38880
    },
    "title_reel_frames": 0,
-   "big_card_overlaps_allowed": 244
+   "big_card_overlaps_allowed": 170,
+   "key_covered_px_by_row_at_hold": {
+    "card0": {
+     "typed line and input box": 0
+    },
+    "card1": {
+     "question bubble": 0,
+     "Researching": 0,
+     "Searching the web": 0
+    },
+    "card2": {
+     "Meta line": 0,
+     "table label column": 0,
+     "table number column": 0
+    }
+   }
   },
   "min_text_px_by_kind": {
    "bg": 40,
@@ -128,7 +143,7 @@
   ],
   "appear_disappear_events_checked": 22,
   "min_move_px_required": 8,
-  "smallest_move_px": 8.6,
+  "smallest_move_px": 10.4,
   "events": [
    [
     "title_hook",
@@ -170,13 +185,13 @@
     "label0",
     "in",
     3.1,
-    10.9
+    12.5
    ],
    [
     "label0",
     "out",
     3.5667,
-    47.8
+    55.2
    ],
    [
     "card1",
@@ -194,13 +209,13 @@
     "label1",
     "in",
     3.2333,
-    8.6
+    10.4
    ],
    [
     "label1",
     "out",
     3.5667,
-    47.2
+    56.7
    ],
    [
     "card2",
@@ -218,49 +233,49 @@
     "label2",
     "in",
     3.3333,
-    35.6
+    42.4
    ],
    [
     "label2",
     "out",
     3.6,
-    75.2
+    89.6
    ],
    [
     "lab_agent0",
     "in",
     3.9333,
-    21.7
+    19.7
    ],
    [
     "lab_agent0",
     "out",
     5,
-    22.1
+    25.9
    ],
    [
     "lab_agent1",
     "in",
     5.2333,
-    21.7
+    19.7
    ],
    [
     "lab_agent1",
     "out",
     6.3,
-    22.0
+    26.9
    ],
    [
     "lab_agent2",
     "in",
     6.5333,
-    21.7
+    19.6
    ],
    [
     "lab_agent2",
     "out",
     7.6,
-    21.9
+    26.5
    ]
   ]
  },
@@ -336,15 +351,30 @@
    "key_covered_px_max_any_frame": {
     "card0": 0,
     "card1": 0,
-    "card2": 0
+    "card2": 11792
    },
    "key_px": {
     "card0": 20368,
-    "card1": 22816,
-    "card2": 40256
+    "card1": 28944,
+    "card2": 38880
    },
    "title_reel_frames": 0,
-   "big_card_overlaps_allowed": 244
+   "big_card_overlaps_allowed": 170,
+   "key_covered_px_by_row_at_hold": {
+    "card0": {
+     "typed line and input box": 0
+    },
+    "card1": {
+     "question bubble": 0,
+     "Researching": 0,
+     "Searching the web": 0
+    },
+    "card2": {
+     "Meta line": 0,
+     "table label column": 0,
+     "table number column": 0
+    }
+   }
   },
   "min_text_px_by_kind": {
    "bg": 40,
@@ -416,7 +446,7 @@
   ],
   "appear_disappear_events_checked": 54,
   "min_move_px_required": 8,
-  "smallest_move_px": 8.1,
+  "smallest_move_px": 8.5,
   "events": [
    [
     "title_hook",
@@ -542,13 +572,13 @@
     "label0",
     "in",
     17.1,
-    10.9
+    12.5
    ],
    [
     "label0",
     "out",
     17.5667,
-    47.8
+    55.2
    ],
    [
     "card1",
@@ -578,13 +608,13 @@
     "label1",
     "in",
     17.2333,
-    8.6
+    10.4
    ],
    [
     "label1",
     "out",
     17.5667,
-    47.2
+    56.7
    ],
    [
     "card2",
@@ -626,49 +656,49 @@
     "label2",
     "in",
     17.3333,
-    35.6
+    42.4
    ],
    [
     "label2",
     "out",
     17.6,
-    75.2
+    89.6
    ],
    [
     "lab_agent0",
     "in",
     17.9333,
-    21.7
+    19.7
    ],
    [
     "lab_agent0",
     "out",
     19,
-    22.1
+    25.9
    ],
    [
     "lab_agent1",
     "in",
     19.2333,
-    21.7
+    19.7
    ],
    [
     "lab_agent1",
     "out",
     20.3,
-    22.0
+    26.9
    ],
    [
     "lab_agent2",
     "in",
     20.5333,
-    21.7
+    19.6
    ],
    [
     "lab_agent2",
     "out",
     21.6,
-    21.9
+    26.5
    ],
    [
     "title_rules",
@@ -686,13 +716,13 @@
     "lab_solo",
     "in",
     26.6333,
-    8.1
+    13.6
    ],
    [
     "lab_solo",
     "out",
     29.3,
-    27.5
+    46.2
    ],
    [
     "lab_row6",
@@ -746,25 +776,25 @@
  },
  "text_sizes_big_screens": {
   "agent1-typing": {
-   "final_width_px": 420,
-   "median_line_px": 23.0,
-   "smallest_line_px": 11.0,
-   "p10_line_px": 16.0,
-   "lines_measured": 77
+   "final_width_px": 375,
+   "median_line_px": 20.5,
+   "smallest_line_px": 9.8,
+   "p10_line_px": 15.7,
+   "lines_measured": 107
   },
   "agent2-searching": {
-   "final_width_px": 420,
-   "median_line_px": 15.0,
-   "smallest_line_px": 11.0,
-   "p10_line_px": 14.0,
-   "lines_measured": 43
+   "final_width_px": 375,
+   "median_line_px": 16.1,
+   "smallest_line_px": 9.8,
+   "p10_line_px": 12.5,
+   "lines_measured": 73
   },
   "agent3-results": {
-   "final_width_px": 420,
-   "median_line_px": 16.0,
-   "smallest_line_px": 4.0,
-   "p10_line_px": 4.0,
-   "lines_measured": 75
+   "final_width_px": 375,
+   "median_line_px": 15.2,
+   "smallest_line_px": 3.6,
+   "p10_line_px": 12.5,
+   "lines_measured": 105
   }
  }
 }

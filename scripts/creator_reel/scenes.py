@@ -45,9 +45,9 @@ for i, (lab, t) in enumerate(tiles):
     if lab.startswith("3 ") or lab.startswith("5 "):
         dd.ellipse([H["x"] * k, H["y"] * k, (H["x"] + H["w"]) * k, (H["y"] + H["h"]) * k], outline=(255, 214, 10), width=2)
         for kk, quads in json.loads((W / f"scenes/stills/still-{t:.2f}.json").read_text()).items():
-            for q in quads: dd.polygon([(a * k, b * k) for a, b in q], outline=(255, 0, 200))
+            for qq in quads: dd.polygon([(a * k, b * k) for a, b in qq["q"]], outline=(0, 230, 255) if "number" in qq["name"] else (255, 0, 200))
     sheet.paste(im, (x, y + LH)); d.text((x + 8, y + 12), f"{lab} (t {t})", fill=(235, 235, 235), font=font)
-d.text((2 * TW + 8, 3 * (TH + LH) + 12), "outlines: yellow = head, magenta = key content", fill=(255, 214, 10), font=font)
+d.text((2 * TW + 8, 3 * (TH + LH) + 12), "outlines: yellow = head, magenta = key rows (agent 3 table: magenta labels, cyan numbers)", fill=(255, 214, 10), font=font)
 sheet.save(R / "motion-scenes-sheet.png")
 # 4. text size inside each big screen (slice at final width)
 def bands(mask, min_h=3, gap=2):
@@ -63,7 +63,7 @@ for ag in CFG["agents"]:
     fl = sorted((FR / ag["clip"]).glob("*.jpg")); hs = []
     for kk in np.linspace(0, len(fl) - 1, 10).astype(int):
         im = Image.open(fl[kk]); w, h = im.size; sc = CFG["zones"]["big"]["w"] / w; m = np.array(im.convert("L")).astype(int) > 120
-        a0, a1 = int(ag["slice"][0] * h), int(ag["slice"][1] * h)
+        a0, a1 = 0, h
         for a, b in bands(m[a0:a1]):
             cols = np.flatnonzero(m[a0 + a:a0 + b + 1].any(0))
             if cols.max() - cols.min() < 60 or b - a + 1 > 60: continue

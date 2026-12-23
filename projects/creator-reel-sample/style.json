@@ -46,7 +46,7 @@
   },
   "row_labels": {
    "y": 300,
-   "h": 108
+   "h": 64
   },
   "row_cards": {
    "y": 450,
@@ -118,11 +118,11 @@
    "note": "plan file card (full build, scene 2); aspect 0.487; only shown in the preview still in the 6-7 s test"
   },
   "big": {
-   "cx": 500,
+   "cx": 640,
    "top": 300,
-   "w": 420,
-   "h": 620,
-   "note": "big agent screen: a phone-wide slice of the recording, full width, never cropped at the sides"
+   "w": 375,
+   "h": 770,
+   "note": "zoomed phone screen: the WHOLE recording at 1.35x of the row card (278x571), same shape, nothing cropped"
   },
   "reel_card": {
    "cx": 740,
@@ -234,16 +234,13 @@
   "ink": "#16181D",
   "texts": [
    [
-    "Agent",
-    "1"
+    "Agent 1"
    ],
    [
-    "Agent",
-    "2"
+    "Agent 2"
    ],
    [
-    "Agent",
-    "3"
+    "Agent 3"
    ]
   ],
   "tilts": [
@@ -4328,8 +4325,7 @@
   },
   "solo": {
    "lines": [
-    "1  Real",
-    "screens"
+    "1  Real screens"
    ],
    "x": 76,
    "y": 300,
@@ -4345,8 +4341,7 @@
   },
   "agent0": {
    "lines": [
-    "Agent",
-    "1"
+    "Agent 1"
    ],
    "x": 76,
    "y": 300,
@@ -4354,8 +4349,7 @@
   },
   "agent1": {
    "lines": [
-    "Agent",
-    "2"
+    "Agent 2"
    ],
    "x": 76,
    "y": 300,
@@ -4363,8 +4357,7 @@
   },
   "agent2": {
    "lines": [
-    "Agent",
-    "3"
+    "Agent 3"
    ],
    "x": 76,
    "y": 300,
@@ -4376,8 +4369,8 @@
    "clip": "agent1-typing",
    "tilt_deg": -4,
    "slice": [
-    0.14,
-    0.86
+    0,
+    1
    ],
    "key_t": 2.9,
    "keys": [
@@ -4385,7 +4378,8 @@
      0.02,
      0.452,
      0.98,
-     0.585
+     0.585,
+     "typed line and input box"
     ]
    ],
    "key_note": "typed line and its input box"
@@ -4394,28 +4388,31 @@
    "clip": "agent2-searching",
    "tilt_deg": 0,
    "slice": [
-    0.05,
-    0.77
+    0,
+    1
    ],
    "key_t": 2.4,
    "keys": [
     [
-     0.12,
+     0.02,
      0.085,
-     0.97,
-     0.18
+     0.98,
+     0.18,
+     "question bubble"
     ],
     [
-     0.12,
+     0.02,
      0.205,
-     0.95,
-     0.24
+     0.98,
+     0.24,
+     "Researching"
     ],
     [
-     0.12,
+     0.02,
      0.335,
-     0.65,
-     0.39
+     0.98,
+     0.39,
+     "Searching the web"
     ]
    ],
    "key_note": "question bubble, Researching..., Searching the web"
@@ -4424,22 +4421,31 @@
    "clip": "agent3-results",
    "tilt_deg": 4,
    "slice": [
-    0.222,
-    0.942
+    0,
+    1
    ],
    "key_t": 4.2,
    "keys": [
     [
      0.02,
-     0.35,
+     0.345,
      0.99,
-     0.452
+     0.455,
+     "Meta line"
     ],
     [
      0.02,
      0.565,
+     0.45,
+     0.715,
+     "table label column"
+    ],
+    [
+     0.55,
+     0.565,
      0.99,
-     0.715
+     0.715,
+     "table number column"
     ]
    ],
    "key_note": "Meta's ad safe zone line, and the rows Top 269 / Bottom 672 / Each side 65"

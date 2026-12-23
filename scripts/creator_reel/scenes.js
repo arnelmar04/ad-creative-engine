@@ -108,7 +108,7 @@ function renderS(t){
       if(m===0&&p.phase==='hold'){idl=idleAt(rowCfg.idle,t,3.1+i);idl.r=0}}   // the row spans 874 of the 875 px between the side margins, so slot cards only sway up and down
     const mc=clamp(m,0,1);if(rowCfg&&!solo&&dimEnv>0&&m<1)op*=1-(1-SH.dim_to)*dimEnv*(1-mc);
     const w=lerp(slot.w,big.w,m),h=lerp(slot.h,big.h,m),cx=lerp(slot.cx,big.cx,m),cy=lerp(slot.cy,big.cy,m),tilt=ag.tilt_deg*mc;
-    const s0=lerp(0,ag.slice[0],mc),s1=lerp(1,ag.slice[1],mc);
+    const s0=0,s1=1;
     const fi=Math.max(0,Math.min(fr.length-1,Math.floor(Math.max(0,clipT)*CFG.media.frame_fps)));
     E.el.style.left=(cx-w/2)+'px';E.el.style.top=(cy-h/2)+'px';E.el.style.width=w+'px';E.el.style.height=h+'px';E.el.style.zIndex=m>0.001?7:5;
     apply(E.el,op,`translate(0px,${(ty+idl.y).toFixed(3)}px) rotate(${(tilt+idl.r).toFixed(4)}deg)`);
