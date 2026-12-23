@@ -129,6 +129,17 @@ def _presets():
     return out
 
 
+def _styles(scene_types):
+    """Video styles: styles/<id>/style.json. An effect with a scene_type takes `ready` from the engine (status built), so the flag cannot be wrong."""
+    built = {st["id"]: st["status"] == "built" for st in scene_types}
+    out = []
+    for f in sorted((ROOT / "styles").glob("*/style.json")):
+        d = json.loads(f.read_text())
+        eff = [{"name": e["name"], "ready": built.get(e["scene_type"], False) if e.get("scene_type") else bool(e["ready"])} for e in d["effects"]]
+        out.append({"id": d["id"], "name": d["name"], "description": d["description"], "video_type": d["video_type"], "effects": eff})
+    return out
+
+
 def build(project=None):
     g = (ROOT / "scripts" / "adv" / "graphics.py").read_text()
     v = (ROOT / "scripts" / "adv" / "video.py").read_text()
@@ -181,7 +192,7 @@ def build(project=None):
     m = {"studio_manifest": 1,
          "engine": {"commit": _git("rev-parse", "--short", "HEAD"), "date": _git("log", "-1", "--format=%cI")},
          "looks": [{"id": x, "built": x == "D" or (x in looks.CSS and (x != "C" or any(d.endswith("_c") for d in defs)))} for x in looks.LOOKS],
-         "capabilities": _capabilities(g), "effects": effects, "scene_types": scene_types, "formats": fmts, "project": None, "presets": _presets()}
+         "capabilities": _capabilities(g), "effects": effects, "scene_types": scene_types, "formats": fmts, "project": None, "presets": _presets(), "styles": _styles(scene_types)}
     if notes:
         m["rect_notes"] = notes
     if project:

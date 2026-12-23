@@ -1,0 +1,103 @@
+{
+ "id": "creator-reel",
+ "name": "Creator Reel",
+ "description": "A talking-head reel: the creator speaks to camera while real screens, 3D logos and editorial type appear around the head.",
+ "video_type": "talking head with screens",
+ "platforms": [
+  "Instagram Reels",
+  "Facebook Reels"
+ ],
+ "ratio": "9:16",
+ "length_s": [
+  40,
+  50
+ ],
+ "preset": "creator-reel-v1",
+ "effects": [
+  {
+   "name": "editorial titles (kicker, hairline, key word)",
+   "ready": true
+  },
+  {
+   "name": "screens that rise from behind the avatar",
+   "ready": true
+  },
+  {
+   "name": "screen shrinks aside (plan screen)",
+   "ready": true
+  },
+  {
+   "name": "3D logos (pop in, hold, fade)",
+   "ready": true
+  },
+  {
+   "name": "numbers read from the check reports",
+   "ready": true
+  },
+  {
+   "name": "amber ring and tick",
+   "ready": true
+  },
+  {
+   "name": "key-rows 3D card lifted from a real recording",
+   "ready": true
+  },
+  {
+   "name": "ring, corner brackets and numbered badges",
+   "ready": true
+  },
+  {
+   "name": "Dynamic Island capsule toggles",
+   "ready": true
+  },
+  {
+   "name": "app switcher cards",
+   "ready": true
+  },
+  {
+   "name": "voice timeline with moment marker and meme drop",
+   "ready": true
+  },
+  {
+   "name": "Portfolio capsule with cursor press",
+   "ready": true
+  },
+  {
+   "name": "one-line word-by-word captions with pill",
+   "ready": true
+  },
+  {
+   "name": "soft sound effects 16 dB under the voice",
+   "ready": true
+  },
+  {
+   "name": "one-command build (build.py stage)",
+   "ready": false,
+   "note": "today the reel is rebuilt with the scripts in scripts/creator_reel/v4/, not with build.py"
+  }
+ ],
+ "needs": [
+  "approved script (one spoken line per clip)",
+  "avatar clips: one 9:16 talking-head clip per line (originals stay untouched)",
+  "screen recordings (phone, 1170 x 2532) for every screen shown",
+  "logos and brand marks (real files, never generated)",
+  "a decision on the final call to action"
+ ],
+ "checks": [
+  "safe-zone margins (x 65-940, y 270-1480)",
+  "overlaps",
+  "key content not hidden",
+  "face covered by graphics (0 px)",
+  "caption touch check on the face (pixels)",
+  "title vs screen never together",
+  "motion at least 8 px",
+  "longest static moment",
+  "loop diff",
+  "loudness about -16 LUFS, true peak at most -1.5 dBTP, measured on the final AAC",
+  "end silence",
+  "original recorded audio only (trim, plain gain, fades; no stretch, pitch, EQ or noise reduction); no music",
+  "byte check on older projects"
+ ],
+ "sample": "projects/creator-reel-sample",
+ "pipeline": "scripts/creator_reel/v4/"
+}

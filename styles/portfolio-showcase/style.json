@@ -1,0 +1,59 @@
+{
+ "id": "portfolio-showcase",
+ "name": "Portfolio Showcase",
+ "description": "A talking-head walkthrough of the AI ad service with capsule scenes that show how it works.",
+ "video_type": "talking head with capsule scenes",
+ "platforms": [
+  "Instagram Reels",
+  "Facebook Reels"
+ ],
+ "ratio": "9:16",
+ "length_s": [
+  45,
+  60
+ ],
+ "preset": null,
+ "effects": [
+  {
+   "name": "drag and drop file",
+   "ready": true,
+   "scene_type": "drag-drop-file"
+  },
+  {
+   "name": "command stats",
+   "ready": true,
+   "scene_type": "command-stats"
+  },
+  {
+   "name": "toggles",
+   "ready": true,
+   "scene_type": "toggles"
+  },
+  {
+   "name": "command timeline",
+   "ready": true,
+   "scene_type": "command-timeline"
+  },
+  {
+   "name": "toolkit",
+   "ready": true,
+   "scene_type": "toolkit"
+  },
+  {
+   "name": "end card",
+   "ready": true,
+   "scene_type": "end-card"
+  }
+ ],
+ "needs": [
+  "approved script",
+  "avatar clips",
+  "logos"
+ ],
+ "checks": [
+  "safe zone and face-zone check (build.py safezone)",
+  "loudness and true peak (build.py report)",
+  "original recorded audio only (trim, plain gain, fades; no stretch, pitch, EQ or noise reduction); no music"
+ ],
+ "sample": "projects/ai-ad-portfolio"
+}
