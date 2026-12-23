@@ -57,6 +57,16 @@ if (mode === "stills") {
     if (FC) { await page.evaluate(() => { for (const k of Object.keys(EL)) if (k !== "caption" && k !== "__guides") EL[k].el.style.visibility = "hidden"; EL.caption.el.style.visibility = "visible"; }); fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}-cap.png`), await page.screenshot({ type: "png", omitBackground: true })); await page.evaluate(() => { EL.caption.el.style.visibility = "visible"; }); }
     fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.json`), JSON.stringify(await page.evaluate(() => window.__quads)));
   }
+} else if (mode === "layers") {      // first cut: every frame as two transparent layers (graphics without captions, captions only) plus layout.json; firstcut_render.py composites them with the avatar
+  const layout = []; fs.mkdirSync(path.join(outdir, "g"), { recursive: true }); fs.mkdirSync(path.join(outdir, "c"), { recursive: true });
+  for (let i = 0; i < N; i++) {
+    const t = i / fps; await setData(t); await page.evaluate(() => { for (const k of Object.keys(EL)) if (k !== "__guides") EL[k].el.style.visibility = ""; });
+    await page.evaluate(() => { EL.caption.el.style.visibility = "hidden"; }); const m = await page.evaluate((x) => measure(x), t); layout.push({ i, t: +t.toFixed(4), els: m, face: await page.evaluate(() => window.__face) });
+    fs.writeFileSync(path.join(outdir, "g", `${String(i).padStart(4, "0")}.png`), await page.screenshot({ type: "png", omitBackground: true }));
+    await page.evaluate(() => { for (const k of Object.keys(EL)) if (k !== "caption" && k !== "__guides") EL[k].el.style.visibility = "hidden"; EL.caption.el.style.visibility = "visible"; });
+    fs.writeFileSync(path.join(outdir, "c", `${String(i).padStart(4, "0")}.png`), await page.screenshot({ type: "png", omitBackground: true }));
+  }
+  fs.writeFileSync(path.join(outdir, "layout.json"), JSON.stringify(layout));
 } else if (mode === "measure") {      // layout only, no screenshots (fast): used for the long scenes timeline
   const layout = [];
   for (let i = 0; i < N; i++) { const t = i / fps; await setData(t); const m = await page.evaluate((x) => measure(x), t); layout.push({ i, t: +t.toFixed(4), els: m, face: await page.evaluate(() => window.__face) }); }

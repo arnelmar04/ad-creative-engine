@@ -62,7 +62,7 @@ shuf8 = [dict(agent=i, grow=r3(Z8[i]), shrink=r3(Z8[i] + PER)) for i in range(3)
 want_in = S[9] + 0.12; want_out = tie(9, "title 'Want ads like this?' hard pop-out starts (before 'Contact')", g(9, "Contact") - 0.2, 9, "Contact")
 g_email = tie(9, "Gmail logo pops out", g(9, "email"), 9, "email"); g_wa = tie(9, "WhatsApp logo pops out", g(9, "WhatsApp"), 9, "WhatsApp")
 pf_in = tie(9, "Portfolio box pops in, cursor starts", g(9, "check") - 0.1, 9, "check"); pf_land = pf_in + 0.5; pf_press = tie(9, "Portfolio pressed (click)", max(g(9, "portfolio"), pf_land + 0.04), 9, "portfolio"); pf_out = pf_press + 0.2
-logos9_out = pf_in - 0.32
+logos9_out = pf_out - 0.03        # Gmail and WhatsApp stay up (small float continues) and leave together with the Portfolio box and cursor
 stl = dict(duration=r3(TOTAL), titles=dict(hook=dict({"in": 0.0, "out": r3(hook_out)}), rules=dict({"in": r3(rules_in), "out": r3(rules_out)}), want={"in": r3(want_in), "out": r3(want_out)}, portfolio={"in": r3(pf_in), "out": r3(pf_out)}),
     reel={"in": r3(reel_in), "out": r3(reel_out)}, plan={"in": r3(plan_in), "out": r3(plan_out), "label": {"in": r3(plan_in + 0.1), "out": r3(plan_out - 0.05)}},
     logos={"github": {"in": r3(logo_gh), "out": r3(logo_out)}, "claude": {"in": r3(logo_cl), "out": r3(logo_out + 0.03)}, "gmail": {"in": r3(g_email), "out": r3(logos9_out)}, "whatsapp": {"in": r3(g_wa), "out": r3(logos9_out + 0.03)}},
