@@ -1,7 +1,7 @@
 {
  "video": "projects/creator-reel-sample/review/motion-scene8-6s.mp4",
  "duration_s": 6.5,
- "render_seconds_frames": 34.1,
+ "render_seconds_frames": 31.4,
  "mix": {
   "events": 7,
   "duration_s": 6.5,
@@ -45,12 +45,12 @@
    "key_covered_px_max_any_frame": {
     "card0": 0,
     "card1": 0,
-    "card2": 128
+    "card2": 0
    },
    "key_px": {
     "card0": 101840,
     "card1": 29120,
-    "card2": 72896
+    "card2": 25728
    },
    "title_reel_frames": 0,
    "big_card_overlaps_allowed": 170,
@@ -62,9 +62,8 @@
      "red and green changed lines": 0
     },
     "card2": {
-     "PR title": 0,
      "Scene 1 reel card line": 0,
-     "8 files changed": 0
+     "8 files changed (+38 -17)": 0
     }
    }
   },
@@ -231,13 +230,13 @@
    "lab8_row0": 0.067,
    "card1": 0.067,
    "lab8_row1": 0.0,
-   "card2": 0.367,
+   "card2": 0.333,
    "lab8_row2": 0.0,
    "lab8_agent0": 0.233,
    "lab8_agent1": 0.167,
    "lab8_agent2": 0.2
   },
-  "longest_static_any_element_s": 0.367,
+  "longest_static_any_element_s": 0.333,
   "longest_frames_with_nothing_moving_s": 0.967,
   "note": "background, person placeholder and STYLE TEST marker excluded; they are fixed layers, not style elements"
  },
@@ -252,9 +251,9 @@
  "loop_decoded_mp4": {
   "first": "/home/user/ad-creative-engine/.build/creator-reel-sample/s8-mp4-first.png",
   "last": "/home/user/ad-creative-engine/.build/creator-reel-sample/s8-mp4-last.png",
-  "max_abs_diff": 8,
-  "mean_abs_diff": 0.05234471450617284,
-  "differing_pixels": 95651,
+  "max_abs_diff": 7,
+  "mean_abs_diff": 0.05439107510288066,
+  "differing_pixels": 98302,
   "identical": false
  },
  "text_sizes": {
