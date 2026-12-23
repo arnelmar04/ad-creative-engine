@@ -5,6 +5,7 @@
 
 Stages (default: everything after the inbox, in order):
   new          scaffold projects/<name>/, assets/<name>/ and inbox/<name>/ from projects/_template/ ONLY (blank). `--preset <id>` also copies presets/<id>/style.json (style only); `--style <id>` (styles/<id>/) also copies that style's preset and writes style + needs into project.json
+  reel          Creator Reel chain from projects/<p>/plan.json: check, cut, cutout, graphics, audio, mux, report (--only STAGE, --from STAGE, --clean); no plan.json = "no plan"
   carried-over print what the project got from outside itself (ALWAYS ON / SAVED LOOK / PROJECT ONLY) and compare it with every other project; any identical file or setting is LEAKED (exit 1)
   inbox        sort inbox/<project>/ into assets/<project>/ (plan first; stops and asks if anything is unclear)
   check-clips  one clip per line, 9:16, audio present, Groq transcript matches the script line
@@ -84,7 +85,7 @@ def main():
     ap.add_argument("project"); ap.add_argument("stages", nargs="*")
     ap.add_argument("--final"); ap.add_argument("--mix", default="mix-final.wav"); ap.add_argument("--reuse-silent", action="store_true"); ap.add_argument("--stills"); ap.add_argument("--confirm", action="store_true")
     ap.add_argument("--assign", action="append", default=[]); ap.add_argument("--ignore", action="append", default=[])
-    ap.add_argument("--replace", action="append", type=int, default=[]); ap.add_argument("--preset"); ap.add_argument("--style")
+    ap.add_argument("--replace", action="append", type=int, default=[]); ap.add_argument("--preset"); ap.add_argument("--style"); ap.add_argument("--only"); ap.add_argument("--from", dest="from_"); ap.add_argument("--clean", action="store_true")
     a = ap.parse_args()
     if a.stages == ["preview-pack"]:
         from adv import preview
@@ -102,6 +103,9 @@ def main():
     if a.stages == ["carried-over"]:
         from adv import carried
         raise SystemExit(carried.run(a.project))
+    if a.stages == ["reel"]:
+        from adv import reel
+        raise SystemExit(reel.run(a.project, a.only, a.from_, a.clean))
     C = cfgmod.load(a.project)
     if any(st in ("graphics", "audio", "mux", "report", "safezone") for st in (a.stages or ORDER)) and "look" not in C:
         raise SystemExit(f"projects/{a.project}/project.json has no look chosen: set look to A, B, C or D (nothing is chosen by default)")

@@ -4,11 +4,12 @@ united with the face-mesh hull (head, glasses) and the static foreground (microp
 Writes .build/firstcut/matte/clipN.mkv (gray, lossless), .build/firstcut/matte/clipN-lo.npy (270x480 for the layout checks), review/cutout-metrics.json."""
 import json, subprocess, sys
 from pathlib import Path
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
 import numpy as np, cv2
 import mediapipe as mp
 from mediapipe.tasks import python as mt
 from mediapipe.tasks.python import vision
-ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; (O / "matte").mkdir(parents=True, exist_ok=True); A = ROOT / ".build/avatar"; R = ROOT / "projects/creator-reel-sample/review"
+ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; (O / "matte").mkdir(parents=True, exist_ok=True); A = ROOT / ".build/avatar"; R = REVIEW
 SG = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(base_options=mt.BaseOptions(model_asset_path=str(A / "seg.tflite")), running_mode=vision.RunningMode.IMAGE, output_category_mask=False, output_confidence_masks=True))
 FL = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(base_options=mt.BaseOptions(model_asset_path=str(A / "face.task")), running_mode=vision.RunningMode.IMAGE, num_faces=1))
 STATIC = cv2.imread(str(O / "static-mask.png"), 0)

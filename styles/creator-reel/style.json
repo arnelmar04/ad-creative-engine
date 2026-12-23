@@ -73,7 +73,7 @@
   {
    "name": "one-command build (build.py stage)",
    "ready": false,
-   "note": "today the reel is rebuilt with the scripts in scripts/creator_reel/v4/, not with build.py"
+   "note": "build.py <p> reel exists (plan.json). Proof against v5: audio identical; 827 of 1346 frames identical, 519 differ (max 68 of 255, PSNR 43 dB or more) because the browser layer render is not bit-repeatable. Stays false until Arnel accepts that or the render is made repeatable."
   }
  ],
  "needs": [

@@ -6,11 +6,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(here, "../../.."), proj = path.join(root, "projects/creator-reel-sample");
+const root = path.resolve(here, "../../.."), NAME = process.env.REEL_PROJECT || "creator-reel-sample", proj = path.join(root, "projects", NAME), work = process.env.REEL_WORK ? path.join(root, ".build/reel", NAME) : proj;
 const [mode, outdir, arg] = process.argv.slice(2);
-const style = JSON.parse(fs.readFileSync(path.join(proj, "style.json"), "utf8"));
-const V = JSON.parse(fs.readFileSync(path.join(proj, "v4.json"), "utf8"));
-const factsFile = path.join(proj, "v4-facts.json");
+const plan = JSON.parse(fs.readFileSync(path.join(proj, "plan.json"), "utf8"));
+const style = { media: plan.media, logos: plan.logos };   // the logo and meme files come from plan.json; the look itself is in v4_page.html
+const V = JSON.parse(fs.readFileSync(path.join(work, "v4.json"), "utf8"));
+const factsFile = path.join(work, "v4-facts.json");
 if (!fs.existsSync(factsFile)) { console.error(`ERROR: ${factsFile} missing: run v4_facts.py first (the numbers on the cards are read from the reports, never typed)`); process.exit(2); }
 const facts = JSON.parse(fs.readFileSync(factsFile, "utf8"));
 const b64 = (f) => "data:image/png;base64," + fs.readFileSync(path.join(proj, f)).toString("base64");

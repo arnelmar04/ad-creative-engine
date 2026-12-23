@@ -3,9 +3,10 @@
 Writes review/v4-phase1-sheet.png, review/v4-phase1-checks.json and review/v4-guesses.json."""
 import json, subprocess, sys
 from pathlib import Path
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
 import numpy as np, cv2
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import v4_comp as C
-ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = ROOT / "projects/creator-reel-sample/review"; P = ROOT / "projects/creator-reel-sample"
+ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = REVIEW; P = WORK
 V = json.loads((P / "v4.json").read_text()); T = V["T"]; d = O / "stills"; d.mkdir(exist_ok=True)
 tiles = [("1 title", 1.0, ""), ("1 screen rises", 2.55, ""), ("1 screen settled", 3.5, ""),
  ("2a plan screen", 5.75, ""), ("2a Claude logo", 7.5, ""), ("2a word grown", T["s2_grow"] + 0.5, ""),
