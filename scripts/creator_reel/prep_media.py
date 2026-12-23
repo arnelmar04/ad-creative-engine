@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Crops and trims the phone recordings for the creator reel, mutes them, and extracts the frames the renderer shows.
 Recordings in projects/creator-reel-sample/assets/recordings/ stay untouched; results go to assets/processed/ (muted mp4) and .build/creator-reel-sample/frames/ (jpg).
-Crop: top 130 px (red recording pill, clock, signal) off every phone recording; reel playing also loses its black bars (1170x1820 at y 486)."""
+Crop: top 130 px (red recording pill, clock, signal) off every phone recording; reel playing keeps its black bands (real phone display), only the status bar is cropped (1170x2402 at y 130)."""
 import subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; P = ROOT / "projects/creator-reel-sample"; A = P / "assets"
@@ -14,7 +14,7 @@ CLIPS = [
  ("agent2-searching", "ScreenRecording_12-22-2026_4-46-38PM_1.MOV", 3.5, 6.7,  f"crop=1170:{2532-STATUS}:0:{STATUS}"),
  ("agent3-results",   "ScreenRecording_12-22-2026_4-49-38PM_1.MOV", 0.0, None, f"crop=1170:{2532-STATUS}:0:{STATUS}"),
  ("plan-file",        "ScreenRecording_12-22-2026_5-02-50PM_1.MP4", 5.5, 10.0, f"crop=1170:{2532-STATUS}:0:{STATUS}"),
- ("reel-playing",     "ScreenRecording_12-22-2026_5-05-00PM_1.MOV", 3.0, 7.0,  "crop=1170:1820:0:486"),
+ ("reel-playing",     "ScreenRecording_12-22-2026_5-05-00PM_1.MOV", 3.0, 7.0,  "crop=1170:2402:0:130"),
 ]
 def run(*a): 
     r = subprocess.run([str(x) for x in a], capture_output=True, text=True)

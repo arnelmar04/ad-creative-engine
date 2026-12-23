@@ -1,8 +1,8 @@
 {
  "video": "projects/creator-reel-sample/review/motion-shuffle-6s.mp4",
  "video_duration_s": 8.4,
- "render_seconds_frames": 29.0,
- "total_seconds_all_steps": 59.4,
+ "render_seconds_frames": 30.4,
+ "total_seconds_all_steps": 65.1,
  "sounds": {
   "pop": {
    "duration_ms": 180,
@@ -62,16 +62,19 @@
    "claude_visible_right_edge_x_at_rest": 0.0,
    "face_covered_px_max": 0,
    "key_covered_px_max_at_hold": {
+    "reel": 0,
     "card0": 0,
     "card1": 0,
     "card2": 0
    },
    "key_covered_px_max_any_frame": {
+    "reel": 0,
     "card0": 0,
     "card1": 0,
     "card2": 0
    },
    "key_px": {
+    "reel": 30784,
     "card0": 20368,
     "card1": 28944,
     "card2": 38880
@@ -79,6 +82,9 @@
    "title_reel_frames": 0,
    "big_card_overlaps_allowed": 170,
    "key_covered_px_by_row_at_hold": {
+    "reel": {
+     "Step 2 / Claude Code card": 0
+    },
     "card0": {
      "typed line and input box": 0
     },
@@ -105,7 +111,7 @@
   "min_rest_box_height_px": {
    "t_hook_0": 71.4,
    "t_hook_1": 66.6,
-   "card-single": 513.0,
+   "card-single": 770.0,
    "card-row": 571.0,
    "label-row": 0
   },
@@ -167,7 +173,7 @@
     "reel",
     "out",
     2.9667,
-    118.3
+    118.5
    ],
    [
     "card0",
@@ -285,7 +291,7 @@
   "longest_static_per_element_s": {
    "t_hook_0": 0.1,
    "t_hook_1": 0.233,
-   "reel": 0.033,
+   "reel": 0.0,
    "card0": 0.267,
    "label0": 0.067,
    "card1": 0.267,
@@ -344,16 +350,19 @@
    "claude_visible_right_edge_x_at_rest": 935.09,
    "face_covered_px_max": 0,
    "key_covered_px_max_at_hold": {
+    "reel": 0,
     "card0": 0,
     "card1": 0,
     "card2": 0
    },
    "key_covered_px_max_any_frame": {
+    "reel": 0,
     "card0": 0,
     "card1": 0,
     "card2": 11792
    },
    "key_px": {
+    "reel": 30784,
     "card0": 20368,
     "card1": 28944,
     "card2": 38880
@@ -361,6 +370,9 @@
    "title_reel_frames": 0,
    "big_card_overlaps_allowed": 170,
    "key_covered_px_by_row_at_hold": {
+    "reel": {
+     "Step 2 / Claude Code card": 0
+    },
     "card0": {
      "typed line and input box": 0
     },
@@ -470,7 +482,7 @@
     "reel",
     "out",
     5.9667,
-    118.3
+    118.4
    ],
    [
     "plan",

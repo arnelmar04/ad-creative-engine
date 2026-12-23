@@ -127,9 +127,9 @@
   "reel_card": {
    "cx": 740,
    "top": 300,
-   "w": 330,
-   "h": 513,
-   "note": "his reel playing (muted), own shape, behind the head"
+   "w": 375,
+   "h": 770,
+   "note": "his reel playing (muted): the full phone screen, only the status bar cropped, black bands kept; 375x770 like the agent screens; right edge 927.5"
   },
   "result_card": {
    "cx": 502.5,
@@ -4691,5 +4691,14 @@
    2.95,
    4.9
   ]
- }
+ },
+ "reel_keys": [
+  [
+   0.05,
+   0.215,
+   0.83,
+   0.35,
+   "Step 2 / Claude Code card"
+  ]
+ ]
 }

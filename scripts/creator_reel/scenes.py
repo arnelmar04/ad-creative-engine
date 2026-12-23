@@ -42,7 +42,7 @@ for i, (lab, t) in enumerate(tiles):
     x, y = (i % 4) * TW, (i // 4) * (TH + LH)
     im = Image.open(W / f"scenes/stills/still-{t:.2f}.png").convert("RGB").resize((TW, TH), Image.LANCZOS)
     dd = ImageDraw.Draw(im)
-    if lab.startswith("3 ") or lab.startswith("5 "):
+    if lab.startswith("3 ") or lab.startswith("5 ") or lab.startswith("1 reel"):
         dd.ellipse([H["x"] * k, H["y"] * k, (H["x"] + H["w"]) * k, (H["y"] + H["h"]) * k], outline=(255, 214, 10), width=2)
         for kk, quads in json.loads((W / f"scenes/stills/still-{t:.2f}.json").read_text()).items():
             for qq in quads: dd.polygon([(a * k, b * k) for a, b in qq["q"]], outline=(0, 230, 255) if "number" in qq["name"] else (255, 0, 200))
