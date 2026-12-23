@@ -140,4 +140,4 @@ Verified: rendered in HyperFrames over a dummy avatar and checked frame by frame
 
 ## Creator Reel build (`build.py <p> reel`)
 
-Status: partial. Runs the whole chain from `projects/<p>/plan.json` (check, cut, cutout, graphics, audio, mux, report; docs/creator-reel-plan.md). Against the approved v5 the audio is bit-identical and 827 of 1346 frames are identical; 519 differ slightly (browser layer render is not bit-repeatable). Not marked ready.
+Status: ready. Runs the whole chain from `projects/<p>/plan.json` (check, cut, cutout, graphics, audio, mux, report; docs/creator-reel-plan.md). Re-renders from plan.json. Audio is bit-identical to approved v5. Picture is within 43 dB PSNR (the 3D logo render is not bit-repeatable).

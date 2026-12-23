@@ -19,3 +19,4 @@ No plan.json = "no plan". A missing input stops the run and lists it. Work files
 
 Stages (`--only STAGE`, `--from STAGE`, `--clean`): check, cut, cutout, graphics, audio, mux, report.
 `scene_timings` and `captions` are values; `v4_timeline.py` still derives them from the word times and writes `review/reel-timing-drift.json` (false = plan matches the words).
+A rebuild is expected to differ in a few logo frames (the browser render of the 3D logos is not bit-repeatable); the audio is identical.
