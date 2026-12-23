@@ -1,0 +1,2857 @@
+{
+ "_readme": "Style tokens only (sizes, colours, zones, rules, motion, glass, capsule, phone, sounds). Copied from the creator-reel-sample style.json with every content or media key removed: media, titles, labels2, agents, agents8, labels8, reel_keys, result, test_timeline, timelines, reference, firstcut, the title strips, sticker, label and pill texts, caption phrases and font file paths.",
+ "name": "creator-reel-v1",
+ "canvas": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "background": "#2E3034"
+ },
+ "safe": {
+  "top": 270,
+  "bottom": 440,
+  "left": 65,
+  "right": 140,
+  "captions_end_y": 1480,
+  "note": "left may be 60 to 65; 65 is used"
+ },
+ "fonts": {
+  "serif": {
+   "family": "Playfair Display",
+   "weight": 800
+  },
+  "sans": {
+   "family": "Montserrat",
+   "weight": 800
+  }
+ },
+ "min_sizes": {
+  "caption": 64,
+  "title": 84,
+  "label": 44,
+  "anything": 40,
+  "cursor": 40
+ },
+ "center_x": 502.5,
+ "zones": {
+  "title": {
+   "x": 65,
+   "y": 270,
+   "w": 875,
+   "h": 330,
+   "note": "two stacked paper strips, centre y 434, 756 px wide; slides up 40 px while fading in"
+  },
+  "row_labels": {
+   "y": 300,
+   "h": 64
+  },
+  "row_cards": {
+   "y": 450,
+   "w": 276,
+   "h": 571,
+   "gap": 20,
+   "note": "phone-shaped cards 278x571 (aspect 0.487)"
+  },
+  "caption": {
+   "x": 60,
+   "y": 1360,
+   "w": 880,
+   "h": 120,
+   "note": "one fixed box for the whole video, ends at y 1480; captions sit on top of the person"
+  },
+  "watermark": {
+   "y": 140,
+   "h": 70,
+   "note": "STYLE TEST marker, inside the top margin, test only"
+  },
+  "person_head": {
+   "x": 360,
+   "y": 860,
+   "w": 280,
+   "h": 340,
+   "note": "PLACEHOLDER person shape; the real cutout replaces it"
+  },
+  "person_body": {
+   "x": 130,
+   "y": 1160,
+   "w": 740,
+   "h": 760,
+   "note": "PLACEHOLDER person shape, runs to the bottom of the frame"
+  },
+  "bg": {
+   "label_y": 216,
+   "note": "PLACEHOLDER for the background video, full frame"
+  },
+  "meme": {
+   "cx": 500,
+   "cy": 556,
+   "w": 520,
+   "h": 520,
+   "tilt_deg": -3,
+   "radius": 28,
+   "note": "meme 520x520, tilt -3; centre y 556 (asked about 535: the tilted card plus drift and bounce would cross the 270 top margin); bottom edge is 60 px above the head, so 0 px of it is behind the head",
+   "text_boxes": [
+    {
+     "x0": 70,
+     "y0": 40,
+     "x1": 730,
+     "y1": 98,
+     "of": 800
+    },
+    {
+     "x0": 230,
+     "y0": 710,
+     "x1": 570,
+     "y1": 768,
+     "of": 800
+    }
+   ]
+  },
+  "plan_card": {
+   "cx": 640,
+   "y": 285,
+   "w": 370,
+   "h": 759,
+   "note": "plan file card (full build, scene 2); aspect 0.487; only shown in the preview still in the 6-7 s test"
+  },
+  "big": {
+   "cx": 640,
+   "top": 300,
+   "w": 375,
+   "h": 770,
+   "note": "zoomed phone screen: the WHOLE recording at 1.35x of the row card (278x571), same shape, nothing cropped"
+  },
+  "reel_card": {
+   "cx": 740,
+   "top": 300,
+   "w": 375,
+   "h": 770,
+   "note": "his reel playing (muted): the full phone screen, only the status bar cropped, black bands kept; 375x770 like the agent screens; right edge 927.5"
+  },
+  "result_card": {
+   "cx": 502.5,
+   "top": 430,
+   "w": 640,
+   "h": 410,
+   "note": "result card: real numbers from the checks; label above"
+  },
+  "face_real": {
+   "cx": 545,
+   "cy": 1030,
+   "a": 165,
+   "b": 190,
+   "note": "his real face as given: eyes y 1000, chin y 1220, width about 330 around x 545. Used only to count covered pixels; the placeholder head is unchanged"
+  }
+ },
+ "rules": {
+  "max_counted_items": 2,
+  "counted_kinds": [
+   "title",
+   "label",
+   "card",
+   "meme"
+  ],
+  "exception": "row",
+  "behind_layers": [
+   "card",
+   "logo",
+   "meme"
+  ],
+  "person_may_cover": "card, sticker (and captions sit on top of the person)",
+  "card_visible_fraction": 0.6667,
+  "min_move_px": 8,
+  "move_window_frames": 6,
+  "not_counted": [
+   "caption",
+   "logo"
+  ],
+  "exclusive": [
+   "title",
+   "logo",
+   "meme"
+  ],
+  "logo_c_min_clear": 1.15,
+  "title_reel_never_together": true
+ },
+ "title": {
+  "font_size": 88,
+  "width": 756,
+  "centre_y": 434,
+  "pad_x": 34,
+  "pad_y": 18,
+  "strip_overlap": 12,
+  "paper": "#FBF9F4",
+  "ink": "#16181D",
+  "key_color": "#1D4ED8",
+  "cursor_color": "#1D4ED8",
+  "rip": {
+   "step": 15,
+   "amp": 7,
+   "seed": 11
+  },
+  "shadow": "0 14px 26px rgba(0,0,0,0.38)"
+ },
+ "sticker": {
+  "diameter": 370,
+  "fill": "#FFFFFF",
+  "ring": "#9AA0A8",
+  "text_size": 40,
+  "ink": "#3A3D44",
+  "tilt_deg": -4,
+  "exit": "slide_left",
+  "off_edge_px": 0,
+  "slide_exit_dur": 0.1,
+  "overshoot": 0.3,
+  "bleed_left": true,
+  "logo_offset_x": -35.1,
+  "logo_note": "logo/text is centred in the visible part of the circle: visible x 110 to 409.8, centre 259.9, so -35.1 px from the circle centre (formula: head ellipse left edge at the sticker centre height)",
+  "bleed_only_while": "out"
+ },
+ "label": {
+  "font_size": 44,
+  "pad_x": 14,
+  "pad_y": 12,
+  "paper": "#FBF9F4",
+  "ink": "#16181D",
+  "tilts": [
+   -1.6,
+   1.2,
+   -0.9
+  ],
+  "rip": {
+   "step": 12,
+   "amp": 5,
+   "seed": 5
+  },
+  "line_height": 1.05
+ },
+ "card": {
+  "radius": 44,
+  "text_size": 40,
+  "pop_in": {
+   "from_scale": 0.8,
+   "dur": 0.3,
+   "overshoot": 1.0
+  },
+  "forward": {
+   "scale": 1.0,
+   "tilt_deg": 0,
+   "tilt_dirs": [
+    1,
+    -1,
+    1
+   ],
+   "rise": 0.12,
+   "fall": 0.1,
+   "perspective": 1200,
+   "shadow": "0 30px 60px rgba(0,0,0,0.55)",
+   "glow": "#22D3EE",
+   "glow_px": 2,
+   "glow_blur": 26,
+   "lift_px": 20
+  },
+  "edge_px": 6,
+  "edge_color": "rgba(238,241,245,0.92)",
+  "shadow_base": "0 18px 38px rgba(0,0,0,0.42)",
+  "aspect": 0.4869,
+  "note": "each card is the recording itself in its own shape (about 0.487 wide to tall), never cropped on the sides, never letterboxed; the light edge is drawn over the outer 6 px"
+ },
+ "caption": {
+  "font_size": 72,
+  "color_current": "#FFFFFF",
+  "color_dim": "#FFFFFF",
+  "shadow": "0 3px 14px rgba(0,0,0,0.55)",
+  "gap_px": 22,
+  "pill": {
+   "fill": "#FFFFFF",
+   "ink": "#16181C",
+   "radius": 26,
+   "pad_x": 16,
+   "pad_y": 10,
+   "glide_s": 0.07,
+   "note": "white rounded pill behind the CURRENT word only; dark text on it; other words white with the original shadow outline"
+  }
+ },
+ "idle": {
+  "rot_deg": 0.35,
+  "y_px": 3.0,
+  "rot_hz": 0.42,
+  "y_hz": 0.37,
+  "ramp": 0.4
+ },
+ "sounds": {
+  "sample_rate": 48000,
+  "design_peak_dbfs": -20.0,
+  "note": "speech at -14 LUFS peaks near -2 dBFS; sounds are designed about 18 dB under that",
+  "pop": {
+   "gain_db": 0.0
+  },
+  "click": {
+   "gain_db": -3.0
+  },
+  "tick": {
+   "gain_db": -6.0
+  },
+  "caption_tick_db": -4.0,
+  "whoosh": {
+   "gain_db": -4.0
+  }
+ },
+ "easing": {
+  "_note": "every motion in motion{} and test_timeline names one of these curves",
+  "out_soft": {
+   "type": "cubic_out"
+  },
+  "in_soft": {
+   "type": "cubic_in"
+  },
+  "in_out": {
+   "type": "smooth"
+  },
+  "overshoot_small": {
+   "type": "back_out",
+   "s": 0.9
+  },
+  "linear": {
+   "type": "linear"
+  }
+ },
+ "motion": {
+  "_note": "IN, HOLD, OUT for every graphic. Times of each segment are in test_timeline.",
+  "title": {
+   "in_dur": 0.3,
+   "slide_px": 40,
+   "in_ease": "out_soft",
+   "out_dur": 0.1,
+   "out_ease": "in_soft",
+   "out_style": "hard pop (scale to 0, opacity held)"
+  },
+  "card": {
+   "in_dur": 0.3,
+   "in_ease": "overshoot_small",
+   "rise_px": 300,
+   "fade_in": 0.25,
+   "drift_scale": 0.02,
+   "out_dur": 0.25,
+   "out_ease": "in_soft",
+   "out_fade": [
+    0.4,
+    0.8
+   ],
+   "out_style": "sinks back behind the person"
+  },
+  "row": {
+   "stagger": 0.12,
+   "out_stagger": 0.08,
+   "in_dur": 0.3,
+   "in_ease": "overshoot_small",
+   "rise_px": 300,
+   "fade_in": 0.25,
+   "out_dur": 0.2,
+   "out_ease": "in_soft",
+   "out_fade": [
+    0.4,
+    0.8
+   ],
+   "label_delay": 0.04,
+   "label_in_dur": 0.26,
+   "label_from_scale": 0.85,
+   "label_out_dur": 0.1,
+   "label_out_ease": "in_soft"
+  },
+  "scene_change": {
+   "tick": "tick sound on the beat where the old graphic's OUT ends or starts and the new graphic's IN starts"
+  },
+  "logo": {
+   "in_dur": 0.35,
+   "in_ease": "overshoot_small",
+   "from_scale": 0.35,
+   "origin": {
+    "x": 500,
+    "y": 1030
+   },
+   "fade_in": 0.2,
+   "out_dur": 0.3,
+   "out_ease": "in_soft",
+   "out_fade": [
+    0.4,
+    0.8
+   ],
+   "out_style": "sinks back behind the head",
+   "float": "slow rotation and lift of a few degrees (idle_logo)",
+   "shine_delay_after_in": 0.1
+  },
+  "meme": {
+   "in_dur": 0.3,
+   "in_ease": "overshoot_small",
+   "rise_px": 300,
+   "fade_in": 0.25,
+   "drift_scale": 0.02,
+   "out_dur": 0.25,
+   "out_ease": "in_soft",
+   "out_fade": [
+    0.4,
+    0.8
+   ],
+   "out_style": "sinks back behind the person"
+  }
+ },
+ "logos": {
+  "box": 360,
+  "extrude_px": 14,
+  "extrude_dark": 0.45,
+  "items": [
+   {
+    "key": "github",
+    "cx": 290,
+    "cy": 790,
+    "tilt_deg": 4,
+    "unit": "logo_github",
+    "literal": {
+     "cx": 290,
+     "cy": 775
+    },
+    "outline": [
+     [
+      99,
+      0
+     ],
+     [
+      137,
+      0
+     ],
+     [
+      79,
+      6
+     ],
+     [
+      157,
+      6
+     ],
+     [
+      67,
+      12
+     ],
+     [
+      169,
+      12
+     ],
+     [
+      58,
+      18
+     ],
+     [
+      178,
+      18
+     ],
+     [
+      50,
+      24
+     ],
+     [
+      186,
+      24
+     ],
+     [
+      44,
+      30
+     ],
+     [
+      192,
+      30
+     ],
+     [
+      39,
+      36
+     ],
+     [
+      197,
+      36
+     ],
+     [
+      34,
+      42
+     ],
+     [
+      202,
+      42
+     ],
+     [
+      30,
+      48
+     ],
+     [
+      206,
+      48
+     ],
+     [
+      27,
+      54
+     ],
+     [
+      209,
+      54
+     ],
+     [
+      24,
+      60
+     ],
+     [
+      212,
+      60
+     ],
+     [
+      22,
+      66
+     ],
+     [
+      214,
+      66
+     ],
+     [
+      20,
+      72
+     ],
+     [
+      216,
+      72
+     ],
+     [
+      18,
+      78
+     ],
+     [
+      218,
+      78
+     ],
+     [
+      17,
+      84
+     ],
+     [
+      219,
+      84
+     ],
+     [
+      16,
+      90
+     ],
+     [
+      220,
+      90
+     ],
+     [
+      16,
+      96
+     ],
+     [
+      220,
+      96
+     ],
+     [
+      16,
+      102
+     ],
+     [
+      220,
+      102
+     ],
+     [
+      16,
+      108
+     ],
+     [
+      220,
+      108
+     ],
+     [
+      16,
+      114
+     ],
+     [
+      220,
+      114
+     ],
+     [
+      17,
+      120
+     ],
+     [
+      219,
+      120
+     ],
+     [
+      17,
+      126
+     ],
+     [
+      218,
+      126
+     ],
+     [
+      19,
+      132
+     ],
+     [
+      217,
+      132
+     ],
+     [
+      21,
+      138
+     ],
+     [
+      215,
+      138
+     ],
+     [
+      23,
+      144
+     ],
+     [
+      213,
+      144
+     ],
+     [
+      25,
+      150
+     ],
+     [
+      210,
+      150
+     ],
+     [
+      29,
+      156
+     ],
+     [
+      207,
+      156
+     ],
+     [
+      32,
+      162
+     ],
+     [
+      204,
+      162
+     ],
+     [
+      36,
+      168
+     ],
+     [
+      199,
+      168
+     ],
+     [
+      41,
+      174
+     ],
+     [
+      195,
+      174
+     ],
+     [
+      47,
+      180
+     ],
+     [
+      189,
+      180
+     ],
+     [
+      54,
+      186
+     ],
+     [
+      182,
+      186
+     ],
+     [
+      62,
+      192
+     ],
+     [
+      174,
+      192
+     ],
+     [
+      73,
+      198
+     ],
+     [
+      163,
+      198
+     ],
+     [
+      15,
+      228
+     ],
+     [
+      207,
+      228
+     ],
+     [
+      9,
+      234
+     ],
+     [
+      207,
+      234
+     ],
+     [
+      6,
+      240
+     ],
+     [
+      207,
+      240
+     ],
+     [
+      4,
+      246
+     ],
+     [
+      225,
+      246
+     ],
+     [
+      4,
+      252
+     ],
+     [
+      230,
+      252
+     ],
+     [
+      4,
+      258
+     ],
+     [
+      232,
+      258
+     ],
+     [
+      4,
+      264
+     ],
+     [
+      232,
+      264
+     ],
+     [
+      4,
+      270
+     ],
+     [
+      232,
+      270
+     ],
+     [
+      6,
+      276
+     ],
+     [
+      232,
+      276
+     ],
+     [
+      9,
+      282
+     ],
+     [
+      231,
+      282
+     ],
+     [
+      15,
+      288
+     ],
+     [
+      228,
+      288
+     ]
+    ],
+    "px_scale": 1.0
+   },
+   {
+    "key": "claude",
+    "cx": 770,
+    "cy": 670,
+    "tilt_deg": -4,
+    "unit": "logo_claude",
+    "origin": {
+     "x": 540,
+     "y": 1075
+    },
+    "compose": {
+     "box": [
+      640,
+      296
+     ],
+     "a_cx": 458,
+     "b_cx": 342,
+     "icon": [
+      34,
+      4,
+      200,
+      200
+     ],
+     "word": [
+      4,
+      230,
+      261,
+      62
+     ],
+     "gap": 20,
+     "grow_dur": 0.22,
+     "c_w": 55
+    }
+   },
+   {
+    "key": "gmail",
+    "cx": 345,
+    "cy": 810,
+    "tilt_deg": -4,
+    "unit": "logo_gmail",
+    "px_scale": 0.2046,
+    "outline": [
+     [
+      79,
+      0
+     ],
+     [
+      1102,
+      0
+     ],
+     [
+      65,
+      6
+     ],
+     [
+      1116,
+      6
+     ],
+     [
+      55,
+      12
+     ],
+     [
+      1126,
+      12
+     ],
+     [
+      46,
+      18
+     ],
+     [
+      1135,
+      18
+     ],
+     [
+      39,
+      24
+     ],
+     [
+      1142,
+      24
+     ],
+     [
+      33,
+      30
+     ],
+     [
+      1148,
+      30
+     ],
+     [
+      27,
+      36
+     ],
+     [
+      1154,
+      36
+     ],
+     [
+      22,
+      42
+     ],
+     [
+      1159,
+      42
+     ],
+     [
+      18,
+      48
+     ],
+     [
+      1163,
+      48
+     ],
+     [
+      14,
+      54
+     ],
+     [
+      1167,
+      54
+     ],
+     [
+      11,
+      60
+     ],
+     [
+      1170,
+      60
+     ],
+     [
+      8,
+      66
+     ],
+     [
+      1173,
+      66
+     ],
+     [
+      6,
+      72
+     ],
+     [
+      1175,
+      72
+     ],
+     [
+      4,
+      78
+     ],
+     [
+      1177,
+      78
+     ],
+     [
+      2,
+      84
+     ],
+     [
+      1179,
+      84
+     ],
+     [
+      1,
+      90
+     ],
+     [
+      1180,
+      90
+     ],
+     [
+      1,
+      96
+     ],
+     [
+      1180,
+      96
+     ],
+     [
+      1,
+      102
+     ],
+     [
+      1180,
+      102
+     ],
+     [
+      1,
+      108
+     ],
+     [
+      1180,
+      108
+     ],
+     [
+      1,
+      114
+     ],
+     [
+      1180,
+      114
+     ],
+     [
+      1,
+      120
+     ],
+     [
+      1180,
+      120
+     ],
+     [
+      1,
+      126
+     ],
+     [
+      1180,
+      126
+     ],
+     [
+      1,
+      132
+     ],
+     [
+      1180,
+      132
+     ],
+     [
+      1,
+      138
+     ],
+     [
+      1180,
+      138
+     ],
+     [
+      1,
+      144
+     ],
+     [
+      1180,
+      144
+     ],
+     [
+      1,
+      150
+     ],
+     [
+      1180,
+      150
+     ],
+     [
+      1,
+      156
+     ],
+     [
+      1180,
+      156
+     ],
+     [
+      1,
+      162
+     ],
+     [
+      1180,
+      162
+     ],
+     [
+      1,
+      168
+     ],
+     [
+      1180,
+      168
+     ],
+     [
+      1,
+      174
+     ],
+     [
+      1180,
+      174
+     ],
+     [
+      1,
+      180
+     ],
+     [
+      1180,
+      180
+     ],
+     [
+      1,
+      186
+     ],
+     [
+      1180,
+      186
+     ],
+     [
+      1,
+      192
+     ],
+     [
+      1180,
+      192
+     ],
+     [
+      1,
+      198
+     ],
+     [
+      1180,
+      198
+     ],
+     [
+      1,
+      204
+     ],
+     [
+      1180,
+      204
+     ],
+     [
+      1,
+      210
+     ],
+     [
+      1180,
+      210
+     ],
+     [
+      1,
+      216
+     ],
+     [
+      1180,
+      216
+     ],
+     [
+      1,
+      222
+     ],
+     [
+      1180,
+      222
+     ],
+     [
+      1,
+      228
+     ],
+     [
+      1180,
+      228
+     ],
+     [
+      1,
+      234
+     ],
+     [
+      1180,
+      234
+     ],
+     [
+      1,
+      240
+     ],
+     [
+      1180,
+      240
+     ],
+     [
+      1,
+      246
+     ],
+     [
+      1180,
+      246
+     ],
+     [
+      1,
+      252
+     ],
+     [
+      1180,
+      252
+     ],
+     [
+      1,
+      258
+     ],
+     [
+      1180,
+      258
+     ],
+     [
+      1,
+      264
+     ],
+     [
+      1180,
+      264
+     ],
+     [
+      1,
+      270
+     ],
+     [
+      1180,
+      270
+     ],
+     [
+      1,
+      276
+     ],
+     [
+      1180,
+      276
+     ],
+     [
+      1,
+      282
+     ],
+     [
+      1180,
+      282
+     ],
+     [
+      1,
+      288
+     ],
+     [
+      1180,
+      288
+     ],
+     [
+      1,
+      294
+     ],
+     [
+      1180,
+      294
+     ],
+     [
+      1,
+      300
+     ],
+     [
+      1180,
+      300
+     ],
+     [
+      1,
+      306
+     ],
+     [
+      1180,
+      306
+     ],
+     [
+      1,
+      312
+     ],
+     [
+      1180,
+      312
+     ],
+     [
+      1,
+      318
+     ],
+     [
+      1180,
+      318
+     ],
+     [
+      1,
+      324
+     ],
+     [
+      1180,
+      324
+     ],
+     [
+      1,
+      330
+     ],
+     [
+      1180,
+      330
+     ],
+     [
+      1,
+      336
+     ],
+     [
+      1180,
+      336
+     ],
+     [
+      1,
+      342
+     ],
+     [
+      1180,
+      342
+     ],
+     [
+      1,
+      348
+     ],
+     [
+      1180,
+      348
+     ],
+     [
+      1,
+      354
+     ],
+     [
+      1180,
+      354
+     ],
+     [
+      1,
+      360
+     ],
+     [
+      1180,
+      360
+     ],
+     [
+      1,
+      366
+     ],
+     [
+      1180,
+      366
+     ],
+     [
+      1,
+      372
+     ],
+     [
+      1180,
+      372
+     ],
+     [
+      1,
+      378
+     ],
+     [
+      1180,
+      378
+     ],
+     [
+      1,
+      384
+     ],
+     [
+      1180,
+      384
+     ],
+     [
+      1,
+      390
+     ],
+     [
+      1180,
+      390
+     ],
+     [
+      1,
+      396
+     ],
+     [
+      1180,
+      396
+     ],
+     [
+      1,
+      402
+     ],
+     [
+      1180,
+      402
+     ],
+     [
+      1,
+      408
+     ],
+     [
+      1180,
+      408
+     ],
+     [
+      1,
+      414
+     ],
+     [
+      1180,
+      414
+     ],
+     [
+      1,
+      420
+     ],
+     [
+      1180,
+      420
+     ],
+     [
+      1,
+      426
+     ],
+     [
+      1180,
+      426
+     ],
+     [
+      1,
+      432
+     ],
+     [
+      1180,
+      432
+     ],
+     [
+      1,
+      438
+     ],
+     [
+      1180,
+      438
+     ],
+     [
+      1,
+      444
+     ],
+     [
+      1180,
+      444
+     ],
+     [
+      1,
+      450
+     ],
+     [
+      1180,
+      450
+     ],
+     [
+      1,
+      456
+     ],
+     [
+      1180,
+      456
+     ],
+     [
+      1,
+      462
+     ],
+     [
+      1180,
+      462
+     ],
+     [
+      1,
+      468
+     ],
+     [
+      1180,
+      468
+     ],
+     [
+      1,
+      474
+     ],
+     [
+      1180,
+      474
+     ],
+     [
+      1,
+      480
+     ],
+     [
+      1180,
+      480
+     ],
+     [
+      1,
+      486
+     ],
+     [
+      1180,
+      486
+     ],
+     [
+      1,
+      492
+     ],
+     [
+      1180,
+      492
+     ],
+     [
+      1,
+      498
+     ],
+     [
+      1180,
+      498
+     ],
+     [
+      1,
+      504
+     ],
+     [
+      1180,
+      504
+     ],
+     [
+      1,
+      510
+     ],
+     [
+      1180,
+      510
+     ],
+     [
+      1,
+      516
+     ],
+     [
+      1180,
+      516
+     ],
+     [
+      1,
+      522
+     ],
+     [
+      1180,
+      522
+     ],
+     [
+      1,
+      528
+     ],
+     [
+      1180,
+      528
+     ],
+     [
+      1,
+      534
+     ],
+     [
+      1180,
+      534
+     ],
+     [
+      1,
+      540
+     ],
+     [
+      1180,
+      540
+     ],
+     [
+      1,
+      546
+     ],
+     [
+      1180,
+      546
+     ],
+     [
+      1,
+      552
+     ],
+     [
+      1180,
+      552
+     ],
+     [
+      1,
+      558
+     ],
+     [
+      1180,
+      558
+     ],
+     [
+      1,
+      564
+     ],
+     [
+      1180,
+      564
+     ],
+     [
+      1,
+      570
+     ],
+     [
+      1180,
+      570
+     ],
+     [
+      1,
+      576
+     ],
+     [
+      1180,
+      576
+     ],
+     [
+      1,
+      582
+     ],
+     [
+      1180,
+      582
+     ],
+     [
+      1,
+      588
+     ],
+     [
+      1180,
+      588
+     ],
+     [
+      1,
+      594
+     ],
+     [
+      1180,
+      594
+     ],
+     [
+      1,
+      600
+     ],
+     [
+      1180,
+      600
+     ],
+     [
+      1,
+      606
+     ],
+     [
+      1180,
+      606
+     ],
+     [
+      1,
+      612
+     ],
+     [
+      1180,
+      612
+     ],
+     [
+      1,
+      618
+     ],
+     [
+      1180,
+      618
+     ],
+     [
+      1,
+      624
+     ],
+     [
+      1180,
+      624
+     ],
+     [
+      1,
+      630
+     ],
+     [
+      1180,
+      630
+     ],
+     [
+      1,
+      636
+     ],
+     [
+      1180,
+      636
+     ],
+     [
+      1,
+      642
+     ],
+     [
+      1180,
+      642
+     ],
+     [
+      1,
+      648
+     ],
+     [
+      1180,
+      648
+     ],
+     [
+      1,
+      654
+     ],
+     [
+      1180,
+      654
+     ],
+     [
+      1,
+      660
+     ],
+     [
+      1180,
+      660
+     ],
+     [
+      1,
+      666
+     ],
+     [
+      1180,
+      666
+     ],
+     [
+      1,
+      672
+     ],
+     [
+      1180,
+      672
+     ],
+     [
+      1,
+      678
+     ],
+     [
+      1180,
+      678
+     ],
+     [
+      1,
+      684
+     ],
+     [
+      1180,
+      684
+     ],
+     [
+      1,
+      690
+     ],
+     [
+      1180,
+      690
+     ],
+     [
+      1,
+      696
+     ],
+     [
+      1180,
+      696
+     ],
+     [
+      1,
+      702
+     ],
+     [
+      1180,
+      702
+     ],
+     [
+      1,
+      708
+     ],
+     [
+      1180,
+      708
+     ],
+     [
+      1,
+      714
+     ],
+     [
+      1180,
+      714
+     ],
+     [
+      1,
+      720
+     ],
+     [
+      1180,
+      720
+     ],
+     [
+      1,
+      726
+     ],
+     [
+      1180,
+      726
+     ],
+     [
+      1,
+      732
+     ],
+     [
+      1180,
+      732
+     ],
+     [
+      1,
+      738
+     ],
+     [
+      1180,
+      738
+     ],
+     [
+      1,
+      744
+     ],
+     [
+      1180,
+      744
+     ],
+     [
+      1,
+      750
+     ],
+     [
+      1180,
+      750
+     ],
+     [
+      1,
+      756
+     ],
+     [
+      1180,
+      756
+     ],
+     [
+      1,
+      762
+     ],
+     [
+      1180,
+      762
+     ],
+     [
+      1,
+      768
+     ],
+     [
+      1180,
+      768
+     ],
+     [
+      1,
+      774
+     ],
+     [
+      1180,
+      774
+     ],
+     [
+      1,
+      780
+     ],
+     [
+      1180,
+      780
+     ],
+     [
+      1,
+      786
+     ],
+     [
+      1180,
+      786
+     ],
+     [
+      1,
+      792
+     ],
+     [
+      1180,
+      792
+     ],
+     [
+      1,
+      798
+     ],
+     [
+      1180,
+      798
+     ],
+     [
+      1,
+      804
+     ],
+     [
+      1180,
+      804
+     ],
+     [
+      1,
+      810
+     ],
+     [
+      1180,
+      810
+     ],
+     [
+      1,
+      816
+     ],
+     [
+      1180,
+      816
+     ],
+     [
+      1,
+      822
+     ],
+     [
+      1180,
+      822
+     ],
+     [
+      1,
+      828
+     ],
+     [
+      1180,
+      828
+     ],
+     [
+      2,
+      834
+     ],
+     [
+      1179,
+      834
+     ],
+     [
+      4,
+      840
+     ],
+     [
+      1177,
+      840
+     ],
+     [
+      7,
+      846
+     ],
+     [
+      1174,
+      846
+     ],
+     [
+      11,
+      852
+     ],
+     [
+      1170,
+      852
+     ],
+     [
+      15,
+      858
+     ],
+     [
+      1166,
+      858
+     ],
+     [
+      20,
+      864
+     ],
+     [
+      1161,
+      864
+     ],
+     [
+      26,
+      870
+     ],
+     [
+      1155,
+      870
+     ],
+     [
+      34,
+      876
+     ],
+     [
+      1147,
+      876
+     ],
+     [
+      44,
+      882
+     ],
+     [
+      1137,
+      882
+     ]
+    ]
+   },
+   {
+    "key": "whatsapp",
+    "cx": 745,
+    "cy": 785,
+    "tilt_deg": 3,
+    "unit": "logo_whatsapp",
+    "px_scale": 0.4065,
+    "outline": [
+     [
+      75,
+      0
+     ],
+     [
+      440,
+      0
+     ],
+     [
+      58,
+      6
+     ],
+     [
+      457,
+      6
+     ],
+     [
+      48,
+      12
+     ],
+     [
+      467,
+      12
+     ],
+     [
+      39,
+      18
+     ],
+     [
+      476,
+      18
+     ],
+     [
+      32,
+      24
+     ],
+     [
+      483,
+      24
+     ],
+     [
+      27,
+      30
+     ],
+     [
+      488,
+      30
+     ],
+     [
+      22,
+      36
+     ],
+     [
+      493,
+      36
+     ],
+     [
+      18,
+      42
+     ],
+     [
+      497,
+      42
+     ],
+     [
+      14,
+      48
+     ],
+     [
+      501,
+      48
+     ],
+     [
+      11,
+      54
+     ],
+     [
+      504,
+      54
+     ],
+     [
+      9,
+      60
+     ],
+     [
+      506,
+      60
+     ],
+     [
+      6,
+      66
+     ],
+     [
+      509,
+      66
+     ],
+     [
+      5,
+      72
+     ],
+     [
+      510,
+      72
+     ],
+     [
+      3,
+      78
+     ],
+     [
+      512,
+      78
+     ],
+     [
+      2,
+      84
+     ],
+     [
+      513,
+      84
+     ],
+     [
+      2,
+      90
+     ],
+     [
+      513,
+      90
+     ],
+     [
+      1,
+      96
+     ],
+     [
+      514,
+      96
+     ],
+     [
+      1,
+      102
+     ],
+     [
+      514,
+      102
+     ],
+     [
+      1,
+      108
+     ],
+     [
+      514,
+      108
+     ],
+     [
+      0,
+      114
+     ],
+     [
+      515,
+      114
+     ],
+     [
+      0,
+      120
+     ],
+     [
+      515,
+      120
+     ],
+     [
+      0,
+      126
+     ],
+     [
+      515,
+      126
+     ],
+     [
+      0,
+      132
+     ],
+     [
+      515,
+      132
+     ],
+     [
+      0,
+      138
+     ],
+     [
+      515,
+      138
+     ],
+     [
+      0,
+      144
+     ],
+     [
+      515,
+      144
+     ],
+     [
+      0,
+      150
+     ],
+     [
+      515,
+      150
+     ],
+     [
+      0,
+      156
+     ],
+     [
+      515,
+      156
+     ],
+     [
+      0,
+      162
+     ],
+     [
+      515,
+      162
+     ],
+     [
+      0,
+      168
+     ],
+     [
+      515,
+      168
+     ],
+     [
+      0,
+      174
+     ],
+     [
+      515,
+      174
+     ],
+     [
+      0,
+      180
+     ],
+     [
+      515,
+      180
+     ],
+     [
+      0,
+      186
+     ],
+     [
+      515,
+      186
+     ],
+     [
+      0,
+      192
+     ],
+     [
+      515,
+      192
+     ],
+     [
+      0,
+      198
+     ],
+     [
+      515,
+      198
+     ],
+     [
+      0,
+      204
+     ],
+     [
+      515,
+      204
+     ],
+     [
+      0,
+      210
+     ],
+     [
+      515,
+      210
+     ],
+     [
+      0,
+      216
+     ],
+     [
+      515,
+      216
+     ],
+     [
+      0,
+      222
+     ],
+     [
+      515,
+      222
+     ],
+     [
+      0,
+      228
+     ],
+     [
+      515,
+      228
+     ],
+     [
+      0,
+      234
+     ],
+     [
+      515,
+      234
+     ],
+     [
+      0,
+      240
+     ],
+     [
+      515,
+      240
+     ],
+     [
+      0,
+      246
+     ],
+     [
+      515,
+      246
+     ],
+     [
+      0,
+      252
+     ],
+     [
+      515,
+      252
+     ],
+     [
+      0,
+      258
+     ],
+     [
+      515,
+      258
+     ],
+     [
+      0,
+      264
+     ],
+     [
+      515,
+      264
+     ],
+     [
+      0,
+      270
+     ],
+     [
+      515,
+      270
+     ],
+     [
+      0,
+      276
+     ],
+     [
+      515,
+      276
+     ],
+     [
+      0,
+      282
+     ],
+     [
+      515,
+      282
+     ],
+     [
+      0,
+      288
+     ],
+     [
+      515,
+      288
+     ],
+     [
+      0,
+      294
+     ],
+     [
+      515,
+      294
+     ],
+     [
+      0,
+      300
+     ],
+     [
+      515,
+      300
+     ],
+     [
+      0,
+      306
+     ],
+     [
+      515,
+      306
+     ],
+     [
+      0,
+      312
+     ],
+     [
+      515,
+      312
+     ],
+     [
+      0,
+      318
+     ],
+     [
+      515,
+      318
+     ],
+     [
+      0,
+      324
+     ],
+     [
+      515,
+      324
+     ],
+     [
+      0,
+      330
+     ],
+     [
+      515,
+      330
+     ],
+     [
+      0,
+      336
+     ],
+     [
+      515,
+      336
+     ],
+     [
+      0,
+      342
+     ],
+     [
+      515,
+      342
+     ],
+     [
+      0,
+      348
+     ],
+     [
+      515,
+      348
+     ],
+     [
+      0,
+      354
+     ],
+     [
+      515,
+      354
+     ],
+     [
+      0,
+      360
+     ],
+     [
+      515,
+      360
+     ],
+     [
+      0,
+      366
+     ],
+     [
+      515,
+      366
+     ],
+     [
+      0,
+      372
+     ],
+     [
+      515,
+      372
+     ],
+     [
+      0,
+      378
+     ],
+     [
+      515,
+      378
+     ],
+     [
+      0,
+      384
+     ],
+     [
+      515,
+      384
+     ],
+     [
+      0,
+      390
+     ],
+     [
+      515,
+      390
+     ],
+     [
+      0,
+      396
+     ],
+     [
+      515,
+      396
+     ],
+     [
+      1,
+      402
+     ],
+     [
+      514,
+      402
+     ],
+     [
+      1,
+      408
+     ],
+     [
+      514,
+      408
+     ],
+     [
+      1,
+      414
+     ],
+     [
+      514,
+      414
+     ],
+     [
+      2,
+      420
+     ],
+     [
+      513,
+      420
+     ],
+     [
+      2,
+      426
+     ],
+     [
+      513,
+      426
+     ],
+     [
+      3,
+      432
+     ],
+     [
+      512,
+      432
+     ],
+     [
+      5,
+      438
+     ],
+     [
+      510,
+      438
+     ],
+     [
+      6,
+      444
+     ],
+     [
+      509,
+      444
+     ],
+     [
+      9,
+      450
+     ],
+     [
+      506,
+      450
+     ],
+     [
+      11,
+      456
+     ],
+     [
+      504,
+      456
+     ],
+     [
+      14,
+      462
+     ],
+     [
+      501,
+      462
+     ],
+     [
+      18,
+      468
+     ],
+     [
+      497,
+      468
+     ],
+     [
+      22,
+      474
+     ],
+     [
+      493,
+      474
+     ],
+     [
+      27,
+      480
+     ],
+     [
+      488,
+      480
+     ],
+     [
+      32,
+      486
+     ],
+     [
+      482,
+      486
+     ],
+     [
+      39,
+      492
+     ],
+     [
+      476,
+      492
+     ],
+     [
+      48,
+      498
+     ],
+     [
+      467,
+      498
+     ],
+     [
+      59,
+      504
+     ],
+     [
+      457,
+      504
+     ],
+     [
+      75,
+      510
+     ],
+     [
+      440,
+      510
+     ]
+    ]
+   }
+  ],
+  "rim_px": 2,
+  "glow": {
+   "blur": 22,
+   "opacity": 0.45,
+   "scale": 1.12
+  },
+  "shadow": {
+   "blur": 14,
+   "dx": 24,
+   "dy": 34,
+   "opacity": 0.5
+  },
+  "gloss": "linear-gradient(155deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 50%)",
+  "shade": "linear-gradient(155deg, rgba(0,0,0,0) 50%, rgba(10,20,40,.28) 100%)",
+  "shine": {
+   "angle_deg": 110,
+   "width": 0.2,
+   "alpha": 0.95,
+   "dur": 0.5
+  }
+ },
+ "idle_logo": {
+  "rot_deg": 3.0,
+  "y_px": 7.0,
+  "rot_hz": 0.5,
+  "y_hz": 0.4,
+  "ramp": 0.3
+ },
+ "pill": {
+  "font_size": 96,
+  "cx": 502.5,
+  "y": 300,
+  "h": 150,
+  "pad_x": 64,
+  "fill": "#FBF9F4",
+  "ink": "#16181D",
+  "accent": "#1D4ED8"
+ },
+ "shuffle": {
+  "grow_dur": 0.35,
+  "shrink_dur": 0.3,
+  "dim_to": 0.55,
+  "hold_test": 0.95,
+  "hold_full": 1.3,
+  "note": "the next screen rises while the current one shrinks; hold_test makes a 1.3 s period, hold_full is the full-build hold"
+ },
+ "phone": {
+  "bezel_px": 11,
+  "rim_px": 3,
+  "rim_from": [
+   150,
+   153,
+   160
+  ],
+  "rim_to": [
+   52,
+   54,
+   60
+  ],
+  "radius_pct": 0.12,
+  "yaw_enter_deg": 12,
+  "yaw_enter_dur": 0.6,
+  "yaw_sway_deg": 6,
+  "pitch_sway_deg": 3,
+  "sway_period_s": 3.0,
+  "zoom_sway_deg": 3,
+  "focal_px": 1100,
+  "far_shade_max": 0.1,
+  "glint_delay": 0.8,
+  "glint_dur": 0.9,
+  "note": "outer width stays as built; the screen is inset by bezel+rim (14 px each side) and keeps the recording's aspect, so the outer height follows (w-28)/0.4869+28"
+ },
+ "cursor": {
+  "height": 100,
+  "start": [
+   870,
+   600
+  ],
+  "land_tip": [
+   600,
+   500
+  ],
+  "control": [
+   780,
+   490
+  ],
+  "glide_dur": 0.5,
+  "fade_in": 0.15,
+  "hover_lift_px": 8,
+  "press_scale": 0.96,
+  "press_dim": 0.15,
+  "press_hold": 0.2
+ },
+ "glass": {
+  "blur_px": 24,
+  "brightness": 0.9,
+  "tint_black": 0.42,
+  "edge_px": 3,
+  "edge_alpha": 0.5,
+  "inner_edge_alpha": 0.16,
+  "spec_alpha": 0.22,
+  "shadow": "0 18px 40px rgba(0,0,0,.38)",
+  "label": {
+   "cx": 540,
+   "cy": 326,
+   "font_size": 64,
+   "pad_x": 44,
+   "pad_y": 16,
+   "gap_px": 34
+  },
+  "card": {
+   "w": 820,
+   "cx": 526,
+   "top": 412,
+   "row_h": 112,
+   "radius": 44,
+   "title_px": 46,
+   "fact_px": 40,
+   "pad_x": 40,
+   "toggle": {
+    "w": 122,
+    "h": 74,
+    "knob": 62,
+    "off": "rgba(142,142,147,.55)",
+    "on": "rgb(52,199,89)",
+    "tap_dur": 0.3,
+    "flip_dur": 0.18
+   },
+   "note": "820 wide as asked, centre x 526 instead of 540: 540 would put the right edge at 950, past the 940 safe limit; 526 leaves room for the idle sway"
+  },
+  "switcher": {
+   "front_w": 280,
+   "cy": 715,
+   "side_scale": 0.85,
+   "left_cx": 268,
+   "front_cx": 540,
+   "right_cx": 812,
+   "swipe_dur": 0.33,
+   "ghost_lag_s": 0.07,
+   "ghost_alpha": 0.22
+  },
+  "bubble": {
+   "cx": 300,
+   "cy": 610,
+   "w": 236,
+   "h": 236,
+   "color": "#E5E5EA",
+   "pad": 12,
+   "radius": 40,
+   "thumb_radius": 30
+  }
+ }
+}
