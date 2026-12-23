@@ -3,15 +3,16 @@
 trimmed to the ink, scaled 2.0x (Lanczos), the empty gap between label and value closed. Output .build/v5/keyrows.png (derived from the recording, not committed)."""
 import subprocess, json
 from pathlib import Path
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
 import numpy as np, cv2
-ROOT = Path(__file__).resolve().parents[3]; REC = ROOT / "projects/creator-reel-sample/assets/recordings/ScreenRecording_12-22-2026_4-49-38PM_1.MOV"; O = ROOT / ".build/v5"; O.mkdir(parents=True, exist_ok=True)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "4.2667", "-i", str(REC), "-frames:v", "1", str(O / "a3.png")], check=True)
+ROOT = Path(__file__).resolve().parents[3]; K = PLAN["keyrows"]; REC = PRJ_DIR / "assets/recordings" / K["recording"]; O = ROOT / ".build/v5"; O.mkdir(parents=True, exist_ok=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(K["frame_s"]), "-i", str(REC), "-frames:v", "1", str(O / "a3.png")], check=True)
 im = cv2.imread(str(O / "a3.png")); bg = im[1500:1600, 20:30].reshape(-1, 3).mean(0)
-rows = [(1500, 1600), (1615, 1715)]
+rows = [tuple(r) for r in K["rows"]]
 def trim(c):
     d = np.abs(c.astype(int) - bg).sum(2) > 60; xs = np.nonzero(d.any(0))[0]; return c[:, max(0, xs.min() - 6): xs.max() + 7]
-S, GAP, VG = 2.0, 20, 24; B = bg.astype(np.uint8)
-parts = [(trim(im[a:b, 40:260]), trim(im[a:b, 900:1130])) for a, b in rows]
+S, GAP, VG = K["scale"], K["gap_px"], K["row_gap_px"]; B = bg.astype(np.uint8)
+parts = [(trim(im[a:b, K["label_x"][0]:K["label_x"][1]]), trim(im[a:b, K["value_x"][0]:K["value_x"][1]])) for a, b in rows]
 lw = max(l.shape[1] for l, v in parts); vw = max(v.shape[1] for l, v in parts); up = lambda x: cv2.resize(x, None, fx=S, fy=S, interpolation=cv2.INTER_LANCZOS4)
 fin = []
 for l, v in parts:

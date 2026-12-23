@@ -3,9 +3,10 @@
 review/v4-timeline.json, review/v4-cuts-table.json (per cut: last word end, next word start, silence by ffmpeg silencedetect), and .build/v4/global.json + global masks."""
 import json, re, subprocess
 from pathlib import Path
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
 import numpy as np
-ROOT = Path(__file__).resolve().parents[3]; B = ROOT / ".build/avatar"; O = ROOT / ".build/v4"; R = ROOT / "projects/creator-reel-sample/review"; P = ROOT / "projects/creator-reel-sample"
-PRE = {1: "ea1a4b72", 2: "ac4ef5af", 3: "f0874a92", 4: "3a1df545", 5: "7653202a", 6: "fc6d11ce", 7: "9b254350", 8: "c5cf4ca4", 9: "b98bb671"}
+ROOT = Path(__file__).resolve().parents[3]; B = ROOT / ".build/avatar"; O = ROOT / ".build/v4"; R = REVIEW; P = WORK
+PRE = {l["n"]: l["clip"].split("-")[0] for l in PLAN["lines"]}
 FPS = 30; rep = json.loads((R / "v4-cuts-report.json").read_text()); SAY = {"2": "Two", "3": "Three"}
 CAP = {(2, "brainstormed"): "brainstorm"}
 clean = lambda w: SAY.get(w.strip().strip(".,:;!").strip(), w.strip().strip(".,:;!").strip())
@@ -86,7 +87,12 @@ for k, v in list(T.items()):
     elif isinstance(v, list): T[k] = [r3(x) for x in v]
     elif isinstance(v, dict): T[k] = {a: ([r3(x) for x in b] if isinstance(b, list) else r3(b)) for a, b in v.items()}
 words9 = {n: [dict(text=w["text"], start=r3(w["start"]), end=r3(w["end"])) for w in W[n]] for n in W}
-(P / "v4.json").write_text(json.dumps(dict(duration=r3(TOTAL), T=T, captions=phr, caption_splits=split_log, moment_word_time=r3(mom)), indent=1))
+# plan.json holds the scene timings and caption chunks (copied from the approved cut). The values computed from the words above are only a drift check.
+drift = {"duration": r3(TOTAL) != PLAN["duration_s"], "scene_timings": T != PLAN["scene_timings"], "captions": phr != PLAN["captions"]}
+print("plan vs words drift:", drift)
+(REVIEW / "reel-timing-drift.json").write_text(json.dumps(drift, indent=1))
+assert not drift["duration"], f"clip cuts give {r3(TOTAL)} s but plan.json says {PLAN['duration_s']} s: update the plan"
+(P / "v4.json").write_text(json.dumps(dict(duration=PLAN["duration_s"], T=PLAN["scene_timings"], captions=PLAN["captions"], caption_splits=PLAN["caption_splits"], moment_word_time=PLAN["moment_word_time"]), indent=1))
 # ---- cuts table: word gap at every cut and the silence ffmpeg measures in the voice-only track
 cuts = []; voice = O / "voice-only.wav"
 subprocess.run(["ffmpeg", "-v", "error", "-y", *sum([["-i", str(O / f"audio/clip{n}.nogain.wav")] for n in range(1, 10)], []), "-filter_complex", "".join(f"[{i}:a]" for i in range(9)) + "concat=n=9:v=0:a=1", "-ac", "1", str(voice)], check=True)

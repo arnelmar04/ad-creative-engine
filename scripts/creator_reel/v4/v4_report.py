@@ -2,7 +2,8 @@
 """v4 Phase 1 report: collects every number (cuts, jumps, layout, face, screens, text sizes, audio) into review/v4-phase1-checks.json and review/v4-guesses.json."""
 import json, subprocess
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[3]; R = ROOT / "projects/creator-reel-sample/review"; O = ROOT / ".build/v4"; P = ROOT / "projects/creator-reel-sample"
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
+ROOT = Path(__file__).resolve().parents[3]; R = REVIEW; O = ROOT / ".build/v4"; P = WORK
 ld = lambda f: json.loads(Path(f).read_text())
 chk = ld(O / "chk-layout.json"); cuts = ld(R / "v4-cuts-table.json"); jump = ld(R / "v4-cutjump.json"); mix = ld(R / "v4-audio-mix-report.json"); facts = ld(P / "v4-facts.json"); rep = ld(R / "v4-cuts-report.json")
 SRC = 51   # iOS body text 17 pt at 3x = 51 px font size in the 1170 px wide recording; footnote 13 pt = 39 px

@@ -6,8 +6,9 @@
 usage: v4_checks.py <rects.json> [--pixels <layers dir>]  -> .build/v4/chk-layout.json (printed)"""
 import json, sys
 from pathlib import Path
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
 import numpy as np, cv2
-ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = ROOT / "projects/creator-reel-sample/review"
+ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = REVIEW
 rects = json.loads(Path(sys.argv[1]).read_text()); N = len(rects)
 MAT = np.fromfile(O / "global-matte.bin", np.uint8).reshape(-1, 480, 270); FACE = np.fromfile(O / "global-face.bin", np.uint8).reshape(-1, 480, 270)
 BOX = (65, 270, 940, 1480)

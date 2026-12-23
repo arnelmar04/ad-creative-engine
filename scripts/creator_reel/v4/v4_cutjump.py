@@ -4,10 +4,11 @@ Per cut: head shift (nose tip, px at 1080 wide), mouth opening (inner lip gap / 
 Flag: head shift > 9 px, or mouth opening change > 3 points, or mean diff > 6. Also reports how every clip ENDS (mouth open?)."""
 import json, subprocess
 from pathlib import Path
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
 import numpy as np, cv2, mediapipe as mp
 from mediapipe.tasks import python as mt
 from mediapipe.tasks.python import vision
-ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = ROOT / "projects/creator-reel-sample/review"; A = ROOT / ".build/avatar"
+ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = REVIEW; A = ROOT / ".build/avatar"
 FL = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(base_options=mt.BaseOptions(model_asset_path=str(A / "face.task")), running_mode=vision.RunningMode.IMAGE, num_faces=1))
 rep = json.loads((R / "v4-cuts-report.json").read_text())
 def grab(n, k):

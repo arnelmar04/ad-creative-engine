@@ -8,8 +8,9 @@
 usage: v4_facts.py [--verify]   (--verify stops if the facts differ from the latest check)"""
 import json, subprocess, sys, wave
 from pathlib import Path
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
 import numpy as np, cv2
-ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = ROOT / "projects/creator-reel-sample/review"; P = ROOT / "projects/creator-reel-sample"
+ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = REVIEW; P = WORK
 V = json.loads((P / "v4.json").read_text()); T = V["T"]; tl = json.loads((R / "v4-timeline.json").read_text())
 intake = json.loads((R / "avatar-intake-report.json").read_text()); clips = len([k for k in intake if k.isdigit()])
 chk = O / "chk-layout.json"; c = json.loads(chk.read_text()) if chk.exists() else None

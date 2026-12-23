@@ -3,8 +3,9 @@
 (max 4 dB gain reduction, true peak at most -1.5 dBTP). Writes .build/v4/mix.wav and review/v4-audio-mix-report.json."""
 import json, re, subprocess, wave
 from pathlib import Path
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
 import numpy as np
-ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = ROOT / "projects/creator-reel-sample/review"; P = ROOT / "projects/creator-reel-sample"
+ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = REVIEW; P = WORK
 SR = 48000; V4 = json.loads((P / "v4.json").read_text()); TT = V4["T"]; T = json.loads((R / "v4-timeline.json").read_text())
 def readw(f):
     with wave.open(str(f)) as w:
@@ -28,36 +29,21 @@ def voice(lt):
     for n, c in clips.items():
         g = 10 ** ((lt - lufs[n]) / 20); a = int(round(c["start"] * SR)); x = raw[n] * g; v[a:a + len(x)] += x[:N - a]
     return v
-# sound effects
-snd = {k: readw(ROOT / f".build/firstcut/sounds/{k}.wav") for k in ("pop", "click", "tick", "whoosh")}   # the same soft synthesised sounds as before (sounds.py make)
-ev = []; add = lambda t, k, label, d=0.0: ev.append(dict(t=round(float(t), 3), kind=k, label=label, db=d))
-for k in ("s1_screen", "s2_screen", "s5_screen", "s8_diff", "s8_render"): add(TT[k][0], "whoosh", f"{k} rises")
-add(TT["s8_commits"][0], "pop", "commits screen"); add(TT["s2_logo"][0] - 0.12, "whoosh", "Claude logo whoosh"); add(TT["s2_logo"][0], "pop", "Claude logo pop"); add(TT["s2_grow"], "pop", "word grows to Claude Code")
-add(TT["s3_B"]["ring"], "pop", "Approved ring"); add(TT["s3_B"]["tick"], "tick", "Approved tick")
-for i, t_ in enumerate(TT["s4_cas"]): add(t_, "pop", f"cascade screen {i + 1}")
-add(TT["s4_fan"], "whoosh", "screens fan out"); add(TT["s5_card"], "whoosh", "key rows lift"); add(TT["s5_card"] + 0.35, "pop", "key rows card lands")
-add(TT["s2_shrink"], "whoosh", "plan screen eases left")
-for k_, t_ in enumerate(TT["s6_items"]): add(t_, "pop", f"scene 6 item {k_ + 1}")
-for k_, t_ in enumerate(TT["s6_brackets"]): add(t_, "tick", f"badge {k_ + 1}")
-add(TT["s6_ring_close"], "pop", "ring closes")
-add(TT["s7_caps"][0], "pop", "capsule card")
-for i, tg in enumerate(TT["s7_tog"]): add(tg, "tick", f"switch {i + 1} on")
-add(TT["s7_sw"][0] - 0.05, "whoosh", "app switcher"); add(TT["s7_moment"], "pop", "meme drops")
-add(TT["s8_logo"][0] - 0.12, "whoosh", "GitHub logo whoosh"); add(TT["s8_logo"][0], "pop", "GitHub logo pop")
-add(TT["s9_gmail"] - 0.12, "whoosh", "Gmail logo whoosh"); add(TT["s9_gmail"], "pop", "Gmail logo pop"); add(TT["s9_wa"] - 0.12, "whoosh", "WhatsApp logo whoosh"); add(TT["s9_wa"], "pop", "WhatsApp logo pop")
-add(TT["s9_port"], "pop", "Portfolio capsule"); add(TT["s9_press"], "click", "cursor click")
+# sound effects: the sounds and every placement (time, kind, label, db) come from plan.json
+SFX = PLAN["sfx"]; snd = {k: readw(ROOT / SFX["sounds_dir"] / f"{k}.wav") for k in SFX["kinds"]}
+ev = [dict(e) for e in SFX["events"]]
 ev.sort(key=lambda e: e["t"]); sfx = np.zeros((N, 2))
 for e in ev:
     x = snd[e["kind"]] * 10 ** (e["db"] / 20); a = int(round(e["t"] * SR)); sfx[a:a + len(x), :] += x[:N - a, None]
-LIM = 10 ** (-2.0 / 20); best = None; tmp_ = O / "mix-try.wav"
-for lt in np.arange(-19.0, -14.0, 0.25):     # the voice level whose limited final mix is closest to -16 LUFS, with at most 4 dB of gain reduction
+M = PLAN["mix"]; LIM = 10 ** (M["limit_dbfs"] / 20); best = None; tmp_ = O / "mix-try.wav"
+for lt in np.arange(M["voice_scan_lufs"][0], M["voice_scan_lufs"][1], M["voice_scan_lufs"][2]):     # the voice level whose limited final mix is closest to -16 LUFS, with at most 4 dB of gain reduction
     v = voice(lt); mix = v + sfx; pk = np.max(np.abs(mix)); gr = max(0.0, db(pk) - db(LIM))
-    if gr > 4.0: continue
-    wr(tmp_, mix); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp_), "-af", f"alimiter=limit={LIM:.5f}:attack=5:release=60:level=0", "-c:a", "pcm_s16le", str(O / "mix-try2.wav")], check=True)
+    if gr > M["max_reduction_db"]: continue
+    wr(tmp_, mix); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp_), "-af", f"alimiter=limit={LIM:.5f}:attack={M["attack_ms"]}:release={M["release_ms"]}:level=0", "-c:a", "pcm_s16le", str(O / "mix-try2.wav")], check=True)
     I_ = ebur(O / "mix-try2.wav")[0]
-    if best is None or abs(I_ + 16.0) < abs(best[2] + 16.0): best = (lt, gr, I_)
+    if best is None or abs(I_ - M["target_lufs"]) < abs(best[2] - M["target_lufs"]): best = (lt, gr, I_)
 lt, gr = best[0], best[1]; v = voice(lt); mix = v + sfx; pre = O / "mix-prelimit.wav"; wr(pre, mix)
-out = O / "mix.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pre), "-af", f"alimiter=limit={LIM:.5f}:attack=5:release=60:level=0", "-c:a", "pcm_s16le", str(out)], check=True)
+out = O / "mix.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pre), "-af", f"alimiter=limit={LIM:.5f}:attack={M["attack_ms"]}:release={M["release_ms"]}:level=0", "-c:a", "pcm_s16le", str(out)], check=True)
 percl = {}
 for n in clips:
     g = lt - lufs[n]; tmpf = O / f"audio/clip{n}.gain.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(O / f"audio/clip{n}.nogain.wav"), "-af", f"volume={g:.3f}dB", "-c:a", "pcm_f32le", str(tmpf)], check=True)

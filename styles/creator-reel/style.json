@@ -72,8 +72,8 @@
   },
   {
    "name": "one-command build (build.py stage)",
-   "ready": false,
-   "note": "today the reel is rebuilt with the scripts in scripts/creator_reel/v4/, not with build.py"
+   "ready": true,
+   "note": "Re-renders from plan.json. Audio is bit-identical to approved v5. Picture is within 43 dB PSNR (the 3D logo render is not bit-repeatable)."
   }
  ],
  "needs": [

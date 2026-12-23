@@ -137,3 +137,7 @@ Verified: rendered in HyperFrames over a dummy avatar and checked frame by frame
 | `intro.punch_ins` | List form of `punch_in` for further lines (clip 2: 5 percent after the cut) | built (strip checked) |
 | `shine` | Soft diagonal band (`#FFF6EC`, 40 percent, 12 percent of product width, 20 deg, 0.6 s, ease-in-out) over a product-only mask; changes 0 pixels outside the mask; end-hold sweep follows the push-in (`scripts/adv/shine.py`) | built (stills checked) |
 | `audio.music_bed` | Second mix `mix-music.wav`: trimmed music, fades, duck ~4 dB under speech and cues, loudness trim; the no-music mix is untouched. `mux --mix mix-music.wav --final PATH` | built (mix measured, render pending) |
+
+## Creator Reel build (`build.py <p> reel`)
+
+Status: ready. Runs the whole chain from `projects/<p>/plan.json` (check, cut, cutout, graphics, audio, mux, report; docs/creator-reel-plan.md). Re-renders from plan.json. Audio is bit-identical to approved v5. Picture is within 43 dB PSNR (the 3D logo render is not bit-repeatable).

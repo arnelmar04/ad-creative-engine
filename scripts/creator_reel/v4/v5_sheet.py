@@ -3,9 +3,10 @@
 Writes review/v5-phase1-sheet.png, review/v4-phase1-checks.json and review/v4-guesses.json."""
 import json, subprocess, sys
 from pathlib import Path
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
 import numpy as np, cv2
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import v4_comp as C
-ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = ROOT / "projects/creator-reel-sample/review"; P = ROOT / "projects/creator-reel-sample"
+ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = REVIEW; P = WORK
 V = json.loads((P / "v4.json").read_text()); T = V["T"]; d = O / "stills"; d.mkdir(exist_ok=True)
 T3 = T["s3_A"]; tiles = [("2a screen rising", 5.0, ""), ("2a shrink starts (with)", T["s2_shrink"] + 0.05, ""), ("2a shrunk, logo pops", 6.3, ""), ("2a logo hold", 7.5, "gap 145 px"), ("2a Claude Code grown", 8.9, "gap 30 px"), ("2a last frame", 9.15, ""),
  ("2b numbers in", T3["n"][2] + 0.1, ""), ("2b hold", T3["n"][2] + 0.6, "x 690 (spec 720)"), ("2b fade out", T3["out"] + 0.12, ""), ("2b ring", T["s3_B"]["ring"] + 0.2, ""), ("2b tick + label", T["s3_B"]["tick"] + 0.25, ""), ("2b into next clip", T["s3_B"]["out"] - 0.02, ""),

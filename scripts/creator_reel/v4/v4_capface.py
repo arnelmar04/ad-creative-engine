@@ -2,10 +2,11 @@
 """Which part of the face do caption pixels touch? For every frame where the caption layer (front layer) overlaps the face hull, compare the overlap rows with the face landmarks: lips (lowest lip point 17), chin tip (152), jaw."""
 import json
 from pathlib import Path
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
 import numpy as np, cv2, mediapipe as mp
 from mediapipe.tasks import python as mt
 from mediapipe.tasks.python import vision
-ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = ROOT / "projects/creator-reel-sample/review"; A = ROOT / ".build/avatar"
+ROOT = Path(__file__).resolve().parents[3]; O = ROOT / ".build/v4"; R = REVIEW; A = ROOT / ".build/avatar"
 GI = json.loads((O / "global.json").read_text()); FACE = np.fromfile(O / "global-face.bin", np.uint8).reshape(-1, 480, 270)
 FL = vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(base_options=mt.BaseOptions(model_asset_path=str(A / "face.task")), running_mode=vision.RunningMode.IMAGE, num_faces=1))
 import subprocess

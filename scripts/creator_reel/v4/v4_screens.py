@@ -3,17 +3,10 @@
 Frames (jpg, 30 fps) go to .build/v4/screens/<name>/NNNN.jpg. Recordings stay untouched and are never committed."""
 import json, subprocess
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[3]; REC = ROOT / "projects/creator-reel-sample/assets/recordings"; OUT = ROOT / ".build/v4/screens"
-GW, GH = 841, 564
-SCR = {  # name: (file, start, end, crop x0,y0,x1,y1)
- "plan":         ("ScreenRecording_12-22-2026_5-02-50PM_1.MP4", 5.5, 10.0, (0, 330, 1170, 1130)),
- "agent1":       ("ScreenRecording_12-22-2026_4-56-45PM_1.MOV", 0.0, None, (0, 400, 1170, 1200)),
- "agent2":       ("ScreenRecording_12-22-2026_4-46-38PM_1.MOV", 3.5, 6.7, (0, 620, 1170, 1420)),
- "agent3":       ("ScreenRecording_12-22-2026_4-49-38PM_1.MOV", 0.0, None, (0, 960, 1170, 1760)),
- "repo-commits": ("repo-commits.mp4", 2.0, 6.0, (0, 380, 1170, 1180)),
- "repo-diff":    ("repo-diff.mp4", 2.0, 6.0, (0, 560, 1170, 1360)),
- "repo-render":  ("repo-render.mp4", 1.0, 5.0, (0, 330, 1170, 1130)),
-}
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
+ROOT = Path(__file__).resolve().parents[3]; REC = PRJ_DIR / "assets/recordings"; OUT = ROOT / ".build/v4/screens"
+GW, GH = PLAN["screen_glass"]
+SCR = {k: (v["file"], v["start"], v["end"], tuple(v["crop"])) for k, v in PLAN["screens"].items()}   # name: (file, start, end, crop x0,y0,x1,y1), from plan.json
 info = {}
 for name, (f, ss, to, (x0, y0, x1, y1)) in SCR.items():
     d = OUT / name; d.mkdir(parents=True, exist_ok=True)

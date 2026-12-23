@@ -3,6 +3,7 @@
 usage: v5_gaps.py <t> <id> <id> ...   (an id may be 'a,b' for a group rendered together)   -> prints a table and writes review/v5-gaps-<t>.json"""
 import json, subprocess, sys
 from pathlib import Path
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parent)); from plan import PLAN, PRJ_DIR, WORK, REVIEW, NAME
 import numpy as np, cv2
 ROOT = Path(__file__).resolve().parents[3]; D = ROOT / ".build/v5/ink"; D.mkdir(parents=True, exist_ok=True)
 import os; THR = int(os.environ.get("THR", "25")); t = sys.argv[1]; ids = sys.argv[2:]
@@ -23,4 +24,4 @@ out = dict(t=float(t), ink_boxes={i: box(M[i]) for i in ids}, gaps={})
 for x in range(len(ids)):
     for y in range(x + 1, len(ids)):
         d = dist(M[ids[x]], M[ids[y]]); out["gaps"][f"{ids[x]} | {ids[y]}"] = None if d is None else round(d, 1)
-print(json.dumps(out, indent=1)); (ROOT / f"projects/creator-reel-sample/review/v5-gaps-{t}.json").write_text(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1)); (REVIEW / f"v5-gaps-{t}.json").write_text(json.dumps(out, indent=1))
