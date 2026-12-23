@@ -1,0 +1,1326 @@
+{
+ "1": {
+  "file": {
+   "name": "ea1a4b72-307013965_1797959700863615.mp4",
+   "duration_s": 6.037,
+   "resolution": "720x1280",
+   "fps": 24.0,
+   "audio_sample_rate_hz": 48000,
+   "size_mb": 2.48
+  },
+  "words": {
+   "expected": "Every line I say gets a real picture on the screen, so you never just hear it.",
+   "heard": "Every line I say gets a real picture on the screen, so you never just hear it.",
+   "expected_count": 17,
+   "heard_count": 17,
+   "differences": []
+  },
+  "speech_timing": {
+   "first_word_start_s": 0.72,
+   "last_word_end_s": 5.3,
+   "words_per_second": 3.71,
+   "expected_end_s": 6.8,
+   "gap_to_expected_end_s": -1.5,
+   "tail_after_last_word_s": 0.74
+  },
+  "pauses_over_0_5s": [],
+  "loudness": {
+   "integrated_lufs": -19.1,
+   "loudness_range_lu": 3.4,
+   "true_peak_dbtp": -4.3,
+   "silence_before_s": 0.67,
+   "silence_after_s": 0.66,
+   "noise_floor_before_dbfs": -65.6,
+   "noise_floor_after_dbfs": -75.7,
+   "gaps_spectral_check": {
+    "before": {
+     "seconds": 0.67,
+     "strongest_tonal_peak_hz": 3377.7,
+     "peak_above_neighbours_db": 10.9,
+     "share_below_120hz_db": -10.1
+    },
+    "after": {
+     "seconds": 0.657,
+     "strongest_tonal_peak_hz": 120.2,
+     "peak_above_neighbours_db": 17.7,
+     "share_below_120hz_db": -10.0
+    }
+   }
+  },
+  "voice": {
+   "median_pitch_hz": 122.1,
+   "spectral_centroid_hz": 935.0,
+   "speaking_rate_wps": 3.71
+  },
+  "framing": {
+   "head_top_pct": 44.2,
+   "eyes_pct": 54.6,
+   "chin_pct": 65.4,
+   "reference": {
+    "head_top": 40,
+    "eyes": 52,
+    "chin": 63
+   },
+   "off_by_points": {
+    "head_top": 4.2,
+    "eyes": 2.6,
+    "chin": 2.4
+   },
+   "head_centre_x_px": 354.7,
+   "head_centre_x_pct": 49.3,
+   "note": "head top = top of the bald head from the person mask; eyes and chin from face landmarks; median of first, middle, last frame"
+  },
+  "camera_and_background": {
+   "wall": {
+    "mean_abs_diff_max": 1.3,
+    "mean_abs_diff_last": 1.3,
+    "shift_px_max": 0.2
+   },
+   "shelf_and_plant": {
+    "mean_abs_diff_max": 1.7,
+    "mean_abs_diff_last": 1.7,
+    "shift_px_max": 0.06
+   },
+   "lamp": {
+    "mean_abs_diff_max": 2.26,
+    "mean_abs_diff_last": 2.26,
+    "shift_px_max": 0.09
+   },
+   "laptop": {
+    "mean_abs_diff_max": 0.98,
+    "mean_abs_diff_last": 0.91,
+    "shift_px_max": null
+   }
+  },
+  "mouth": {
+   "opening_first_frame": 0.0013,
+   "opening_last_frame": 0.0008,
+   "opening_max": 0.1068,
+   "unit": "inner lip gap as a fraction of face height (forehead to chin)"
+  },
+  "head_first_to_last_px": 1.3,
+  "movement": {
+   "max_roll_deg_vs_first_frame": 2.43,
+   "max_roll_abs_deg": 3.27,
+   "max_head_drift_px": 15.0,
+   "vertical_range_px": 13.5,
+   "head_nods": 2,
+   "face_size_change_pct": 8.6,
+   "nod_definition": "a dip of at least 6 px below the 0.6 s moving average of the face centre, with at least 10 px peak-to-trough"
+  },
+  "face_detector": {
+   "frames_without_face": 0,
+   "frames_with_more_than_one_face": 0
+  },
+  "traffic_lights": {
+   "file": "pass",
+   "words": "pass",
+   "timing": "fail",
+   "pauses": "pass",
+   "loudness": "pass",
+   "noise_hum": "warn",
+   "voice": "pass",
+   "framing": "fail",
+   "camera": "pass",
+   "mouth": "pass",
+   "movement": "warn"
+  }
+ },
+ "2": {
+  "file": {
+   "name": "ac4ef5af-1022491491_1797959901019802.mp4",
+   "duration_s": 5.035,
+   "resolution": "720x1280",
+   "fps": 24.0,
+   "audio_sample_rate_hz": 48000,
+   "size_mb": 2.32
+  },
+  "words": {
+   "expected": "I brainstorm the plan with Claude. Claude writes the prompts for Claude Code.",
+   "heard": "I brainstormed the plan with Claude. Claude writes the prompts for Claude Code.",
+   "expected_count": 13,
+   "heard_count": 13,
+   "differences": [
+    {
+     "kind": "wrong word",
+     "expected": "brainstorm",
+     "heard": "brainstormed"
+    }
+   ]
+  },
+  "speech_timing": {
+   "first_word_start_s": 0.6,
+   "last_word_end_s": 4.96,
+   "words_per_second": 2.98,
+   "expected_end_s": 5.6,
+   "gap_to_expected_end_s": -0.64,
+   "tail_after_last_word_s": 0.08
+  },
+  "pauses_over_0_5s": [
+   {
+    "after": "Claude.",
+    "from_s": 2.3,
+    "to_s": 2.84,
+    "seconds": 0.54
+   }
+  ],
+  "loudness": {
+   "integrated_lufs": -19.5,
+   "loudness_range_lu": 1.9,
+   "true_peak_dbtp": -4.5,
+   "silence_before_s": 0.55,
+   "silence_after_s": 0.0,
+   "noise_floor_before_dbfs": -55.8,
+   "noise_floor_after_dbfs": null,
+   "gaps_spectral_check": {
+    "before": {
+     "seconds": 0.55,
+     "strongest_tonal_peak_hz": 449.1,
+     "peak_above_neighbours_db": 11.5,
+     "share_below_120hz_db": -8.2
+    },
+    "after": {
+     "seconds": 0.0,
+     "note": "too short to analyse"
+    }
+   }
+  },
+  "voice": {
+   "median_pitch_hz": 115.9,
+   "spectral_centroid_hz": 934.0,
+   "speaking_rate_wps": 2.98
+  },
+  "framing": {
+   "head_top_pct": 44.1,
+   "eyes_pct": 54.8,
+   "chin_pct": 65.7,
+   "reference": {
+    "head_top": 40,
+    "eyes": 52,
+    "chin": 63
+   },
+   "off_by_points": {
+    "head_top": 4.1,
+    "eyes": 2.8,
+    "chin": 2.7
+   },
+   "head_centre_x_px": 354.6,
+   "head_centre_x_pct": 49.2,
+   "note": "head top = top of the bald head from the person mask; eyes and chin from face landmarks; median of first, middle, last frame"
+  },
+  "camera_and_background": {
+   "wall": {
+    "mean_abs_diff_max": 1.56,
+    "mean_abs_diff_last": 1.56,
+    "shift_px_max": 0.12
+   },
+   "shelf_and_plant": {
+    "mean_abs_diff_max": 1.58,
+    "mean_abs_diff_last": 1.54,
+    "shift_px_max": 0.09
+   },
+   "lamp": {
+    "mean_abs_diff_max": 2.13,
+    "mean_abs_diff_last": 2.13,
+    "shift_px_max": 0.05
+   },
+   "laptop": {
+    "mean_abs_diff_max": 0.98,
+    "mean_abs_diff_last": 0.98,
+    "shift_px_max": null
+   }
+  },
+  "mouth": {
+   "opening_first_frame": 0.0017,
+   "opening_last_frame": 0.0008,
+   "opening_max": 0.1047,
+   "unit": "inner lip gap as a fraction of face height (forehead to chin)"
+  },
+  "head_first_to_last_px": 5.6,
+  "movement": {
+   "max_roll_deg_vs_first_frame": 5.4,
+   "max_roll_abs_deg": 4.59,
+   "max_head_drift_px": 13.7,
+   "vertical_range_px": 17.4,
+   "head_nods": 2,
+   "face_size_change_pct": 8.8,
+   "nod_definition": "a dip of at least 6 px below the 0.6 s moving average of the face centre, with at least 10 px peak-to-trough"
+  },
+  "face_detector": {
+   "frames_without_face": 0,
+   "frames_with_more_than_one_face": 0
+  },
+  "traffic_lights": {
+   "file": "pass",
+   "words": "fail",
+   "timing": "warn",
+   "pauses": "warn",
+   "loudness": "pass",
+   "noise_hum": "pass",
+   "voice": "pass",
+   "framing": "fail",
+   "camera": "pass",
+   "mouth": "pass",
+   "movement": "fail"
+  }
+ },
+ "3": {
+  "file": {
+   "name": "f0874a92-899855302_1797960027994424.mp4",
+   "duration_s": 3.029,
+   "resolution": "720x1280",
+   "fps": 24.0,
+   "audio_sample_rate_hz": 48000,
+   "size_mb": 1.87
+  },
+  "words": {
+   "expected": "I check the result and approve it.",
+   "heard": "I check the result and approve it.",
+   "expected_count": 7,
+   "heard_count": 7,
+   "differences": []
+  },
+  "speech_timing": {
+   "first_word_start_s": 0.7,
+   "last_word_end_s": 2.92,
+   "words_per_second": 3.15,
+   "expected_end_s": 3.1,
+   "gap_to_expected_end_s": -0.18,
+   "tail_after_last_word_s": 0.11
+  },
+  "pauses_over_0_5s": [],
+  "loudness": {
+   "integrated_lufs": -21.5,
+   "loudness_range_lu": 20.0,
+   "true_peak_dbtp": -6.9,
+   "silence_before_s": 0.65,
+   "silence_after_s": 0.03,
+   "noise_floor_before_dbfs": -68.4,
+   "noise_floor_after_dbfs": -71.4,
+   "gaps_spectral_check": {
+    "before": {
+     "seconds": 0.65,
+     "strongest_tonal_peak_hz": 2867.8,
+     "peak_above_neighbours_db": 11.2,
+     "share_below_120hz_db": -5.4
+    },
+    "after": {
+     "seconds": 0.029,
+     "note": "too short to analyse"
+    }
+   }
+  },
+  "voice": {
+   "median_pitch_hz": 124.0,
+   "spectral_centroid_hz": 1007.0,
+   "speaking_rate_wps": 3.15
+  },
+  "framing": {
+   "head_top_pct": 44.2,
+   "eyes_pct": 54.6,
+   "chin_pct": 65.6,
+   "reference": {
+    "head_top": 40,
+    "eyes": 52,
+    "chin": 63
+   },
+   "off_by_points": {
+    "head_top": 4.2,
+    "eyes": 2.6,
+    "chin": 2.6
+   },
+   "head_centre_x_px": 352.6,
+   "head_centre_x_pct": 49.0,
+   "note": "head top = top of the bald head from the person mask; eyes and chin from face landmarks; median of first, middle, last frame"
+  },
+  "camera_and_background": {
+   "wall": {
+    "mean_abs_diff_max": 1.24,
+    "mean_abs_diff_last": 1.24,
+    "shift_px_max": 0.14
+   },
+   "shelf_and_plant": {
+    "mean_abs_diff_max": 1.41,
+    "mean_abs_diff_last": 1.4,
+    "shift_px_max": 0.03
+   },
+   "lamp": {
+    "mean_abs_diff_max": 1.91,
+    "mean_abs_diff_last": 1.91,
+    "shift_px_max": 0.08
+   },
+   "laptop": {
+    "mean_abs_diff_max": 0.8,
+    "mean_abs_diff_last": 0.71,
+    "shift_px_max": null
+   }
+  },
+  "mouth": {
+   "opening_first_frame": 0.0029,
+   "opening_last_frame": 0.0021,
+   "opening_max": 0.103,
+   "unit": "inner lip gap as a fraction of face height (forehead to chin)"
+  },
+  "head_first_to_last_px": 6.8,
+  "movement": {
+   "max_roll_deg_vs_first_frame": 7.65,
+   "max_roll_abs_deg": 8.69,
+   "max_head_drift_px": 9.4,
+   "vertical_range_px": 14.4,
+   "head_nods": 3,
+   "face_size_change_pct": 7.6,
+   "nod_definition": "a dip of at least 6 px below the 0.6 s moving average of the face centre, with at least 10 px peak-to-trough"
+  },
+  "face_detector": {
+   "frames_without_face": 0,
+   "frames_with_more_than_one_face": 0
+  },
+  "traffic_lights": {
+   "file": "pass",
+   "words": "pass",
+   "timing": "warn",
+   "pauses": "pass",
+   "loudness": "pass",
+   "noise_hum": "pass",
+   "voice": "pass",
+   "framing": "fail",
+   "camera": "pass",
+   "mouth": "pass",
+   "movement": "fail"
+  }
+ },
+ "4": {
+  "file": {
+   "name": "3a1df545-536970338_1797960158300672.mp4",
+   "duration_s": 5.035,
+   "resolution": "720x1280",
+   "fps": 24.0,
+   "audio_sample_rate_hz": 48000,
+   "size_mb": 2.27
+  },
+  "words": {
+   "expected": "Say three agents research, and you see three agents actually going off to research.",
+   "heard": "Say three agents research and you see three agents actually going off to research.",
+   "expected_count": 14,
+   "heard_count": 14,
+   "differences": []
+  },
+  "speech_timing": {
+   "first_word_start_s": 0.52,
+   "last_word_end_s": 5.04,
+   "words_per_second": 3.1,
+   "expected_end_s": 5.7,
+   "gap_to_expected_end_s": -0.66,
+   "tail_after_last_word_s": -0.0
+  },
+  "pauses_over_0_5s": [],
+  "loudness": {
+   "integrated_lufs": -21.6,
+   "loudness_range_lu": 2.5,
+   "true_peak_dbtp": -8.0,
+   "silence_before_s": 0.47,
+   "silence_after_s": 0.0,
+   "noise_floor_before_dbfs": -57.5,
+   "noise_floor_after_dbfs": null,
+   "gaps_spectral_check": {
+    "before": {
+     "seconds": 0.47,
+     "strongest_tonal_peak_hz": 1246.8,
+     "peak_above_neighbours_db": 12.1,
+     "share_below_120hz_db": -6.0
+    },
+    "after": {
+     "seconds": 0.0,
+     "note": "too short to analyse"
+    }
+   }
+  },
+  "voice": {
+   "median_pitch_hz": 112.7,
+   "spectral_centroid_hz": 1138.0,
+   "speaking_rate_wps": 3.1
+  },
+  "framing": {
+   "head_top_pct": 44.2,
+   "eyes_pct": 54.6,
+   "chin_pct": 65.7,
+   "reference": {
+    "head_top": 40,
+    "eyes": 52,
+    "chin": 63
+   },
+   "off_by_points": {
+    "head_top": 4.2,
+    "eyes": 2.6,
+    "chin": 2.7
+   },
+   "head_centre_x_px": 357.9,
+   "head_centre_x_pct": 49.7,
+   "note": "head top = top of the bald head from the person mask; eyes and chin from face landmarks; median of first, middle, last frame"
+  },
+  "camera_and_background": {
+   "wall": {
+    "mean_abs_diff_max": 1.36,
+    "mean_abs_diff_last": 1.36,
+    "shift_px_max": 0.14
+   },
+   "shelf_and_plant": {
+    "mean_abs_diff_max": 1.58,
+    "mean_abs_diff_last": 1.54,
+    "shift_px_max": 0.05
+   },
+   "lamp": {
+    "mean_abs_diff_max": 2.03,
+    "mean_abs_diff_last": 2.03,
+    "shift_px_max": 0.08
+   },
+   "laptop": {
+    "mean_abs_diff_max": 0.9,
+    "mean_abs_diff_last": 0.8,
+    "shift_px_max": null
+   }
+  },
+  "mouth": {
+   "opening_first_frame": 0.001,
+   "opening_last_frame": 0.0056,
+   "opening_max": 0.0902,
+   "unit": "inner lip gap as a fraction of face height (forehead to chin)"
+  },
+  "head_first_to_last_px": 1.7,
+  "movement": {
+   "max_roll_deg_vs_first_frame": 1.82,
+   "max_roll_abs_deg": 2.56,
+   "max_head_drift_px": 9.2,
+   "vertical_range_px": 12.5,
+   "head_nods": 2,
+   "face_size_change_pct": 7.5,
+   "nod_definition": "a dip of at least 6 px below the 0.6 s moving average of the face centre, with at least 10 px peak-to-trough"
+  },
+  "face_detector": {
+   "frames_without_face": 0,
+   "frames_with_more_than_one_face": 0
+  },
+  "traffic_lights": {
+   "file": "pass",
+   "words": "pass",
+   "timing": "warn",
+   "pauses": "pass",
+   "loudness": "pass",
+   "noise_hum": "pass",
+   "voice": "warn",
+   "framing": "fail",
+   "camera": "pass",
+   "mouth": "pass",
+   "movement": "warn"
+  }
+ },
+ "5": {
+  "file": {
+   "name": "7653202a-453746959_1797960824547825.mp4",
+   "duration_s": 8.043,
+   "resolution": "720x1280",
+   "fps": 24.0,
+   "audio_sample_rate_hz": 48000,
+   "size_mb": 2.92
+  },
+  "words": {
+   "expected": "Here are three rules. One: real screens, big and readable. Never tiny, never cut off.",
+   "heard": "Here are three rules. One, real screens, big and readable, never tiny, never cut off.",
+   "expected_count": 15,
+   "heard_count": 15,
+   "differences": []
+  },
+  "speech_timing": {
+   "first_word_start_s": 0.7,
+   "last_word_end_s": 8.02,
+   "words_per_second": 2.05,
+   "expected_end_s": 6.7,
+   "gap_to_expected_end_s": 1.32,
+   "tail_after_last_word_s": 0.02
+  },
+  "pauses_over_0_5s": [],
+  "loudness": {
+   "integrated_lufs": -20.1,
+   "loudness_range_lu": 2.2,
+   "true_peak_dbtp": -5.0,
+   "silence_before_s": 0.65,
+   "silence_after_s": 0.0,
+   "noise_floor_before_dbfs": -57.8,
+   "noise_floor_after_dbfs": null,
+   "gaps_spectral_check": {
+    "before": {
+     "seconds": 0.65,
+     "strongest_tonal_peak_hz": 2677.0,
+     "peak_above_neighbours_db": 11.7,
+     "share_below_120hz_db": -9.6
+    },
+    "after": {
+     "seconds": 0.0,
+     "note": "too short to analyse"
+    }
+   }
+  },
+  "voice": {
+   "median_pitch_hz": 115.1,
+   "spectral_centroid_hz": 907.0,
+   "speaking_rate_wps": 2.05
+  },
+  "framing": {
+   "head_top_pct": 44.3,
+   "eyes_pct": 54.8,
+   "chin_pct": 66.0,
+   "reference": {
+    "head_top": 40,
+    "eyes": 52,
+    "chin": 63
+   },
+   "off_by_points": {
+    "head_top": 4.3,
+    "eyes": 2.8,
+    "chin": 3.0
+   },
+   "head_centre_x_px": 355.7,
+   "head_centre_x_pct": 49.4,
+   "note": "head top = top of the bald head from the person mask; eyes and chin from face landmarks; median of first, middle, last frame"
+  },
+  "camera_and_background": {
+   "wall": {
+    "mean_abs_diff_max": 1.51,
+    "mean_abs_diff_last": 1.37,
+    "shift_px_max": 0.16
+   },
+   "shelf_and_plant": {
+    "mean_abs_diff_max": 1.82,
+    "mean_abs_diff_last": 1.78,
+    "shift_px_max": 0.08
+   },
+   "lamp": {
+    "mean_abs_diff_max": 2.22,
+    "mean_abs_diff_last": 2.2,
+    "shift_px_max": 0.11
+   },
+   "laptop": {
+    "mean_abs_diff_max": 0.86,
+    "mean_abs_diff_last": 0.84,
+    "shift_px_max": null
+   }
+  },
+  "mouth": {
+   "opening_first_frame": 0.0013,
+   "opening_last_frame": 0.0492,
+   "opening_max": 0.0878,
+   "unit": "inner lip gap as a fraction of face height (forehead to chin)"
+  },
+  "head_first_to_last_px": 1.3,
+  "movement": {
+   "max_roll_deg_vs_first_frame": 3.86,
+   "max_roll_abs_deg": 2.97,
+   "max_head_drift_px": 20.8,
+   "vertical_range_px": 21.7,
+   "head_nods": 2,
+   "face_size_change_pct": 8.6,
+   "nod_definition": "a dip of at least 6 px below the 0.6 s moving average of the face centre, with at least 10 px peak-to-trough"
+  },
+  "face_detector": {
+   "frames_without_face": 0,
+   "frames_with_more_than_one_face": 0
+  },
+  "traffic_lights": {
+   "file": "pass",
+   "words": "pass",
+   "timing": "fail",
+   "pauses": "pass",
+   "loudness": "pass",
+   "noise_hum": "pass",
+   "voice": "pass",
+   "framing": "fail",
+   "camera": "pass",
+   "mouth": "fail",
+   "movement": "fail"
+  }
+ },
+ "6": {
+  "file": {
+   "name": "fc6d11ce-201719151_1797960933472000.mp4",
+   "duration_s": 5.035,
+   "resolution": "720x1280",
+   "fps": 24.0,
+   "audio_sample_rate_hz": 48000,
+   "size_mb": 2.28
+  },
+  "words": {
+   "expected": "Two: a few things at a time, in set spots around my face.",
+   "heard": "2. A few things at a time, in set spots around my face.",
+   "expected_count": 13,
+   "heard_count": 13,
+   "differences": []
+  },
+  "speech_timing": {
+   "first_word_start_s": 0.68,
+   "last_word_end_s": 5.02,
+   "words_per_second": 3.0,
+   "expected_end_s": 4.9,
+   "gap_to_expected_end_s": 0.12,
+   "tail_after_last_word_s": 0.02
+  },
+  "pauses_over_0_5s": [],
+  "loudness": {
+   "integrated_lufs": -21.5,
+   "loudness_range_lu": 1.8,
+   "true_peak_dbtp": -4.7,
+   "silence_before_s": 0.63,
+   "silence_after_s": 0.0,
+   "noise_floor_before_dbfs": -74.6,
+   "noise_floor_after_dbfs": null,
+   "gaps_spectral_check": {
+    "before": {
+     "seconds": 0.63,
+     "strongest_tonal_peak_hz": 119.0,
+     "peak_above_neighbours_db": 24.0,
+     "share_below_120hz_db": -6.3
+    },
+    "after": {
+     "seconds": 0.0,
+     "note": "too short to analyse"
+    }
+   }
+  },
+  "voice": {
+   "median_pitch_hz": 110.7,
+   "spectral_centroid_hz": 1033.0,
+   "speaking_rate_wps": 3.0
+  },
+  "framing": {
+   "head_top_pct": 44.2,
+   "eyes_pct": 54.6,
+   "chin_pct": 65.7,
+   "reference": {
+    "head_top": 40,
+    "eyes": 52,
+    "chin": 63
+   },
+   "off_by_points": {
+    "head_top": 4.2,
+    "eyes": 2.6,
+    "chin": 2.7
+   },
+   "head_centre_x_px": 352.1,
+   "head_centre_x_pct": 48.9,
+   "note": "head top = top of the bald head from the person mask; eyes and chin from face landmarks; median of first, middle, last frame"
+  },
+  "camera_and_background": {
+   "wall": {
+    "mean_abs_diff_max": 1.27,
+    "mean_abs_diff_last": 1.27,
+    "shift_px_max": 0.14
+   },
+   "shelf_and_plant": {
+    "mean_abs_diff_max": 1.48,
+    "mean_abs_diff_last": 1.48,
+    "shift_px_max": 0.06
+   },
+   "lamp": {
+    "mean_abs_diff_max": 1.92,
+    "mean_abs_diff_last": 1.92,
+    "shift_px_max": 0.11
+   },
+   "laptop": {
+    "mean_abs_diff_max": 0.87,
+    "mean_abs_diff_last": 0.85,
+    "shift_px_max": null
+   }
+  },
+  "mouth": {
+   "opening_first_frame": 0.002,
+   "opening_last_frame": 0.0018,
+   "opening_max": 0.0667,
+   "unit": "inner lip gap as a fraction of face height (forehead to chin)"
+  },
+  "head_first_to_last_px": 1.6,
+  "movement": {
+   "max_roll_deg_vs_first_frame": 5.95,
+   "max_roll_abs_deg": 6.99,
+   "max_head_drift_px": 7.2,
+   "vertical_range_px": 7.7,
+   "head_nods": 2,
+   "face_size_change_pct": 8.1,
+   "nod_definition": "a dip of at least 6 px below the 0.6 s moving average of the face centre, with at least 10 px peak-to-trough"
+  },
+  "face_detector": {
+   "frames_without_face": 0,
+   "frames_with_more_than_one_face": 0
+  },
+  "traffic_lights": {
+   "file": "pass",
+   "words": "pass",
+   "timing": "warn",
+   "pauses": "pass",
+   "loudness": "pass",
+   "noise_hum": "warn",
+   "voice": "pass",
+   "framing": "fail",
+   "camera": "pass",
+   "mouth": "pass",
+   "movement": "fail"
+  }
+ },
+ "7": {
+  "file": {
+   "name": "9b254350-580523029_1797961029628069.mp4",
+   "duration_s": 6.037,
+   "resolution": "720x1280",
+   "fps": 24.0,
+   "audio_sample_rate_hz": 48000,
+   "size_mb": 2.53
+  },
+  "words": {
+   "expected": "Three: calm and sharp. Soft pops, moving cards, the right meme at the right moment.",
+   "heard": "3. Calm and sharp. Soft pops, moving cards, the right meme at the right moment.",
+   "expected_count": 15,
+   "heard_count": 15,
+   "differences": []
+  },
+  "speech_timing": {
+   "first_word_start_s": 0.6,
+   "last_word_end_s": 5.98,
+   "words_per_second": 2.79,
+   "expected_end_s": 6.1,
+   "gap_to_expected_end_s": -0.12,
+   "tail_after_last_word_s": 0.06
+  },
+  "pauses_over_0_5s": [],
+  "loudness": {
+   "integrated_lufs": -20.5,
+   "loudness_range_lu": 1.1,
+   "true_peak_dbtp": -4.2,
+   "silence_before_s": 0.55,
+   "silence_after_s": 0.0,
+   "noise_floor_before_dbfs": -69.3,
+   "noise_floor_after_dbfs": null,
+   "gaps_spectral_check": {
+    "before": {
+     "seconds": 0.55,
+     "strongest_tonal_peak_hz": 129.1,
+     "peak_above_neighbours_db": 15.9,
+     "share_below_120hz_db": -18.1
+    },
+    "after": {
+     "seconds": 0.0,
+     "note": "too short to analyse"
+    }
+   }
+  },
+  "voice": {
+   "median_pitch_hz": 116.8,
+   "spectral_centroid_hz": 951.0,
+   "speaking_rate_wps": 2.79
+  },
+  "framing": {
+   "head_top_pct": 44.3,
+   "eyes_pct": 54.6,
+   "chin_pct": 65.9,
+   "reference": {
+    "head_top": 40,
+    "eyes": 52,
+    "chin": 63
+   },
+   "off_by_points": {
+    "head_top": 4.3,
+    "eyes": 2.6,
+    "chin": 2.9
+   },
+   "head_centre_x_px": 361.7,
+   "head_centre_x_pct": 50.2,
+   "note": "head top = top of the bald head from the person mask; eyes and chin from face landmarks; median of first, middle, last frame"
+  },
+  "camera_and_background": {
+   "wall": {
+    "mean_abs_diff_max": 1.23,
+    "mean_abs_diff_last": 1.23,
+    "shift_px_max": 0.15
+   },
+   "shelf_and_plant": {
+    "mean_abs_diff_max": 1.68,
+    "mean_abs_diff_last": 1.68,
+    "shift_px_max": 0.07
+   },
+   "lamp": {
+    "mean_abs_diff_max": 2.14,
+    "mean_abs_diff_last": 2.14,
+    "shift_px_max": 0.07
+   },
+   "laptop": {
+    "mean_abs_diff_max": 0.83,
+    "mean_abs_diff_last": 0.81,
+    "shift_px_max": null
+   }
+  },
+  "mouth": {
+   "opening_first_frame": 0.0023,
+   "opening_last_frame": 0.0365,
+   "opening_max": 0.0956,
+   "unit": "inner lip gap as a fraction of face height (forehead to chin)"
+  },
+  "head_first_to_last_px": 2.6,
+  "movement": {
+   "max_roll_deg_vs_first_frame": 2.11,
+   "max_roll_abs_deg": 2.97,
+   "max_head_drift_px": 21.5,
+   "vertical_range_px": 14.4,
+   "head_nods": 2,
+   "face_size_change_pct": 7.6,
+   "nod_definition": "a dip of at least 6 px below the 0.6 s moving average of the face centre, with at least 10 px peak-to-trough"
+  },
+  "face_detector": {
+   "frames_without_face": 0,
+   "frames_with_more_than_one_face": 0
+  },
+  "traffic_lights": {
+   "file": "pass",
+   "words": "pass",
+   "timing": "warn",
+   "pauses": "pass",
+   "loudness": "pass",
+   "noise_hum": "warn",
+   "voice": "pass",
+   "framing": "fail",
+   "camera": "pass",
+   "mouth": "fail",
+   "movement": "fail"
+  }
+ },
+ "8": {
+  "file": {
+   "name": "c5cf4ca4-559542982_1797961184639028.mp4",
+   "duration_s": 8.043,
+   "resolution": "720x1280",
+   "fps": 24.0,
+   "audio_sample_rate_hz": 48000,
+   "size_mb": 2.87
+  },
+  "words": {
+   "expected": "I do it with code in a repo. Change a line, run one command, get the new cut.",
+   "heard": "I do it with code in a repo. Change a line, run one command, get the new cut.",
+   "expected_count": 18,
+   "heard_count": 18,
+   "differences": []
+  },
+  "speech_timing": {
+   "first_word_start_s": 0.68,
+   "last_word_end_s": 6.8,
+   "words_per_second": 2.94,
+   "expected_end_s": 7.2,
+   "gap_to_expected_end_s": -0.4,
+   "tail_after_last_word_s": 1.24
+  },
+  "pauses_over_0_5s": [],
+  "loudness": {
+   "integrated_lufs": -20.7,
+   "loudness_range_lu": 3.7,
+   "true_peak_dbtp": -6.3,
+   "silence_before_s": 0.63,
+   "silence_after_s": 1.16,
+   "noise_floor_before_dbfs": -74.2,
+   "noise_floor_after_dbfs": -83.8,
+   "gaps_spectral_check": {
+    "before": {
+     "seconds": 0.63,
+     "strongest_tonal_peak_hz": 50.8,
+     "peak_above_neighbours_db": 19.0,
+     "share_below_120hz_db": -8.3
+    },
+    "after": {
+     "seconds": 1.163,
+     "strongest_tonal_peak_hz": 279.5,
+     "peak_above_neighbours_db": 19.9,
+     "share_below_120hz_db": -11.2
+    }
+   }
+  },
+  "voice": {
+   "median_pitch_hz": 116.8,
+   "spectral_centroid_hz": 902.0,
+   "speaking_rate_wps": 2.94
+  },
+  "framing": {
+   "head_top_pct": 44.1,
+   "eyes_pct": 54.7,
+   "chin_pct": 65.8,
+   "reference": {
+    "head_top": 40,
+    "eyes": 52,
+    "chin": 63
+   },
+   "off_by_points": {
+    "head_top": 4.1,
+    "eyes": 2.7,
+    "chin": 2.8
+   },
+   "head_centre_x_px": 348.5,
+   "head_centre_x_pct": 48.4,
+   "note": "head top = top of the bald head from the person mask; eyes and chin from face landmarks; median of first, middle, last frame"
+  },
+  "camera_and_background": {
+   "wall": {
+    "mean_abs_diff_max": 1.29,
+    "mean_abs_diff_last": 1.29,
+    "shift_px_max": 0.15
+   },
+   "shelf_and_plant": {
+    "mean_abs_diff_max": 1.67,
+    "mean_abs_diff_last": 1.67,
+    "shift_px_max": 0.04
+   },
+   "lamp": {
+    "mean_abs_diff_max": 2.08,
+    "mean_abs_diff_last": 2.08,
+    "shift_px_max": 0.09
+   },
+   "laptop": {
+    "mean_abs_diff_max": 0.84,
+    "mean_abs_diff_last": 0.83,
+    "shift_px_max": null
+   }
+  },
+  "mouth": {
+   "opening_first_frame": 0.0023,
+   "opening_last_frame": 0.0006,
+   "opening_max": 0.0941,
+   "unit": "inner lip gap as a fraction of face height (forehead to chin)"
+  },
+  "head_first_to_last_px": 1.1,
+  "movement": {
+   "max_roll_deg_vs_first_frame": 2.32,
+   "max_roll_abs_deg": 3.02,
+   "max_head_drift_px": 11.7,
+   "vertical_range_px": 14.4,
+   "head_nods": 3,
+   "face_size_change_pct": 10.9,
+   "nod_definition": "a dip of at least 6 px below the 0.6 s moving average of the face centre, with at least 10 px peak-to-trough"
+  },
+  "face_detector": {
+   "frames_without_face": 0,
+   "frames_with_more_than_one_face": 0
+  },
+  "traffic_lights": {
+   "file": "pass",
+   "words": "pass",
+   "timing": "pass",
+   "pauses": "pass",
+   "loudness": "pass",
+   "noise_hum": "warn",
+   "voice": "pass",
+   "framing": "fail",
+   "camera": "pass",
+   "mouth": "pass",
+   "movement": "warn"
+  }
+ },
+ "9": {
+  "file": {
+   "name": "b98bb671-40981910_1797961949043780.mp4",
+   "duration_s": 6.037,
+   "resolution": "720x1280",
+   "fps": 24.0,
+   "audio_sample_rate_hz": 48000,
+   "size_mb": 2.51
+  },
+  "words": {
+   "expected": "Want ads like this? Contact me directly by email or WhatsApp, or check my portfolio.",
+   "heard": "Want ads like this? Contact me directly by email or WhatsApp or check my portfolio.",
+   "expected_count": 15,
+   "heard_count": 15,
+   "differences": []
+  },
+  "speech_timing": {
+   "first_word_start_s": 0.78,
+   "last_word_end_s": 6.04,
+   "words_per_second": 2.85,
+   "expected_end_s": 6.1,
+   "gap_to_expected_end_s": -0.06,
+   "tail_after_last_word_s": -0.0
+  },
+  "pauses_over_0_5s": [],
+  "loudness": {
+   "integrated_lufs": -20.2,
+   "loudness_range_lu": 1.0,
+   "true_peak_dbtp": -5.7,
+   "silence_before_s": 0.73,
+   "silence_after_s": 0.0,
+   "noise_floor_before_dbfs": -66.9,
+   "noise_floor_after_dbfs": null,
+   "gaps_spectral_check": {
+    "before": {
+     "seconds": 0.73,
+     "strongest_tonal_peak_hz": 47.9,
+     "peak_above_neighbours_db": 30.0,
+     "share_below_120hz_db": -5.2
+    },
+    "after": {
+     "seconds": 0.0,
+     "note": "too short to analyse"
+    }
+   }
+  },
+  "voice": {
+   "median_pitch_hz": 128.5,
+   "spectral_centroid_hz": 1031.0,
+   "speaking_rate_wps": 2.85
+  },
+  "framing": {
+   "head_top_pct": 44.1,
+   "eyes_pct": 54.3,
+   "chin_pct": 65.4,
+   "reference": {
+    "head_top": 40,
+    "eyes": 52,
+    "chin": 63
+   },
+   "off_by_points": {
+    "head_top": 4.1,
+    "eyes": 2.3,
+    "chin": 2.4
+   },
+   "head_centre_x_px": 360.8,
+   "head_centre_x_pct": 50.1,
+   "note": "head top = top of the bald head from the person mask; eyes and chin from face landmarks; median of first, middle, last frame"
+  },
+  "camera_and_background": {
+   "wall": {
+    "mean_abs_diff_max": 1.48,
+    "mean_abs_diff_last": 1.48,
+    "shift_px_max": 0.14
+   },
+   "shelf_and_plant": {
+    "mean_abs_diff_max": 1.77,
+    "mean_abs_diff_last": 1.75,
+    "shift_px_max": 0.04
+   },
+   "lamp": {
+    "mean_abs_diff_max": 2.21,
+    "mean_abs_diff_last": 2.21,
+    "shift_px_max": 0.13
+   },
+   "laptop": {
+    "mean_abs_diff_max": 0.91,
+    "mean_abs_diff_last": 0.83,
+    "shift_px_max": null
+   }
+  },
+  "mouth": {
+   "opening_first_frame": 0.0022,
+   "opening_last_frame": 0.0026,
+   "opening_max": 0.0909,
+   "unit": "inner lip gap as a fraction of face height (forehead to chin)"
+  },
+  "head_first_to_last_px": 10.1,
+  "movement": {
+   "max_roll_deg_vs_first_frame": 7.05,
+   "max_roll_abs_deg": 7.75,
+   "max_head_drift_px": 18.4,
+   "vertical_range_px": 30.4,
+   "head_nods": 2,
+   "face_size_change_pct": 11.2,
+   "nod_definition": "a dip of at least 6 px below the 0.6 s moving average of the face centre, with at least 10 px peak-to-trough"
+  },
+  "face_detector": {
+   "frames_without_face": 0,
+   "frames_with_more_than_one_face": 0
+  },
+  "traffic_lights": {
+   "file": "pass",
+   "words": "pass",
+   "timing": "warn",
+   "pauses": "pass",
+   "loudness": "pass",
+   "noise_hum": "warn",
+   "voice": "warn",
+   "framing": "fail",
+   "camera": "pass",
+   "mouth": "pass",
+   "movement": "fail"
+  },
+  "glance": {
+   "method": "eyes counted as down when the eyelid opening is under 72% of its start value or the iris sits 0.12 below its start position; runs shorter than 0.25 s are blinks",
+   "gaze_ratio_baseline": 0.448,
+   "eyes_down_segments_s": [
+    [
+     3.17,
+     4.71
+    ]
+   ],
+   "eyes_first_down_s": 3.17,
+   "eyes_back_on_lens_s": 4.83,
+   "blink_times_s": [
+    2.0
+   ],
+   "eyelid_opening_ratio_every_0_25s": {
+    "0.00": 0.96,
+    "0.25": 0.98,
+    "0.50": 1.01,
+    "0.75": 1.02,
+    "1.00": 0.96,
+    "1.25": 1.03,
+    "1.50": 0.94,
+    "1.75": 0.92,
+    "2.00": 0.14,
+    "2.25": 0.87,
+    "2.50": 0.97,
+    "2.75": 0.95,
+    "3.00": 1.05,
+    "3.25": 0.37,
+    "3.50": 0.28,
+    "3.75": 0.43,
+    "4.00": 0.32,
+    "4.25": 0.35,
+    "4.50": 0.09,
+    "4.75": 0.84,
+    "5.00": 0.92,
+    "5.25": 0.88,
+    "5.50": 0.86,
+    "5.75": 0.91
+   },
+   "last_frame_gaze_ratio": 0.425,
+   "last_frame_eyelid_opening_ratio": 0.93,
+   "last_frame_on_lens": true,
+   "last_vs_first_head_px": 10.1
+  }
+ },
+ "voice_table": {
+  "per_clip": {
+   "1": {
+    "pitch_hz": 122.1,
+    "centroid_hz": 935.0,
+    "rate_wps": 3.71,
+    "lufs": -19.1
+   },
+   "2": {
+    "pitch_hz": 115.9,
+    "centroid_hz": 934.0,
+    "rate_wps": 2.98,
+    "lufs": -19.5
+   },
+   "3": {
+    "pitch_hz": 124.0,
+    "centroid_hz": 1007.0,
+    "rate_wps": 3.15,
+    "lufs": -21.5
+   },
+   "4": {
+    "pitch_hz": 112.7,
+    "centroid_hz": 1138.0,
+    "rate_wps": 3.1,
+    "lufs": -21.6
+   },
+   "5": {
+    "pitch_hz": 115.1,
+    "centroid_hz": 907.0,
+    "rate_wps": 2.05,
+    "lufs": -20.1
+   },
+   "6": {
+    "pitch_hz": 110.7,
+    "centroid_hz": 1033.0,
+    "rate_wps": 3.0,
+    "lufs": -21.5
+   },
+   "7": {
+    "pitch_hz": 116.8,
+    "centroid_hz": 951.0,
+    "rate_wps": 2.79,
+    "lufs": -20.5
+   },
+   "8": {
+    "pitch_hz": 116.8,
+    "centroid_hz": 902.0,
+    "rate_wps": 2.94,
+    "lufs": -20.7
+   },
+   "9": {
+    "pitch_hz": 128.5,
+    "centroid_hz": 1031.0,
+    "rate_wps": 2.85,
+    "lufs": -20.2
+   }
+  },
+  "pitch": {
+   "median": 116.8,
+   "min": 110.7,
+   "max": 128.5,
+   "spread_pct": 15.2,
+   "outliers_over_10pct_from_median": [
+    "9"
+   ]
+  },
+  "centroid": {
+   "median": 951.0,
+   "min": 902.0,
+   "max": 1138.0,
+   "spread_pct": 24.8,
+   "outliers_over_10pct_from_median": [
+    "4"
+   ]
+  },
+  "rate": {
+   "median": 3.0,
+   "min": 2.05,
+   "max": 3.71,
+   "spread_pct": 55.7,
+   "outliers_over_10pct_from_median": [
+    "1",
+    "5"
+   ]
+  },
+  "note": "measure only; Arnel listens"
+ },
+ "decisions_for_arnel": [
+  {
+   "id": 1,
+   "topic": "Clip 5 length and tail",
+   "facts": "speech 0.70-8.02 s in an 8.04 s file, 2.05 words/s (slowest), ends 1.32 s after the expected 6.7 s, no tail after the last word; the mouth is open on the last frame (opening 0.049)",
+   "default": "cut first: keep the clip, trim the last frame area is not allowed here, so check whether the line fits its slot; if it does not, regenerate only clip 5 with a faster read"
+  },
+  {
+   "id": 2,
+   "topic": "Clip 1 pace",
+   "facts": "speech ends 5.30 s (1.5 s earlier than expected), 3.71 words/s (fastest)",
+   "default": "keep, and let the scene be cut to 5.3 s plus its tail; regenerate only if it sounds rushed to you"
+  },
+  {
+   "id": 3,
+   "topic": "Clip 2 word and pause",
+   "facts": "heard 'brainstormed' where the script says 'brainstorm'; one 0.54 s pause (after 'plan'); no tail after the last word (0.08 s)",
+   "default": "listen to the word; if it is 'brainstormed', regenerate only clip 2 (a wrong word cannot be cut or covered)"
+  },
+  {
+   "id": 4,
+   "topic": "Mouth open on the last frame",
+   "facts": "clip 5 last frame 0.049, clip 7 last frame 0.037 (others under 0.006)",
+   "default": "cover with the next scene's first frames; no regeneration needed"
+  },
+  {
+   "id": 5,
+   "topic": "Head top 4 points low and head movement",
+   "facts": "head top is 44.1 to 44.5% in every clip against the reference 40 (eyes 54.3-54.8 against 52, chin 65.1-66.0 against 63): all nine clips are the same, so it is the avatar framing, not one clip; roll up to 7.7 deg (clip 3), 7.1 (clip 9), 6.0 (clip 6), drift up to 21.5 px, 2 to 3 nods per clip",
+   "default": "keep, since all clips agree with each other; the framing difference is a decision about the placement of the person cutout, not the clips"
+  },
+  {
+   "id": 6,
+   "topic": "Clip 9 glance",
+   "facts": "eyes go down at 3.17 s and stay down until 4.71 s (one eyelid closure at 4.5 s inside it), back on the lens at 4.83 s; the last frame looks at the lens; head first to last 10.1 px",
+   "default": "keep; cover the glance with the end card if it reads as too long (1.5 s down)"
+  },
+  {
+   "id": 7,
+   "topic": "Voice and loudness",
+   "facts": "pitch median 116.8 Hz, spread 15.2% (clip 9 at 128.5 Hz is the outlier); loudness -19.1 to -21.6 LUFS, true peak -4.2 to -8.0 dBTP (about 6 LU under the -14 LUFS speech target); noise floor -55.8 dBFS or lower",
+   "default": "keep; gain is applied in the mix later, never to the clips"
+  },
+  {
+   "id": 8,
+   "topic": "Clip 8 timing",
+   "facts": "speech ends 6.80 s, under the 7.2 s limit; 1.24 s tail",
+   "default": "keep"
+  }
+ ]
+}
