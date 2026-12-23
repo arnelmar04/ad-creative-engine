@@ -1,0 +1,45 @@
+{
+ "id": "product-spec-ad",
+ "name": "Product Spec Ad",
+ "description": "A short direct-response ad for one product, built from its spec sheet and a hook, story and offer.",
+ "video_type": "product ad (direct response)",
+ "platforms": [
+  "Facebook Reels",
+  "Instagram Reels"
+ ],
+ "ratio": "9:16",
+ "length_s": [
+  40,
+  50
+ ],
+ "preset": null,
+ "effects": [
+  {
+   "name": "sparkles",
+   "ready": false,
+   "scene_type": "sparkles"
+  },
+  {
+   "name": "price card",
+   "ready": false,
+   "scene_type": "price-card"
+  },
+  {
+   "name": "text overlay",
+   "ready": false,
+   "scene_type": "text-overlay"
+  }
+ ],
+ "needs": [
+  "approved script",
+  "avatar clips",
+  "product images or spec sheet",
+  "price and offer confirmed by the brand"
+ ],
+ "checks": [
+  "safe zone and face-zone check (build.py safezone)",
+  "loudness and true peak (build.py report)",
+  "original recorded audio only (trim, plain gain, fades; no stretch, pitch, EQ or noise reduction); no music"
+ ],
+ "sample": "projects/kids-pocket-microscope"
+}

@@ -18,7 +18,7 @@ ALWAYS_ON = [
     "approval gates: stop after strategy and after script; inbox --confirm stays HELD",
 ]
 # engine constants every project has: not a leak when two projects share them
-CONST = {"video.width", "video.height", "video.fps", "speaking_pace_wps", "clip_seconds", "mode", "audio.music", "name", "brief", "final", "logos.dir", "preset"}
+CONST = {"video.width", "video.height", "video.fps", "speaking_pace_wps", "clip_seconds", "mode", "audio.music", "name", "brief", "final", "logos.dir", "preset", "style", "needs"}
 
 
 def sha(p):
@@ -61,8 +61,9 @@ def run(name):
     print(f"=== carried-over: {name} ===\n\nALWAYS ON (engine rules, run on every project)")
     for x in ALWAYS_ON:
         print(f"  - {x}")
+    vs = cfg.get("style")
     preset = cfg.get("preset"); sty = ROOT / "projects" / name / "style.json"
-    print("\nSAVED LOOK")
+    print("\nSAVED LOOK" + (f"  (video style: {vs}, needs {len(cfg.get('needs', []))} items from you)" if vs else ""))
     if preset:
         pd = ROOT / "presets" / preset / "style.json"
         same = pd.exists() and sty.exists() and sha(pd) == sha(sty)

@@ -1,0 +1,59 @@
+{
+ "id": "workflow-video",
+ "name": "Workflow Video",
+ "description": "A short explainer of a workflow (brief in, ad out) with capsule scenes between the spoken lines.",
+ "video_type": "talking head explainer",
+ "platforms": [
+  "Instagram Reels",
+  "Facebook Reels"
+ ],
+ "ratio": "9:16",
+ "length_s": [
+  30,
+  52
+ ],
+ "preset": null,
+ "effects": [
+  {
+   "name": "idle brief",
+   "ready": false,
+   "scene_type": "idle-brief"
+  },
+  {
+   "name": "handoff wait",
+   "ready": false,
+   "scene_type": "handoff-wait"
+  },
+  {
+   "name": "brief written",
+   "ready": false,
+   "scene_type": "brief-written"
+  },
+  {
+   "name": "straight through",
+   "ready": false,
+   "scene_type": "straight-through"
+  },
+  {
+   "name": "send any",
+   "ready": false,
+   "scene_type": "send-any"
+  },
+  {
+   "name": "end card",
+   "ready": true,
+   "scene_type": "end-card"
+  }
+ ],
+ "needs": [
+  "approved script",
+  "avatar clips",
+  "logos"
+ ],
+ "checks": [
+  "safe zone and face-zone check (build.py safezone)",
+  "loudness and true peak (build.py report)",
+  "original recorded audio only (trim, plain gain, fades; no stretch, pitch, EQ or noise reduction); no music"
+ ],
+ "sample": "projects/brief-to-ad-v4"
+}
