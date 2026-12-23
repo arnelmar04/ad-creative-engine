@@ -28,5 +28,5 @@ for i in range(N):
     ff.stdin.write(FS.mix(F, M, g, c, m).tobytes())
 ff.stdin.close(); ff.wait()
 final = OUT / "reel-first-cut.mp4"
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-i", str(O / "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", str(final)], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-i", str(O / "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", str(final)], check=True)
 tmp.unlink(); print(final, final.stat().st_size)

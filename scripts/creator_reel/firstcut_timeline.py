@@ -37,8 +37,9 @@ def tie(scene, what, t, clip, word, nth=1, offset=None):
 hook_out = tie(1, "title hard pop-out starts (before 'real picture')", g(1, "real") - 0.2, 1, "real")
 reel_in = tie(1, "reel card enters", g(1, "real") - 0.04, 1, "real"); reel_out = E[1] - 0.1
 # ---- scene 2a / 2b
-plan_in = tie("2a", "plan card enters", g(2, "brainstormed"), 2, "brainstormed"); plan_out = tie("2a", "plan card leaves (the Claude logo needs its place)", g(2, "with") - 0.1, 2, "with")
-logo_cl = tie("2a", "Claude logo pops (icon and word Claude)", g(2, "Claude", 1), 2, "Claude", 1); code_t = tie("2a", "word grows to 'Claude Code' ('Code' pops)", g(2, "Code"), 2, "Code")
+logo_cl = tie("2a", "Claude logo pops (icon and word Claude)", g(2, "Claude", 1), 2, "Claude", 1)
+plan_in = S[2] + 0.15; plan_out = logo_cl - 0.27     # the plan card is up from the start of the clip and is gone before the Claude logo shows (they never share a frame)
+code_t = tie("2a", "word grows to 'Claude Code' ('Code' pops)", g(2, "Code"), 2, "Code")
 claude_out = tie("2a", "Claude logo leaves (soft pop out)", min(g(2, "Code", end=True) + 0.12, E[2] + 0.1), 2, "Code")
 res_in = tie("2b", "result card enters", g(3, "check"), 3, "check"); res_out = E[3] - 0.1
 # ---- scene 3 (clip 4): zoom holds at least 1.0 s (period 1.35 s = 0.35 grow + 1.0 hold), last shrink done 0.2 s before the clip ends
@@ -95,9 +96,6 @@ for i, p in enumerate(phr):
 (P / "firstcut.json").write_text(json.dumps(dict(stl=stl, captions=phr), indent=1))
 clips = [dict(clip=n, start=r3(S[n]), end=r3(E[n]), duration=r3(D[n]), speed=SP[n], frozen_first_frame_before_s=0.0 if n == 1 else GAP, first_word=r3(W[n][0]["start"]), last_word_end=r3(W[n][-1]["end"]), words=[dict(text=w["text"], start=r3(w["start"])) for w in W[n]]) for n in range(1, 10)]
 (R / "timeline.json").write_text(json.dumps(dict(total_s=r3(TOTAL), frames=int(round(TOTAL * FPS)), clip_gap_s=GAP, gap_shows="the first frame of the next clip, still, in silence", clips=clips, scenes={k: v for k, v in stl.items() if k != "duration"}, graphics_tied_to_words=ties, expected_total_s=48, why_expected="clips keep their original speed (no stretch): sum of trimmed clips %.2f s plus 8 gaps of 0.2 s" % sum(D.values()), captions=phr), indent=1))
-clips = [dict(clip=n, start=r3(S[n]), end=r3(E[n]), duration=r3(D[n]), speed=SP[n], frozen_first_frame_before_s=0.0 if n == 1 else GAP, first_word=r3(W[n][0]["start"]), last_word_end=r3(W[n][-1]["end"]), words=[dict(text=w["text"], start=r3(w["start"])) for w in W[n]]) for n in range(1, 10)]
-(R / "timeline.json").write_text(json.dumps(dict(total_s=r3(TOTAL), frames=int(round(TOTAL * FPS)), clip_gap_s=GAP, gap_shows="the first frame of the next clip, still, in silence", clips=clips, scenes={k: v for k, v in stl.items() if k != "duration"}, graphics_tied_to_words=ties, expected_total_s=45.5,
-    why_longer_than_45_5="trimmed clips run 2.5 to 6.5 s (0.15 s lead, up to 0.25 s tail) and clips 1 and 5 are stretched; sum of clips %.2f s plus 8 gaps of 0.2 s" % sum(D.values()), captions=phr), indent=1))
 # global frame index: which clip and source frame is shown at each output frame; masks
 N = int(round(TOTAL * FPS)); idx = []
 for i in range(N):

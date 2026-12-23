@@ -1,10 +1,16 @@
 {
+ "margin": 0,
+ "motion": "pass",
+ "loop": "5.8",
  "clips": 9,
  "overlaps": 0,
  "face_px": 0,
  "length": "48.0",
  "total_s": 48.033,
  "sources": {
+  "margin": "layout check, violation_frames.margin (this reel)",
+  "motion": "check.py motion on this reel",
+  "loop": "review/firstcut-phase1-checks.json full_frame_mean_abs_diff (this reel, last frame vs first frame)",
   "clips": "review/avatar-intake-report.json (numbered clips)",
   "overlaps": "layout check, violation_frames.overlap",
   "face_px": "layout check, numbers.face_covered_px_max",

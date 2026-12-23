@@ -17,7 +17,7 @@ const b64 = (f) => "data:image/png;base64," + fs.readFileSync(path.join(proj, f)
 const root = path.resolve(here, "../..");
 for (const it of cfg.logos.items) { const f = cfg.media.logos[it.key]; if (!f || !fs.existsSync(path.join(proj, f))) { console.error(`ERROR: logo file missing for "${it.key}": ${f ? path.join(proj, f) : "(no path in style.json media.logos)"}`); process.exit(2); } }   // a missing logo stops the build, it is never skipped
 cfg.data = { logos: Object.fromEntries(Object.entries(cfg.media.logos).map(([k, f]) => [k, b64(f)])), meme: b64(cfg.media.meme), code_word: b64(cfg.media.logo_code_word), frames: {} };
-if (process.env.SC === "firstcut") { const ff = path.join(proj, "facts.json"); if (!fs.existsSync(ff)) { console.error(`ERROR: ${ff} is missing: run firstcut_facts.py (the scene 7 card shows real numbers from the reports, never typed by hand)`); process.exit(2); } cfg.facts = JSON.parse(fs.readFileSync(ff, "utf8")); }
+if (process.env.SC === "firstcut") { const ff = path.join(proj, "facts.json"); if (!fs.existsSync(ff)) { console.error(`ERROR: ${ff} is missing: run firstcut_facts.py (the scene 7 card shows real numbers from the reports, never typed by hand)`); process.exit(2); } cfg.facts = JSON.parse(fs.readFileSync(ff, "utf8")); const F = cfg.facts; cfg.result.rows = [["Margin violations", String(F.margin)], ["Overlap violations", String(F.overlaps)], ["Motion check", F.motion], ["Loop diff", String(F.loop)]]; cfg.result.source = "facts.json: this reel's own check numbers"; }
 for (const name of [...cfg.media.row_clips, "plan-file", "reel-playing", "repo-commits", "repo-diff", "repo-render"]) {
   const d = path.join(root, cfg.media.frames_dir, name);
   cfg.data.frames[name] = fs.readdirSync(d).filter((f) => f.endsWith(".jpg")).sort().slice(0, cfg.media.frame_count).map((f) => "file://" + path.join(d, f));
@@ -41,6 +41,7 @@ if (SC) {
   const rep = JSON.parse(fs.readFileSync(path.join(proj, "review/motion-report.json"), "utf8"));   // the previous step's real check numbers
   cfg.result.rows = [["Margin violations", String(rep.layout_check.violation_frames.margin)], ["Overlap violations", String(rep.layout_check.violation_frames.overlap)],
     ["Motion check", rep.motion_check.ok ? "pass" : "FAIL"], ["Loop difference", String(rep.loop_lossless_png.max_abs_diff)]];
+  if (cfg.facts) { const F = cfg.facts; cfg.result.rows = [["Margin violations", String(F.margin)], ["Overlap violations", String(F.overlaps)], ["Motion check", F.motion], ["Loop diff", String(F.loop)]]; cfg.result.source = "facts.json: this reel's own check numbers"; }   // first cut: this reel's numbers, not the Phase 0 test loop
 }
 fs.mkdirSync(outdir, { recursive: true });
 const { fps, width, height } = cfg.canvas, TL = cfg.test_timeline, N = Math.round(TL.duration * fps);

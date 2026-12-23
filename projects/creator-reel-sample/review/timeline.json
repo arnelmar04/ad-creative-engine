@@ -645,11 +645,11 @@
    "out": 4.9
   },
   "plan": {
-   "in": 5.483,
-   "out": 6.343,
+   "in": 5.35,
+   "out": 6.453,
    "label": {
-    "in": 5.583,
-    "out": 6.293
+    "in": 5.45,
+    "out": 6.403
    }
   },
   "logos": {
@@ -785,7 +785,7 @@
   },
   "scene_changes": [
    1.778,
-   5.483,
+   5.35,
    6.723,
    10.391,
    12.733,
@@ -814,24 +814,6 @@
    "word": "real",
    "word_time": 1.818,
    "offset_s": -0.04
-  },
-  {
-   "scene": "2a",
-   "graphic": "plan card enters",
-   "t": 5.483,
-   "clip": 2,
-   "word": "brainstormed",
-   "word_time": 5.483,
-   "offset_s": 0.0
-  },
-  {
-   "scene": "2a",
-   "graphic": "plan card leaves (the Claude logo needs its place)",
-   "t": 6.343,
-   "clip": 2,
-   "word": "with",
-   "word_time": 6.443,
-   "offset_s": -0.1
   },
   {
    "scene": "2a",
@@ -1059,8 +1041,8 @@
    "offset_s": 0.04
   }
  ],
- "expected_total_s": 45.5,
- "why_longer_than_45_5": "trimmed clips run 2.5 to 6.5 s (0.15 s lead, up to 0.25 s tail) and clips 1 and 5 are stretched; sum of clips 46.43 s plus 8 gaps of 0.2 s",
+ "expected_total_s": 48,
+ "why_expected": "clips keep their original speed (no stretch): sum of trimmed clips 46.43 s plus 8 gaps of 0.2 s",
  "captions": [
   {
    "words": [
