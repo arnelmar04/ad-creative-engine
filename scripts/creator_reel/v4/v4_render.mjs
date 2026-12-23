@@ -19,7 +19,7 @@ for (const it of style.logos.items) { const f = style.media.logos[it.key]; if (!
 const frames = {}; const SC = JSON.parse(fs.readFileSync(path.join(root, ".build/v4/screens.json"), "utf8"));
 const map = { plan: "plan", agent1: "agent1", agent2: "agent2", agent3: "agent3", "repo-commits": "repo-commits", "repo-diff": "repo-diff", "repo-render": "repo-render" };
 for (const n of Object.keys(SC)) { const d = path.join(root, ".build/v4/screens", n); frames[n] = fs.readdirSync(d).filter((f) => f.endsWith(".jpg")).sort().map((f) => "file://" + path.join(d, f)); }
-const cfg = { style, T: V.T, captions: V.captions, facts, data: { logos, meme: b64(style.media.meme), code_word: b64(style.media.logo_code_word), frames } };
+const cfg = { style, T: V.T, captions: V.captions, facts, data: { keyrows: "data:image/png;base64," + fs.readFileSync(path.join(root, ".build/v5/keyrows.png")).toString("base64"), logos, meme: b64(style.media.meme), code_word: b64(style.media.logo_code_word), frames } };
 fs.mkdirSync(outdir, { recursive: true });
 const fps = 30, N = Math.round(V.duration * fps);
 const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
@@ -33,4 +33,9 @@ else if (mode === "layers") { fs.mkdirSync(path.join(outdir, "g"), { recursive: 
   for (let i = 0; i < N; i++) { const t = i / fps, L = await layerShots(t); out.push({ i, t: +t.toFixed(4), els: L.rects }); fs.writeFileSync(path.join(outdir, "g", pad(i) + ".png"), L.g); fs.writeFileSync(path.join(outdir, "c", pad(i) + ".png"), L.c); }
   fs.writeFileSync(path.join(outdir, "rects.json"), JSON.stringify(out)); }
 else if (mode === "stills") { for (const t of arg.split(",").map(Number)) { const L = await layerShots(t); fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.png`), L.g); fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}-cap.png`), L.c); fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.json`), JSON.stringify(L.rects)); } }
+else if (mode === "ink") { // ink: <outdir> "t|id,id,..;id" : per element (alone on the page) the ink box (alpha>25) of its layer, via png dump
+  const [tt, ids] = arg.split("|"); const out = {};
+  for (const id of ids.split(";")) { await page.evaluate((x) => { window.__only = x.split(","); }, id); const t0 = Number(tt); await page.evaluate((x) => render(x), t0);
+    const g = await shotL("L-g"), c = await shotL("L-c"); await page.evaluate(() => { document.body.className = ""; }); const k = id.replace(/,/g, "+"); fs.writeFileSync(path.join(outdir, `ink-${k}-g.png`), g); fs.writeFileSync(path.join(outdir, `ink-${k}-c.png`), c); out[id] = k; }
+  await page.evaluate(() => { window.__only = null; }); fs.writeFileSync(path.join(outdir, "ink.json"), JSON.stringify(out)); }
 await browser.close();

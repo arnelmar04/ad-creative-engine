@@ -1,0 +1,170 @@
+{
+ "layout_ok": true,
+ "violation_frames": {
+  "margin": 0,
+  "overlap": 0,
+  "key_hidden": 0,
+  "face_covered": 0,
+  "title_vs_screen": 0
+ },
+ "numbers": {
+  "frames": 1346,
+  "max_right_edge_px": 940,
+  "max_right_edge_element": "tl",
+  "face_px_max": 0,
+  "key_covered_px_max": 0,
+  "screen_bottom_edge_covered_px_max": {
+   "scr1": 8368,
+   "scr2": 8320,
+   "scr5": 8512,
+   "scr8b": 8400,
+   "scr8c": 8352
+  },
+  "smallest_translate_move_px": 25.6,
+  "smallest_move_element": "t9_l0",
+  "longest_nothing_moves_s": 1.233,
+  "spec_fixed_positions_above_safe_top": {},
+  "caption_pill_x_range": [
+   156.1,
+   923.9
+  ],
+  "caption_top_y": 1350
+ },
+ "captions": {
+  "font": "Liberation Sans Bold 88 px",
+  "lines": 1,
+  "top_y": 1350,
+  "chunks": 56,
+  "splits": [
+   {
+    "words": [
+     "prompts",
+     "for",
+     "Claude"
+    ],
+    "start": 7.833,
+    "chunk_width_px": 851
+   },
+   {
+    "words": [
+     "result",
+     "and",
+     "approve"
+    ],
+    "start": 9.813,
+    "chunk_width_px": 826
+   },
+   {
+    "words": [
+     "run",
+     "one",
+     "command"
+    ],
+    "start": 36.787,
+    "chunk_width_px": 802
+   },
+   {
+    "words": [
+     "Contact",
+     "me",
+     "directly"
+    ],
+    "start": 40.953,
+    "chunk_width_px": 856
+   },
+   {
+    "words": [
+     "WhatsApp",
+     "or",
+     "check"
+    ],
+    "start": 42.733,
+    "chunk_width_px": 861
+   }
+  ],
+  "note": "a chunk may be at most 800 px wide incl. 16 px pill padding so a chunk centred on x 540 ends at x 940 or less; the widest unsplit chunk is the 3-word chunks listed in splits (802-861 px) before splitting",
+  "pill_x_range_px": [
+   156.1,
+   923.9
+  ],
+  "face_touch_frames_rect_based": 0,
+  "lowest_face_row": 1291,
+  "highest_caption_top": 1350
+ },
+ "scene2a": {
+  "7.5s alpha>40": {
+   "logo_ink_box": [
+    645,
+    526,
+    932,
+    850
+   ],
+   "gap_to_screen_edge_px": 145.0
+  },
+  "7.5s alpha>128": {
+   "logo_ink_box": [
+    646,
+    526,
+    923,
+    833
+   ],
+   "gap_to_screen_edge_px": 146.0
+  },
+  "8.9s alpha>40": {
+   "logo_ink_box": [
+    425,
+    534,
+    928,
+    865
+   ],
+   "gap_to_screen_edge_px": 30.0
+  },
+  "8.9s alpha>128": {
+   "logo_ink_box": [
+    426,
+    534,
+    913,
+    848
+   ],
+   "gap_to_screen_edge_px": 30.0
+  }
+ },
+ "scene2a_logo": {
+  "box_before_grow": [
+   645,
+   526,
+   932,
+   850
+  ],
+  "box_grown": [
+   425,
+   534,
+   928,
+   865
+  ],
+  "right_edge_max_px": 932,
+  "overshoot_past_940_px": 0,
+  "shift_applied_px": 0,
+  "note": "the grown word ends at x 928-932 in the v4 render, so no shift was needed; icon and word did not move"
+ },
+ "scene6_hard_ink_gaps_px_alpha128": {
+  "ring6 | br0": 0.0,
+  "ring6 | br2": 22.0,
+  "ring6 | logo6c": 5.2,
+  "ring6 | logo6g": 0.0,
+  "br0 | br2": 357.0,
+  "br0 | logo6c": 14.6,
+  "br0 | logo6g": 382.6,
+  "br2 | logo6c": 377.2,
+  "br2 | logo6g": 1.0,
+  "logo6c | logo6g": 400.2
+ },
+ "scene6_note": "ring is the background layer by spec and crosses the left bracket corner and the GitHub bracket interior (r 215 from x 325 to 755 vs brackets x 100-340 and 700-940); badges sit on the bracket corners by spec (gap 0); min gap between unrelated items 25.6 px (Claude logo to badge 2); kicker to top bracket 15.0 px; item to its own bracket: Claude 15.2, GitHub 8.6, screen 18 (2 with shadow)",
+ "deviations": [
+  "2b third column x 690 (spec 720): at 720 the number 4.2 ends at x 944 and the 250 px hairline at 970, past the safe right edge 940",
+  "2b numbers hold 1.05 s (fade starts 10.54, before \"approve\" at 10.95) so ring/tick/label get ~1.0 s before the scene-3 title at 11.78; with the 1.4 s hold the ring beat would be 0.6 s",
+  "5 key-rows card is 708 + 48 = 756 px wide (not 835): centred at x 540 a 835 px card would end at x 957 (past 940)",
+  "6 badge 3 right edge x 962 (spec centre 940, r 22), 22 px past the safe right edge",
+  "6 counter 1/3 removed (not in the layer list)"
+ ]
+}

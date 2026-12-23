@@ -29,22 +29,22 @@ T = {}
 T["s1_title"] = [0.12, 0.20, 0.28, 0.36]; T["s1_title_out"] = tie(1, "title leaves (before the screen)", g(1, "on") - 0.30, 1, "on")
 T["s1_screen"] = [tie(1, "plan screen rises", g(1, "on"), 1, "on"), E[1] - 0.25]
 # ---- 2a: plan screen, then Claude logo
-T["s2_screen"] = [tie("2a", "plan screen rises", g(2, "brainstormed"), 2, "brainstormed"), g(2, "with")]
+T["s2_screen"] = [tie("2a", "plan screen rises", g(2, "brainstormed"), 2, "brainstormed"), E[2] - 0.25]; T["s2_shrink"] = tie("2a", "plan screen eases to 455 x 311 (0.45 s)", g(2, "with"), 2, "with")
 T["s2_logo"] = [tie("2a", "Claude logo pops", g(2, "Claude", 1), 2, "Claude", 1), E[2] - 0.2]; T["s2_grow"] = tie("2a", "word grows to Claude Code", g(2, "Code"), 2, "Code")
 # ---- 2b: result screen, then numbers (from the reports), then Approved
-T["s3_screen"] = [tie("2b", "result screen rises", g(3, "I"), 3, "I"), g(3, "I") + 0.64]
-T["s3_A"] = dict(kicker=g(3, "I") + 0.86, l1=g(3, "I") + 0.94, l2=g(3, "I") + 1.02, hair=g(3, "I") + 1.10, n=[g(3, "I") + 1.00, g(3, "I") + 1.08, g(3, "I") + 1.16], out=tie("2b", "numbers leave for Approved", g(3, "approve") - 0.17, 3, "approve"))
-T["s3_B"] = dict(ring=g(3, "approve") + 0.08, tick=g(3, "approve") + 0.38, text=g(3, "approve") + 0.34, out=E[3] - 0.05)
+n0 = g(3, "check")   # numbers on "I check", still ~1.0 s, fade 0.25 s, then ring + tick + label, held into the next clip until the scene-3 title takes over
+T["s3_A"] = dict(kicker=n0 - 0.10, n=[n0, n0 + 0.08, n0 + 0.16], out=tie("2b", "numbers fade out (0.25 s)", n0 + 1.05, 3, "check"))
+T["s3_B"] = dict(ring=T["s3_A"]["out"] + 0.25, tick=T["s3_A"]["out"] + 0.55, text=T["s3_A"]["out"] + 0.35, out=g(4, "three") - 0.08 - 0.25)
 # ---- 3: title, cascade, fan out on "going off"
 T["s4_title"] = [g(4, "three") - 0.08, g(4, "three"), g(4, "three") + 0.08, g(4, "three") + 0.16]; T["s4_title_out"] = g(4, "and") - 0.21
 T["s4_cas"] = [g(4, "and") + 0.06, g(4, "and") + 0.21, g(4, "and") + 0.36]; T["s4_fan"] = tie(3, "screens fan out", g(4, "going"), 4, "going"); T["s4_out"] = E[4] - 0.25
 # ---- 4+5: Three rules, screen rises on "real screens", outline on "never tiny, never cut off"
 T["s5_title"] = [g(5, "Here") + 0.02, g(5, "Here") + 0.10, g(5, "Here") + 0.18, g(5, "Here") + 0.26]; T["s5_title_out"] = g(5, "real") - 0.32
-T["s5_screen"] = [tie("4+5", "agent-3 screen rises", g(5, "real"), 5, "real"), E[5] - 0.35]; T["s5_kicker"] = g(5, "real") + 0.10; T["s5_outline"] = tie("4+5", "amber outline on the key rows", g(5, "never", 1), 5, "never", 1)
+T["s5_screen"] = [tie("4+5", "agent-3 screen rises", g(5, "real"), 5, "real"), E[5] - 0.35]; T["s5_kicker"] = g(5, "real") + 0.10; T["s5_card"] = tie("4+5", "key rows lift off as a 3D card", g(5, "never", 1) - 0.20, 5, "never", 1); T["s5_card_out"] = T["s5_card"] + 1.75
 # ---- 6
-T["s6_kicker"] = g(6, "A") - 0.10; T["s6_counter"] = g(6, "A"); T["s6_item"] = tie(6, "one item (Claude logo)", g(6, "things"), 6, "things"); T["s6_clear"] = tie(6, "counter and first kicker leave", g(6, "in") - 0.02, 6, "in")
-T["s6_ring"] = tie(6, "ring starts drawing", g(6, "in"), 6, "in"); T["s6_brackets"] = [g(6, "set") - 0.30 + 0.08 * i for i in range(3)]; T["s6_nodes"] = [g(6, "set") + 0.05 + 0.15 * i for i in range(3)]
-T["s6_tags_out"] = g(6, "around") - 0.02; T["s6_snap"] = [tie(6, "small screen snaps in", g(6, "around"), 6, "around"), g(6, "around") + 0.10]; T["s6_kicker2"] = g(6, "around") + 0.04; T["s6_out"] = E[6] - 0.25
+T["s6_kicker"] = g(6, "A") - 0.10; T["s6_items"] = [tie(6, "item 1 Claude logo lands", g(6, "things"), 6, "things"), g(6, "things") + 0.08, g(6, "things") + 0.16]
+T["s6_brackets"] = [x + 0.10 for x in T["s6_items"]]; T["s6_ring"] = g(6, "around") - 0.90; T["s6_ring_close"] = tie(6, "ring closes", g(6, "around") + 0.10, 6, "around")
+T["s6_kicker2"] = tie(6, "kicker: set spots", g(6, "around") + 0.04, 6, "around"); T["s6_out"] = E[6] - 0.25
 # ---- 7
 T["s7_title"] = [g(7, "Calm") - 0.19, g(7, "Calm") - 0.11, g(7, "Calm") - 0.03]; T["s7_title_out"] = g(7, "Soft") - 0.30
 T["s7_caps"] = [tie(7, "capsule card pops", g(7, "Soft") - 0.07, 7, "Soft"), g(7, "Soft") + 0.01, g(7, "Soft") + 0.09]; T["s7_tog"] = [g(7, "Soft") + 0.33, g(7, "Soft") + 0.53, g(7, "Soft") + 0.73]; T["s7_caps_out"] = g(7, "moving") + 0.12
@@ -67,6 +67,17 @@ for n in range(1, 10):
         cur.append(w)
         if len(cur) == 3 or re.search(r"[.,:?!]$", w["raw"]) or i == len(W[n]) - 1:
             phr.append(dict(words=[x["cap"] for x in cur], starts=[r3(x["start"]) for x in cur], start=r3(cur[0]["start"]), end=r3(cur[-1]["end"]), clip=n)); cur = []
+from PIL import ImageFont
+FONT = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 88)
+cw = lambda ws: sum(FONT.getlength(w) for w in ws) + 28 * (len(ws) - 1) + 32      # 28 px between words (14 + 14), 16 px pill padding each side
+split_log = []; out_ = []
+for p in phr:
+    if cw(p["words"]) <= 800: out_.append(p); continue
+    k = 2 if cw(p["words"][:2]) <= 800 else 1
+    for a_ in range(0, len(p["words"]), k):
+        ws = p["words"][a_:a_ + k]; st = p["starts"][a_:a_ + k]; out_.append(dict(words=ws, starts=st, start=st[0], end=(p["starts"][a_ + k] if a_ + k < len(p["words"]) else p["end"]), clip=p["clip"]))
+    split_log.append(dict(words=p["words"], start=p["start"], chunk_width_px=round(cw(p["words"]))))
+phr = out_
 for i, p in enumerate(phr):
     nxt = phr[i + 1]["start"] if i + 1 < len(phr) and phr[i + 1]["clip"] == p["clip"] else 9e9; p["end"] = r3(min(p["end"] + 0.15, nxt, E[p["clip"]]))
 phr[-1]["end"] = r3(min(phr[-1]["end"], E[9] - 0.2))   # the last frame is bare so the loop restarts clean
@@ -75,7 +86,7 @@ for k, v in list(T.items()):
     elif isinstance(v, list): T[k] = [r3(x) for x in v]
     elif isinstance(v, dict): T[k] = {a: ([r3(x) for x in b] if isinstance(b, list) else r3(b)) for a, b in v.items()}
 words9 = {n: [dict(text=w["text"], start=r3(w["start"]), end=r3(w["end"])) for w in W[n]] for n in W}
-(P / "v4.json").write_text(json.dumps(dict(duration=r3(TOTAL), T=T, captions=phr, moment_word_time=r3(mom)), indent=1))
+(P / "v4.json").write_text(json.dumps(dict(duration=r3(TOTAL), T=T, captions=phr, caption_splits=split_log, moment_word_time=r3(mom)), indent=1))
 # ---- cuts table: word gap at every cut and the silence ffmpeg measures in the voice-only track
 cuts = []; voice = O / "voice-only.wav"
 subprocess.run(["ffmpeg", "-v", "error", "-y", *sum([["-i", str(O / f"audio/clip{n}.nogain.wav")] for n in range(1, 10)], []), "-filter_complex", "".join(f"[{i}:a]" for i in range(9)) + "concat=n=9:v=0:a=1", "-ac", "1", str(voice)], check=True)

@@ -14,34 +14,28 @@
   ],
   "s2_screen": [
    4.893,
-   5.853
+   8.983
   ],
+  "s2_shrink": 5.853,
   "s2_logo": [
    6.133,
    9.033
   ],
   "s2_grow": 8.733,
-  "s3_screen": [
-   9.293,
-   9.933
-  ],
   "s3_A": {
-   "kicker": 10.153,
-   "l1": 10.233,
-   "l2": 10.313,
-   "hair": 10.393,
+   "kicker": 9.393,
    "n": [
-    10.293,
-    10.373,
-    10.453
+    9.493,
+    9.573,
+    9.653
    ],
-   "out": 10.783
+   "out": 10.543
   },
   "s3_B": {
-   "ring": 11.033,
-   "tick": 11.333,
-   "text": 11.293,
-   "out": 11.55
+   "ring": 10.793,
+   "tick": 11.093,
+   "text": 10.893,
+   "out": 11.53
   },
   "s4_title": [
    11.78,
@@ -69,27 +63,21 @@
    23.083
   ],
   "s5_kicker": 18.947,
-  "s5_outline": 21.227,
+  "s5_card": 21.027,
+  "s5_card_out": 22.777,
   "s6_kicker": 23.7,
-  "s6_counter": 23.8,
-  "s6_item": 24.36,
-  "s6_clear": 25.24,
-  "s6_ring": 25.26,
+  "s6_items": [
+   24.36,
+   24.44,
+   24.52
+  ],
   "s6_brackets": [
-   25.54,
-   25.62,
-   25.7
+   24.46,
+   24.54,
+   24.62
   ],
-  "s6_nodes": [
-   25.89,
-   26.04,
-   26.19
-  ],
-  "s6_tags_out": 26.6,
-  "s6_snap": [
-   26.62,
-   26.72
-  ],
+  "s6_ring": 25.72,
+  "s6_ring_close": 26.72,
   "s6_kicker2": 26.66,
   "s6_out": 27.55,
   "s7_title": [
@@ -285,15 +273,24 @@
   {
    "words": [
     "prompts",
-    "for",
-    "Claude"
+    "for"
    ],
    "starts": [
     7.833,
-    8.173,
-    8.453
+    8.173
    ],
    "start": 7.833,
+   "end": 8.453,
+   "clip": 2
+  },
+  {
+   "words": [
+    "Claude"
+   ],
+   "starts": [
+    8.453
+   ],
+   "start": 8.453,
    "end": 8.733,
    "clip": 2
   },
@@ -326,15 +323,24 @@
   {
    "words": [
     "result",
-    "and",
-    "approve"
+    "and"
    ],
    "starts": [
     9.813,
-    10.253,
-    10.953
+    10.253
    ],
    "start": 9.813,
+   "end": 10.953,
+   "clip": 3
+  },
+  {
+   "words": [
+    "approve"
+   ],
+   "starts": [
+    10.953
+   ],
+   "start": 10.953,
    "end": 11.253,
    "clip": 3
   },
@@ -740,15 +746,24 @@
   {
    "words": [
     "run",
-    "one",
-    "command"
+    "one"
    ],
    "starts": [
     36.787,
-    37.087,
-    37.327
+    37.087
    ],
    "start": 36.787,
+   "end": 37.327,
+   "clip": 8
+  },
+  {
+   "words": [
+    "command"
+   ],
+   "starts": [
+    37.327
+   ],
+   "start": 37.327,
    "end": 38.187,
    "clip": 8
   },
@@ -807,15 +822,24 @@
   {
    "words": [
     "Contact",
-    "me",
-    "directly"
+    "me"
    ],
    "starts": [
     40.953,
-    41.233,
-    41.433
+    41.233
    ],
    "start": 40.953,
+   "end": 41.433,
+   "clip": 9
+  },
+  {
+   "words": [
+    "directly"
+   ],
+   "starts": [
+    41.433
+   ],
+   "start": 41.433,
    "end": 41.853,
    "clip": 9
   },
@@ -837,15 +861,24 @@
   {
    "words": [
     "WhatsApp",
-    "or",
-    "check"
+    "or"
    ],
    "starts": [
     42.733,
-    43.033,
-    43.493
+    43.033
    ],
    "start": 42.733,
+   "end": 43.493,
+   "clip": 9
+  },
+  {
+   "words": [
+    "check"
+   ],
+   "starts": [
+    43.493
+   ],
+   "start": 43.493,
    "end": 43.753,
    "clip": 9
   },
@@ -861,6 +894,53 @@
    "start": 43.753,
    "end": 44.667,
    "clip": 9
+  }
+ ],
+ "caption_splits": [
+  {
+   "words": [
+    "prompts",
+    "for",
+    "Claude"
+   ],
+   "start": 7.833,
+   "chunk_width_px": 851
+  },
+  {
+   "words": [
+    "result",
+    "and",
+    "approve"
+   ],
+   "start": 9.813,
+   "chunk_width_px": 826
+  },
+  {
+   "words": [
+    "run",
+    "one",
+    "command"
+   ],
+   "start": 36.787,
+   "chunk_width_px": 802
+  },
+  {
+   "words": [
+    "Contact",
+    "me",
+    "directly"
+   ],
+   "start": 40.953,
+   "chunk_width_px": 856
+  },
+  {
+   "words": [
+    "WhatsApp",
+    "or",
+    "check"
+   ],
+   "start": 42.733,
+   "chunk_width_px": 861
   }
  ],
  "moment_word_time": 32.6

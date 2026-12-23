@@ -15,10 +15,11 @@ def cov(mask, r):       # covered pixels (in 1080x1920 units) of rect r by a 270
     x0, y0, x1, y1 = [int(round(v / 4)) for v in r]; x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(270, x1), min(480, y1)
     return int(mask[y0:y1, x0:x1].sum()) * 16 if x1 > x0 and y1 > y0 else 0
 inter = lambda a, b: max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
-EXEMPT_MARGIN = {"cursor", "sw1", "sw2"}   # the cursor glides in from outside; the side screens of the app switcher sit at x 15 / 595 (spec) and are tilted                         # glides in from outside the box on purpose
+EXEMPT_MARGIN = {"cursor", "sw1", "sw2", "badge2"}   # badge2: spec centres the round badge on the right bracket corner (940,735): its right edge is 22 px past x 940
+XX = 0  #   # the cursor glides in from outside; the side screens of the app switcher sit at x 15 / 595 (spec) and are tilted                         # glides in from outside the box on purpose
 SPEC_FIXED = {"k5b", "k6", "k6b", "k7b", "k8a", "k8b", "tag2", "tl"}   # positions the spec fixes at y 262: 8 px above the safe top (reported, not counted)
 viol = dict(margin=0, overlap=0, key_hidden=0, face_covered=0, title_vs_screen=0); fails = []; spec_fixed = {}; maxr = (0, ""); minl = 1e9; mint = 1e9; maxb = 0
-facepx = 0; keypx = 0; bottom_cov = {}; sig = []
+capx = (9999, -9999); facepx = 0; keypx = 0; bottom_cov = {}; sig = []
 for fr in rects:
     i, t, els = fr["i"], fr["t"], fr["els"]; vis = [e for e in els if e["al"] > 0.4]
     # margin: settled, fully visible elements only (a rising screen starts below the box on purpose; a fan screen leaves on purpose)
@@ -35,6 +36,7 @@ for fr in rects:
             A, B = vis[a], vis[b]
             if A["group"] == B["group"] or "caption" in (A["kind"], B["kind"]) or "pill" in (A["kind"], B["kind"]): continue
             if {A["group"], B["group"]} == {"meme", "tl"}: continue
+            if "ring" in (A["kind"], B["kind"]) or {A["id"], B["id"]} == {"scr2", "logo_claude"}: continue   # rings are the background layer by spec; scr2 vs logo is measured on real ink (v5_gaps.py), the logo rect here is the box of the whole lock-up
             if (A["kind"] == "screen" and not A["settled"] and A["id"].startswith("scr")) or (B["kind"] == "screen" and not B["settled"] and B["id"].startswith("scr")): continue   # a rising screen travels up behind the avatar
             if inter(A["rect"], B["rect"]) > 4:
                 viol["overlap"] += 1; fails.append(f"t={t:.2f} {A['id']} overlaps {B['id']}")
@@ -53,6 +55,10 @@ for fr in rects:
             x0, y0, x1, y1 = e["rect"]; k = cov(MAT[i], [x0 + 17, y0 + 17, x1 - 17, y1 - 17 - 70])
             if k > 0: viol["key_hidden"] += 1; keypx = max(keypx, k); fails.append(f"t={t:.2f} {e['id']} key area covered by the head: {k} px")
             bottom_cov[e["id"]] = max(bottom_cov.get(e["id"], 0), cov(MAT[i], [x0, y1 - 40, x1, y1]))
+    for e in els:
+        if e["kind"] in ("caption", "pill"):
+            capx = (min(capx[0], e["rect"][0]), max(capx[1], e["rect"][2])) if e["kind"] == "pill" else capx
+            if e["kind"] == "pill" and (e["rect"][0] < 65 - 0.5 or e["rect"][2] > 940 + 0.5): viol["caption_x"] = viol.get("caption_x", 0) + 1; fails.append(f"t={t:.2f} caption pill {e['rect'][0]:.0f}-{e['rect'][2]:.0f} outside x 65-940")
     sig.append(hash(json.dumps([(e["id"], e["rect"], e["al"]) for e in els], sort_keys=True)))
     for e in els:
         if e["kind"] == "caption": continue
@@ -73,7 +79,7 @@ for a, b in zip(sig, sig[1:]):
     run = run + 1 if a == b else 0; best = max(best, run)
 nums = dict(frames=N, max_right_edge_px=round(maxr[0], 1), max_right_edge_element=maxr[1], face_px_max=facepx, key_covered_px_max=keypx, screen_bottom_edge_covered_px_max=bottom_cov,
             smallest_translate_move_px=min(move.values()) if move else None, smallest_move_element=min(move, key=move.get) if move else None, longest_nothing_moves_s=round(best / 30, 3),
-            spec_fixed_positions_above_safe_top=spec_fixed)
+            spec_fixed_positions_above_safe_top=spec_fixed, caption_pill_x_range=[round(capx[0], 1), round(capx[1], 1)], caption_top_y=1350)
 out = dict(ok=all(v == 0 for v in viol.values()), violation_frames=viol, numbers=nums, failures=fails[:60])
 if "--pixels" in sys.argv:
     d = Path(sys.argv[sys.argv.index("--pixels") + 1]); fg = fc = 0; wg = wc = None; capframes = []
