@@ -10,6 +10,7 @@ PRE = {1: "ea1a4b72", 2: "ac4ef5af", 3: "f0874a92", 4: "3a1df545", 5: "7653202a"
 GAP = 0.2; FPS = 30
 rep = json.loads((R / "audio-fix-report.json").read_text())
 SAY = {"2": "Two", "3": "Three"}
+CAPTION_AS_SCRIPT = {(2, "brainstormed"): "brainstorm"}   # Arnel, Dec 23: the caption shows the script word, the audio stays as spoken
 def clean(w):
     w = w.strip().strip(".,:;!").strip()
     return SAY.get(w, w)
@@ -19,12 +20,12 @@ for n in range(1, 10):
     words = json.loads(next(B.glob(PRE[n] + "*.json")).read_text())["words"]; a = rep[str(n)]
     SP[n] = a["speed"]; SS[n] = a["trim"]["start_s"]; D[n] = a["output_frames_30fps"] / FPS
     S[n] = t if n == 1 else E[n - 1] + GAP; E[n] = S[n] + D[n]; t = E[n]
-    W[n] = [dict(raw=w["word"].strip(), text=clean(w["word"]), start=S[n] + (w["start"] - SS[n]) / SP[n], end=S[n] + (w["end"] - SS[n]) / SP[n], rel=(w["start"] - SS[n]) / SP[n]) for w in words]
+    W[n] = [dict(raw=w["word"].strip(), text=clean(w["word"]), cap=CAPTION_AS_SCRIPT.get((n, clean(w["word"]).lower()), clean(w["word"])), start=S[n] + (w["start"] - SS[n]) / SP[n], end=S[n] + (w["end"] - SS[n]) / SP[n], rel=(w["start"] - SS[n]) / SP[n]) for w in words]
 TOTAL = E[9]
 def g(n, word, nth=1, end=False):
     k = 0
     for w in W[n]:
-        if w["text"].lower() == word.lower():
+        if w["text"].lower() == word.lower():            # words are found by what was heard
             k += 1
             if k == nth: return w["end"] if end else w["start"]
     raise KeyError((n, word, nth))
@@ -59,19 +60,20 @@ for z, nm, w in zip(Z8, ["zoom 'My repo' grows", "zoom 'Change a line' grows", "
 shuf8 = [dict(agent=i, grow=r3(Z8[i]), shrink=r3(Z8[i] + PER)) for i in range(3)]; row8_out = Z8[2] + PER + 0.2
 # ---- scene 9 (clip 9)
 want_in = S[9] + 0.12; want_out = tie(9, "title 'Want ads like this?' hard pop-out starts (before 'Contact')", g(9, "Contact") - 0.2, 9, "Contact")
-b_email = tie(9, "Email button rises", g(9, "email"), 9, "email"); b_wa = tie(9, "WhatsApp button rises", g(9, "WhatsApp"), 9, "WhatsApp")
-b_pf = tie(9, "Portfolio button rises", g(9, "check"), 9, "check"); b_tap = tie(9, "Portfolio tapped (highlight, ripple)", g(9, "portfolio"), 9, "portfolio")
-stl = dict(duration=r3(TOTAL), titles=dict(hook=dict({"in": 0.0, "out": r3(hook_out)}), rules=dict({"in": r3(rules_in), "out": r3(rules_out)}), want={"in": r3(want_in), "out": r3(want_out)}),
+g_email = tie(9, "Gmail logo pops out", g(9, "email"), 9, "email"); g_wa = tie(9, "WhatsApp logo pops out", g(9, "WhatsApp"), 9, "WhatsApp")
+pf_in = tie(9, "Portfolio box pops in, cursor starts", g(9, "check") - 0.1, 9, "check"); pf_land = pf_in + 0.5; pf_press = tie(9, "Portfolio pressed (click)", max(g(9, "portfolio"), pf_land + 0.04), 9, "portfolio"); pf_out = pf_press + 0.2
+logos9_out = pf_out - 0.03        # Gmail and WhatsApp stay up (small float continues) and leave together with the Portfolio box and cursor
+stl = dict(duration=r3(TOTAL), titles=dict(hook=dict({"in": 0.0, "out": r3(hook_out)}), rules=dict({"in": r3(rules_in), "out": r3(rules_out)}), want={"in": r3(want_in), "out": r3(want_out)}, portfolio={"in": r3(pf_in), "out": r3(pf_out)}),
     reel={"in": r3(reel_in), "out": r3(reel_out)}, plan={"in": r3(plan_in), "out": r3(plan_out), "label": {"in": r3(plan_in + 0.1), "out": r3(plan_out - 0.05)}},
-    logos={"github": {"in": r3(logo_gh), "out": r3(logo_out)}, "claude": {"in": r3(logo_cl), "out": r3(logo_out + 0.03)}},
+    logos={"github": {"in": r3(logo_gh), "out": r3(logo_out)}, "claude": {"in": r3(logo_cl), "out": r3(logo_out + 0.03)}, "gmail": {"in": r3(g_email), "out": r3(logos9_out)}, "whatsapp": {"in": r3(g_wa), "out": r3(logos9_out + 0.03)}},
     result={"in": r3(res_in), "out": r3(res_out), "label": {"in": r3(res_in + 0.1), "out": r3(res_out - 0.05)}},
     row={"in": r3(row_in), "out": r3(row_out), "label_window": [r3(row_in + 0.05), r3(row_in + 0.45)], "idle": [r3(row_in + 0.5), r3(row_out - 0.1)], "shuffles": shuf3},
     solo={"in": r3(solo_in), "out": r3(solo_out), "agent": 2, "label": {"in": r3(lab_solo_in), "out": r3(solo_out - 0.05)}},
     row6={"in": r3(row6_in), "out": r3(row6_out), "label": {"in": r3(lab6_in), "out": r3(row6_out - 0.1)}},
     meme={"in": r3(meme_in), "out": r3(meme_out)},
     row8={"in": r3(row8_in), "out": r3(row8_out), "agents_key": "agents8", "labels8": True, "label_window": [r3(row8_in + 0.05), r3(row8_in + 0.45)], "idle": [r3(row8_in + 0.5), r3(row8_out - 0.1)], "shuffles": shuf8},
-    buttons={"in": {"email": r3(b_email), "whatsapp": r3(b_wa), "portfolio": r3(b_pf)}, "tap": r3(b_tap), "out": None},
-    scene_changes=[r3(x) for x in (reel_in, plan_in, logo_gh, res_in, row_in, solo_in, row6_in, meme_in, row8_in, b_email)])
+    portfolio={"land": r3(pf_land), "press": r3(pf_press)},
+    scene_changes=[r3(x) for x in (reel_in, plan_in, logo_gh, res_in, row_in, solo_in, row6_in, meme_in, row8_in, g_email)])
 # captions: 1 to 3 words at a time from the real words, a phrase ends at punctuation or after 3 words
 phr = []
 for n in range(1, 10):
@@ -79,7 +81,7 @@ for n in range(1, 10):
     for i, w in enumerate(W[n]):
         cur.append(w)
         if len(cur) == 3 or re.search(r"[.,:?!]$", w["raw"]) or i == len(W[n]) - 1:
-            phr.append(dict(words=[x["text"] for x in cur], starts=[r3(x["start"]) for x in cur], start=r3(cur[0]["start"]), end=r3(cur[-1]["end"]), clip=n)); cur = []
+            phr.append(dict(words=[x["cap"] for x in cur], starts=[r3(x["start"]) for x in cur], start=r3(cur[0]["start"]), end=r3(cur[-1]["end"]), clip=n)); cur = []
 for i, p in enumerate(phr):
     nxt = phr[i + 1]["start"] if i + 1 < len(phr) and phr[i + 1]["clip"] == p["clip"] else 9e9; p["end"] = r3(min(p["end"] + 0.15, nxt, E[p["clip"]]))
 # is the scene 6 / 7 row clash with the previous? (reported by the layout check)

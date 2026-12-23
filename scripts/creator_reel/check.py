@@ -12,7 +12,7 @@ S = CFG["safe"]; BOX = (S["left"], S["top"], W - S["right"], S["captions_end_y"]
 MIN = CFG["min_sizes"]; COUNTED = set(CFG["rules"]["counted_kinds"])
 
 ALWAYS = ("person", "bg", "meta")
-BEHIND = set(CFG["rules"]["behind_layers"]) | ({"title", "label", "button"} if __import__("os").environ.get("FIRSTCUT") else set())          # layers the person cutout may cover: card, logo, meme (captions sit on top of the person)
+BEHIND = set(CFG["rules"]["behind_layers"]) | ({"title", "label"} if __import__("os").environ.get("FIRSTCUT") else set())          # layers the person cutout may cover: card, logo, meme (captions sit on top of the person)
 FRAC = CFG["rules"]["card_visible_fraction"]
 
 def inter(a, b, tol=0.5):
@@ -45,6 +45,8 @@ def layout(frames):
                     cnt["card_top_hidden"] += 1; fails.append(f"t={t:.2f} {k} top two thirds covered by the person")
         # title, logos and meme are never on screen together
         grp = {vis[k]["kind"] for k in vis if vis[k]["kind"] in CFG["rules"]["exclusive"]}
+        if __import__("os").environ.get("FIRSTCUT") and {vis[k]["unit"] for k in vis if vis[k]["kind"] == "title"} <= {"title_portfolio"} and not (grp - {"logo", "title"}):
+            grp = set()   # scene 9 (Arnel): the Gmail and WhatsApp logos stay up with the Portfolio box; their overlap is still checked below
         if len(grp) > 1:
             cnt["together"] += 1; nums["frames_title_with_logo_or_meme"] += 1; fails.append(f"t={t:.2f} {sorted(grp)} on screen together")
         for k, v in vis.items():
@@ -81,6 +83,7 @@ def layout(frames):
                 kinds = {A["kind"], B["kind"]}
                 if "bg" in kinds or "meta" in kinds: continue
                 if A["kind"] == B["kind"] and A["kind"] in ("title", "person") and A["unit"] == B["unit"]: continue
+                if "cursor" in kinds: continue                          # the cursor sits on the Portfolio box on purpose
                 if "person" in kinds and (kinds - {"person"}) <= (BEHIND | {"caption"}): continue   # person may cover cards and stickers; captions sit on top
                 if A["kind"] == "card" and B["kind"] == "card" and (A.get("big") or B.get("big")):
                     if inter(A["rect"], B["rect"]): nums["big_card_overlaps_allowed"] += 1

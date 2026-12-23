@@ -15,6 +15,7 @@ for (const k of Object.keys(cfg.fonts)) cfg.fonts[k].url = "file://" + path.join
 // real assets are passed as data URIs (unmodified bytes) so CSS masks work from a file page
 const b64 = (f) => "data:image/png;base64," + fs.readFileSync(path.join(proj, f)).toString("base64");
 const root = path.resolve(here, "../..");
+for (const it of cfg.logos.items) { const f = cfg.media.logos[it.key]; if (!f || !fs.existsSync(path.join(proj, f))) { console.error(`ERROR: logo file missing for "${it.key}": ${f ? path.join(proj, f) : "(no path in style.json media.logos)"}`); process.exit(2); } }   // a missing logo stops the build, it is never skipped
 cfg.data = { logos: Object.fromEntries(Object.entries(cfg.media.logos).map(([k, f]) => [k, b64(f)])), meme: b64(cfg.media.meme), frames: {} };
 for (const name of [...cfg.media.row_clips, "plan-file", "reel-playing", "repo-commits", "repo-diff", "repo-render"]) {
   const d = path.join(root, cfg.media.frames_dir, name);
@@ -56,6 +57,16 @@ if (mode === "stills") {
     if (FC) { await page.evaluate(() => { for (const k of Object.keys(EL)) if (k !== "caption" && k !== "__guides") EL[k].el.style.visibility = "hidden"; EL.caption.el.style.visibility = "visible"; }); fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}-cap.png`), await page.screenshot({ type: "png", omitBackground: true })); await page.evaluate(() => { EL.caption.el.style.visibility = "visible"; }); }
     fs.writeFileSync(path.join(outdir, `still-${t.toFixed(2)}.json`), JSON.stringify(await page.evaluate(() => window.__quads)));
   }
+} else if (mode === "layers") {      // first cut: every frame as two transparent layers (graphics without captions, captions only) plus layout.json; firstcut_render.py composites them with the avatar
+  const layout = []; fs.mkdirSync(path.join(outdir, "g"), { recursive: true }); fs.mkdirSync(path.join(outdir, "c"), { recursive: true });
+  for (let i = 0; i < N; i++) {
+    const t = i / fps; await setData(t); await page.evaluate(() => { for (const k of Object.keys(EL)) if (k !== "__guides") EL[k].el.style.visibility = ""; });
+    await page.evaluate(() => { EL.caption.el.style.visibility = "hidden"; }); const m = await page.evaluate((x) => measure(x), t); layout.push({ i, t: +t.toFixed(4), els: m, face: await page.evaluate(() => window.__face) });
+    fs.writeFileSync(path.join(outdir, "g", `${String(i).padStart(4, "0")}.png`), await page.screenshot({ type: "png", omitBackground: true }));
+    await page.evaluate(() => { for (const k of Object.keys(EL)) if (k !== "caption" && k !== "__guides") EL[k].el.style.visibility = "hidden"; EL.caption.el.style.visibility = "visible"; });
+    fs.writeFileSync(path.join(outdir, "c", `${String(i).padStart(4, "0")}.png`), await page.screenshot({ type: "png", omitBackground: true }));
+  }
+  fs.writeFileSync(path.join(outdir, "layout.json"), JSON.stringify(layout));
 } else if (mode === "measure") {      // layout only, no screenshots (fast): used for the long scenes timeline
   const layout = [];
   for (let i = 0; i < N; i++) { const t = i / fps; await setData(t); const m = await page.evaluate((x) => measure(x), t); layout.push({ i, t: +t.toFixed(4), els: m, face: await page.evaluate(() => window.__face) }); }

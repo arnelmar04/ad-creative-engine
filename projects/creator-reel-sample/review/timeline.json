@@ -634,6 +634,10 @@
    "want": {
     "in": 42.62,
     "out": 43.815
+   },
+   "portfolio": {
+    "in": 46.455,
+    "out": 47.195
    }
   },
   "reel": {
@@ -656,6 +660,14 @@
    "claude": {
     "in": 9.996,
     "out": 10.597
+   },
+   "gmail": {
+    "in": 45.155,
+    "out": 47.165
+   },
+   "whatsapp": {
+    "in": 45.795,
+    "out": 47.195
    }
   },
   "result": {
@@ -747,14 +759,9 @@
     }
    ]
   },
-  "buttons": {
-   "in": {
-    "email": 45.155,
-    "whatsapp": 45.795,
-    "portfolio": 46.555
-   },
-   "tap": 46.955,
-   "out": null
+  "portfolio": {
+   "land": 46.955,
+   "press": 46.995
   },
   "scene_changes": [
    2.074,
@@ -925,7 +932,7 @@
   },
   {
    "scene": 9,
-   "graphic": "Email button rises",
+   "graphic": "Gmail logo pops out",
    "t": 45.155,
    "clip": 9,
    "word": "email",
@@ -934,7 +941,7 @@
   },
   {
    "scene": 9,
-   "graphic": "WhatsApp button rises",
+   "graphic": "WhatsApp logo pops out",
    "t": 45.795,
    "clip": 9,
    "word": "WhatsApp",
@@ -943,21 +950,21 @@
   },
   {
    "scene": 9,
-   "graphic": "Portfolio button rises",
-   "t": 46.555,
+   "graphic": "Portfolio box pops in, cursor starts",
+   "t": 46.455,
    "clip": 9,
    "word": "check",
    "word_time": 46.555,
-   "offset_s": 0.0
+   "offset_s": -0.1
   },
   {
    "scene": 9,
-   "graphic": "Portfolio tapped (highlight, ripple)",
-   "t": 46.955,
+   "graphic": "Portfolio pressed (click)",
+   "t": 46.995,
    "clip": 9,
    "word": "portfolio",
    "word_time": 46.955,
-   "offset_s": 0.0
+   "offset_s": 0.04
   }
  ],
  "expected_total_s": 45.5,
@@ -1054,7 +1061,7 @@
   {
    "words": [
     "I",
-    "brainstormed",
+    "brainstorm",
     "the"
    ],
    "starts": [
