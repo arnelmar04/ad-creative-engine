@@ -1,0 +1,200 @@
+{
+ "duration": 6,
+ "events": [
+  {
+   "t": 0.3,
+   "kind": "tick",
+   "label": "title letter 1"
+  },
+  {
+   "t": 0.34,
+   "kind": "tick",
+   "label": "title letter 2"
+  },
+  {
+   "t": 0.38,
+   "kind": "tick",
+   "label": "title letter 3"
+  },
+  {
+   "t": 0.42,
+   "kind": "tick",
+   "label": "title letter 4"
+  },
+  {
+   "t": 0.5,
+   "kind": "tick",
+   "label": "title letter 6"
+  },
+  {
+   "t": 0.54,
+   "kind": "tick",
+   "label": "title letter 7"
+  },
+  {
+   "t": 0.57,
+   "kind": "pop",
+   "label": "sticker pop"
+  },
+  {
+   "t": 0.58,
+   "kind": "tick",
+   "label": "title letter 8"
+  },
+  {
+   "t": 0.6,
+   "kind": "tick",
+   "label": "caption word Soft",
+   "db": -4
+  },
+  {
+   "t": 0.62,
+   "kind": "tick",
+   "label": "title letter 9"
+  },
+  {
+   "t": 0.66,
+   "kind": "tick",
+   "label": "title letter 10"
+  },
+  {
+   "t": 0.74,
+   "kind": "tick",
+   "label": "title letter 12"
+  },
+  {
+   "t": 0.78,
+   "kind": "tick",
+   "label": "title letter 13"
+  },
+  {
+   "t": 0.82,
+   "kind": "tick",
+   "label": "title letter 14"
+  },
+  {
+   "t": 0.86,
+   "kind": "tick",
+   "label": "title letter 15"
+  },
+  {
+   "t": 0.9,
+   "kind": "tick",
+   "label": "caption word pops",
+   "db": -4
+  },
+  {
+   "t": 1.2,
+   "kind": "tick",
+   "label": "caption word only",
+   "db": -4
+  },
+  {
+   "t": 1.5,
+   "kind": "tick",
+   "label": "caption word Plain",
+   "db": -4
+  },
+  {
+   "t": 1.8,
+   "kind": "tick",
+   "label": "caption word test",
+   "db": -4
+  },
+  {
+   "t": 2.1,
+   "kind": "tick",
+   "label": "caption word words",
+   "db": -4
+  },
+  {
+   "t": 2.5,
+   "kind": "pop",
+   "label": "single card pop"
+  },
+  {
+   "t": 3,
+   "kind": "tick",
+   "label": "caption word Plain",
+   "db": -4
+  },
+  {
+   "t": 3.3,
+   "kind": "tick",
+   "label": "caption word test",
+   "db": -4
+  },
+  {
+   "t": 3.6,
+   "kind": "tick",
+   "label": "caption word words",
+   "db": -4
+  },
+  {
+   "t": 3.9,
+   "kind": "tick",
+   "label": "caption word Soft",
+   "db": -4
+  },
+  {
+   "t": 4.2,
+   "kind": "tick",
+   "label": "caption word pops",
+   "db": -4
+  },
+  {
+   "t": 4.25,
+   "kind": "pop",
+   "label": "row card 1 pop"
+  },
+  {
+   "t": 4.31,
+   "kind": "pop",
+   "label": "row card 2 pop"
+  },
+  {
+   "t": 4.37,
+   "kind": "pop",
+   "label": "row card 3 pop"
+  },
+  {
+   "t": 4.6,
+   "kind": "tick",
+   "label": "caption word Only",
+   "db": -4
+  },
+  {
+   "t": 4.65,
+   "kind": "click",
+   "label": "pop-forward 1"
+  },
+  {
+   "t": 4.9,
+   "kind": "tick",
+   "label": "caption word plain",
+   "db": -4
+  },
+  {
+   "t": 4.95,
+   "kind": "click",
+   "label": "pop-forward 2"
+  },
+  {
+   "t": 5.2,
+   "kind": "tick",
+   "label": "caption word test",
+   "db": -4
+  },
+  {
+   "t": 5.25,
+   "kind": "click",
+   "label": "pop-forward 3"
+  },
+  {
+   "t": 5.72,
+   "kind": "pop",
+   "label": "title returns",
+   "db": -3
+  }
+ ]
+}
