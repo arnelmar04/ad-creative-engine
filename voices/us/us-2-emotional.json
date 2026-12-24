@@ -1,0 +1,7 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "description": "American man in his late 70s, born and raised in the American Midwest, General American accent, not British, aged, slightly husky and soft, warm, wise, full of feeling, clear, natural pace, speaking tenderly, deeply moved",
+ "seed": 8,
+ "ref_audio": "review/voices/us/US-2-emotional-ref.mp3",
+ "ref_text": "When your mother was born, I held her in one hand. I remember thinking, this is the most precious thing I will ever be given."
+}
