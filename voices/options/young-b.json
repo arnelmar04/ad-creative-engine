@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "clone_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+ "description": "man about 20, natural medium pitch, not boyish, genuinely curious and attentive, relaxed, normal pace, American English",
+ "seed": 21,
+ "clone_seed": 7,
+ "ref_audio": "review/voices/options/YOUNG-B-ref.mp3",
+ "ref_text": "I always wondered about that. Why would anyone choose it? I would like to understand it properly."
+}

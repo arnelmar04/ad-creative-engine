@@ -1,0 +1,9 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "clone_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+ "description": "man in his 70s, warm, wise, gentle and thoughtful, clear natural voice, only slightly deep, normal pace, American English",
+ "seed": 21,
+ "clone_seed": 7,
+ "ref_audio": "review/voices/options/OLD-B-ref.mp3",
+ "ref_text": "I have lived long enough to know that the simple answers are usually the ones worth keeping. Let me tell you why."
+}
