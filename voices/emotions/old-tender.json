@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "clone_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+ "description": "man in his 70s, warm, wise, gentle and thoughtful, clear natural voice, only slightly deep, normal pace, tender and serious, speaking softly and slowly with deep feeling, American English",
+ "seed": 42,
+ "ref_audio": "review/voices/emotions/OLD-tender-ref.mp3",
+ "ref_text": "When he was small, I held him just like that. Some moments you keep in your heart for the rest of your life."
+}

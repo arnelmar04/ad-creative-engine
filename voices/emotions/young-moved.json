@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "clone_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+ "description": "man about 20, natural medium pitch, not boyish, genuinely curious and attentive, relaxed, normal pace, moved and hopeful, realizing it, a little breathless and warm, American English",
+ "seed": 21,
+ "ref_audio": "review/voices/emotions/YOUNG-moved-ref.mp3",
+ "ref_text": "Oh. I think I finally get it. It was never about being good enough. It was for me."
+}

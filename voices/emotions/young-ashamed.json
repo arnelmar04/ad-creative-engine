@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "clone_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+ "description": "man about 20, natural medium pitch, not boyish, genuinely curious and attentive, relaxed, normal pace, vulnerable, a little ashamed, quiet and hesitant, American English",
+ "seed": 21,
+ "ref_audio": "review/voices/emotions/YOUNG-ashamed-ref.mp3",
+ "ref_text": "I have done things I am not proud of. I do not know if someone like me even gets to ask."
+}

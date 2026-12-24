@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "clone_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+ "description": "man about 20, natural medium pitch, not boyish, genuinely curious and attentive, relaxed, normal pace, stunned and quiet, slower, taking it in, American English",
+ "seed": 21,
+ "ref_audio": "review/voices/emotions/YOUNG-stunned-ref.mp3",
+ "ref_text": "Wait. That cannot be right. You mean he knew, the whole time? I did not expect that at all."
+}
