@@ -1,5 +1,12 @@
 {
- "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
- "description": "young man in his 20s, bright, quick, friendly, curious and sincere, American English",
- "seed": 7
+ "model": "chatterbox (ResembleAI/chatterbox, MIT)",
+ "character": "young",
+ "source_voice": "YOUNG-B (Qwen3-TTS VoiceDesign seed 21), approved",
+ "ref_audio": "review/voices/options/YOUNG-B-ref.mp3",
+ "ref_text": "I always wondered about that. Why would anyone choose it? I would like to understand it properly.",
+ "exaggeration": 0.7,
+ "cfg_weight": 0.5,
+ "temperature": 0.8,
+ "seed": 7,
+ "gain_target_lufs": -21.0
 }

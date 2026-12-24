@@ -1,5 +1,12 @@
 {
- "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
- "description": "old man in his 70s, deep, slow, gravelly, calm, warm, tender, like a kind grandfather, American English",
- "seed": 7
+ "model": "chatterbox (ResembleAI/chatterbox, MIT)",
+ "character": "old",
+ "source_voice": "Kokoro am_michael (Apache-2.0), teacher reference",
+ "ref_audio": "review/voices/kokoro/am_michael-ref.mp3",
+ "ref_text": "Let me explain it simply. Most good ideas are easy to follow, if you take them one step at a time and listen carefully.",
+ "exaggeration": 0.45,
+ "cfg_weight": 0.5,
+ "temperature": 0.8,
+ "seed": 7,
+ "gain_target_lufs": -21.0
 }
