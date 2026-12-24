@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "description": "man in his late 70s, aged, slightly husky and soft, warm, wise, full of feeling, clear, natural pace, American English",
+ "seed": 21,
+ "ref_audio": "review/voices/older/OLDER-2-ref.mp3",
+ "ref_text": "I have lived long enough to know that the simple answers are usually the ones worth keeping. Let me tell you why.",
+ "chatterbox_exaggeration": 0.7
+}
