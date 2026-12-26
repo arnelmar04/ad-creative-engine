@@ -1,0 +1,15 @@
+{
+ "model": "chatterbox (ResembleAI/chatterbox, MIT), chatterbox-tts 0.1.7",
+ "character": "table-for-two",
+ "source_voice": "voice 2 (Qwen3-TTS VoiceDesign seed 21), approved",
+ "design_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+ "description": "American woman about 30, low and soft, calm, elegant and unhurried, close and quiet like private thoughts, slow pace, American English",
+ "design_seed": 21,
+ "ref_audio": "review/voices/table-for-two/ref.mp3",
+ "ref_text": "I like this hour, when everything goes quiet. Nobody is asking me anything. I can just sit here and think.",
+ "exaggeration": 0.45,
+ "cfg_weight": 0.5,
+ "temperature": 0.8,
+ "seed": 7,
+ "gain_target_lufs": -21.0
+}
