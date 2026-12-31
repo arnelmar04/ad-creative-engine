@@ -1,6 +1,6 @@
 {
  "file": "before-2027.mp3",
- "total_s": 169.93,
+ "total_s": 195.54,
  "lines": [
   {
    "line": 1,
@@ -316,6 +316,69 @@
    "text": "Know someone who feels that way? Send them this.",
    "start": 166.81,
    "end": 169.93
+  },
+  {
+   "line": 46,
+   "character": "old",
+   "text": "Stay with us. His best day puts him on his knees.",
+   "start": 170.18,
+   "end": 173.9
+  },
+  {
+   "line": 47,
+   "character": "young",
+   "text": "His knees? Why?",
+   "start": 174.15,
+   "end": 175.95
+  },
+  {
+   "line": 48,
+   "character": "old",
+   "text": "I'll show you why.",
+   "start": 176.2,
+   "end": 177.36
+  },
+  {
+   "line": 49,
+   "character": "old",
+   "text": "What would you say? Think about it.",
+   "start": 177.61,
+   "end": 179.61
+  },
+  {
+   "line": 50,
+   "character": "old",
+   "text": "Now watch the net.",
+   "start": 179.86,
+   "end": 181.34
+  },
+  {
+   "line": 51,
+   "character": "old",
+   "text": "But what Jesus says next changes everything.",
+   "start": 181.59,
+   "end": 184.51
+  },
+  {
+   "line": 52,
+   "character": "old",
+   "text": "Stay to the end. We'll pray together for your 2027.",
+   "start": 184.76,
+   "end": 188.48
+  },
+  {
+   "line": 53,
+   "character": "young",
+   "text": "What's your next step? Tell us in the comments.",
+   "start": 188.73,
+   "end": 191.37
+  },
+  {
+   "line": 54,
+   "character": "old",
+   "text": "If this helped you, like and subscribe. We'll see you next time.",
+   "start": 191.62,
+   "end": 195.54
   }
  ]
 }
