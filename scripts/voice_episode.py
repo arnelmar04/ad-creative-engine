@@ -6,9 +6,10 @@ no filter, stretch, pitch shift or cut.
 
 Lines file: one "<number> Y: words" or "<number> O: words" per row (Y = young, O = old); "PAUSE <seconds>" sets the gap after the line above it.
 
-usage (Chatterbox venv): voice_episode.py <lines.txt> <slug> [--limit SECONDS --limit-line N] [--work DIR --budget SECONDS]
+usage (Chatterbox venv): voice_episode.py <lines.txt> <slug> [--limit SECONDS --limit-line N] [--work DIR --budget SECONDS] [--seed LINE=SEED ...]
   -> review/voices/<slug>.mp3, review/voices/<slug>.timings.json
   --limit / --limit-line: exit 2 if lines 1..N (with their pauses) end after SECONDS. The files are still written; nothing is changed to make them fit.
+  --seed: another seed for one line (a retake); voice and settings stay. Repeat for more lines.
   --work / --budget: for runs longer than one shell call. Takes made in this run are kept in DIR (outside the repo, named by a hash of words + voice recipe);
   after SECONDS it exits 3 and the same command goes on from there. Start with an empty DIR so every take is new."""
 import argparse, hashlib, json, re, subprocess, sys, tempfile, time
@@ -38,9 +39,13 @@ def parse(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("lines"); ap.add_argument("slug"); ap.add_argument("--limit", type=float); ap.add_argument("--limit-line", type=int); ap.add_argument("--work"); ap.add_argument("--budget", type=float)
+    ap.add_argument("--seed", action="append", default=[], metavar="LINE=SEED")
     a = ap.parse_args()
     if not re.fullmatch(r"[\w-]+", a.slug): ap.error("slug: letters, digits, - and _ only")
     rows, pauses = parse(a.lines)
+    try: seeds = {int(k): int(x) for k, x in (s.split("=") for s in a.seed)}
+    except ValueError: ap.error("--seed wants LINE=SEED")
+    if set(seeds) - {r[0] for r in rows}: ap.error("--seed: no such line")
     out = ROOT / f"review/voices/{a.slug}.mp3"; timings = ROOT / f"review/voices/{a.slug}.timings.json"
 
     import numpy as np, soundfile as sf, torch
@@ -56,7 +61,7 @@ def main():
             refs[c] = tmp / f"{c}-ref.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(ROOT / v["ref_audio"]), "-ac", "1", "-ar", "24000", str(refs[c])], check=True)
         work = Path(a.work) if a.work else tmp; work.mkdir(parents=True, exist_ok=True); files = []
         for n, who, text in rows:
-            v = voices[who]; key = hashlib.sha256(json.dumps([text, v], sort_keys=True).encode()).hexdigest()[:12]; raw = work / f"raw-{n:02d}-{who}-{key}.wav"
+            v = voices[who]; v = dict(v, seed=seeds[n]) if n in seeds else v; key = hashlib.sha256(json.dumps([text, v], sort_keys=True).encode()).hexdigest()[:12]; raw = work / f"raw-{n:02d}-{who}-{key}.wav"
             if not raw.exists():
                 if a.budget is not None and time.time() - start > a.budget: print(f"time budget used before line {n}; run the same command again"); sys.exit(3)
                 torch.manual_seed(v["seed"])
